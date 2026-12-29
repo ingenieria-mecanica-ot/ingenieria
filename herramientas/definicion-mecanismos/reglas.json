@@ -88,10 +88,11 @@
    "M07",
    "El flujo",
    "Carga estática del rodamiento",
-   "A menos de 10 000 en velocidad por diámetro medio, SKF indica elegir por carga estática. Una rueda Ø200 a 20 m/min da unos 3 500. SKF pide una reserva de 3 o más con carga de pico y giro continuo.",
-   "Reserva estática de 3 o más, además de las horas. Grasa con aditivo EP.",
+   "SKF manda a elegir por carga estática cuando la película de grasa casi no existe (κ menor que 0.1). A baja velocidad hay que revisarlo: una rueda Ø200 a 20 m/min da unos 3 500 en velocidad por diámetro medio, y la alerta empieza en 10 000. Con carga de pico y giro continuo, SKF pide una reserva de 3 si se acepta alguna marca leve en la pista, y de 4 si no se acepta ninguna.",
+   "Reserva estática de 3 o más, siempre, además de las horas. Grasa con aditivo EP y cálculo de κ en cada rodamiento.",
    [
-    "Reserva estática de 2"
+    "Reserva estática de 4",
+    "Reserva estática de 2.5"
    ]
   ],
   [
@@ -119,10 +120,10 @@
    "M10",
    "El flujo",
    "Factor de servicio del motorreductor Lentax",
-   "Para traslación de grúas, el catálogo de la serie cónica pide 1.65 con 8 horas y 1.8 con 16 o 24. La CMAA 70 trae otro factor, para la potencia del motor.",
-   "Los dos, cada uno en su lugar: el de la CMAA en la potencia del motor y el de Lentax en el reductor. No se multiplican entre sí.",
+   "Para traslación de grúas, la tabla del catálogo pide 1.65 con 8 horas y 1.8 con 16 o 24. El mismo catálogo trae un gráfico que depende de los arranques por hora y puede pedir más. La CMAA 70 trae otro factor, para la potencia del motor.",
+   "El de la CMAA en la potencia del motor. En el motorreductor, el mayor entre la tabla y el gráfico de Lentax. No se multiplican entre sí.",
    [
-    "Solo el de Lentax"
+    "En el motorreductor, solo la tabla por máquina"
    ]
   ],
   [
@@ -227,7 +228,7 @@
    "Potencia del motor",
    "CMAA 70, 5.2.9",
    "Potencia necesaria con el catálogo Lentax",
-   "Al aire libre se suma el viento"
+   "El puente al aire libre lleva además la cuenta con viento, y se toma la mayor. El carro, no"
   ],
   [
    "Motorreductor",
@@ -309,7 +310,7 @@
      "Pestañas",
      "Luz con el riel",
      "Las dos juntas",
-     "CMAA 4.13.4: 19 a 25 mm en total (¾ a 1 pulgada)"
+     "CMAA 4.13.4: 19 a 25 mm en total (¾ a 1 pulgada). Está escrita para el puente; en el carro es criterio propio"
     ],
     [
      4,
@@ -319,9 +320,9 @@
      "CMAA 4.13.5: ajuste con apriete, solo o con chaveta"
     ]
    ],
-   "fat": "No hay cuenta aparte: la dureza y la clase de servicio cubren el desgaste.",
+   "fat": "No hay cuenta aparte: la dureza y la clase de servicio cubren el desgaste. La carga mínima es solo el peso muerto (CMAA 4.1.1).",
    "ej": "Rueda Ø200 de la testera propia del carro, 262 BHN.",
-   "ojo": "Si la dureza pasa de 260 BHN cambia la fórmula de K. Una rueda motriz y su par llevan el mismo diámetro (4.13.1)."
+   "ojo": "Si la dureza pasa de 260 BHN cambia la fórmula de K. Una rueda motriz y su par llevan el mismo diámetro (4.13.1). Una rueda templada lleva temple profundo, y con 58 Rc el riel tiene 320 BHN o más (notas de la tabla 4.13.3-4)."
   },
   {
    "id": "eje",
@@ -329,7 +330,7 @@
    "t": "Eje con sus diagramas",
    "e": "ok",
    "rec": "Un eje que gira, con la rueda entre dos rodamientos y el reductor en la punta.",
-   "rep": "Se corta el eje y se mira adentro: en cada sección hay un corte V, un momento M y un par T. El par va del reductor a la rueda; más allá de la rueda no hay.",
+   "rep": "Se corta el eje y se mira adentro: en cada sección hay un corte V, un momento M y un par T. El par va del reductor a la rueda; más allá de la rueda no hay. El empuje lateral entra a la altura del riel: suma un momento igual al empuje por el radio de la rueda. La tracción flexiona el eje en horizontal.",
    "dim": "Diámetro con la ecuación 7-8 en cada sección crítica. Como la resistencia depende del diámetro, se repite hasta que no cambia.",
    "c": [
     [
@@ -365,7 +366,7 @@
      "Rodamientos",
      "Giro del eje en el apoyo",
      "Centro de cada rodamiento",
-     "Shigley, tabla 7-2"
+     "Desalineación admisible del catálogo: 2° en el 22216 (SKF 2018, cap. 9)"
     ]
    ],
    "fat": "El momento gira con el eje y cambia de signo en cada vuelta: es todo alternado. El par es medio si no se invierte; con arranques y frenadas en los dos sentidos, es alternado.",
@@ -393,7 +394,7 @@
      "Final del chavetero",
      "Kt del chavetero",
      "Fondo y punta",
-     "Peterson, 5.2. Shigley 7-7: 2.14 a flexión y 3.0 a torsión, con r/d = 0.02"
+     "Peterson, 5.2. Shigley, sección 7-7: 2.14 a flexión y 3.0 a torsión, con r/d = 0.02"
     ],
     [
      3,
@@ -412,15 +413,15 @@
    ],
    "fat": "Es la causa de casi todas las roturas de ejes. Por eso se verifica en el cambio de forma y no en el centro del tramo.",
    "ej": "Valores para arrancar: Shigley, tabla 7-1. Radio filoso 2.7 a flexión y 2.2 a torsión; radio generoso 1.7 y 1.5.",
-   "ojo": "Dos cambios de forma no se juntan: el chavetero termina a un décimo del diámetro del radio, o más (Shigley 7-7)."
+   "ojo": "Dos cambios de forma no se juntan: el chavetero termina a un décimo del diámetro del radio, o más (Shigley, sección 7-7)."
   },
   {
    "id": "chaveta",
    "g": "Unión",
    "t": "Chaveta",
    "e": "ok",
-   "rec": "Una barra encastrada mitad en el eje y mitad en el cubo. Pasa el par.",
-   "rep": "La fuerza es el par dividido por el radio del eje. Empuja media altura de la chaveta contra el eje y media contra el cubo.",
+   "rec": "Una barra encastrada parte en el eje y parte en el cubo. Pasa el par.",
+   "rep": "La fuerza es el par dividido por el radio del eje. Una parte de la altura de la chaveta empuja contra el eje y el resto contra el cubo. Manda la menor.",
    "dim": "Las medidas salen del diámetro del eje. Se calcula el largo.",
    "c": [
     [
@@ -428,14 +429,14 @@
      "Chaveta",
      "Corte",
      "Plano entre eje y cubo",
-     "Shigley 7-7: 0.577·Sy / n"
+     "Shigley, sección 7-7: 0.577·Sy / n"
     ],
     [
      2,
      "Chaveta, eje y cubo",
      "Aplastamiento",
-     "Media altura",
-     "Shigley 7-7: Sy / n, con el acero más débil"
+     "Altura real de apoyo, la menor",
+     "Shigley, sección 7-7: Sy / n. Usar el acero más débil de los tres es criterio propio"
     ],
     [
      3,
@@ -477,7 +478,7 @@
      "Cubo",
      "Tensión en el agujero",
      "Con el apriete máximo",
-     "Shigley 7-43 y 7-45, contra la fluencia"
+     "Shigley 7-43, 7-45 y 7-47: tangencial y radial combinadas con von Mises, contra la fluencia"
     ],
     [
      3,
@@ -497,7 +498,7 @@
    "t": "Rodamientos: uno fijo y uno flotante",
    "e": "ok",
    "rec": "Dos apoyos. El fijo toma el empuje lateral. El flotante deja que el eje se dilate.",
-   "rep": "La carga radial sale del equilibrio del eje. El empuje lateral va entero al fijo.",
+   "rep": "La carga radial sale del equilibrio del eje. El empuje lateral va entero al fijo, y su momento carga más a un apoyo que al otro. Para las horas se usa la carga máxima por Kw, el factor de carga media (CMAA 4.1.2). Sin Kw queda del lado seguro.",
    "dim": "Se busca el rodamiento más chico que cumpla las horas y la reserva estática. Su agujero fija el diámetro del eje.",
    "c": [
     [
@@ -602,29 +603,29 @@
    "t": "Motorreductor de eje hueco",
    "e": "ok",
    "rec": "El reductor se monta sobre la punta del eje. Un soporte le impide girar.",
-   "rep": "El par que entrega al eje vuelve como reacción en el soporte: fuerza igual al par dividido por la distancia. Esa fuerza y el peso también cargan el eje.",
+   "rep": "El par que entrega al eje vuelve como reacción en el soporte: fuerza igual al par dividido por la distancia. En un sentido de marcha se suma al peso y en el otro se resta. Esa fuerza y el peso también cargan el eje.",
    "dim": "Potencia con la CMAA, relación con la velocidad y modelo con las tablas de Lentax.",
    "c": [
     [
      1,
      "Motor",
      "Potencia",
-     "Arranque, rodadura y viento",
+     "Rodadura y arranque; en el puente, también viento",
      "CMAA 5.2.9.1.2"
     ],
     [
      2,
      "Reductor",
-     "Potencia equivalente",
-     "Potencia de entrada por factor de servicio",
-     "Lentax 723, pasos 2 a 7"
+     "Factor de servicio",
+     "El del catálogo, fz, no menor que el pedido, Fs",
+     "Lentax 723, selección del motorreductor, p. 9 a 11"
     ],
     [
      2,
      "",
      "Arranque",
      "Hasta 2.5 veces la nominal",
-     "Lentax 723, paso 8"
+     "Lentax 723, selección"
     ],
     [
      3,
@@ -756,8 +757,8 @@
     ],
     [
      "norma",
-     "Con velocidad por diámetro medio menor que 10 000 se controla la carga estática.",
-     "La película de grasa no llega a formarse.",
+     "Con velocidad por diámetro medio menor que 10 000 se calcula κ, la calidad de la película de grasa. Si κ da menos de 0.1, se elige por carga estática y no por horas.",
+     "Sin película de grasa, los metales se tocan y la cuenta de horas deja de valer.",
      "SKF 2018, B.3"
     ],
     [
@@ -774,14 +775,14 @@
    "r": [
     [
      "norma",
-     "La potencia sale de la rodadura más la aceleración. Al aire libre se compara con la que pide el viento.",
-     "Se toma la mayor.",
-     "CMAA 70-2015, 5.2.9.1.2.1 y 5.2.9.1.2.3"
+     "La potencia sale de la rodadura más la aceleración. En el puente al aire libre se compara con la cuenta con viento y se toma la mayor.",
+     "En el carro al aire libre la norma pide la misma cuenta que bajo techo.",
+     "CMAA 70-2015, 5.2.9.1.2.1, 5.2.9.1.2.3 y 5.2.9.1.2.4"
     ],
     [
      "norma",
-     "El reductor se elige por la potencia equivalente: la de entrada por el factor de servicio.",
-     "La tabla de Lentax vale para carga uniforme y 8 a 10 horas.",
+     "El motorreductor se elige con factor de servicio de tabla, fz, igual o mayor que el que pide la aplicación, Fs.",
+     "Fs sale del gráfico (tipo de carga, horas por día y arranques por hora) y de la tabla por máquina.",
      "Lentax 723, selección"
     ],
     [
@@ -837,8 +838,8 @@
   ],
   [
    "Largo de la chaveta",
-   "l\\ge\\dfrac{F\\,n}{0.577\\,S_y\\,b}\\qquad l\\ge\\dfrac{2F\\,n}{S_y\\,h}",
-   "Shigley 7-7. Corte y aplastamiento. \\(F=2T/d\\)."
+   "l\\ge\\dfrac{F\\,n}{0.577\\,S_y\\,b}\\qquad l\\ge\\dfrac{F\\,n}{S_y\\,h_a}",
+   "Shigley, sección 7-7. Corte y aplastamiento. \\(F=2T/d\\). \\(h_a\\): altura real de apoyo; es \\(h/2\\) si el chavetero entra media altura."
   ],
   [
    "Par de un ajuste",
@@ -848,7 +849,7 @@
   [
    "Potencia de traslación",
    "HP=\\dfrac{f+\\frac{2000\\,a\\,C_r}{g\\,E}}{33\\,000\\,K_t}\\,W\\,V\\,K_s",
-   "CMAA 5.2.9.1.2.1, en unidades de la norma. La skill la convierte a kW."
+   "CMAA 5.2.9.1.2.1, en unidades de la norma, con el motor girando a su velocidad nominal. \\(f\\): tabla D, por diámetro de rueda. \\(K_s\\): tabla E, por clase y mando. La skill la convierte a kW."
   ]
  ],
  "parar": [

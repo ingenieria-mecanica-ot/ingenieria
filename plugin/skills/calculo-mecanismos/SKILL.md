@@ -29,11 +29,14 @@ Lo fijó Fede el 29 dic 2026. Un subproyecto puede cambiarlo en su `CLAUDE.md`.
 ## Lo que no hace el script
 - No elige Kt: se lee de Peterson con D/d y r/d reales.
 - No calcula la vida SKF ampliada (contaminación y grasa): se hace con la calculadora de SKF y se guarda la salida.
-- No calcula flechas ni giros del eje. Se verifican contra la tabla 7-2 de Shigley, aparte.
+- No calcula flechas ni giros del eje. Se verifican contra la desalineación admisible del catálogo del rodamiento, aparte. La tabla 7-2 de Shigley no trae rodillos a rótula.
 - No verifica el soporte del reductor.
+- No controla la distancia máxima entre rodamientos (CMAA 4.11.2) ni la tensión de un eje hueco dentro de un ajuste.
+- No arma la carga equivalente del rodamiento (P y P0): sale de los factores de la tabla del producto.
+- No conoce las medidas del chavetero: la altura de apoyo se lee de la norma de la chaveta.
 
 ## Esquemas
-Formato plano. Rojo, fuerza de afuera. Azul, esfuerzo interno, solo en una cara cortada. Rayado, cortado. Las primitivas están en `herramientas/definicion-verificacion/esquemas.js`; los ejemplos, en `herramientas/definicion-mecanismos/esquemas.js`.
+Formato plano. Rojo, fuerza de afuera. Azul, esfuerzo interno en una cara cortada o presión entre dos piezas. Rayado, cortado. Las primitivas están en `herramientas/definicion-verificacion/esquemas.js`; los ejemplos, en `herramientas/definicion-mecanismos/esquemas.js`.
 
 ## Antes de emitir
 Revisión independiente con el agente `revisor-independiente`. Los puntos por definir de `reglas.md` que sigan abiertos se declaran como SUPUESTO en la memoria.
