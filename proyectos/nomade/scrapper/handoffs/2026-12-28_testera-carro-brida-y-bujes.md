@@ -85,3 +85,9 @@ Fede: el eje escalonado va bien encaminado, pero la ranura para el montaje no es
 - **Usos:** rodamiento fijo 0.83 con clase F (40 000 h; S-CR26), rueda 0.78, chaveta del reductor 0.76, chaveta de la rueda 0.73, fatiga del eje 0.64, pared sobre el agujero 0.54.
 - **Revisión independiente:** la cadena axial cierra. Se corrigieron el choque de la rueda con el taco de la cabecera, el extractor y la rosca de la punta interior; esos arreglos no se volvieron a revisar.
 - **Falta:** fijar juego y suplementos de la tapa interior; comprobar la planchuela, su oreja y cordón; bulones de la planchuela sin apretar en z (tuerca autofrenante) para no fijar el eje dos veces; cómo se alinean los dos agujeros Ø160 en el taller; CAD del KL2; medida comercial de los retenes 85 x 110 x 9.
+
+### Respuesta de Fede y motores (29 dic, 00:23 h)
+
+- Fede: «MUCHÍSIMO MEJOR». Se sigue con los alojamientos embutidos; falta elegir el motorreductor.
+- Pedidos los CAD de **KL2** (33 rpm, i 42.72, con patas, H1; recomendado) y **F2T3** (32 rpm, i 44.23), los dos de eje hueco Ø50, sin brida, motor 90 L de 2 HP con freno.
+- **F1T3 sale de la lista:** eje hueco Ø40, chaveta 12 x 8 (catálogo 622, pág. 65); con la rueda patinando y largo 1.5 d da 1.38. U 25 y B2-110 también salen: sin factor de sobrecarga en su catálogo.
