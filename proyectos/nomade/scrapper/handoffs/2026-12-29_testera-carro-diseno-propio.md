@@ -70,7 +70,7 @@ Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arri
 
 ## Falta
 1. Decisión sobre la fatiga de los M16 de las patas: Shigley o AISC al pie de la letra.
-2. Lentax: montaje por las 4 patas con el eje hueco enchufado y fuerza radial admisible, material de la carcasa, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
+2. En el pedido del KL2: agujero Ø50 H7 y conformidad con 9.8 kN hacia arriba en el eje hueco. Lo demás sale del catálogo 723 (Fede, 29 dic 11:43): eje hueco con patas, H1a, con el agujero pasante, vale para los dos lados (pág. 17 y 50); base rígida y láminas (pág. 7); 18.8 kN (pág. 16); fundición gris (pág. 5); 649 mm del eje de la rueda a la cola del motor 90 L con freno (pág. 37 y 41); 85 + 23.5 kg.
 3. Tolerancia del agujero Ø50 del KL2 (S-CR54).
 4. Taller que mecaniza los Ø160 enfrentados; plazo de engrase.
 5. Memorias en formato C, cuando el detalle quede fijo en CAD, y planos.
