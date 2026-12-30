@@ -1,5 +1,5 @@
 """Memoria 3 de la testera del carro: soporte del motorreductor. Formato C. Uso: python3 memoria_3.py"""
-from math import pi, sqrt, hypot
+from math import pi, sqrt, hypot, floor, log10
 import numpy as np
 from comun import *
 import esq3 as e3
@@ -10,7 +10,9 @@ SV = lambda v: r"\begin{Bmatrix}" + r"\\".join(v) + r"\end{Bmatrix}"
 def ci(x, d=2):                                                    # número en notación científica para LaTeX
     if x == 0: return '0'
     e = int(np.floor(np.log10(abs(x)))); return fm(x, d) if -2 <= e < 5 else fm(x / 10.**e, d) + r"\cdot10^{" + str(e) + "}"
-def mat(A): return r"\begin{bmatrix}" + r"\\".join('&'.join(ci(float(x), 2) for x in f) for f in A) + r"\end{bmatrix}"
+def mat(A):
+    f_ = lambda x: '0' if x == 0 else f"{x * 1e6:.{max(0, 4 - int(floor(log10(abs(x * 1e6)))))}f}"
+    return r"10^{-6}\begin{bmatrix}" + r"\\".join('&'.join(f_(0. if abs(x) < 1e-9 * sqrt(abs(A[k][k] * A[j][j])) else float(x)) for j, x in enumerate(f)) for k, f in enumerate(A)) + r"\end{bmatrix}"
 bx, bz, bv, bh, tn, hn, xm, ys, ZP = c.bx, c.bz, c.bv, c.bh, c.tn, c.hn, c.xm, c.ys, c.ZP; TT = g.S_T; YF, YA, BF, EF, BA, EA, BB = c.YF, c.YA, c.BF, c.EF, c.BA, c.EA, c.BB
 FTH = {'B': 110, 'C': 69, 'D': 48, "E'": 18, 'G': 48}; NC = 1.2e6
 CFm = {'B': 12., 'C': 4.4, 'D': 2.2, "E'": .39, 'G': .39}
@@ -21,7 +23,7 @@ OB_ = r'Control: mayor oblicuidad invertida en cada movimiento, sin $\nu$'
 def marco_(k):                                                     # sección de la chapa horizontal que gobierna la clave k
     d = OD[k]; S = {'raiz': c.SRz, 'cordon': c.S1, 'fila': c.SA}[d['sec']]; return d, S, d['qm'], d['sm']
 def secfig(k):
-    d, S, q, sm = marco_(k); mm = sm[3]; return e3.sec_T(S, [(-TT / 2, -mm * (TT / 2 + S[2]), 'A'), (S[2], 0., 'G'), (TT / 2 + S[1] / tn, mm * (TT / 2 + S[1] / tn - S[2]), 'C')], ag=18. if d['sec'] == 'fila' else 0.)
+    d, S, q, sm = marco_(k); mm = sm[3]; return e3.sec_T(S, [(-TT / 2, -mm * (TT / 2 + S[2]), 'A'), (S[2], 0., 'G'), (TT / 2 + hn, mm * (TT / 2 + hn - S[2]), 'C')], ag=18. if d['sec'] == 'fila' else 0.)
 def cara_(k):
     p = OD[k]['pr']; q = abs(c.en(p, (g.X0, YF, ZP))); Mf = q[3] / 2 + q[4] / (2 * EF) * (YF - g.YP); N_ = q[1] / 2 + q[5] / (2 * EF); Mi = q[0] / 2 * (YF - YA)
     return q, Mf, N_, Mi, Mf / (BF * TT**2 / 6) + N_ / (BF * TT) + Mi / (TT * BF**2 / 6), q[0] / 2 / (BF * TT)
@@ -36,7 +38,8 @@ def cordfig(k):
     a = OD[k]['a']; mx, tz = a[3] - a[2] * c.yc_, a[5] + a[0] * c.yc_
     f = lambda x, y: hypot(abs(a[2]) / c.LC + abs(mx * (y - c.yc_)) / c.ICx + abs(a[4] * x) / c.ICy, abs(a[0]) / c.LC + abs(tz * (y - c.yc_)) / (c.ICx + c.ICy), abs(a[1]) / c.LC + abs(tz * x) / (c.ICx + c.ICy))
     return e3.cordones(c.CD, max((P_ for l in c.CD for P_ in l), key=lambda P_: f(*P_)))
-FIGS = {('Fuerza a lo largo', 'Fuerza a lo largo'): lambda: e3.empuje(5.6), ('Fuerza sobre el eje hueco', 'Fuerza radial'): lambda: e3.dcl_reductor(W, abs(OD['Fpat']['T']), OD['Fpat']['q'] / 1e3, nt.XG, 5.4),
+FIGS = {('Chapa entre patas y nervios: flexión', 'Flexión'): lambda: e3.pie_nervios(O['Epata']), ('Chapa entre patas y nervios: fatiga', 'Rango'): lambda: SNf('B', c.SVR),
+        ('Fuerza a lo largo', 'Fuerza a lo largo'): lambda: e3.empuje(5.6), ('Fuerza sobre el eje hueco', 'Fuerza radial'): lambda: e3.dcl_reductor(W, abs(OD['Fpat']['T']), OD['Fpat']['q'] / 1e3, nt.XG, 5.4),
         ('Bulones de las patas: tracción', 'Tracción'): lambda: e3.patas(tiros('Epata')), ('Patas: que no', 'Tracción'): lambda: e3.patas(tiros('Epata')), ('Bulones de las patas: fatiga', 'Parte'): lambda: e3.patas(tiros('Hpata')), ('Bulones de las patas: fatiga', 'Rango'): lambda: SNf('G', O['Hpata'] * 1e3 / 157),
         ('Patas: deslizamiento', 'Fuerza'): lambda: e3.patas(tiros('Epata')),
         ('Chapa horizontal con sus nervios: flexión', 'Tensiones'): lambda: secfig(kF), ('Chapa horizontal con sus nervios: flexión', 'Estado de tensión'): lambda: mh(*MH['hor']), ('Chapa horizontal con sus nervios: torsión', 'Corte'): lambda: e3.sec_T(c.S1, [(-TT / 2, 0., 'A'), (TT / 2 + hn, 0., 'C')]),
@@ -74,7 +77,8 @@ I-01 & El soporte es una chapa en L con un agujero grande. La norma no da un rep
 I-02 & Dónde queda fija la cara vertical & En el borde de los suplementos, que los bulones pretensados aprietan contra la pared. Se verifica que la unión no desliza ni se separa\\
 I-03 & Bulones de las patas a fatiga, con carcasa de fundición & El bulón se cuenta con toda la tracción que varía, sin descontar nada por el pretensado\\
 I-04 & Reparto del par del motor entre las cuatro patas & Entero como cupla entre los dos lados, sin contar la torsión propia de cada media chapa\\
-I-05 & Fatiga donde termina el cordón del nervio, en el chaflán & Caso 3.3 de la tabla A-3.1, categoría E' (Decisión interna D-CR57)\\\bottomrule\end{tabularx}\end{center}
+I-05 & Fatiga donde termina el cordón del nervio, en el chaflán & Caso 3.3 de la tabla A-3.1, categoría E' (Decisión interna D-CR57)\\
+I-06 & Chapa horizontal entre los bulones de las patas y los nervios & Una sola curvatura, sin palanca sobre los bulones: la chapa se dobla en el borde del bulón y cuelga del nervio. Ancho por bulón: un brazo a cada lado, cortado en el borde de la chapa\\\bottomrule\end{tabularx}\end{center}
 
 \section{Datos de entrada}
 \begin{center}""" + e3.plano_soporte() + r"""\\{\small\itshape Soporte del motorreductor. Cotas en milímetros, del CAD.}\end{center}
@@ -126,7 +130,9 @@ Cuando la rueda se carga, el eje baja respecto de la pared: cede el rodamiento, 
 DB, DW, TH, FH = c.DB, c.DW, c.TH_, c.FH; rN = max(c.Nw) - min(c.Nw); rk = g.ZK - c.ZR
 P('Corrimiento del rodamiento', al(r"\delta_r=7.7\cdot10^{-5}\,\frac{Q^{0.9}}{l_w^{0.8}}\;\text{por rodillo}\;\Rightarrow\;\Delta\delta_r=" + box(DB - .005, 'mm', 4)), 'Fabricante: NSK E728, sección 5.7, ec. (1)', r'Dos hileras de 21 rodillos de 12\,mm y 8.2°, con juego de hasta 0.12\,mm y hasta el 60\,\% de la carga en un rodamiento. Vale entre la menor y la mayor carga de una rueda motriz, ' + fm(min(c.Nw), 2) + ' y ' + fm(max(c.Nw), 2) + r'\,kN (Modelo estructural: RISA V28, casos I y II sin $\nu$).', fig=e3.mov('r'))
 P('Giro del eje en el rodamiento', al(r"\theta=\frac{\Delta N\,(3L^2-b^2)}{48\,E\,I}=\frac{" + fm(rN * 1e3, 0) + r"\,(3\cdot139.8^2-70^2)}{48\cdot200\,000\cdot\pi\,85^4/64}=" + r"\boxed{" + ci(TH) + r"\,\mathrm{rad}}"), 'Viga apoyada con carga repartida en el cubo', r'Entre rodamientos hay 139.8\,mm y el cubo mide 70\,mm.', fig=e3.mov('t'))
-P('Lo que cede el alojamiento', al(r"\sigma_r=\frac{2Q}{\pi\,t\,r}\cos\varphi\;\Rightarrow\;\delta=\frac{2Q}{\pi E}\sum\frac{1}{t}\ln\frac{r_2}{r_1}", r"\delta=\frac{2\cdot" + fm(c.QA_, 0) + r"}{\pi\cdot200\,000}\left(\frac{1}{12}\ln\frac{93}{70}+\frac{1}{19.05}\ln\frac{190}{93}\right)=" + box(c.DA_, 'mm', 4) + r"\le\delta_a=0.005"), 'Cálculo, por energía de deformación', r'El rodamiento empuja media circunferencia. La fuerza se abre en abanico, solo con compresión radial, por el ala del alojamiento hasta sus bulones y por la pared hasta el diafragma. Ese reparto cumple el equilibrio: $\int\sigma_r\cos\varphi\,t\,r\,d\varphi=Q$; el real cede menos. $Q$ es el 60\,\% de la variación de carga de la rueda. Se adopta 0.005\,mm.', fig=e3.abanico())
+P('Lo que cede el alojamiento', al(r"\sigma_r=\frac{2Q}{\pi\,t\,r}\cos\varphi\;\Rightarrow\;\delta=\frac{2Q}{\pi E}\sum\frac{1}{t}\ln\frac{r_2}{r_1}", r"\delta=\frac{2\cdot" + fm(c.QA_, 0) + r"}{\pi\cdot200\,000}\left(\frac{1}{12}\ln\frac{93}{70}+\frac{1}{19.05}\ln\frac{190}{93}\right)=" + box(c.DA_, 'mm', 4) + r"\le\delta_a=0.005"), 'Cálculo, por energía de deformación', r'El rodamiento empuja media circunferencia. La fuerza se abre en abanico, solo con compresión radial, por el ala del alojamiento hasta sus bulones y por la pared hasta el diafragma. Ese reparto cumple el equilibrio: $\int\sigma_r\cos\varphi\,t\,r\,d\varphi=Q$; el real cede menos. Es una estimación, porque parte del abanico cruza el borde del agujero del alma; se adopta 3.5 veces ese valor. $Q$ es el 60\,\% de la variación de carga de la rueda. Se adopta 0.005\,mm.', fig=e3.abanico())
+Aw = 220 * 19.05; Iw = 19.05 * 220**3 / 12; wf, wc = c.QA_ * 140**3 / (3 * 200e3 * Iw), 1.2 * c.QA_ * 140 / (77e3 * Aw); assert wf + wc <= DW
+P('Lo que cede la pared junto a los bulones', al(r"\delta=\frac{Q\,a^3}{3EI}+\frac{1.2\,Q\,a}{GA}", r"\delta=\frac{" + fm(c.QA_, 0) + r"\cdot140^3}{3\cdot200\,000\cdot" + ci(Iw) + r"}+\frac{1.2\cdot" + fm(c.QA_, 0) + r"\cdot140}{77\,000\cdot" + fm(Aw, 0) + "}=" + fm(wf, 4) + "+" + fm(wc, 4) + "=" + box(wf + wc, 'mm', 4) + r"\le\delta_w=0.006"), 'Cálculo, viga empotrada con corte', r'La pared, de $220\times19.05$, se toma fija en los bulones de adentro del soporte, a $a=140$\,mm de la rueda. Los de afuera acompañan el movimiento, así que la cuenta da de más.', fig=e3.mov('k'))
 P('Movimiento del eje en K', al(r"\delta_y=\Delta\delta_r+\delta_a+\delta_w+\theta\,z_K=" + fm(DB - .005, 4) + r"+0.005+0.006+" + ci(TH) + r"\cdot" + fm(rk, 1) + "=" + box(DB + DW + TH * rk, 'mm', 4), r"\delta_x=" + fm(FH, 4) + r"\,\delta_y=" + box(FH * (DB + DW + TH * rk), 'mm', 4)), 'Cálculo', r'$\delta_a$ y $\delta_w$ son cotas de lo que ceden el alojamiento y la pared. $z_K$ va del rodamiento a K. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.', fig=e3.mov('k'))
 P('Luz de armado', al(r"h=0.03\,\mathrm{mm}\;\Rightarrow\;\theta_x=\frac{0.03}{2\cdot55}\,,\quad\theta_y=\frac{0.03}{2\cdot140}"), 'Exigencia de montaje (sección 13)', 'Luz máxima entre el soporte y la pared en una fila de bulones, que se cierra al apretar. Se prueba en los cuatro sentidos.', fig=e3.mov('h'))
 zg, rg_, kg = max(((z, r, k) for z, r, k in c.AX2 if z['mot'] and k == 1.), key=lambda v: v[1][0])
@@ -148,13 +154,14 @@ La chapa horizontal tiene un nervio en cada borde. Cada nervio, con media chapa 
 """)
 P('Lo que cede una barra', al(r"C_{ij}=\int_0^L\left(\frac{N_iN_j}{EA}+\frac{M_iM_j}{EI}+\frac{T_iT_j}{GJ}+\frac{1.2\,V_iV_j}{GA}\right)ds"), 'Shigley 11.ª ed., capítulo 4, teorema de Castigliano', r'$N_i$, $M_i$, $T_i$ y $V_i$ son el axial, el flector, el torsor y el corte que una fuerza unitaria $i$ aplicada en K produce en la barra. $E=200\,000$ y $G=77\,000$\,MPa.')
 P('Marcos en paralelo', al(r"K_m=\left(C_1+C_2+C_3\right)^{-1}\,,\qquad C_s=\left(K_{izq}+K_{der}\right)^{-1}", r"k_s=" + box(c.KS[1.] / 1e3, 'kN/mm', 1)), 'Barras en serie dentro del marco; marcos en paralelo', r'$k_s$ es la rigidez del soporte a lo largo del eje, con el reductor unido al eje. Con el eje tres y diez veces más flexible baja a ' + fm(c.KS[3.] / 1e3, 1) + ' y ' + fm(c.KS[10.] / 1e3, 1) + r'\,kN/mm.')
+P('Tramo libre de la chapa horizontal', al(r"l_f=" + u(g.PZ[0] - g.ZGE, 'mm', 1) + r"\;\text{hasta el primer bulón}\,,\qquad l_f=" + u(g.PZ[0] - 17.5 - g.ZGE, 'mm', 1) + r"\;\text{hasta el borde del pie}"), 'CAD del KL2 y del soporte', 'El pie puede sujetar la chapa desde su borde o recién en el bulón. Se resuelven los dos casos y cada verificación usa el peor. La que gobierna la flexión sale con ' + fm(OD[kF]['Lf'], 1) + '\\,mm.')
 P('Empuje sobre el soporte', al(r"H=" + u(zg['H'] / zg['nu'], 'kN') + r"\;\Rightarrow\;F_z=" + box(c.FZ[1.], 'kN') + r"\,,\qquad u-u_0=\frac{F_z}{k_s}=" + u(c.FZ[1.] / c.KS[1.] * 1e3, 'mm')), 'Modelo estructural: RISA V28, mayor de los casos I y II', 'Solo con el caso I, el soporte recibe ' + fm(c.FZ1[1.], 2) + r'\,kN. Su rango es ' + fm(c.FR[1.], 2) + r'\,kN entre dos estados cualesquiera y ' + fm(c.FRT[1.], 2) + r'\,kN entre estados de traslación.')
 t(r"""\subsection{Reparto entre el eje y el soporte}
 Entre el eje y el reductor hay cinco esfuerzos: dos fuerzas, dos momentos y la fuerza a lo largo, que ya se conoce. Los otros cuatro salen de una condición: en K, el soporte y el eje se mueven lo mismo.
 """)
 P('Condición de compatibilidad', al(r"(C_s+C_e)\,q=C_s\,p_0-\delta\,,\qquad p=p_0-q"), 'Método de las fuerzas; Shigley 11.ª ed., capítulo 4', r'$p_0$ reúne el peso, el par y el empuje, llevados a K. La carcasa se toma rígida. $C_e$ es la flexibilidad del eje entre el rodamiento y K.')
 P('Caso que da la mayor fuerza en el eje', al(r"C_s=" + mat(CS), r"C_e=" + mat(CE)), 'Unidades: mm, N y rad', 'Filas y columnas: fuerza en $x$, fuerza en $y$, momento en $x$ y momento en $y$. Rueda patinando, eje con su rigidez.')
-t(r"\small" + al(r"C_s\,p_0-\delta=" + SV([ci(float(x), 3) for x in r0]) + r"\;\Rightarrow\;q=" + SV([fm(q[0] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[1] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[2] / 1e6, 3) + r"\,\mathrm{kN\cdot m}", fm(q[3] / 1e6, 3) + r"\,\mathrm{kN\cdot m}"])) + r"\normalsize" + "\n\n")
+t(r"\small" + al(r"C_s\,p_0-\delta=" + SV([ci(float(x), 4) for x in r0]) + r"\;\Rightarrow\;q=" + SV([fm(q[0] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[1] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[2] / 1e6, 3) + r"\,\mathrm{kN\cdot m}", fm(q[3] / 1e6, 3) + r"\,\mathrm{kN\cdot m}"])) + r"\normalsize" + "\n\n")
 t(r"""\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule Causa, por separado & Fuerza en el eje (kN)\\\midrule
 Movimiento del eje por la carga de la rueda & """ + fm(c.PDT, 1) + r"""\\ Par de placa & """ + fm(c.PPT, 1) + r"""\\ Par con la rueda patinando & """ + fm(c.PPP, 1) + r"""\\ Luz de armado de 0.03\,mm & """ + fm(c.PLZ, 1) + r"""\\\bottomrule\end{tabular}\\{\small\itshape Las causas se suman como vectores, con el peso.}\end{center}
 \subsection{Cuerpo libre del soporte}
@@ -176,7 +183,7 @@ P('Parte de cada marco', al(r"p_m=K_m\,C_s\,p\,,\qquad p_{izq}+p_{der}=p"), 'Mar
 t(r"\begin{center}" + "\n" + esq.diagramas(CUR, ancho=11., marcas=[(0, 'A'), (L1 + L2, 'B'), (L1 + L2 + L3, 'C')], viga=dict(apoyo='izq')) + r"\\{\small\itshape Marco más cargado, en el caso que gobierna la flexión de la chapa horizontal. A: borde de los suplementos. B: rincón entre la cara vertical y la chapa horizontal. C: primera fila de patas. Abscisa en mm, a lo largo de las barras 1, 2 y 3.}\end{center}" + "\n")
 row = lambda nom, v: f"{nom} & {fm(v[0] / 1e3, 2)} & {fm(v[1] / 1e3, 2)} & {fm(v[2] / 1e3, 2)} & {fm(v[3] / 1e3, 0)} & {fm(v[4] / 1e3, 0)} & {fm(v[5] / 1e3, 0)}\\\\\n"
 t(r"""\subsection{Esfuerzos de cada verificación}
-La tabla da, para cada verificación, los esfuerzos del caso que la gobierna, llevados a su sección. Los de resistencia llevan el factor de carga; los rangos de fatiga, no.
+La tabla da, para cada verificación, los esfuerzos del caso que la gobierna, llevados a su sección. Los de resistencia llevan el factor de carga; los rangos de fatiga, no. Al pasar de una sección a otra los momentos cambian con el brazo: por ejemplo, $M_x$ cambia en $F_z$ por la diferencia de altura y en $F_y$ por la distancia a lo largo del eje. Las filas de las patas están en el plano de apoyo del pie.
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}l cccccc@{}}\toprule Sección y verificación & $F_x$ (kN) & $F_y$ (kN) & $F_z$ (kN) & $M_x$ (N·m) & $M_y$ (N·m) & $M_z$ (N·m)\\\midrule
 """ + row('Patas, resistencia', OD['Epata']['f']) + row('Patas, rango con tracción', OD['Hpata']['f']) + row('Patas, deslizamiento', OD['Edesl']['f']) + row('Chapa horizontal, un marco', dF['qm']) + row('Un marco, rango en la raíz', OD['Rraiz']['qm']) + row('Un marco, rango en la primera fila', OD['Rfila']['qm'])
   + row('Cordones contra la cara vertical', OD['Ecord']['a']) + row('Cordones, rango', OD['Rcord']['a']) + row('Cara vertical, suplementos', c.en(OD['Ecara']['pr'], (g.X0, YF, ZP))) + row('Cara vertical, suplementos, rango', c.en(OD['Rcara']['pr'], (g.X0, YF, ZP)))
@@ -186,23 +193,24 @@ t(fatiga(('B', 'C', 'D', "E'")))
 # --- eje hueco
 t(r"\section{Verificaciones: eje hueco del reductor}" + "\n")
 ban('Fuerza a lo largo del eje hueco del KL2', 'Fuerza a lo largo del eje hueco', 'Mayor empuje de los casos I y II, sin $\\nu$', c.FZ[1.], 7.52)
-P('Fuerza a lo largo', al(r"F_z=" + fm(c.FZ[1.], 2) + r"\,\mathrm{kN}\le7.52\,\mathrm{kN}"), 'Fabricante: Lentax 723, KL2 de eje hueco, 21 a 40 rpm', 'Es la parte del empuje lateral que llega al soporte y cruza el reductor.')
+P('Fuerza a lo largo', al(r"F_z=" + fm(c.FZ[1.], 2) + r"\,\mathrm{kN}\le7.52\,\mathrm{kN}"), 'Fabricante: Lentax 723, pág. 16, KL2 de eje hueco, 21 a 40 rpm (752\\,daN)', 'Es la parte del empuje lateral que llega al soporte y cruza el reductor.')
 ban('Fuerza sobre el eje hueco del KL2', 'Fuerza sobre el eje hueco', 'Rueda patinando, sin $\\nu$', hypot(q[0], q[1]) / 1e3, 18.8)
 P('Fuerza radial', al(r"F=\sqrt{q_x^2+q_y^2}=\sqrt{" + fm(abs(q[0]) / 1e3, 2) + "^2+" + fm(abs(q[1]) / 1e3, 2) + "^2}=" + box(hypot(q[0], q[1]) / 1e3, 'kN') + r"\le18.8\,\mathrm{kN}"), 'Fabricante: Lentax 723, pág. 16, KL2 de eje hueco, 21 a 40 rpm', 'Con el par de placa el máximo es ' + fm(O['Fserv'], 2) + r'\,kN.')
+P('Fuerzas y momento juntos', al(r"M_K=" + u(O['Kserv'], 'kN·m') + r"\;\text{en servicio}\,,\qquad M_K=" + u(O['Kpat'], 'kN·m') + r"\;\text{con la rueda patinando}"), 'Compatibilidad, sección 5', 'Además de la fuerza, el eje le hace al eje hueco un momento, en el centro de su largo. El catálogo solo da fuerzas admisibles, aplicadas en el centro de la punta de eje: no da un momento admisible ni dice cuánto baja una fuerza en presencia de la otra. Por eso queda como Supuesto S-CR70, a confirmar con el fabricante.')
 # --- patas
 t(r"\section{Verificaciones: patas del motorreductor}" + "\n")
 def pata(k):
     f = OD[k]['f']; s_, r_, m_ = OD[k]['pt']; T_ = max(r_ / 2 + abs(m_) / bz, 0.) / 1e3
     return al(r"R=\frac{F_y}{2}\pm\frac{M_z}{b_x}=\frac{" + fm(f[1] / 1e3, 2) + r"}{2}" + ("+" if s_ * f[5] >= 0 else "-") + r"\frac{" + fm(abs(f[5]) / 1e6, 3) + r"}{0.150}=" + u(r_ / 1e3, 'kN'), r"T=\frac{R}{2}+\frac{|M_x^{m}|}{b_z}=\frac{" + fm(r_ / 1e3, 2) + r"}{2}+\frac{" + fm(abs(m_) / 1e6, 3) + r"}{0.165}=" + box(T_, 'kN')), T_
 tx, v = pata('Epata'); ban('Bulones de las patas: tracción', 'M16 8.8 de las patas', Tc('Epata')[0], v, .75 * 600 * Ab / 1e3, fs=(Tc('Epata')[1], .75))
-P('Tracción en el bulón más cargado', tx, 'Estática; Interpretación I-04', r'$R$ es lo que tira un lado, con el par $M_z$ como cupla entre los dos lados. $M_x^{m}$ es el momento del marco de ese lado, en K: lo equilibran sus dos bulones, a $b_z$ entre sí. El dibujo da el tiro de los cuatro, en kN.')
+P('Tracción en el bulón más cargado', tx, 'Estática; Interpretación I-04', r'$R$ es lo que tira un lado, con el par $M_z$ como cupla entre los dos lados. $M_x^{m}$ es el momento del marco de ese lado, en el plano de apoyo de las patas: lo equilibran sus dos bulones, a $b_z$ entre sí. El dibujo da el tiro de los cuatro, en kN.')
 P('Resistencia', al(r"\phi R_n=0.75\,F_{nt}\,A_b=0.75\cdot600\cdot" + fm(Ab, 1) + r"\cdot10^{-3}=" + box(.75 * 600 * Ab / 1e3, 'kN')), 'Norma: AISC 360-22, J3.7, ec. J3-1 y tabla J3.2', 'Resistencia a tracción de un M16 8.8.')
 ban('Patas: que no se separen de la chapa', 'Patas: tracción contra', Tc('Epata')[0], v, 91.); P('Tracción contra pretensado', al(r"T=" + fm(v, 2) + r"\,\mathrm{kN}\le T_b=91\,\mathrm{kN}"), 'Norma: AISC 360-22, tabla J3.1M, M16 grupo 120', 'Mientras el tiro no supere el pretensado, la pata no se despega de la chapa.')
 tx, vh = pata('Hpata'); ban('Bulones de las patas: fatiga', 'M16 de las patas: fatiga', CI, vh * 1e3 / 157, 48.); P('Parte del ciclo que tracciona el bulón', tx, 'Misma expresión, con el rango de servicio; Interpretación I-03', 'Solo cuenta la parte del ciclo que tira del bulón.')
 P('Rango en la rosca', al(r"S=\frac{T}{A_s}=\frac{" + fm(vh * 1e3, 0) + "}{157}=" + box(vh * 1e3 / 157, 'MPa', 1), r"F_{SR}=6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{0.333}=" + fm(6900 * (.39 / 1.2e6)**(1 / 3), 1) + r"\;\Rightarrow\;F_{TH}=48\,\mathrm{MPa}"), 'Norma: AISC 360-22, apéndice 3, tabla A-3.1, caso 8.5, categoría G', 'Vale el umbral, porque es mayor. La parte del ciclo que comprime la pata pasa por contacto.')
-f = OD['Edesl']['f']; Vd = hypot(f[0] / 4, abs(f[4]) / (2 * hypot(bx, bz)), f[2] / 4) / 1e3; Rd = .85 * .30 * 1.13 * 91. * (1 - O['Epata'] / (1.13 * 91.))
+f = OD['Edesl']['f']; r2 = bx**2 + bz**2; vx, vz = (abs(f[0]) / 4 + abs(f[4]) * bz / 2 / r2) / 1e3, (abs(f[2]) / 4 + abs(f[4]) * bx / 2 / r2) / 1e3; Vd = hypot(vx, vz); Rd = .85 * .30 * 1.13 * 91. * (1 - O['Epata'] / (1.13 * 91.))
 ban('Patas: deslizamiento sobre la chapa', 'Patas: deslizamiento', Tc('Edesl')[0], Vd, Rd, fs=(Tc('Edesl')[1], .85))
-P('Fuerza por bulón', al(r"V=\sqrt{\left(\frac{F_x}{4}\right)^2+\left(\frac{M_y}{2\,d}\right)^2+\left(\frac{F_z}{4}\right)^2}=\sqrt{" + fm(abs(f[0]) / 4e3, 2) + "^2+" + fm(abs(f[4]) / 2 / hypot(bx, bz) / 1e3, 2) + "^2+" + fm(abs(f[2]) / 4e3, 2) + "^2}=" + box(Vd, 'kN')), 'Estática', r'$d$ es la diagonal entre bulones, 223\,mm.')
+P('Fuerza en el bulón más cargado', al(r"V_x=\frac{F_x}{4}+\frac{M_y\,b_z/2}{b_x^2+b_z^2}=" + fm(abs(f[0]) / 4e3, 2) + "+" + fm(abs(f[4]) * bz / 2 / r2 / 1e3, 2) + "=" + u(vx, 'kN'), r"V_z=\frac{F_z}{4}+\frac{M_y\,b_x/2}{b_x^2+b_z^2}=" + fm(abs(f[2]) / 4e3, 2) + "+" + fm(abs(f[4]) * bx / 2 / r2 / 1e3, 2) + "=" + u(vz, 'kN'), r"V=\sqrt{V_x^2+V_z^2}=" + box(Vd, 'kN')), 'Grupo de bulones, método elástico', r'$b_x^2+b_z^2$ es la suma de los cuadrados de las cuatro distancias al centro. Las partes de cada dirección se suman con el mismo sentido.')
 P('Resistencia', al(r"\phi R_n=0.85\,\mu\,D_u\,T_b\left(1-\frac{T}{D_u\,T_b}\right)=0.85\cdot0.30\cdot1.13\cdot91\left(1-\frac{" + fm(O['Epata'], 2) + r"}{1.13\cdot91}\right)=" + box(Rd, 'kN')), 'Norma: AISC 360-22, J3.9, ec. J3-4, y J3.10, ec. J3-5a', r'Superficie clase A y $\phi=0.85$, por los agujeros holgados del pie. $T$ es la mayor tracción, aunque no sea del mismo caso.')
 # --- chapa horizontal
 t(r"\section{Verificaciones: chapa horizontal y nervios}" + "\n")
@@ -229,7 +237,13 @@ P('Rango admisible', al(r"F_{SR}=6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{0.3
 geo, ten, donde, d_, S, qm, sm = secc('Rfila'); ban('Chapa horizontal en la primera fila de patas: fatiga', 'Chapa horizontal en la primera', CI, sm[0])
 P('Rango de tensión', ten, 'Norma: AISC 360-22, tabla A-3.1, categoría D', 'Sección neta en el agujero Ø18 de la pata.')
 dn = OD['Rnervio']; ban('Nervio, borde de abajo: fatiga', 'Nervio, borde de abajo', CI, dn['sm'][1])
-P('Rango de tensión', al(r"S=\sigma_C=" + box(dn['sm'][1], 'MPa', 1) + r"\le F_{SR}=" + u(c.fsr('B'), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría B', 'Punto C de la misma sección, con el rango de servicio. El borde es metal base, sin cordones.')
+geo, ten, donde, d_, S, qm, sm = secc('Rnervio'); P('Rango de tensión', ten, 'Norma: AISC 360-22, tabla A-3.1, categoría B', 'Punto C de la sección ' + donde + ', con el caso que más lo carga, que no es el mismo de la chapa. El borde es metal base, sin cordones.')
+vp, vr = O['Epata'], O['Rpata']; ban('Chapa entre patas y nervios: flexión', 'Chapa entre patas y nervios: flexión', Tc('Epata')[0], c.SPN, 211.5, fs=(Tc('Epata')[1], .9))
+P('Brazo y ancho', al(r"b=\frac{" + fm(bv, 1) + r"-150-9.5}{2}=" + u(c.BPN, 'mm', 1) + r"\,,\quad b'=b-\frac{16}{2}=" + u(c.BP_, 'mm', 1) + r"\,,\quad w_b=b+" + fm(g.S_Z - g.PZ[1], 1) + "=" + box(c.WPN, 'mm', 1)), 'CAD; Interpretación I-06; Tamboli, capítulo 2', "El pie del KL2 es macizo, de 28\\,mm, y llega casi hasta los nervios. Cuando empuja hacia abajo la fuerza pasa por contacto junto al nervio. Cuando tira, lo hace por los bulones: ese es el caso que dobla la chapa. $b'$ va del borde del bulón a la cara del nervio.")
+P('Flexión de la chapa hacia el nervio', al(r"\sigma_x=\frac{4\,T\,b'}{w_b\,t^2}=\frac{4\cdot" + fm(vp * 1e3, 0) + X + fm(c.BP_, 1) + "}{" + fm(c.WPN, 1) + r"\cdot12.7^2}=" + box(c.SVE, 'MPa', 1)), 'AISC 360-22, F11 (módulo plástico)', '$T$ es el mayor tiro de un bulón de las patas.')
+P('Las dos flexiones juntas', al(r"\sigma_e=\sqrt{\sigma_x^2+\sigma_z^2+\sigma_x\,\sigma_z}=\sqrt{" + fm(c.SVE, 1) + "^2+" + fm(O['Efila'], 1) + "^2+" + fm(c.SVE, 1) + X + fm(O['Efila'], 1) + "}=" + box(c.SPN, 'MPa', 1) + r"\le211.5\,\mathrm{MPa}"), 'Von Mises, tensión plana', r'$\sigma_z$ es la mayor tensión de la chapa como ala del marco, en la primera fila de patas. Se toma con signo opuesto, que es lo peor.')
+ban('Chapa entre patas y nervios: fatiga', 'Chapa entre patas y nervios: fatiga', CI, c.SVR)
+P('Rango de tensión', al(r"S=\frac{6\,T_r\,b'}{w_b\,t^2}=\frac{6\cdot" + fm(vr * 1e3, 0) + X + fm(c.BP_, 1) + "}{" + fm(c.WPN, 1) + r"\cdot12.7^2}=" + box(c.SVR, 'MPa', 1) + r"\le F_{SR}=" + u(c.fsr('B'), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, caso 2.1, categoría B', 'Los bulones están pretensados y la unión no desliza, así que vale la sección bruta. $T_r$ es el tiro con el rango completo de servicio.')
 # --- cordones
 t(r"\section{Verificaciones: cordones}" + "\n")
 LC, yc, ICx, ICy, CD = c.LC, c.yc_, c.ICx, c.ICy, c.CD
@@ -246,9 +260,10 @@ def cor(k):
     z = max((f(x, y) for l in CD for x, y in l), key=lambda v: hypot(*v)); return al(r"r_n=\frac{F_z}{L_w}+\frac{M_x\,y}{I_x}+\frac{M_y\,x}{I_y}=" + u(z[0], 'N/mm', 1), r"r_x=\frac{F_x}{L_w}+\frac{M_z\,y}{I_x+I_y}=" + u(z[1], 'N/mm', 1) + r"\,,\quad r_y=\frac{F_y}{L_w}+\frac{M_z\,x}{I_x+I_y}=" + u(z[2], 'N/mm', 1), r"r=\sqrt{r_n^2+r_x^2+r_y^2}=" + box(hypot(*z), 'N/mm', 1)), hypot(*z)
 tx, v = cor('Ecord'); ban('Cordones contra la cara vertical: resistencia', 'Cordones de 6 contra la cara vertical', Tc('Ecord')[0], v, .45 * 480 * .707 * 5, fs=(Tc('Ecord')[1], .75), exacta=True); P('Fuerza en el punto más cargado', tx, 'Método elástico; Manual AISC, parte 8', 'Esfuerzos de la fila «cordones contra la cara vertical» de la tabla. En rojo, el punto más cargado.')
 tx, v = cor('Rcord'); ban('Cordones contra la cara vertical: fatiga', 'Cordones de 6 contra la cara vertical: fatiga', CI, v / (.707 * 5)); P('Rango en la garganta', tx, 'Misma expresión, con el rango de servicio', 'Fuerza por milímetro en el mismo punto del grupo, con el rango.'); P('Tensión', al(r"S=\frac{r}{0.707\cdot5}=\frac{" + fm(v, 1) + r"}{0.707\cdot5}=" + box(v / .707 / 5, 'MPa', 1) + r"\le F_{SR}=" + u(c.fsr('F'), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría F', 'Corte en la garganta de 5\\,mm, contra el rango admisible.')
+def tir(k, v): qn = O[k + 'pata'] * 1e3 / c.WPN / 2; w_ = hypot(v, qn); return w_, al(r"r_t=\frac{T}{2\,w_b}=\frac{" + fm(O[k + 'pata'] * 1e3, 0) + "}{2\cdot" + fm(c.WPN, 1) + "}=" + u(qn, 'N/mm', 1) + r"\,,\quad r'=\sqrt{r^2+r_t^2}=" + box(w_, 'N/mm', 1))
 def ras(k): d_ = OD[k]; a = d_['qc']; v = abs(a[1]) * c.S1[0] * c.S1[2] / c.S1[3] / 2 * d_['Lf'] / (d_['Lf'] - 10); return al(r"r=\frac{F_y^{m}\,A_1\,c^{T}}{2\,I^{T}}\cdot\frac{l_f}{l_f-10}=\frac{" + fm(abs(a[1]), 0) + r"\cdot" + fm(c.S1[0], 0) + X + fm(c.S1[2], 3) + r"}{2\cdot" + fm(c.S1[3], 0) + r"}\cdot" + fm(d_['Lf'] / (d_['Lf'] - 10), 3) + "=" + box(v, 'N/mm', 1)), v
-tx, v = ras('Eras'); ban('Cordones entre nervio y chapa horizontal: resistencia', 'Cordones de 6 entre nervio y chapa horizontal: rasante', Tc('Eras')[0], v, 769.5, fs=(Tc('Eras')[1], .75)); P('Fuerza rasante', tx, 'Flujo de corte de viga, en dos filetes', r'$F_y^{m}$ es el corte del marco y $A_1$, el área de la media chapa. El último factor concentra la fuerza del tramo libre en el cordón que queda fuera del chaflán. La resistencia es la del nervio.')
-tx, v = ras('Rras'); ban('Cordones entre nervio y chapa horizontal: fatiga', 'Cordones de 6 entre nervio y chapa horizontal: fatiga', CI, v / .707 / 6); P('Rango', tx, 'Misma expresión, con el rango de servicio', 'Fuerza rasante por milímetro, con el rango del corte del marco.'); P('Tensión', al(r"S=\frac{" + fm(v, 1) + r"}{0.707\cdot6}=" + box(v / .707 / 6, 'MPa', 1) + r"\le F_{SR}=" + u(c.fsr('F'), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría F', 'Corte en la garganta de 6\\,mm, contra el rango admisible.')
+tx, v = ras('Eras'); vt, tt_ = tir('E', v); ban('Cordones entre nervio y chapa horizontal: resistencia', 'Cordones de 6 entre nervio y chapa horizontal: rasante y tiro', Tc('Eras')[0], vt, 769.5, fs=(Tc('Eras')[1], .75)); P('Fuerza rasante', tx, 'Flujo de corte de viga, en dos filetes', r'$F_y^{m}$ es el corte del marco y $A_1$, el área de la media chapa. El último factor concentra la fuerza del tramo libre en el cordón que queda fuera del chaflán. La resistencia es la del nervio.'); P('Con el tiro de la pata', tt_, 'Estática; Interpretación I-06', 'La chapa cuelga del nervio por estos dos cordones. $T$ es el tiro mayor de un bulón, aunque no sea del mismo caso.')
+tx, v = ras('Rras'); vt, tt_ = tir('R', v); ban('Cordones entre nervio y chapa horizontal: fatiga', 'Cordones de 6 entre nervio y chapa horizontal: fatiga', CI, vt / .707 / 6); P('Rango', tx, 'Misma expresión, con el rango de servicio', 'Fuerza rasante por milímetro, con el rango del corte del marco.'); P('Con el tiro de la pata', tt_, 'Estática; Interpretación I-06', 'Con el rango del tiro.'); P('Tensión', al(r"S=\frac{" + fm(vt, 1) + r"}{0.707\cdot6}=" + box(vt / .707 / 6, 'MPa', 1) + r"\le F_{SR}=" + u(c.fsr('F'), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría F', 'Corte en la garganta de 6\\,mm, contra el rango admisible.')
 # --- cara vertical
 t(r"""\section{Verificaciones: cara vertical}
 Al costado del agujero la cara vertical queda reducida a dos franjas. Cada franja lleva la mitad de las fuerzas. Los momentos que giran una franja respecto de la otra pasan como una cupla de fuerzas entre las dos (Interpretación I-02).
@@ -285,7 +300,7 @@ t(r"\section{Verificaciones: alma del cajón en los agujeros del soporte}" + "\n
 y0 = (2112 * 110 + 1143 * 223.175 - 1143 * ub * 3.175) / A_; I_ = 9.6 * 220**3 / 12 + 2112 * (110 - y0)**2 + 1143 * (223.175 - y0)**2 + 1143 * ub * (3.175 + y0)**2; mo = dV * (g.X0 - xb) / 1e3 + 4 * TN / 1e3
 def sa(y): return (dN * 1e3 / A_ + mo * 1e6 * abs(y - y0) / I_ + sl_) * 220 / 184
 ysa = max((-55 - g.YI, 55 - g.YI), key=sa); ban('Alma en los agujeros Ø18: fatiga', 'Alma en los agujeros Ø18, toda', CI, sa(ysa))
-P('Rango de tensión', al(r"S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}", r"S=\left[\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A_, 0) + r"}+\frac{" + fm(mo, 2) + r"\cdot10^6\cdot" + fm(abs(ysa - y0), 1) + "}{" + fm(I_ / 1e6, 2) + r"\cdot10^6}+" + fm(sl_, 1) + r"\right]\cdot1.196=" + box(sa(ysa), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría D', r'Sección del cajón a 140\,mm del eje de la rueda, con toda la fuerza en el alma. $\Delta N$, $\Delta V$ y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. El baricentro está a ' + fm(y0, 1) + r'\,mm del borde de abajo.')
+P('Rango de tensión', al(r"S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}", r"S=\left[\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A_, 0) + r"}+\frac{" + fm(mo, 2) + r"\cdot10^6\cdot" + fm(abs(ysa - y0), 1) + "}{" + fm(I_ / 1e6, 2) + r"\cdot10^6}+" + fm(sl_, 1) + r"\right]\cdot1.196=" + box(sa(ysa), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría D', r'Sección del cajón a 140\,mm del eje de la rueda, con toda la fuerza en el alma. De la memoria del cajón salen $\Delta N=' + fm(dN, 2) + r'$ y $\Delta V=' + fm(dV, 2) + r'$\,kN y $S_L=' + fm(sl_, 1) + r'$\,MPa, la tensión por el empuje lateral. El par varía $2\,T_p$ entre arranque y frenado; se cuenta doble, $4\,T_p$, porque entra entero por un alma. El baricentro está a ' + fm(y0, 1) + r'\,mm del borde de abajo.')
 M.T[IR] = M.resumen()
 t(r"""\section{Exigencias de fabricación y montaje}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule N.º & Exigencia & Cómo se controla\\\midrule
@@ -293,14 +308,16 @@ t(r"""\section{Exigencias de fabricación y montaje}
 2 & Diferencia de hasta $\pm0.10$\,mm entre las distancias de los dos rodamientos en el eje y en el cajón & Medir en el armado y tornear a medida el alojamiento del lado de la vía\\
 3 & Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas & Rodar el carro unos metros antes de apretar\\
 4 & Suplementos de chapa bajo las patas, antes de apretar & Sonda bajo cada pata\\\bottomrule\end{tabularx}\end{center}
-Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: """ + fm(O['Fserv'], 1) + r"""\,kN en servicio y """ + fm(O['Fpat'], 1) + r"""\,kN con la rueda patinando, en cualquier dirección, y hasta """ + fm(c.FZ[1.], 1) + r"""\,kN a lo largo del eje.
+Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: """ + fm(O['Fserv'], 1) + r"""\,kN en servicio y """ + fm(O['Fpat'], 1) + r"""\,kN con la rueda patinando, en cualquier dirección, y hasta """ + fm(c.FZ[1.], 1) + r"""\,kN a lo largo del eje, todo a la vez que un momento de """ + fm(O['Kserv'], 2) + r"""\,kN·m en servicio y """ + fm(O['Kpat'], 2) + r"""\,kN·m patinando.
 \section{Supuestos vigentes}\label{sec:sup}
-No quedan supuestos abiertos en esta memoria.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
+S-CR70 & El eje hueco del KL2 admite el momento $M_K$ junto con las dos fuerzas & Confirmación escrita de Lentax con el pedido, para los valores de la sección anterior\\\bottomrule\end{tabularx}\end{center}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
 \item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F, H y J y apéndice 3.
 \item ISO 5049-1, cargas y casos de carga.
 \item Lentax, catálogo 723, línea KL: págs. 5, 7, 16, 17, 20 y 50.
+\item Tamboli, \emph{Handbook of Structural Steel Connection Design and Details}, 3.ª ed., capítulo 2 (fuente secundaria).
 \item NSK, informe técnico E728, sección 5.7.
 \item Budynas y Nisbett, \emph{Shigley's Mechanical Engineering Design}, 11.ª ed. SI, 2021, capítulos 3 y 4.
 \end{enumerate}
@@ -308,4 +325,4 @@ No quedan supuestos abiertos en esta memoria.
 M.cubre((c.SO,))
 if __name__ == '__main__':
     M.emite('memoria-3', 'memoria-soporte-motorreductor-carro', dict(titulo='Soporte del motorreductor del carro', subtitulo='Carro del redler · testera motriz, Lentax KL2 tomado por sus cuatro patas', titulo_corto='Soporte del motorreductor del carro'),
-            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'Lentax 723, RISA V28 e ISO 5049-1')], 'memoria_3.py', '', rev='2', fecha='30 de diciembre de 2026')
+            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'Lentax 723, RISA V28 e ISO 5049-1')], 'memoria_3.py', 'S-CR70, momento sobre el eje hueco del KL2', rev='2', fecha='30 de diciembre de 2026')

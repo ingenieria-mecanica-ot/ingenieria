@@ -258,13 +258,13 @@ Fuerza sobre el eje hueco del KL2 & 0.50 & \cumple\\
 Bulones de las patas: fatiga & 0.56 & \cumple\\
 Chapa horizontal con sus nervios: flexión & 0.53 & \cumple\\
 Donde termina el cordón del nervio: fatiga & 0.42 & \cumple\\
-Nervio, borde de abajo: fatiga & 0.41 & \cumple\\
-Cordones contra la cara vertical: fatiga & 0.39 & \cumple\\
+\textbf{Chapa entre patas y nervios: flexión} & 0.76 & \cumple\\
+Chapa entre patas y nervios: fatiga & 0.67 & \cumple\\
 Cara vertical junto a los suplementos: flexión & 0.48 & \cumple\\
 Cara vertical junto a los suplementos: control con oblicuidad & 0.67 & \cumple\\
 Cara vertical en el pie de los cordones: control con oblicuidad & 0.48 & \cumple\\
 Rosca M16 en la pared: barrido & 0.62 & \cumple\\
-\textbf{Alma en los agujeros Ø18: fatiga} & 0.67 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.67 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -275,7 +275,9 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR70, momento sobre el eje hueco del KL2
+\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -315,7 +317,8 @@ I-01 & El soporte es una chapa en L con un agujero grande. La norma no da un rep
 I-02 & Dónde queda fija la cara vertical & En el borde de los suplementos, que los bulones pretensados aprietan contra la pared. Se verifica que la unión no desliza ni se separa\\
 I-03 & Bulones de las patas a fatiga, con carcasa de fundición & El bulón se cuenta con toda la tracción que varía, sin descontar nada por el pretensado\\
 I-04 & Reparto del par del motor entre las cuatro patas & Entero como cupla entre los dos lados, sin contar la torsión propia de cada media chapa\\
-I-05 & Fatiga donde termina el cordón del nervio, en el chaflán & Caso 3.3 de la tabla A-3.1, categoría E' (Decisión interna D-CR57)\\\bottomrule\end{tabularx}\end{center}
+I-05 & Fatiga donde termina el cordón del nervio, en el chaflán & Caso 3.3 de la tabla A-3.1, categoría E' (Decisión interna D-CR57)\\
+I-06 & Chapa horizontal entre los bulones de las patas y los nervios & Una sola curvatura, sin palanca sobre los bulones: la chapa se dobla en el borde del bulón y cuelga del nervio. Ancho por bulón: un brazo a cada lado, cortado en el borde de la chapa\\\bottomrule\end{tabularx}\end{center}
 
 \section{Datos de entrada}
 \begin{center}\begin{tikzpicture}[x=0.01324cm,y=0.01324cm,font=\scriptsize]
@@ -444,24 +447,26 @@ $S$, $F_{SR}$ & Rango de tensión en servicio y rango admisible & MPa & Norma: A
 $n_{SR}$ & Ciclos de fatiga: $1.2\cdot10^6$ & -- & Decisión interna D-CR18\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{longtable}\end{center}
 \section{Resumen de verificaciones}
-Las 28 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: alma en los agujeros Ø18: fatiga.
+Las 30 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: chapa entre patas y nervios: flexión.
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
 Fuerza a lo largo del eje hueco del KL2 & Mayor empuje de los casos I y II, sin $\nu$ & $4.37\,\mathrm{kN}$ & $7.52\,\mathrm{kN}$ & 0.58 & -- & \cumple\\
 Fuerza sobre el eje hueco del KL2 & Rueda patinando, sin $\nu$ & $9.37\,\mathrm{kN}$ & $18.80\,\mathrm{kN}$ & 0.50 & -- & \cumple\\
 Bulones de las patas: tracción & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $11.63\,\mathrm{kN}$ & $90.48\,\mathrm{kN}$ & 0.13 & 12.4 & \cumple\\
 Patas: que no se separen de la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $11.63\,\mathrm{kN}$ & $91.00\,\mathrm{kN}$ & 0.13 & -- & \cumple\\
 Bulones de las patas: fatiga & Rango de servicio, sin $\nu$ & $27.09\,\mathrm{MPa}$ & $48.00\,\mathrm{MPa}$ & 0.56 & -- & \cumple\\
-Patas: deslizamiento sobre la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $4.66\,\mathrm{kN}$ & $23.26\,\mathrm{kN}$ & 0.20 & 7.0 & \cumple\\
+Patas: deslizamiento sobre la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $6.37\,\mathrm{kN}$ & $23.26\,\mathrm{kN}$ & 0.27 & 5.2 & \cumple\\
 Chapa horizontal con sus nervios: flexión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $111.44\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.53 & 2.5 & \cumple\\
 Chapa horizontal con sus nervios: torsión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $3.92\,\mathrm{MPa}$ & $126.90\,\mathrm{MPa}$ & 0.03 & 43.1 & \cumple\\
 Raíz de los filetes de la chapa horizontal: fatiga & Rango de servicio, sin $\nu$ & $7.64\,\mathrm{MPa}$ & $47.94\,\mathrm{MPa}$ & 0.16 & -- & \cumple\\
 Donde termina el cordón del nervio: fatiga & Rango de servicio, sin $\nu$ & $20.15\,\mathrm{MPa}$ & $47.44\,\mathrm{MPa}$ & 0.42 & -- & \cumple\\
 Chapa horizontal en la primera fila de patas: fatiga & Rango de servicio, sin $\nu$ & $20.15\,\mathrm{MPa}$ & $84.45\,\mathrm{MPa}$ & 0.24 & -- & \cumple\\
 Nervio, borde de abajo: fatiga & Rango de servicio, sin $\nu$ & $60.33\,\mathrm{MPa}$ & $148.66\,\mathrm{MPa}$ & 0.41 & -- & \cumple\\
+\textbf{Chapa entre patas y nervios: flexión} & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $160.57\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & \textbf{0.76} & 1.8 & \cumple\\
+Chapa entre patas y nervios: fatiga & Rango de servicio, sin $\nu$ & $99.92\,\mathrm{MPa}$ & $148.66\,\mathrm{MPa}$ & 0.67 & -- & \cumple\\
 Cordones contra la cara vertical: resistencia & Caso II: peso, par de placa y empuje lateral con 1.33 & $197.57\,\mathrm{N/mm}$ & $763.56\,\mathrm{N/mm}$ & 0.26 & 6.9 & \cumple\\
 Cordones contra la cara vertical: fatiga & Rango de servicio, sin $\nu$ & $28.09\,\mathrm{MPa}$ & $71.29\,\mathrm{MPa}$ & 0.39 & -- & \cumple\\
-Cordones entre nervio y chapa horizontal: resistencia & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $133.56\,\mathrm{N/mm}$ & $769.50\,\mathrm{N/mm}$ & 0.17 & 9.2 & \cumple\\
-Cordones entre nervio y chapa horizontal: fatiga & Rango de servicio, sin $\nu$ & $18.18\,\mathrm{MPa}$ & $71.29\,\mathrm{MPa}$ & 0.25 & -- & \cumple\\
+Cordones entre nervio y chapa horizontal: resistencia & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $158.60\,\mathrm{N/mm}$ & $769.50\,\mathrm{N/mm}$ & 0.21 & 7.8 & \cumple\\
+Cordones entre nervio y chapa horizontal: fatiga & Rango de servicio, sin $\nu$ & $20.62\,\mathrm{MPa}$ & $71.29\,\mathrm{MPa}$ & 0.29 & -- & \cumple\\
 Cara vertical junto a los suplementos: flexión & Caso II: peso, par de placa y empuje lateral con 1.33 & $102.51\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.48 & 3.0 & \cumple\\
 Cara vertical junto a los suplementos: fatiga & Rango de servicio, sin $\nu$ & $55.51\,\mathrm{MPa}$ & $148.66\,\mathrm{MPa}$ & 0.37 & -- & \cumple\\
 Cara vertical junto a los suplementos: control con oblicuidad & Control: mayor oblicuidad invertida en cada movimiento, sin $\nu$ & $127.54\,\mathrm{MPa}$ & $189.97\,\mathrm{MPa}$ & 0.67 & -- & \cumple\\
@@ -473,7 +478,7 @@ Bulones a la pared: tracción con corte & Caso II: peso, par de placa y empuje l
 Rosca M16 en la pared: barrido & Caso II: peso, par de placa y empuje lateral con 1.33 & $96.16\,\mathrm{kN}$ & $155.17\,\mathrm{kN}$ & 0.62 & 2.2 & \cumple\\
 Aplastamiento y desgarro de la cara vertical & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $6.34\,\mathrm{kN}$ & $86.41\,\mathrm{kN}$ & 0.07 & 21.8 & \cumple\\
 Bulones a la pared: deslizamiento & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $6.34\,\mathrm{kN}$ & $35.28\,\mathrm{kN}$ & 0.18 & 7.9 & \cumple\\
-\textbf{Alma en los agujeros Ø18: fatiga} & Rango de servicio, sin $\nu$ & $56.88\,\mathrm{MPa}$ & $84.45\,\mathrm{MPa}$ & \textbf{0.67} & -- & \cumple\\
+Alma en los agujeros Ø18: fatiga & Rango de servicio, sin $\nu$ & $56.88\,\mathrm{MPa}$ & $84.45\,\mathrm{MPa}$ & 0.67 & -- & \cumple\\
 \bottomrule\end{longtable}\end{center}
 DCR es la demanda dividida por la capacidad. FS es el factor de seguridad global: la resistencia sin reducir dividida por el esfuerzo sin el factor de carga $\nu$. En fatiga no se define.
 \section{Demanda: de dónde sale cada fuerza}
@@ -528,7 +533,7 @@ Cuando la rueda se carga, el eje baja respecto de la pared: cede el rodamiento, 
 \node[anchor=south west,blue!75!black,inner sep=1.2pt,rotulo] at (222.00,26.00) {K};
 \node[anchor=south,bad,inner sep=1.2pt,rotulo] at (120.00,16.00) {$\theta$};
 \end{tikzpicture}}
-\pasoesq{Lo que cede el alojamiento}{El rodamiento empuja media circunferencia. La fuerza se abre en abanico, solo con compresión radial, por el ala del alojamiento hasta sus bulones y por la pared hasta el diafragma. Ese reparto cumple el equilibrio: $\int\sigma_r\cos\varphi\,t\,r\,d\varphi=Q$; el real cede menos. $Q$ es el 60\,\% de la variación de carga de la rueda. Se adopta 0.005\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_r=\frac{2Q}{\pi\,t\,r}\cos\varphi\;\Rightarrow\;\delta=\frac{2Q}{\pi E}\sum\frac{1}{t}\ln\frac{r_2}{r_1}\\[2pt]
+\pasoesq{Lo que cede el alojamiento}{El rodamiento empuja media circunferencia. La fuerza se abre en abanico, solo con compresión radial, por el ala del alojamiento hasta sus bulones y por la pared hasta el diafragma. Ese reparto cumple el equilibrio: $\int\sigma_r\cos\varphi\,t\,r\,d\varphi=Q$; el real cede menos. Es una estimación, porque parte del abanico cruza el borde del agujero del alma; se adopta 3.5 veces ese valor. $Q$ es el 60\,\% de la variación de carga de la rueda. Se adopta 0.005\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_r=\frac{2Q}{\pi\,t\,r}\cos\varphi\;\Rightarrow\;\delta=\frac{2Q}{\pi E}\sum\frac{1}{t}\ln\frac{r_2}{r_1}\\[2pt]
 \delta=\frac{2\cdot7\,226}{\pi\cdot200\,000}\left(\frac{1}{12}\ln\frac{93}{70}+\frac{1}{19.05}\ln\frac{190}{93}\right)=\boxed{0.0014\,\mathrm{mm}}\le\delta_a=0.005\end{aligned}$\par\vspace{2pt}}{Cálculo, por energía de deformación}{\begin{tikzpicture}[x=0.02087cm,y=0.02087cm,font=\scriptsize]
 \fill[black!8] (-115,-115) rectangle (115,115); \draw[thin] (-115,-115) rectangle (115,115);\fill[white] (0,0) circle (70); \draw[thick] (0,0) circle (70); \draw[dashed,thin] (0,0) circle (93);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-60.62,-35.00) -- (-77.08,-44.50);
@@ -541,6 +546,20 @@ Cuando la rueda se carga, el eje baja respecto de la pared: cede el rodamiento, 
 \node[anchor=center,black,inner sep=1.2pt,rotulo] at (-34.00,0.00) {Ø140};
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,93.00) {bulones};
 \node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (60.00,-84.00) {$\sigma_r$};
+\end{tikzpicture}}
+\pasoesq{Lo que cede la pared junto a los bulones}{La pared, de $220\times19.05$, se toma fija en los bulones de adentro del soporte, a $a=140$\,mm de la rueda. Los de afuera acompañan el movimiento, así que la cuenta da de más.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta=\frac{Q\,a^3}{3EI}+\frac{1.2\,Q\,a}{GA}\\[2pt]
+\delta=\frac{7\,226\cdot140^3}{3\cdot200\,000\cdot1.69\cdot10^{7}}+\frac{1.2\cdot7\,226\cdot140}{77\,000\cdot4\,191}=0.0020+0.0038=\boxed{0.0057\,\mathrm{mm}}\le\delta_w=0.006\end{aligned}$\par\vspace{2pt}}{Cálculo, viga empotrada con corte}{\begin{tikzpicture}[x=0.01444cm,y=0.01444cm,font=\scriptsize]
+\draw[very thin,black] (-90.00,0.00) -- (230.00,0.00);
+\draw[thick,black] (-70.00,0.00) -- (0.00,-9.00) -- (70.00,-3.00) -- (215.00,22.00);
+\draw[thin,black] (-70.00,0.00) -- (-79.00,-22.00) -- (-61.00,-22.00) -- cycle;
+\draw[thin,black] (70.00,-3.00) -- (61.00,-22.00) -- (79.00,-22.00) -- cycle;
+\draw[thick,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,45.00) -- (0.00,-5.00);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,48.46) {$N$};
+\fill[blue!75!black] (215,22) circle (3);
+\node[anchor=south east,blue!75!black,inner sep=1.2pt,rotulo] at (204.00,26.00) {K};
+\draw[very thin,bad!65] (218.46,0.00) -- (235.77,0.00) (218.46,22.00) -- (235.77,22.00);
+\draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (232.31,-15.23) -- (232.31,0.00); \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (232.31,37.23) -- (232.31,22.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (232.31,39.31) {$\delta_y$};
 \end{tikzpicture}}
 \pasoesq{Movimiento del eje en K}{$\delta_a$ y $\delta_w$ son cotas de lo que ceden el alojamiento y la pared. $z_K$ va del rodamiento a K. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_y=\Delta\delta_r+\delta_a+\delta_w+\theta\,z_K=0.0038+0.005+0.006+2.63\cdot10^{-5}\cdot191.5=\boxed{0.0198\,\mathrm{mm}}\\[2pt]
 \delta_x=0.3604\,\delta_y=\boxed{0.0071\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Cálculo}{\begin{tikzpicture}[x=0.01444cm,y=0.01444cm,font=\scriptsize]
@@ -662,13 +681,14 @@ La chapa horizontal tiene un nervio en cada borde. Cada nervio, con media chapa 
 \paso{Lo que cede una barra}{$N_i$, $M_i$, $T_i$ y $V_i$ son el axial, el flector, el torsor y el corte que una fuerza unitaria $i$ aplicada en K produce en la barra. $E=200\,000$ y $G=77\,000$\,MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{ij}=\int_0^L\left(\frac{N_iN_j}{EA}+\frac{M_iM_j}{EI}+\frac{T_iT_j}{GJ}+\frac{1.2\,V_iV_j}{GA}\right)ds\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª ed., capítulo 4, teorema de Castigliano}
 \paso{Marcos en paralelo}{$k_s$ es la rigidez del soporte a lo largo del eje, con el reductor unido al eje. Con el eje tres y diez veces más flexible baja a 19.5 y 10.1\,kN/mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_m=\left(C_1+C_2+C_3\right)^{-1}\,,\qquad C_s=\left(K_{izq}+K_{der}\right)^{-1}\\[2pt]
 k_s=\boxed{32.1\,\mathrm{kN/mm}}\end{aligned}$\par\vspace{2pt}}{Barras en serie dentro del marco; marcos en paralelo}
+\paso{Tramo libre de la chapa horizontal}{El pie puede sujetar la chapa desde su borde o recién en el bulón. Se resuelven los dos casos y cada verificación usa el peor. La que gobierna la flexión sale con 75.6\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_f=75.6\,\mathrm{mm}\;\text{hasta el primer bulón}\,,\qquad l_f=58.1\,\mathrm{mm}\;\text{hasta el borde del pie}\end{aligned}$\par\vspace{2pt}}{CAD del KL2 y del soporte}
 \paso{Empuje sobre el soporte}{Solo con el caso I, el soporte recibe 3.02\,kN. Su rango es 3.02\,kN entre dos estados cualesquiera y 1.56\,kN entre estados de traslación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=8.41\,\mathrm{kN}\;\Rightarrow\;F_z=\boxed{4.37\,\mathrm{kN}}\,,\qquad u-u_0=\frac{F_z}{k_s}=0.14\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28, mayor de los casos I y II}
 \subsection{Reparto entre el eje y el soporte}
 Entre el eje y el reductor hay cinco esfuerzos: dos fuerzas, dos momentos y la fuerza a lo largo, que ya se conoce. Los otros cuatro salen de una condición: en K, el soporte y el eje se mueven lo mismo.
 \paso{Condición de compatibilidad}{$p_0$ reúne el peso, el par y el empuje, llevados a K. La carcasa se toma rígida. $C_e$ es la flexibilidad del eje entre el rodamiento y K.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}(C_s+C_e)\,q=C_s\,p_0-\delta\,,\qquad p=p_0-q\end{aligned}$\par\vspace{2pt}}{Método de las fuerzas; Shigley 11.ª ed., capítulo 4}
-\paso{Caso que da la mayor fuerza en el eje}{Filas y columnas: fuerza en $x$, fuerza en $y$, momento en $x$ y momento en $y$. Rueda patinando, eje con su rigidez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s=\begin{bmatrix}4.72\cdot10^{-5}&-2.16\cdot10^{-6}&2.08\cdot10^{-21}&2.14\cdot10^{-7}\\-2.16\cdot10^{-6}&3.71\cdot10^{-4}&-2.27\cdot10^{-6}&-3.51\cdot10^{-9}\\7.05\cdot10^{-21}&-2.27\cdot10^{-6}&1.40\cdot10^{-8}&4.49\cdot10^{-23}\\2.14\cdot10^{-7}&-3.51\cdot10^{-9}&8.28\cdot10^{-24}&1.19\cdot10^{-9}\end{bmatrix}\\[2pt]
-C_e=\begin{bmatrix}1.62\cdot10^{-5}&0&0&1.03\cdot10^{-7}\\0&1.62\cdot10^{-5}&-1.03\cdot10^{-7}&0\\0&-1.03\cdot10^{-7}&6.85\cdot10^{-10}&0\\1.03\cdot10^{-7}&0&0&6.85\cdot10^{-10}\end{bmatrix}\end{aligned}$\par\vspace{2pt}}{Unidades: mm, N y rad}
-\small\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s\,p_0-\delta=\begin{Bmatrix}-0.089\\0.452\\-2.872\cdot10^{-3}\\-1.127\cdot10^{-4}\end{Bmatrix}\;\Rightarrow\;q=\begin{Bmatrix}-7.79\,\mathrm{kN}\\-5.20\,\mathrm{kN}\\-1.036\,\mathrm{kN\cdot m}\\1.245\,\mathrm{kN\cdot m}\end{Bmatrix}\end{aligned}$\par\vspace{2pt}\normalsize
+\paso{Caso que da la mayor fuerza en el eje}{Filas y columnas: fuerza en $x$, fuerza en $y$, momento en $x$ y momento en $y$. Rueda patinando, eje con su rigidez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s=10^{-6}\begin{bmatrix}47.188&-2.1599&0&0.21390\\-2.1599&371.13&-2.2676&-0.0035063\\0&-2.2676&0.013991&0\\0.21390&-0.0035063&0&0.0011881\end{bmatrix}\\[2pt]
+C_e=10^{-6}\begin{bmatrix}16.226&0&0&0.10252\\0&16.226&-0.10252&0\\0&-0.10252&0.00068535&0\\0.10252&0&0&0.00068535\end{bmatrix}\end{aligned}$\par\vspace{2pt}}{Unidades: mm, N y rad}
+\small\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s\,p_0-\delta=\begin{Bmatrix}-0.0885\\0.4522\\-2.8718\cdot10^{-3}\\-1.1273\cdot10^{-4}\end{Bmatrix}\;\Rightarrow\;q=\begin{Bmatrix}-7.79\,\mathrm{kN}\\-5.20\,\mathrm{kN}\\-1.036\,\mathrm{kN\cdot m}\\1.245\,\mathrm{kN\cdot m}\end{Bmatrix}\end{aligned}$\par\vspace{2pt}\normalsize
 
 \begin{center}\small\begin{tabular}{@{}lc@{}}\toprule Causa, por separado & Fuerza en el eje (kN)\\\midrule
 Movimiento del eje por la carga de la rueda & 3.6\\ Par de placa & 1.7\\ Par con la rueda patinando & 5.9\\ Luz de armado de 0.03\,mm & 0.2\\\bottomrule\end{tabular}\\{\small\itshape Las causas se suman como vectores, con el peso.}\end{center}
@@ -749,7 +769,7 @@ Los dos marcos se mueven igual en K, porque la carcasa es rígida. Cada uno toma
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (191.30,-151.38) {C};
 \end{tikzpicture}\\{\small\itshape Marco más cargado, en el caso que gobierna la flexión de la chapa horizontal. A: borde de los suplementos. B: rincón entre la cara vertical y la chapa horizontal. C: primera fila de patas. Abscisa en mm, a lo largo de las barras 1, 2 y 3.}\end{center}
 \subsection{Esfuerzos de cada verificación}
-La tabla da, para cada verificación, los esfuerzos del caso que la gobierna, llevados a su sección. Los de resistencia llevan el factor de carga; los rangos de fatiga, no.
+La tabla da, para cada verificación, los esfuerzos del caso que la gobierna, llevados a su sección. Los de resistencia llevan el factor de carga; los rangos de fatiga, no. Al pasar de una sección a otra los momentos cambian con el brazo: por ejemplo, $M_x$ cambia en $F_z$ por la diferencia de altura y en $F_y$ por la distancia a lo largo del eje. Las filas de las patas están en el plano de apoyo del pie.
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}l cccccc@{}}\toprule Sección y verificación & $F_x$ (kN) & $F_y$ (kN) & $F_z$ (kN) & $M_x$ (N·m) & $M_y$ (N·m) & $M_z$ (N·m)\\\midrule
 Patas, resistencia & 4.27 & 1.77 & 1.48 & 492 & -694 & 1\,361\\
 Patas, rango con tracción & 1.41 & 2.60 & 2.11 & 551 & -274 & 271\\
@@ -775,7 +795,7 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \paso{Garganta de un filete, categoría F}{Rango admisible del corte en la garganta de cualquier filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
 \section{Verificaciones: eje hueco del reductor}
 \chequeo{Fuerza a lo largo del eje hueco del KL2}{Mayor empuje de los casos I y II, sin $\nu$}{$4.37\,\mathrm{kN}$}{$7.52\,\mathrm{kN}$}{0.58}{\okbox}
-\pasoesq{Fuerza a lo largo}{Es la parte del empuje lateral que llega al soporte y cruza el reductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z=4.37\,\mathrm{kN}\le7.52\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Fabricante: Lentax 723, KL2 de eje hueco, 21 a 40 rpm}{
+\pasoesq{Fuerza a lo largo}{Es la parte del empuje lateral que llega al soporte y cruza el reductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z=4.37\,\mathrm{kN}\le7.52\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Fabricante: Lentax 723, pág. 16, KL2 de eje hueco, 21 a 40 rpm (752\,daN)}{
 % esq:dcl
 \begin{tikzpicture}[x=0.01077cm,y=0.01077cm,font=\scriptsize]
 \draw[thick,black] (-150.00,-10.00) -- (260.00,-10.00) -- (260.00,10.00) -- (-150.00,10.00) -- cycle;
@@ -826,9 +846,10 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-168.99,181.22) -- (0.00,181.22);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (-84.49,183.89) {$x_G=169$};
 \end{tikzpicture}}
+\paso{Fuerzas y momento juntos}{Además de la fuerza, el eje le hace al eje hueco un momento, en el centro de su largo. El catálogo solo da fuerzas admisibles, aplicadas en el centro de la punta de eje: no da un momento admisible ni dice cuánto baja una fuerza en presencia de la otra. Por eso queda como Supuesto S-CR70, a confirmar con el fabricante.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_K=1.43\,\mathrm{kN\cdot m}\;\text{en servicio}\,,\qquad M_K=1.66\,\mathrm{kN\cdot m}\;\text{con la rueda patinando}\end{aligned}$\par\vspace{2pt}}{Compatibilidad, sección 5}
 \section{Verificaciones: patas del motorreductor}
 \chequeo{Bulones de las patas: tracción}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$11.63\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.13}{\okbox}
-\pasoesq{Tracción en el bulón más cargado}{$R$ es lo que tira un lado, con el par $M_z$ como cupla entre los dos lados. $M_x^{m}$ es el momento del marco de ese lado, en K: lo equilibran sus dos bulones, a $b_z$ entre sí. El dibujo da el tiro de los cuatro, en kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\frac{F_y}{2}\pm\frac{M_z}{b_x}=\frac{1.77}{2}+\frac{1.361}{0.150}=9.96\,\mathrm{kN}\\[2pt]
+\pasoesq{Tracción en el bulón más cargado}{$R$ es lo que tira un lado, con el par $M_z$ como cupla entre los dos lados. $M_x^{m}$ es el momento del marco de ese lado, en el plano de apoyo de las patas: lo equilibran sus dos bulones, a $b_z$ entre sí. El dibujo da el tiro de los cuatro, en kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\frac{F_y}{2}\pm\frac{M_z}{b_x}=\frac{1.77}{2}+\frac{1.361}{0.150}=9.96\,\mathrm{kN}\\[2pt]
 T=\frac{R}{2}+\frac{|M_x^{m}|}{b_z}=\frac{9.96}{2}+\frac{1.097}{0.165}=\boxed{11.63\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática; Interpretación I-04}{\begin{tikzpicture}[x=0.01350cm,y=0.01350cm,font=\scriptsize]
 \draw[thick,black] (-170.00,12.70) -- (100.00,12.70) -- (100.00,280.80) -- (-170.00,280.80) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-170.00,0.00) -- (100.00,0.00) -- (100.00,12.70) -- (-170.00,12.70) -- cycle;
@@ -913,8 +934,10 @@ F_{SR}=6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{0.333}=47.4\;\Rightarrow\;F_{
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,0.73) {48};
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {27};
 \end{tikzpicture}}
-\chequeo{Patas: deslizamiento sobre la chapa}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$4.66\,\mathrm{kN}$}{$23.26\,\mathrm{kN}$}{0.20}{\okbox}
-\pasoesq{Fuerza por bulón}{$d$ es la diagonal entre bulones, 223\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\sqrt{\left(\frac{F_x}{4}\right)^2+\left(\frac{M_y}{2\,d}\right)^2+\left(\frac{F_z}{4}\right)^2}=\sqrt{2.51^2+3.82^2+0.90^2}=\boxed{4.66\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.01350cm,y=0.01350cm,font=\scriptsize]
+\chequeo{Patas: deslizamiento sobre la chapa}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$6.37\,\mathrm{kN}$}{$23.26\,\mathrm{kN}$}{0.27}{\okbox}
+\pasoesq{Fuerza en el bulón más cargado}{$b_x^2+b_z^2$ es la suma de los cuadrados de las cuatro distancias al centro. Las partes de cada dirección se suman con el mismo sentido.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_x=\frac{F_x}{4}+\frac{M_y\,b_z/2}{b_x^2+b_z^2}=2.51+2.83=5.34\,\mathrm{kN}\\[2pt]
+V_z=\frac{F_z}{4}+\frac{M_y\,b_x/2}{b_x^2+b_z^2}=0.90+2.57=3.48\,\mathrm{kN}\\[2pt]
+V=\sqrt{V_x^2+V_z^2}=\boxed{6.37\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Grupo de bulones, método elástico}{\begin{tikzpicture}[x=0.01350cm,y=0.01350cm,font=\scriptsize]
 \draw[thick,black] (-170.00,12.70) -- (100.00,12.70) -- (100.00,280.80) -- (-170.00,280.80) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-170.00,0.00) -- (100.00,0.00) -- (100.00,12.70) -- (-170.00,12.70) -- cycle;
 \draw[thick,black] (-170.00,0.00) -- (100.00,0.00) -- (100.00,12.70) -- (-170.00,12.70) -- cycle;
@@ -1016,12 +1039,12 @@ I^{T}=\sum\left(\frac{b\,h^3}{12}+A\,e^2\right)=\boxed{150\,349\,\mathrm{mm^4}}\
 \draw[thick,black] (48.00,-26.35) -- (57.50,-26.35) -- (57.50,-6.35) -- (48.00,-6.35) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-75.50,-2.63) -- (75.50,-2.63);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-77.50,-2.63) {G};
-\fill[bad,opacity=0.15] (125.00,6.35) -- (110.62,6.35) -- (125.00,-2.63) -- (163.00,-26.35) -- (125.00,-26.35) -- cycle;
-\draw[thick,bad] (110.62,6.35) -- (125.00,-2.63) -- (163.00,-26.35);
-\draw[thin,black] (125.00,10.35) -- (125.00,-30.35);
+\fill[bad,opacity=0.15] (125.00,6.35) -- (114.88,6.35) -- (125.00,-2.63) -- (163.00,-36.35) -- (125.00,-36.35) -- cycle;
+\draw[thick,bad] (114.88,6.35) -- (125.00,-2.63) -- (163.00,-36.35);
+\draw[thin,black] (125.00,10.35) -- (125.00,-40.35);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (129.00,6.35) {A: -6.3};
 \node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (120.00,-2.63) {G: 0.0};
-\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (167.00,-26.35) {C: 16.8};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (167.00,-36.35) {C: 23.8};
 \end{tikzpicture}}
 \pasoesq{Rango admisible en la raíz de dos filetes}{La curva del dibujo es la de la categoría C; el factor $R_{FIL}$ la baja.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{FIL}=\frac{0.103+1.24\,(w/t)}{t^{0.167}}=\frac{0.103+1.24\cdot(6/12.7)}{12.7^{0.167}}=0.451\\[2pt]
 F_{SR}=6900\,R_{FIL}\left(\frac{4.4}{1.2\cdot10^6}\right)^{0.333}=\boxed{47.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, apéndice 3, ec. A-3-5M y A-3-6M, categoría C''}{
@@ -1105,7 +1128,9 @@ F_{SR}=6900\,R_{FIL}\left(\frac{4.4}{1.2\cdot10^6}\right)^{0.333}=\boxed{47.9\,\
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {20};
 \end{tikzpicture}}
 \chequeo{Nervio, borde de abajo: fatiga}{Rango de servicio, sin $\nu$}{$60.33\,\mathrm{MPa}$}{$148.66\,\mathrm{MPa}$}{0.41}{\okbox}
-\pasoesq{Rango de tensión}{Punto C de la misma sección, con el rango de servicio. El borde es metal base, sin cordones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\sigma_C=\boxed{60.3\,\mathrm{MPa}}\le F_{SR}=148.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría B}{
+\pasoesq{Rango de tensión}{Punto C de la sección en la primera fila de patas, con el agujero Ø18 descontado, con el caso que más lo carga, que no es el mismo de la chapa. El borde es metal base, sin cordones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_N=\frac{F_z}{A^{T}}+\frac{M_y}{W_y}=\frac{1\,323}{1\,771}+\frac{3\,102.4}{38\,485}=0.83\,\mathrm{MPa}\\[2pt]
+\sigma_A=\frac{M_x\,(6.35+c^{T})}{I^{T}}+\sigma_N=\frac{2.72\cdot10^{5}\cdot9.79}{150\,349}+0.83=\boxed{18.5\,\mathrm{MPa}}\\[2pt]
+\sigma_C=\frac{M_x\,(6.35+30-c^{T})}{I^{T}}+\sigma_N=\frac{2.72\cdot10^{5}\cdot32.91}{150\,349}+0.83=\boxed{60.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría B}{
 % esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.91) -- (0.00,0.00) -- (2.75,0.00);
@@ -1123,6 +1148,48 @@ F_{SR}=6900\,R_{FIL}\left(\frac{4.4}{1.2\cdot10^6}\right)^{0.333}=\boxed{47.9\,\
 \draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,0.95) {149};
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {60};
+\end{tikzpicture}}
+\chequeo{Chapa entre patas y nervios: flexión}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$160.57\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.76}{\okbox}
+\paso{Brazo y ancho}{El pie del KL2 es macizo, de 28\,mm, y llega casi hasta los nervios. Cuando empuja hacia abajo la fuerza pasa por contacto junto al nervio. Cuando tira, lo hace por los bulones: ese es el caso que dobla la chapa. $b'$ va del borde del bulón a la cara del nervio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b=\frac{240.5-150-9.5}{2}=40.5\,\mathrm{mm}\,,\quad b'=b-\frac{16}{2}=32.5\,\mathrm{mm}\,,\quad w_b=b+27.5=\boxed{68.0\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{CAD; Interpretación I-06; Tamboli, capítulo 2}
+\pasoesq{Flexión de la chapa hacia el nervio}{$T$ es el mayor tiro de un bulón de las patas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_x=\frac{4\,T\,b'}{w_b\,t^2}=\frac{4\cdot11\,631\cdot 32.5}{68.0\cdot12.7^2}=\boxed{137.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11 (módulo plástico)}{\begin{tikzpicture}[x=0.01829cm,y=0.01829cm,font=\scriptsize]
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-149.00,0.00) -- (69.00,0.00) -- (69.00,28.00) -- (-149.00,28.00) -- cycle;
+\draw[thick,black] (-149.00,0.00) -- (69.00,0.00) -- (69.00,28.00) -- (-149.00,28.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-170.00,-12.70) -- (100.00,-12.70) -- (100.00,0.00) -- (-170.00,0.00) -- cycle;
+\draw[thick,black] (-170.00,-12.70) -- (100.00,-12.70) -- (100.00,0.00) -- (-170.00,0.00) -- cycle;
+\draw[thick,black] (-160.00,-42.70) -- (-150.50,-42.70) -- (-150.50,-12.70) -- (-160.00,-12.70) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-155.25,-46.70) -- (-155.25,-86.70);
+\draw[thick,black] (80.50,-42.70) -- (90.00,-42.70) -- (90.00,-12.70) -- (80.50,-12.70) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (85.25,-46.70) -- (85.25,-86.70);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-110.00,-26.70) -- (-110.00,40.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-110.00,44.00) -- (-110.00,84.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (40.00,-26.70) -- (40.00,40.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (40.00,44.00) -- (40.00,84.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (46.00,70.00) {$T=11.63$ kN};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-35.00,34.00) {pie del KL2, 28};
+\draw[very thin,black!65] (40.00,-15.43) -- (40.00,-42.78) (80.50,-15.43) -- (80.50,-42.78);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (40.00,-40.04) -- (80.50,-40.04);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (60.25,-38.40) {40.5};
+\end{tikzpicture}}
+\paso{Las dos flexiones juntas}{$\sigma_z$ es la mayor tensión de la chapa como ala del marco, en la primera fila de patas. Se toma con signo opuesto, que es lo peor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_e=\sqrt{\sigma_x^2+\sigma_z^2+\sigma_x\,\sigma_z}=\sqrt{137.9^2+38.4^2+137.9\cdot 38.4}=\boxed{160.6\,\mathrm{MPa}}\le211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Von Mises, tensión plana}
+\chequeo{Chapa entre patas y nervios: fatiga}{Rango de servicio, sin $\nu$}{$99.92\,\mathrm{MPa}$}{$148.66\,\mathrm{MPa}$}{0.67}{\okbox}
+\pasoesq{Rango de tensión}{Los bulones están pretensados y la unión no desliza, así que vale la sección bruta. $T_r$ es el tiro con el rango completo de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,T_r\,b'}{w_b\,t^2}=\frac{6\cdot5\,620\cdot 32.5}{68.0\cdot12.7^2}=\boxed{99.9\,\mathrm{MPa}}\le F_{SR}=148.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, caso 2.1, categoría B}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,1.57) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,1.22) -- (0.25,1.19) -- (0.30,1.17) -- (0.35,1.14) -- (0.40,1.12) -- (0.45,1.09) -- (0.50,1.07) -- (0.55,1.04) -- (0.60,1.01) -- (0.65,0.99) -- (0.70,0.96) -- (0.75,0.94) -- (0.80,0.91) -- (0.85,0.88) -- (0.90,0.86) -- (0.95,0.83) -- (1.00,0.81) -- (1.05,0.78) -- (1.10,0.76) -- (1.15,0.73) -- (1.20,0.70) -- (1.25,0.68) -- (1.30,0.65) -- (1.35,0.63) -- (1.40,0.60) -- (1.45,0.57) -- (1.50,0.55) -- (1.55,0.52) -- (1.60,0.50) -- (1.65,0.47) -- (1.70,0.45) -- (1.75,0.42) -- (1.80,0.41) -- (1.85,0.41) -- (1.90,0.41) -- (1.95,0.41) -- (2.00,0.41) -- (2.05,0.41) -- (2.10,0.41) -- (2.15,0.41) -- (2.20,0.41) -- (2.25,0.41) -- (2.30,0.41) -- (2.35,0.41) -- (2.40,0.41) -- (2.45,0.41) -- (2.50,0.41) -- (2.55,0.41) -- (2.60,0.41);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,1.57) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,1.57) {categoría B};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,0.61) -- (0.00,0.61);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,0.61) {149};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {100};
 \end{tikzpicture}}
 \section{Verificaciones: cordones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Cordón & Une & Cateto y largo (mm) & Símbolo\\\midrule
@@ -1172,7 +1239,7 @@ r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{99.3\,\mathrm{N/mm}}\end{aligned}$\par\vspace{
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,43.65) {270};
 \end{tikzpicture}}
 \paso{Tensión}{Corte en la garganta de 5\,mm, contra el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{r}{0.707\cdot5}=\frac{99.3}{0.707\cdot5}=\boxed{28.1\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría F}
-\chequeo{Cordones entre nervio y chapa horizontal: resistencia}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$133.56\,\mathrm{N/mm}$}{$769.50\,\mathrm{N/mm}$}{0.17}{\okbox}
+\chequeo{Cordones entre nervio y chapa horizontal: resistencia}{Caso III: peso con 1.50 y par con la rueda patinando con 1.20}{$158.60\,\mathrm{N/mm}$}{$769.50\,\mathrm{N/mm}$}{0.21}{\okbox}
 \pasoesq{Fuerza rasante}{$F_y^{m}$ es el corte del marco y $A_1$, el área de la media chapa. El último factor concentra la fuerza del tramo libre en el cordón que queda fuera del chaflán. La resistencia es la del nervio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F_y^{m}\,A_1\,c^{T}}{2\,I^{T}}\cdot\frac{l_f}{l_f-10}=\frac{6\,604\cdot1\,714\cdot 3.043}{2\cdot155\,812}\cdot1.208=\boxed{133.6\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Flujo de corte de viga, en dos filetes}{\begin{tikzpicture}[x=0.01600cm,y=0.01600cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-67.50,-6.35) -- (67.50,-6.35) -- (67.50,6.35) -- (-67.50,6.35) -- cycle;
 \draw[thick,black] (-67.50,-6.35) -- (67.50,-6.35) -- (67.50,6.35) -- (-67.50,6.35) -- cycle;
@@ -1186,7 +1253,8 @@ r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{99.3\,\mathrm{N/mm}}\end{aligned}$\par\vspace{
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-67.50,25.10) -- (67.50,25.10);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,26.98) {135};
 \end{tikzpicture}}
-\chequeo{Cordones entre nervio y chapa horizontal: fatiga}{Rango de servicio, sin $\nu$}{$18.18\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.25}{\okbox}
+\paso{Con el tiro de la pata}{La chapa cuelga del nervio por estos dos cordones. $T$ es el tiro mayor de un bulón, aunque no sea del mismo caso.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r_t=\frac{T}{2\,w_b}=\frac{11\,631}{2\cdot68.0}=85.5\,\mathrm{N/mm}\,,\quad r'=\sqrt{r^2+r_t^2}=\boxed{158.6\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Interpretación I-06}
+\chequeo{Cordones entre nervio y chapa horizontal: fatiga}{Rango de servicio, sin $\nu$}{$20.62\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.29}{\okbox}
 \pasoesq{Rango}{Fuerza rasante por milímetro, con el rango del corte del marco.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F_y^{m}\,A_1\,c^{T}}{2\,I^{T}}\cdot\frac{l_f}{l_f-10}=\frac{3\,813\cdot1\,714\cdot 3.043}{2\cdot155\,812}\cdot1.208=\boxed{77.1\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, con el rango de servicio}{\begin{tikzpicture}[x=0.01600cm,y=0.01600cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-67.50,-6.35) -- (67.50,-6.35) -- (67.50,6.35) -- (-67.50,6.35) -- cycle;
 \draw[thick,black] (-67.50,-6.35) -- (67.50,-6.35) -- (67.50,6.35) -- (-67.50,6.35) -- cycle;
@@ -1200,7 +1268,8 @@ r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{99.3\,\mathrm{N/mm}}\end{aligned}$\par\vspace{
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-67.50,25.10) -- (67.50,25.10);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,26.98) {135};
 \end{tikzpicture}}
-\paso{Tensión}{Corte en la garganta de 6\,mm, contra el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{77.1}{0.707\cdot6}=\boxed{18.2\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría F}
+\paso{Con el tiro de la pata}{Con el rango del tiro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r_t=\frac{T}{2\,w_b}=\frac{5\,620}{2\cdot68.0}=41.3\,\mathrm{N/mm}\,,\quad r'=\sqrt{r^2+r_t^2}=\boxed{87.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Interpretación I-06}
+\paso{Tensión}{Corte en la garganta de 6\,mm, contra el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{87.5}{0.707\cdot6}=\boxed{20.6\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría F}
 \section{Verificaciones: cara vertical}
 Al costado del agujero la cara vertical queda reducida a dos franjas. Cada franja lleva la mitad de las fuerzas. Los momentos que giran una franja respecto de la otra pasan como una cupla de fuerzas entre las dos (Interpretación I-02).
 \chequeo{Cara vertical junto a los suplementos: flexión}{Caso II: peso, par de placa y empuje lateral con 1.33}{$102.51\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.48}{\okbox}
@@ -1537,7 +1606,7 @@ F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=710\,\mathrm{MPa}\le
 \end{tikzpicture}}
 \section{Verificaciones: alma del cajón en los agujeros del soporte}
 \chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$56.88\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.67}{\okbox}
-\pasoesq{Rango de tensión}{Sección del cajón a 140\,mm del eje de la rueda, con toda la fuerza en el alma. $\Delta N$, $\Delta V$ y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. El baricentro está a 143.5\,mm del borde de abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}\\[2pt]
+\pasoesq{Rango de tensión}{Sección del cajón a 140\,mm del eje de la rueda, con toda la fuerza en el alma. De la memoria del cajón salen $\Delta N=6.89$ y $\Delta V=9.14$\,kN y $S_L=28.9$\,MPa, la tensión por el empuje lateral. El par varía $2\,T_p$ entre arranque y frenado; se cuenta doble, $4\,T_p$, porque entra entero por un alma. El baricentro está a 143.5\,mm del borde de abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}\\[2pt]
 S=\left[\frac{6\,889}{3\,394}+\frac{3.02\cdot10^6\cdot116.5}{21.13\cdot10^6}+28.9\right]\cdot1.196=\boxed{56.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Norma: AISC 360-22, tabla A-3.1, categoría D}{\begin{tikzpicture}[x=0.01533cm,y=0.01533cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (-2.40,0.00) -- (2.40,0.00) -- (2.40,220.00) -- (-2.40,220.00) -- cycle;
 \draw[thick,black] (-2.40,0.00) -- (2.40,0.00) -- (2.40,220.00) -- (-2.40,220.00) -- cycle;
@@ -1559,14 +1628,16 @@ S=\left[\frac{6\,889}{3\,394}+\frac{3.02\cdot10^6\cdot116.5}{21.13\cdot10^6}+28.
 2 & Diferencia de hasta $\pm0.10$\,mm entre las distancias de los dos rodamientos en el eje y en el cajón & Medir en el armado y tornear a medida el alojamiento del lado de la vía\\
 3 & Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas & Rodar el carro unos metros antes de apretar\\
 4 & Suplementos de chapa bajo las patas, antes de apretar & Sonda bajo cada pata\\\bottomrule\end{tabularx}\end{center}
-Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: 6.7\,kN en servicio y 9.4\,kN con la rueda patinando, en cualquier dirección, y hasta 4.4\,kN a lo largo del eje.
+Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: 6.7\,kN en servicio y 9.4\,kN con la rueda patinando, en cualquier dirección, y hasta 4.4\,kN a lo largo del eje, todo a la vez que un momento de 1.43\,kN·m en servicio y 1.66\,kN·m patinando.
 \section{Supuestos vigentes}\label{sec:sup}
-No quedan supuestos abiertos en esta memoria.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
+S-CR70 & El eje hueco del KL2 admite el momento $M_K$ junto con las dos fuerzas & Confirmación escrita de Lentax con el pedido, para los valores de la sección anterior\\\bottomrule\end{tabularx}\end{center}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
 \item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F, H y J y apéndice 3.
 \item ISO 5049-1, cargas y casos de carga.
 \item Lentax, catálogo 723, línea KL: págs. 5, 7, 16, 17, 20 y 50.
+\item Tamboli, \emph{Handbook of Structural Steel Connection Design and Details}, 3.ª ed., capítulo 2 (fuente secundaria).
 \item NSK, informe técnico E728, sección 5.7.
 \item Budynas y Nisbett, \emph{Shigley's Mechanical Engineering Design}, 11.ª ed. SI, 2021, capítulos 3 y 4.
 \end{enumerate}

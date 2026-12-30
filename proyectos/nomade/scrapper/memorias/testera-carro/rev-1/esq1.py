@@ -84,8 +84,8 @@ def corte_eje(zc, d, tM, tT, sb, tau, lab_t=None):
     x = 110; e.linea((x, y - R_), (x, y + R_), e='thin').linea((x, y + R_), (x + 45, y + R_), (x - 45, y - R_), (x, y - R_), c=R).tex(x + 2, y + R_ + 4, rf'$\sigma_b={sb:.1f}$', 'south', R).tex(x, y - R_ - 6, 'flexión', 'north')
     for q in (.33, .66): e.fle((x, y + R_ * q), (x + 45 * q, y + R_ * q), e='thin').fle((x, y - R_ * q), (x - 45 * q, y - R_ * q), e='thin')
     x = 270; e.linea((x, y - R_), (x, y + R_), e='thin').linea((x, y + R_), (x + 45, y + R_), (x - 45, y - R_), (x, y - R_), c=R).tex(x + 5, y + R_ + 4, rf'$\tau={tau:.1f}$', 'south', R).tex(x, y - R_ - 6, 'torsión', 'north'); return e.out()
-def corte_v(tau, tv):
-    e = E(W, -70, 260, 'torsión más corte'); e.cir(0, 0, 50).eje((-62, 0), (62, 0)).fle((0, 45), (0, 6), '', Z).tex(6, 28, '$S$', 'west', Z).mom(0, 0, 36, 210, 330, '', Z).tex(8, -8, '$T_r$', 'north west', Z).tex(0, -56, 'Ø50', 'north')
+def corte_v(tau, tv, D='50', V='$S$', Tq='$T_r$'):
+    e = E(W, -70, 260, 'torsión más corte'); e.cir(0, 0, 50).eje((-62, 0), (62, 0)).fle((0, 45), (0, 6), '', Z).tex(6, 28, V, 'west', Z).mom(0, 0, 36, 210, 330, '', Z).tex(8, -8, Tq, 'north west', Z).tex(0, -56, 'Ø' + D, 'north')
     x = 105; e.linea((x, -50), (x, 50), e='thin').linea((x, 50), (x + 40, 50), (x - 40, -50), (x, -50), c=R).raw(rf'\fill[{R}] ({x},0) circle (3);').tex(x, 56, rf'$\tau={tau:.1f}$', 'south', R).tex(x, -56, 'torsión', 'north')
     x = 195; e.linea((x, -50), (x, 50), e='thin').raw(rf'\draw[thick,{R}] plot[domain=-50:50,samples=40] ({{{x}+34*(1-(\x/50)^2)}},\x);').tex(x + 10, 56, rf'$\tau_V={tv:.1f}$', 'south', R).tex(x + 10, -56, 'corte', 'north'); return e.out()
 def chaveta(caso, rojo):

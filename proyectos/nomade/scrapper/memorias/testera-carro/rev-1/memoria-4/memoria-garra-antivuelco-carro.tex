@@ -722,9 +722,9 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (41.59,23.00) {$l_b=186$};
 \end{tikzpicture}}
 \chequeo{Barra roscada: flexión entre fondo y tapa}{RISA V28, Izquierda, combinación 91 (vuelco)}{$65\,644\,\mathrm{N\cdot mm}$}{$957\,790\,\mathrm{N\cdot mm}$}{0.07}{\okbox}
-\pasoesq{Momento y resistencia}{La cupla de los bulones llega a la tapa y al fondo como dos fuerzas de $T\cdot130/220$. $a$ es la distancia mayor del bulón al apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=T\,\frac{130}{220}\,a=2\,096\cdot0.591\cdot53=\boxed{65\,644\,\mathrm{N\cdot mm}}\\[2pt]
-\phi M_n=0.9\cdot345\cdot\frac{(48-14)\cdot19.05^2}{4}=\boxed{957\,790\,\mathrm{N\cdot mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02250cm,y=0.02250cm,font=\scriptsize]
-\clip (-10,-142.0) rectangle (150,198.0);
+\pasoesq{Momento y resistencia}{La cupla de los bulones llega a la tapa y al fondo como dos fuerzas horizontales, iguales y opuestas, de $T\cdot130/220=1.24$\,kN. $a$ es la distancia mayor del bulón al apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=T\,\frac{130}{220}\,a=2\,096\cdot0.591\cdot53=\boxed{65\,644\,\mathrm{N\cdot mm}}\\[2pt]
+\phi M_n=0.9\cdot345\cdot\frac{(48-14)\cdot19.05^2}{4}=\boxed{957\,790\,\mathrm{N\cdot mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.01714cm,y=0.01714cm,font=\scriptsize]
+\clip (-60,-142.0) rectangle (150,198.0);
 \path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
 \draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
@@ -744,13 +744,13 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
 \draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (21.95,-45.00) -- (59.95,-45.00);
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (19.73,-45.00) {$T$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (19.03,-45.00) {$T$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (59.95,85.00) -- (21.95,85.00);
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (19.95,85.00) {$T$};
-\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (70.95,178.00) -- (70.95,146.00);
-\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (70.95,180.22) {tapa};
-\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (70.95,-122.00) -- (70.95,-90.00);
-\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (70.95,-124.22) {fondo};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (46.95,150.00) -- (94.95,150.00);
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (70.95,156.00) {tapa: $T\cdot130/220$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (94.95,-94.00) -- (46.95,-94.00);
+\node[anchor=east,blue!75!black,inner sep=1.2pt,rotulo] at (39.95,-94.00) {fondo: $T\cdot130/220$};
 \end{tikzpicture}}
 \chequeo{Alma entre la punta de la barra y la tapa: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$98.55\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.47}{\okbox}
 \pasoesq{Tensión}{La barra termina a 22 de la tapa. Ese tramo lo salva el alma sola, contada en el ancho de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\cdot0.591\cdot22}{48\cdot4.8^2/4}=\frac{27\,248}{276.5}=\boxed{98.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02500cm,y=0.02500cm,font=\scriptsize]

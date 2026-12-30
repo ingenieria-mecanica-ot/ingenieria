@@ -91,6 +91,14 @@ def patas(F, an=5.4):
         for j, z in enumerate((Z1, Z2)): f = F[(-1, 1)[i], j]; e.cir(x, z, 9, c=R if f == m else N).tex(x - 14 if x > 0 else x + 14, z, f'{f:.2f}', 'east' if x > 0 else 'west', R if f == m else N, libre=True)
     e.cota((PX[0], Z2), (PX[1], Z2), '150', .75).cota((XD, Z1), (XD, Z2), '165', -.4)
     return e.tex(XM, -8, 'cara vertical', 'north').out()
+def pie_nervios(TE, an=6.4):
+    """Corte por la primera fila de patas: el pie macizo del KL2, la chapa de 12.7 y los dos nervios. Rojo: tiro de los bulones; azul: lo que sostienen los nervios."""
+    e = E(an, XI - 40, XD + 40, 'pie y nervios'); tn, hn = t.S_N[:2]; bv = XD - XI - 2 * t.S_N[3] - tn; tt = t.S_T
+    e.rer(-149, 0, 69, 28, ang=-45).rer(XI, -tt, XD, 0)
+    for s in (-1, 1): x = XM + s * bv / 2; e.rec(x - tn / 2, -tt - hn, x + tn / 2, -tt).fle((x, -tt - hn - 4), (x, -tt - hn - 44), '', Z)
+    for x in PX: e.eje((x, -tt - 14), (x, 40)).fle((x, 44), (x, 84), '', R)
+    e.tex(PX[1] + 6, 70, f'$T={TE:.2f}$ kN', 'west', R, libre=True).tex(XM, 34, 'pie del KL2, 28', 'south', libre=True)
+    return e.cota((PX[1], -tt), (XM + bv / 2 - tn / 2, -tt), '40.5', -.5).out()
 def franja(yf, ya, N_, M_):
     """Franja de la cara vertical al costado del agujero, cortada en el borde de los suplementos. Azul: esfuerzos internos en la cara cortada."""
     e = E(5.0, -235, 95, 'franja'); frente(e, sup=False, bul=False, e_='very thin'); xh = sqrt(115**2 - yf**2)
