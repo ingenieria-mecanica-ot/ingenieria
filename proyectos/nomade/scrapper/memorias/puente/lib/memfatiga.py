@@ -3,6 +3,7 @@ Datos: fatiga_nudos.json, fatiga_uniones.json y barras/fatiga.json. Solo redacta
 import importlib.util, json, math, re, sys
 from pathlib import Path
 import base as B, fatiga as F
+from doc import fm
 import doc as _doc                                            # agrega esquemas.py al camino
 from esquemas import sn
 AQUI = Path(__file__).resolve().parents[1]
@@ -232,3 +233,24 @@ if __name__ == '__main__':                                              # python
     ps = [p for p in sorted(AQUI.glob('**/salida/memoria-*.tex')) if not sys.argv[1:] or any(a in p.stem for a in sys.argv[1:])]
     with ThreadPoolExecutor(4) as ex:
         for r in ex.map(uno, ps): print(*r)
+
+
+def propuesta_neta(uni, piezas):
+    """Sección «Propuestas» cuando el control a fatiga de la sección neta pasa de 1: espesor que lo llevaría a 1 (tensión proporcional a 1/t).
+    piezas: [(clave sin ' neta', nombre, espesor de cada chapa en mm)]."""
+    J = json.load(open(Path(__file__).resolve().parents[1] / 'fatiga_uniones.json'))[uni]
+    com = (6.35, 9.5, 12.7, 15.9, 19.1, 22.2, 25.4, 28.6, 31.8, 38.1); fil = []
+    for k, nom, t in piezas:
+        b, n = J[k + ' bruta'], J[k + ' neta']; u = max(n['U'], n['iso']['U']); tn = next((x for x in com if x >= t * u), None)
+        alt = rf"{fm(tn, 2)} & {fm(n['U'] * t / tn, 2)} / {fm(n['iso']['U'] * t / tn, 2)}" if tn else rf"\multicolumn{{2}}{{c}}{{{fm(t * u, 0)} mm, no practicable}}"
+        fil.append(rf"{nom} & {fm(t, 2)} & {fm(b['U'], 2)} / {fm(b['iso']['U'], 2)} & {fm(n['U'], 2)} / {fm(n['iso']['U'], 2)} & {alt}\\")
+    return r"""\section{Propuestas}\label{sec:prop}
+La unión trabaja por rozamiento: a fatiga rige la sección bruta, que verifica (AISC 360-22, tabla A-3.1, caso 2.1; Decisión interna D-133). El control de la sección neta, que descuenta los agujeros como si no hubiera rozamiento, pasa de 1. La tabla da el espesor que lo llevaría por debajo de 1, con las mismas fuerzas y la tensión inversamente proporcional al espesor.
+
+\begin{table}[H]\centering\small\caption{Alternativa para el control de la sección neta. Usos a fatiga: AISC 360-22 / ISO 5049-1.}
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lccccc@{}}\toprule Pieza & Vigente [mm] & Bruta (rige) & Neta (control) & Alternativa [mm] & Neta con la alternativa\\\midrule
+""" + '\n'.join(fil) + r"""
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Recomendación.} Mantener los espesores vigentes. La condición es el apriete controlado de los bulones, que sostiene el rozamiento.
+"""

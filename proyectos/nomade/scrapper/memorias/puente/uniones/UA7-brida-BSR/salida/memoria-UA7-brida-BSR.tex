@@ -224,6 +224,7 @@
 \newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
 % \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
 % un subtítulo nunca queda solo al pie de la hoja
+\let\secbase\section\renewcommand{\section}{\par\needspace{22\baselineskip}\secbase}
 \let\subsecbase\subsection\renewcommand{\subsection}{\par\needspace{20\baselineskip}\subsecbase}
 \newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
   {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
@@ -1038,7 +1039,7 @@ U &= \max\left(\frac{\sigma}{0.9F_y};\ \frac{\tau}{1.0\cdot0.6F_y}\right) = \box
 \node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-69.50,-53.58) {$53.6$ MPa};
 \node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,11.58) {$M=0.45$ kN·m};
 \end{tikzpicture}}
-\pasoesq{Tensiones principales en la punta de la base}{Lectura del estado de tensión del punto más cargado; la resistencia se decide con la norma, en el paso anterior.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\sigma_{1.2} &= \frac{\sigma}{2} \pm \sqrt{\left(\frac{\sigma}{2}\right)^2 + \tau^2} = 56.1;\ -2.5\MPa\end{aligned}$}\par\vspace{2pt}}{Shigley, 11.ª ed. SI, ec. 3-13}{% esq:mohr
+\pasoesq{Tensiones principales en la punta de la base}{Lectura del estado de tensión del punto más cargado; la resistencia se decide con la norma, en el paso anterior.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\sigma_1,\,\sigma_2 &= \frac{\sigma}{2} \pm \sqrt{\left(\frac{\sigma}{2}\right)^2 + \tau^2} = 56.1;\ -2.5\MPa\end{aligned}$}\par\vspace{2pt}}{Shigley, 11.ª ed. SI, ec. 3-13}{% esq:mohr
 % esq:mohr
 \begin{tikzpicture}[x=0.04308cm,y=0.04308cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-27.42,0.00) -- (84.01,0.00);

@@ -2,7 +2,7 @@
 borde inferior de las chapas. Solo dibuja: los valores entran ya calculados."""
 import math
 from esquemas import E, R, Z, N, mohr, diagramas
-from dibujos_u import kn, registrar, filete, corte_doble, desgarro
+from dibujos_u import kn, registrar, filete, corte_doble, desgarro, tension_alto
 
 H, ZB, YB, ZE, ZH, C, CH = 250., 16., (47., 103., 159., 215.), 51., -71., 79., 12.7
 
@@ -52,13 +52,7 @@ def esfuerzos(Fy, Fz, e_, dy, ancho=6.0):
         ('M', 'kN·m', [(0, 0), (0, (Fy * e_ + Fz * dy) / k), (e_, Fz * dy / k), (e_, 0)])], ancho, 'esfuerzos chapa', [(0, 'columna'), (e_, 'bulones')])
 
 
-def seccion(sM, sN, M, ancho=4.8):
-    """Tensión normal en el alto de la chapa, en la cara de la columna: flexión más axial."""
-    e = E(ancho, -150, 240, 'tension chapa'); h = H / 2; a, b = sM + sN, sN - sM; k = 70 / max(abs(a), abs(b))
-    e.linea((0, -h), (110, -h)).linea((0, h), (110, h)).zig((110, -h), (110, h)); y0 = -sN / sM * h
-    e.macizo([(0, y0), (-a * k, h), (0, h)], R, .18).macizo([(0, y0), (-b * k, -h), (0, -h)], Z, .18).linea((-a * k, h), (-b * k, -h), e='semithick').linea((0, -h), (0, h), e='very thick', c=R)
-    e.tex(-a * k, h + 8, rf'${a:.1f}$ MPa', 'south', R).tex(-b * k, -h - 8, rf'${b:.1f}$ MPa', 'north', Z).mom(165, 0, 38, -80, 80)
-    return '% esq:tensiones\n' + e.tex(211, 0, rf'${M / 1e6:.2f}$', 'west', R).out()
+def seccion(sM, sN, M, ancho=4.8): return tension_alto(H, sN, sM, M, ancho)
 
 
 def pandeo(pl, e_, ancho=5.0):

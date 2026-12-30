@@ -100,3 +100,14 @@ def desgarro(lc, V, ancho=4.0):
     e.linea((-45, -b), (45, -b)).zig((-45, -b), (-45, 26)).zig((45, -b), (45, 26)).zig((-45, 26), (45, 26)).cir(0, 0, 11)
     e.linea((-11, 0), (-11, -b), e='thin', c=R).linea((11, 0), (11, -b), e='thin', c=R).fle((0, 20), (0, -10)).tex(4, 17, f'${kn(V)}$ kN', 'west', R)
     return e.cota((45, -11), (45, -b), f'$l_c={lc:.0f}$', .35, c=R).out()
+
+
+def tension_alto(H, sN, sM, M, ancho=4.8):
+    """Tensión normal en el alto de la chapa, en la cara de la columna: flexión más axial."""
+    e = E(ancho, -150 * H / 250, 240 * H / 250, 'tension chapa'); h = H / 2; f = H / 250; a, b = sM + sN, sN - sM; k = 70 * f / max(abs(a), abs(b))
+    e.linea((0, -h), (110 * f, -h)).linea((0, h), (110 * f, h)).zig((110 * f, -h), (110 * f, h)); y0 = -sN / sM * h
+    if a * b < 0: e.macizo([(0, y0), (-a * k, h), (0, h)], R, .18).macizo([(0, y0), (-b * k, -h), (0, -h)], Z, .18)
+    else: e.macizo([(0, -h), (-b * k, -h), (-a * k, h), (0, h)], R, .18)
+    e.linea((-a * k, h), (-b * k, -h), e='semithick').linea((0, -h), (0, h), e='very thick', c=R)
+    e.tex(-a * k, h + 8, rf'${a:.1f}$ MPa', 'south', R).tex(-b * k, -h - 8, rf'${b:.1f}$ MPa', 'north', Z).mom(165 * f, 0, 38 * f, -80, 80)
+    return '% esq:tensiones\n' + e.tex(211 * f, 0, rf'${M / 1e6:.2f}$', 'west', R).out()

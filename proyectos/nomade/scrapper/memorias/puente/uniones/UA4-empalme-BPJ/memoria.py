@@ -384,6 +384,8 @@ No es un caso de diseño: los rieles van a tope (Decisión interna D-14) y la ex
     ], '@{}p{7cm}cc@{}', caption=f"Control sin contacto: $N = {fm(SC['N'] / 1e3, 1)}$~kN ({C.cname(SC['r']['pos'])}, LC {SC['r']['lc']}). El contacto a tope es condición de diseño."))
 
     # supuestos
+    import memfatiga
+    A(memfatiga.propuesta_neta('UA4', [('BPJ-P', 'BPJ-P (exterior)', 9.5), ('BPJ-R', 'BPJ-R (interior)', 31.75)]))
     A(r"""\section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\small\caption{Supuestos vigentes.}
 \begin{tabular}{@{}lp{9.2cm}p{4.4cm}@{}}\toprule ID & Supuesto & Estado\\\midrule

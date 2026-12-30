@@ -74,7 +74,7 @@ def desgarro(Vb, borde, lc, nom, ancho=4.4):
     e = E(ancho, -62, 62, 'desgarro ' + nom); r = C.dhP / 2
     e.linea((-45, borde), (45, borde)).zig((-45, borde), (-45, -26)).zig((45, borde), (45, -26)).zig((-45, -26), (45, -26)).cir(0, 0, r)
     e.linea((-r, 0), (-r, borde), e='thin', c=R).linea((r, 0), (r, borde), e='thin', c=R).fle((0, -20), (0, r - 1)).tex(4, -18, f'${kn(Vb)}$ kN', 'west', R)
-    return e.cota((r + 3, r), (r + 3, borde), f'$l_c={lc:.0f}$', -.55, c=R).out()
+    return e.cota((46, r), (46, borde), f'$l_c={lc:.0f}$', -.25, c=R).out()
 
 
 def contacto(s0, sm, tope=None, ancho=5.0):
