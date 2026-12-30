@@ -11,7 +11,7 @@ import fatiga as F; F.VARS=('V28_Piston',)
 import fatiga_uniones as FU
 def run(a):
     t,H,L,c,h,Fy,Fu=a
-    m=FU.modulo('UA5'); n=m.NV; n.update(t=t,H=H,L=L,c=c,h=h); n.update(Lp=H-c,Lz=L-c,ec=(H+c)/2,hr=L-(L-n['fin'])/H*c)
+    m=FU.modulo('UA5'); n=m.NV; n.update(t=t,H=H,L=L,c=c,h=h); n.update(Lp=H-c,Lz=L-c,ec=(H+c)/2,hr=L-(L-n['fin'])/(H-n['fin'])*max(c-n['fin'],0))
     m.RIB['abajo']=('G3',n['hr']); m0=m.modulo
     m.modulo=lambda b,tt,hr,tr:m0(b,tt,hr,t if hr==n['hr'] else tr)
     G,_=m.evaluar(); r={k:v['todas']['dcr'] for k,v in G.items()}

@@ -44,8 +44,9 @@ Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige no
 1. **Cuerpo libre.** Se separa la pieza y se dibujan todas las fuerzas de afuera, con su origen. La suma de fuerzas y de momentos da cero. Si la fuerza llega por una unión, es la de su reparto, igual y opuesta.
 2. **Secciones críticas.** Se corta donde el esfuerzo es máximo y donde la sección cambia. En la cara cortada se ponen N, V, M y T.
 3. **Modos de falla.** Todos los de la norma para esa pieza: fluencia, rotura, pandeo, corte, flexión fuera del plano, aplastamiento. El que no aplica se escribe con su motivo.
-4. **Medida.** Se despeja y se elige la comercial. Diseño nuevo, hasta uso 0.80; pieza que ya existe, hasta 1.00.
-5. **Fatiga**, después de cerrar la resistencia, con `fatiga.md`.
+4. **Forma.** Nervios y cartelas siguen las reglas CAR de `solidworks-estructural/skills/relevar-estructura/reglas.md`, antes de calcular: cara recta sobre cada apoyo, salida a 90° en los dos extremos (nunca en punta), cara en ángulo que une las salidas y chaflán de 10×10 en el rincón.
+5. **Medida.** Se despeja y se elige la comercial. Diseño nuevo, hasta uso 0.80; pieza que ya existe, hasta 1.00.
+6. **Fatiga**, después de cerrar la resistencia, con `fatiga.md`.
 
 - **Los perfiles los cierra RISA-3D**, hasta uso 0.80 y con el 0.93 del espesor de los tubos. Acá se verifican la punta de la barra y la fatiga.
 - **A resistencia no se suman tensiones elásticas** en las esquinas de una chapa: se usa la interacción plástica. La suma es para fatiga y para entender la sección.

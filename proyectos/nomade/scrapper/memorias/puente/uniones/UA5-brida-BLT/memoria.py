@@ -103,8 +103,8 @@ def esquema_nervio():
 \begin{tikzpicture}[x=0.7mm,y=0.7mm,font=\footnotesize]
 \draw[chapa corte] (-12.7,-85) rectangle (0,25);
 \draw[perfil corte] (0,0) rectangle (150,6.35);
-\draw[chapa vista] (15,0) -- (120,0) -- (20,-60) -- (0,-60) -- (0,-15) -- cycle;
-\draw[ext] (120,-2) -- (120,-78); \draw[ext] (20,-62) -- (20,-70);
+\draw[chapa vista] (10,0) -- (120,0) -- (120,-20) -- (20,-60) -- (0,-60) -- (0,-10) -- cycle;
+\draw[ext] (120,-22) -- (120,-78); \draw[ext] (20,-62) -- (20,-70);
 \draw[cota] (0,-74) -- node[txtcota,below=1pt]{120} (120,-74);
 \draw[cota] (0,-66) -- node[txtcota,right=6pt]{20} (20,-66);
 \draw[ext] (-14,0) -- (-28,0); \draw[ext] (-14,-60) -- (-28,-60);
@@ -112,7 +112,7 @@ def esquema_nervio():
 \node[rotulo] at (45,-25) {G3};
 \node[rotulo,anchor=south] at (75,8) {pared del cordón};
 \node[rotulo,anchor=south] at (-6,27) {G};
-\node[rotulo,anchor=west,align=left] at (124,-35) {recorte $15\times15$;\\ filetes $z$ 6\\ a ambos lados};
+\node[rotulo,anchor=west,align=left] at (124,-35) {chaflán $10\times10$; salida\\ de 20 en cada extremo;\\ filetes $z$ 6\\ a ambos lados};
 \end{tikzpicture}"""
 
 
@@ -265,7 +265,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r'Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)',
         r' & centro del grupo & 12,5 mm sobre el eje del cordón & CAD (STEP)',
         r'Cartelas & G1, G2 & 12,7 mm; borde sobre G: 80 mm (G1), 130 mm (G2) & CAD (STEP)',
-        r'Nervios G3 & altura $H$ / largo $L$ / espesor $t^{G3}$ & 60 / 120 / 12,7 mm, F-24; recorte 15 $\times$ 15 mm; 2 por brida & Decisión interna D-136',
+        r'Nervios G3 & altura $H$ / largo $L$ / espesor $t^{G3}$ & 60 / 120 / 12,7 mm, F-24; chaflán 10 $\times$ 10 mm; salida a 90° de 20 mm en cada extremo; 2 por brida & Decisión interna D-136',
         r' & filetes contra G y contra el cordón & $z$ 6 a ambos lados & Decisión interna D-136',
         r'Cordón & $B$ / $t$ de cálculo & 120 mm / 0,93 $\cdot$ 6,35 = 5,91 mm; TE-20: $F_y$ 220, $F_u$ 310 MPa & CAD; AISC B4.2; Decisión interna D-119',
         r'Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 8 (BLT-G2) y $z$ 6 (BLT-G1), a ambos lados & Supuesto S-UT-1 / D-94, D-132',
@@ -430,7 +430,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            al(rf"L_p &= H - c = {fm(n['Lp'], 0)}\mm,\qquad e_c = \tfrac{{H+c}}{{2}} = {fm(n['ec'], 1)}\mm",
               r"q_p &= \frac{F_z}{2L_p} + \frac{|M - F_z\,e_c|}{2\,L_p^2/6} = \boxed{" + qv(r['dem']).replace('N/mm', r'\mathrm{N/mm}') + "}",
               r"\phi R_n &= 0{,}75\cdot0{,}60\cdot480\cdot0{,}707\cdot6 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}') + rf",\qquad U = \boxed{{{fm(r['dcr'], 3)}}}"),
-           'AISC 360-22 J2.4 (J2-4)', '$c$ es el recorte de 15 mm; $e_c$, el centro del filete medido desde el cordón.'))
+           'AISC 360-22 J2.4 (J2-4)', '$c$ es el chaflán de 10 mm; $e_c$, el centro del filete medido desde el cordón.'))
     r = rn['nerv_metal']
     A(paso('Metal base del nervio entre los dos filetes',
            al(r"\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t^{G3} = 0{,}75\cdot0{,}60\cdot360\cdot12{,}7 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}'),
@@ -519,7 +519,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r'S-UA5-02 & Superficies de contacto G--UT & limpias, sin pintura: clase A, $\mu$ = 0,30 (ISO: simplemente preparadas) & AISC J3.9; ISO t.~12 & a verificar',
         r'S-UA5-04 & Reparto de la tracción & giro alrededor de la fila extrema comprimida; sin acción de palanca (la tracción externa es mucho menor que el pretensado: la unión no se descomprime) & Método & a verificar',
         r'S-UA5-05 & Material del alma de la testera & no menor que F-24 (Fe 360) para el filete & Fabricante & a verificar',
-        r'S-UA5-06 & Medidas del nervio G3 & 60 $\times$ 120 $\times$ 12,7 mm, recorte 15 mm & Decisión interna D-136 & a verificar con el CAD definitivo'],
+        r'S-UA5-06 & Medidas del nervio G3 & 60 $\times$ 120 $\times$ 12,7 mm, chaflán 10 mm & Decisión interna D-136 & a verificar con el CAD definitivo'],
         '@{}p{1.4cm}p{3cm}p{6.2cm}p{2.6cm}p{1.6cm}@{}', 'Supuestos vigentes.', size='footnotesize'))
     A(r"""\textbf{Pendientes}
 \begin{enumerate}[nosep]

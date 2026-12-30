@@ -9,7 +9,7 @@ n = lambda v, d=2: f'{v:.{d}f}'.rstrip('0').rstrip('.').replace('.', ',')
 
 
 class Lamina:
-    def __init__(s, num, tit, datos):
+    def __init__(s, num, tit, datos, rev='Rev. 0   24/12/2026'):
         s.num = num; s.f = plt.figure(figsize=(420 / 25.4, 297 / 25.4)); s.a = s.f.add_axes([0, 0, 1, 1]); a = s.a; a.set_xlim(0, 420); a.set_ylim(0, 297); a.set_axis_off()
         a.plot([20, 410, 410, 20, 20], [10, 10, 287, 287, 10], c=NE, lw=1.4)
         x0, y0 = 230, 10; a.plot([x0, x0, 410], [y0, y0 + 46, y0 + 46], c=NE, lw=1.1)
@@ -17,7 +17,7 @@ class Lamina:
         a.plot([x0 + 48] * 2, [y0, y0 + 46], c=NE, lw=.6)
         im = plt.imread(RAIZ / 'plantillas/marca/laurus-logo-color.png'); h, w = im.shape[:2]; b = min(42 / w, 38 / h); a.imshow(im, extent=(x0 + 24 - w * b / 2, x0 + 24 + w * b / 2, y0 + 23 - h * b / 2, y0 + 23 + h * b / 2), zorder=1); a.set_xlim(0, 420); a.set_ylim(0, 297)
         a.text(x0 + 51, y0 + 40, tit, size=10.5, weight='bold', va='center'); a.text(x0 + 51, y0 + 28.5, datos[0], size=8, va='center'); a.text(x0 + 51, y0 + 17.5, datos[1], size=8, va='center')
-        a.text(x0 + 51, y0 + 6, f'{num}   Rev. 0   24/12/2026   A3   medidas en mm   Dibujó: Ingeniería', size=7.2, va='center')
+        a.text(x0 + 51, y0 + 6, f'{num}   {rev}   A3   medidas en mm   Dibujó: Ingeniería', size=7.2, va='center')
 
     def vista(s, ox, oy, e): return Vista(s, ox, oy, e)
     def titulo(s, x, y, t, sub=''): s.a.text(x, y, t, size=10, weight='bold', ha='center'); s.a.text(x, y - 5, sub, size=7.5, ha='center')

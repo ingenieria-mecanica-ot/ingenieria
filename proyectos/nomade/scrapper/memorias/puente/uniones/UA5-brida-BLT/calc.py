@@ -166,9 +166,9 @@ def lc_borde(px, py, dirx, diry, otros):
 BT = 120.0                                   # cordón 120×120
 EJE_V = G['eje_cordon'][1] - G['C'][1]       # eje del cordón respecto del centro del grupo (−12,5)
 # Nervio BLT-G3 (D-136): chapa ½″ F-24 de 60 × 120, una bajo el cordón y otra en su cara exterior, en los ejes del cordón. Esquina
-# interior recortada 15 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
-NV = dict(t=12.7, H=60.0, L=120.0, c=15.0, fin=20.0, h=6.0)
-NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'] - (NV['L'] - NV['fin']) / NV['H'] * NV['c'])
+# interior recortada 10 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
+NV = dict(t=12.7, H=60.0, L=120.0, c=10.0, fin=20.0, h=6.0)          # fin: salida a 90° en los dos extremos (CAR-14)
+NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'])   # c < fin: en el inicio del filete la altura es L
 T_CORD = 0.93 * 6.35                        # pared del cordón (AISC B4.2)
 RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]; en la línea exterior los bulones quedan fuera de la franja del nervio y se cuenta la placa sola
 
