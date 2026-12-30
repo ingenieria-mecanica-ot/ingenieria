@@ -6,7 +6,8 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[1] / '_formatoC'))
 with contextlib.redirect_stdout(io.StringIO()): import calculo as c
 import equilibrio as eq
-from fc import fm, paso, chequeo, al, portada, documento
+from fc import fm, chequeo, al, portada, documento
+import esq1 as esq
 n, nt, t, OUT = c.n, c.nt, c.t, H / 'memoria-1'
 X = r'\cdot '
 def u(x, un, d=2): return fm(x, d) + r"\,\mathrm{" + un + "}"
@@ -22,7 +23,23 @@ UN = lambda s: s.replace('·', r'\cdot ')
 def ban(tit, clave, comb, dem=None, cap=None, d=2, fs=None):
     r = fila(clave, dem, cap); TX.append(chequeo(tit, comb, m(u(r[2], UN(r[4]), d)), m(u(r[3], UN(r[4]), d)), r[5])); CHQ.append((tit, r[5])); FSG.append(fs[0] / (fs[1] * r[5]) if fs else None)
 def cb(f): return f"RISA V28, {f['p'].replace(' · ', ', ').replace('Piston', 'pistones').capitalize()}, combinación {f['lc']}, rueda {f['m']}"
-TX, CHQ, FSG = [], [], []; P = lambda *a, **k: TX.append(paso(*a, **k))
+TX, CHQ, FSG = [esq.MACRO], [], []; P = lambda *a, **k: TX.append(FIG.paso(CHQ[-1][0] if CHQ else '', *a, **k))
+SN = lambda S, nr=1.2e6, C=1.1, FTH=31, cat='E': esq.sn(C, nr, S, max(6900 * (C / nr)**(1 / 3), FTH), FTH, cat)
+CH_ = lambda pre, caso: {(pre, 'Presión'): lambda: esq.chaveta(caso, 'cubo'), (pre, 'Corte'): lambda: esq.chaveta(caso, 'corte'), (pre, 'Apoyo'): lambda: esq.chaveta(caso, 'eje')}
+RO_ = lambda pre: {(pre, 'Carga radial'): lambda: esq.rodam('R', 1), (pre, 'Empuje'): lambda: esq.rodam('A', 1), (pre, 'Carga equivalente'): lambda: esq.rodam('P', 1), (pre, 'Capacidad'): lambda: esq.vida(Pq, 264, n.RPM)}
+FIG = esq.Figuras({                                                  # (verificación, paso): esquema
+    ('', 'Par de placa'): esq.placa, ('', 'Par con la rueda'): esq.patina, ('', 'A lo largo'): esq.axial, ('', 'En vertical'): esq.vertical, ('', 'Momento respecto'): esq.momento, ('', 'Reacción mayor'): lambda: esq.reac2('R'), ('', 'Reacción de servicio'): lambda: esq.reac2('R'), ('', 'Momento en el eje'): lambda: esq.reac2('M'),
+    ('Rueda: presión', 'Carga equivalente'): lambda: esq.rueda_riel('P'), ('Rueda: presión', 'Carga admisible'): lambda: esq.rueda_riel('K'), ('Cubo', 'Presión'): lambda: esq.cubo('p'), ('Cubo', 'Tensión'): lambda: esq.cubo('s'),
+    ('Extracción', 'Fuerza'): lambda: esq.extractor('F'), ('Extracción', 'Resistencia de los'): lambda: esq.extractor('b'), ('Extracción', 'Resistencia de la rosca'): lambda: esq.extractor('r'), ('Rueda: flexión', 'Tensión'): esq.pestana,
+    ('Extracción', 'Factor de forma'): esq.escalon,
+    ('Eje: resistencia con la rueda', 'Flexión'): lambda: esq.corte_eje(esq.ZC, 50, '$M_{pt}$', '$T_r$', sb, tau), ('Eje: resistencia con la rueda', 'Tensión'): lambda: esq.mohr(sb, tau), ('Eje: resistencia con el mayor', 'Par'): esq.patina, ('Eje: resistencia con el mayor', 'Flexión'): lambda: esq.corte_eje(esq.ZC, 50, '$M_m$', '$T_h$', sb_, ta_),
+    ('Eje: torsión más corte', 'Corte'): lambda: esq.corte_v(tau, tv), ('Eje: fatiga de torsión', 'Suma'): lambda: esq.corte_v(tp, tv), **CH_('Chaveta de la rueda', 'rueda'), **CH_('Chaveta del reductor', 'reductor'), **RO_('Rodamiento del lado'), **RO_('Rodamiento de la punta'),
+    ('Anillo', 'Presión'): esq.seeger, ('Rodamientos: carga', 'Carga'): lambda: esq.rodam('0', 1), ('Arandela', 'Fuerza'): lambda: esq.arandela('F'), ('Arandela', 'Resistencia'): lambda: esq.arandela('t'), ('Tornillo de la punta del eje: tracción', 'Resistencia'): lambda: esq.arandela('b'), ('Tornillo de la punta del eje: barrido', 'Resistencia'): lambda: esq.arandela('r'),
+    ('Pared: flexión del puente', 'Momento'): lambda: esq.pared('puente'), ('Pared: aplastamiento', 'Resistencia'): esq.apoyo_espiga, ('Pared: desgarro', 'Resistencia'): lambda: esq.pared('desg'), ('Pared: flexión hacia', 'Momento'): lambda: esq.pared_planta('M', s1, s2),
+    ('Pared: fatiga', 'Rango de tensión'): esq.pie_cordon, ('Pared: fatiga', 'Rango admisible'): lambda: SN(r[2]), ('Pared: fatiga', 'Rueda motriz'): lambda: esq.pared_planta('m', s1, s2, '$A$'), ('Pared: control', 'Rango de tensión'): esq.soporte_pared, ('Pared: control', 'Rango admisible'): lambda: SN(c.S_PM[2], .575e6),
+    ('Bulones M12 del alojamiento', 'Tracción'): esq.vuelco, ('Bulones M8 de la cabecera: desl', 'Fuerza'): lambda: esq.cabecera_m8('V'), ('Bulones M8 de la cabecera: desl', 'Resistencia'): lambda: esq.cabecera_m8('fr'), ('Bulones M8 de la cabecera: barrido', 'Resistencia'): lambda: esq.cabecera_m8('r'),
+    ('Bulones M12: apriete', 'Precarga'): lambda: esq.precarga('F'), ('Bulones M12: apriete', 'Fuerza'): lambda: esq.precarga('suma'), ('Bulones M12: barrido', 'Resistencia'): lambda: esq.precarga('rosca'), ('Aro', 'Apriete'): lambda: esq.precarga('aro'), ('Bulones M12: junta', 'Fuerza'): lambda: esq.circulo8('T'), ('Bulones M12: fatiga', 'Rango'): lambda: esq.precarga('At'), ('Bulones M12: control', 'Rango'): lambda: SN(c.P12II * 1e3 / c.AT12, .575e6, .39, 48, 'G'),
+    ('Alojamiento: resalte', 'Flexión'): lambda: esq.flexion('resalte'), ('Alojamiento: brida', 'Flexión'): lambda: esq.flexion('brida'), ('Tapas', 'Flexión'): lambda: esq.flexion('tapa')})
 
 # --- demanda
 L, SO, MRR = n.L, nt.RS + nt.RA, nt.MR
@@ -61,7 +78,7 @@ NSK, ficha 22216EAE4 e informe técnico E728 & Capacidades, factores y rigidez d
 \end{itemize}
 
 \section{Datos de entrada}
-\begin{center}\includegraphics[width=0.93\linewidth]{corte-por.pdf}\\{\small\itshape Corte por el eje de la rueda, conjunto con motorreductor. Geometría del CAD.}\end{center}
+\begin{center}@@corte_conjunto@@\\{\small\itshape Corte por el eje de la rueda, conjunto con motorreductor. Geometría del CAD.}\end{center}
 \subsection{Piezas y materiales}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l p{3.9cm} X p{2.9cm}@{}}\toprule Pieza & Medida (mm) & Material & Origen\\\midrule
 Rueda & Ø200, garganta 65, cubo Ø130 & Acero de 262 BHN & CAD\\
@@ -72,7 +89,7 @@ Alojamiento & espiga Ø160, aro Ø222 & F-36, $F_y=325$, $F_u=490$\,MPa & IRAM-I
 Pared del cajón & 19.05 de espesor & F-36, $F_y=345$, $F_u=490$\,MPa & IRAM-IAS U 500-503:2012, tabla 1\\
 Tapas de los rodamientos & 12 de espesor & F-36, $F_y=345$\,MPa & IRAM-IAS U 500-503:2012, tabla 1\\
 Bulones & M8, M10 y M12 & Clase 8.8, $F_{nt}=0.75\cdot800=600$\,MPa & AISC 360-22, tabla J3.2\\\bottomrule\end{tabularx}\end{center}
-\begin{center}\includegraphics[width=\linewidth]{eje-motriz.pdf}\\{\small\itshape Eje con motorreductor. El eje conducido es igual hasta el segundo asiento de Ø80.}\end{center}
+\begin{center}@@plano_eje@@\\{\small\itshape Eje con motorreductor. El eje conducido es igual hasta el segundo asiento de Ø80.}\end{center}
 \subsection{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
 $N$ & Fuerza vertical en la rueda & tabla de la sección 5 & RISA V28\\
@@ -116,28 +133,16 @@ g_ = n.gT
 P('Par con la rueda patinando', al(r"T_r=\mu\,N\,\frac{D}{2}", r"T_r=0.25\cdot" + fm(g_['N'], 2) + X + "100=" + box(n.T_PAT, r'N\cdot m', 0)), 'ISO 5049-1, 3.3.4 ($\\mu=0.25$); ' + cb(g_), 'Ningún par mayor puede pasar por la rueda, porque patina. Se usa a resistencia.')
 _, elc, _, eN, eH, es, eam, eap, ered, evp, evm = eq.out[0][:11]
 TX.append(r"\subsection{Equilibrio del eje con su rueda}" + "\n" + r"""El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fuerzas que recibe, en valores de servicio, y se controla que cierren. En rojo, lo que empuja: el riel ($N$, $H$) y el motorreductor. En azul, lo que sostiene: los dos rodamientos y, a lo largo del eje, el soporte del motor.
-\begin{center}\begin{tikzpicture}[x=0.335mm,y=0.335mm,font=\scriptsize]
-\fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5); \fill[gray!30] (-28,-50) rectangle (28,50); \draw (-28,-50) rectangle (28,50); \draw[dash pattern=on 6pt off 2pt on 1pt off 2pt] (-104,0) -- (300,0);
-\draw[red,thick,-stealth] (0,-88) -- (0,-52) node[at start,below] {$N$}; \draw[red,thick,-stealth] (-70,-50) -- (-30,-50) node[at start,left] {$H$};
-\draw[red,thick,-stealth] (190,46) -- (190,7) node[at start,above] {$S$}; \draw[red,thick,stealth-] (225,-20) arc (-60:60:22) node[above] {$M_S$};
-\draw[blue,thick,-stealth] (-71,52) -- (-71,10) node[at start,above] {$V_1$ punta}; \draw[blue,thick,-stealth] (71,52) -- (71,10) node[at start,above] {$V_2$ motor};
-\draw[blue,thick,-stealth] (-56,-18) -- (-88,-18) node[at end,left] {$A_1$}; \draw[blue,thick,-stealth] (86,-18) -- (54,-18) node[at start,right] {$A_2$}; \draw[blue,thick,-stealth] (330,0) -- (294,0) node[at start,right] {$F_z$ soporte};
-\draw[|<->|] (-71,-112) -- node[below] {$L=""" + fm(L, 1) + r"""$} (71,-112); \draw[|<->|] (40,-50) -- node[right] {100} (40,-9);
-\end{tikzpicture}\\{\small\itshape Con las dos flechas de cada rodamiento se lee lo que el rodamiento le hace al eje.}\end{center}
+\begin{center}""" + esq.equilibrio(L) + r"""\\{\small\itshape Con las dos flechas de cada rodamiento se lee lo que el rodamiento le hace al eje.}\end{center}
 """)
 P('A lo largo del eje', al(r"H=F_z+A_1+A_2\,:\quad " + fm(eH, 2) + r"\approx" + fm(es, 2) + "+" + fm(eap, 2) + "+" + fm(eam, 2) + r"\,\mathrm{kN}"), 'Estática; RISA V28, combinación ' + str(elc), 'Es la fila de la tabla en la que el soporte recibe más. El reparto entre los tres sale de sus rigideces, en la memoria del soporte.')
 P('En vertical', al(r"N=V_1+V_2+S\,:\quad " + fm(eN, 2) + r"\approx" + fm(evp, 2) + "+" + fm(evm, 2) + "+" + fm(-ered, 2) + r"\,\mathrm{kN}"), 'Estática', '$S$ es lo que el motorreductor carga hacia abajo sobre el eje.')
 MSe = eH * .1 + (evp - evm) * L / 2e3
 P('Momento respecto del centro de la rueda', al(r"H\cdot0.100+(V_1-V_2)\,\frac L2=M_S\,:\quad " + fm(eH * .1, 3) + ('+' if evp > evm else '-') + fm(abs(evp - evm) * L / 2e3, 3) + "=" + fm(MSe, 3) + r"\,\mathrm{kN\cdot m}"), 'Estática', '$M_S$ es el momento del motorreductor, con $S$ llevada al centro de la rueda. Su valor propio, por la memoria del soporte, es el mismo: la diferencia es menor que 0.03.')
 TX.append(r"\begin{center}\small\begin{tabular}{@{}lccccccccc@{}}\toprule Caso y armado & Comb. & $N$ & $H$ & $F_z$ & $A_2$ motor & $A_1$ punta & $S$ & $V_1$ & $V_2$\\\midrule" + "\n" + ''.join(f"{o[0]}, {o[2]} & {o[1]} & " + ' & '.join(fm(x, 2) for x in (o[3], o[4], o[5], o[6], o[7], -o[8], o[9], o[10])) + r"\\" + "\n" for o in eq.out) + r"\bottomrule\end{tabular}\end{center}" + "\nFuerzas en kN, sin $\\nu$. El empuje nunca llega entero al soporte: se reparte entre los dos rodamientos y el soporte.\n")
-TX.append(r"\subsection{Reacciones y momentos en el eje}" + "\n" + r"""El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerzas de afuera; en azul, las reacciones.
-\begin{center}\begin{tikzpicture}[x=0.335mm,y=0.335mm,font=\scriptsize]
-\fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5);
-\draw[red,thick,-stealth] (0,52) -- (0,9) node[at start,above] {$N$}; \draw[red,thick,-stealth] (-52,-50) -- (-6,-50) node[at start,left] {$H$ (en la llanta, a $D/2$)}; \draw[dashed] (0,-8) -- (0,-50);
-\draw[red,thick,-stealth] (110,52) -- (110,9) node[at start,above] {$S$}; \draw[red,thick,-stealth] (185,-22) arc (-90:90:22) node[above] {$M_m$};
-\draw[blue,thick,-stealth] (-71,-42) -- (-71,-9) node[at start,left] {$R_1$ punta}; \draw[blue,thick,-stealth] (71,-42) -- (71,-9) node[at start,right] {$R_2$ motor};
-\draw[|<->|] (-71,-74) -- node[below] {$L=""" + fm(L, 1) + r"""$} (71,-74);
-\end{tikzpicture}\end{center}
+TX.append(r"\subsection{Reacciones y momentos en el eje}" + "\n" + r"""El eje se separa de la rueda y del motorreductor. En rojo, lo que recibe de ellos; en azul, lo que sostiene. Debajo, lo que pasa por cada sección al cortar el eje ahí. Fuerzas en kN y momentos en kN·m, en servicio, para la primera fila de la tabla anterior.
+\begin{center}""" + esq.dcl_eje(eN, eH, es, eam, eap, -ered, evp, evm, MSe, n.T_PLACA / 1e3) + r"""\\{\small\itshape $C$ es el momento del motorreductor llevado a la cara del eje hueco: $C=S\cdot0.1544-M_S$, con signo.}\end{center}
+La sección más exigida es la del centro de la rueda. La cuenta que sigue toma ahí una cota mayor, porque suma todos los términos con el mismo sentido.
 """)
 N, Hh, Lx, V, R, Nr = reac(gR, 1., gR['T'])
 assert abs(R - gR['R']) < .01
@@ -150,8 +155,27 @@ P('Reacción de servicio en el rodamiento del lado del motor', al(r"R_s=\sqrt{\l
 P('Momento en el eje bajo la rueda', al(r"M_c=\frac{\sqrt{N^2+F_x^2}\;L}{4}+\frac{H\,D}{4}+\frac{M_m}{2}", r"M_c=\left(\frac{" + fm(Nr, 2) + X + fm(L, 1) + r"}{4}+\frac{" + fm(Hh, 2) + r"\cdot200}{4}+\frac{" + fm(MOV * 1e3, 0) + r"}{2}\right)10^{-3}=" + box(MC, r'kN\cdot m', 3)),
   'Viga simplemente apoyada; ' + cb(fcub), 'Cada término es el momento en el centro de la rueda. Se suman con el mismo sentido, que es lo más desfavorable.')
 
+g12 = c.G12; H12 = g12['H']; mv, me = g12['R'] * c.E_ROD / 1e3, H12 * c.ra * c.s1 / 1e3; Tb = (mv + me) / .372
+YB = [93 * sen for sen in (0.92388, 0.38268)]; TI = [(mv + me) * y / (4 * .093 * 93) for y in YB]; assert abs(4 * sum(a * y for a, y in zip(TI, YB)) / 1e3 - (mv + me)) < 1e-4 and TI[0] <= Tb
+TX.append(r"""\subsection{Cuerpos libres de las demás piezas}
+Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En rojo, lo que le llega de la pieza anterior; en azul, lo que le devuelve la siguiente. Lo que sale en azul de una pieza entra en rojo en la otra, con el mismo valor y sentido contrario. Fuerzas en kN y momentos en kN·m.
+
+\textbf{Rueda}, en servicio, con el par de placa. El riel empuja y el eje sostiene.
+\begin{center}""" + esq.dcl_rueda(eN, eH, n.T_PLACA / 100, n.T_PLACA / 1e3) + r"""\end{center}
+""")
+P('Equilibrio de la rueda', al(r"\textstyle\sum M_{largo}=H\,\frac D2-" + fm(eH * .1, 3) + r"=0\,,\qquad\sum M_{giro}=F_x\,\frac D2-T=" + fm(n.T_PLACA / 100, 2) + r"\cdot0.100-" + fm(n.T_PLACA / 1e3, 3) + "=0"), 'Estática', 'En vertical y a lo largo, cada fuerza del riel tiene enfrente la del eje.')
+TX.append(r"""\textbf{Alojamiento con su rodamiento y su tapa}, con $\nu$, """ + cb(g12) + r""". La pared lo sostiene por la espiga y por los 8 M12.
+\begin{center}""" + esq.dcl_aloj(g12['R'], mv, me, Tb, H12) + r"""\end{center}
+""")
+P('Reparto entre los ocho bulones', al(r"T_i=\frac{(M_v+M_e)\,y_i}{4\,r^2}\,:\quad" + fm(TI[0], 2) + r"\ \text{y}\ " + fm(TI[1], 2) + r"\,\mathrm{kN}", r"\textstyle\sum T_i\,y_i=4\,(" + fm(TI[0], 2) + r"\cdot0.0859+" + fm(TI[1], 2) + r"\cdot0.0356)=" + fm(mv + me, 3) + r"\,\mathrm{kN\cdot m}"), 'Estática; grupo de bulones con giro alrededor de su centro', r'$M_v=' + fm(mv, 3) + '$ sale de que el rodamiento no cae en el medio de la pared; $M_e=' + fm(me, 3) + r'$, del empuje lateral. $y_i$ es la altura de cada bulón. En la verificación se usa la cota $T_u=(M_v+M_e)/(4r)=' + fm(Tb, 2) + r'$\,kN.')
+TX.append(r"""\textbf{Pared del cajón}, con $\nu$. De frente, """ + cb(gR) + r"""; en planta, """ + cb(gH) + r""".
+\begin{center}""" + esq.dcl_pared(gR['R'], c.Hm, c.ra, c.rb, c.s1, c.s2) + r"""\end{center}
+\textbf{Tapa del rodamiento}, con $\nu$. Los ocho bulones se cuentan como el más cargado y el aro del rodamiento devuelve lo mismo.
+\begin{center}""" + esq.dcl_tapa(c.F12, H12) + r"""\end{center}
+""")
+
 # --- rueda
-TX.append(r"\section{Rueda}" + "\n" + r"\begin{center}\includegraphics[width=0.82\linewidth]{rueda.pdf}\\{\small\itshape Rueda. Cotas en milímetros, del CAD.}\end{center}" + "\n")
+TX.append(r"\section{Rueda}" + "\n" + r"\begin{center}@@plano_rueda@@\\{\small\itshape Rueda. Cotas en milímetros, del CAD.}\end{center}" + "\n")
 ban('Rueda: presión sobre el riel y vida', 'Rueda Ø200', cb(gN))
 P('Carga equivalente', al(r"P_e=\frac N\nu\,K_{wl}\,,\qquad K_{wl}=K_{wt}\,C_s\,S_m", r"C_s=1+\frac{n-31.5}{328.5}=1+\frac{" + fm(n.RPM, 2) + r"-31.5}{328.5}=" + fm(n.CS, 4), r"K_{wl}=1.00\cdot" + fm(n.CS, 4) + r"\cdot1.45=" + fm(n.KW, 3) + r"\ge0.95", r"P_e=\frac{" + fm(gN['N'], 2) + "}{" + fm(gN['nu'], 2) + r"}\cdot" + fm(n.KW, 3) + "=" + box(n.PN * n.KW, 'kN')),
   'CMAA 70-2015, 4.13.3.2 a 4.13.3.5 y tabla 4.13.3-3, clase F', r'$S_m=1.45$ y $K_{wl,\min}=0.95$ son los de la clase F. Se toma $K_{wt}=1$, su valor máximo: supone que la rueda trabaja siempre con la carga mayor.')
@@ -198,12 +222,13 @@ ban('Eje: torsión más corte con la rueda patinando', 'Eje: torsión más corte
 A50 = pi * 625; tv = 4 / 3 * SO * 1e3 / A50; fila('Eje: torsión más corte', tau + tv); USA.pop()
 P('Corte transversal y suma', al(r"\tau_V=1.33\,\frac{S}{A}=1.33\cdot\frac{" + fm(SO * 1e3, 0) + "}{" + fm(A50, 0) + "}=" + u(tv, 'MPa', 1), r"\tau+\tau_V=" + fm(tau, 1) + "+" + fm(tv, 1) + "=" + box(tau + tv, 'MPa', 1) + r"\le\frac{S_u}{5\sqrt3}=" + u(170 / sqrt(3), 'MPa', 1)), 'CMAA 70-2015, 4.11.4.1 (d) y (e)', 'El corte transversal se suma a la torsión en el eje neutro.')
 CI1, COB = r'Empuje del caso I, sin $\nu$', r'Control: mayor oblicuidad en todas las vueltas, sin $\nu$'
-def fatiga(tit, clave, k, f, d, M, nom, exp, comb=None):
+def fatiga(tit, clave, k, f, d, M, nom, exp, comb=None):          # el corte se dibuja en la sección que se verifica
+    zc = {'cubo': 0., 'rodamiento': esq.ZR - 16.5, 'cambio': esq.ZC, 'punta': esq.ZC + 60}[k]
     ban(tit, clave, comb or cb(f) + ', sin $\\nu$')
     s, ta = M * 1e6 / W(d), (n.T_PLACA if k != 'escalon' else 0) * 1e3 / 2 / W(d); a, b = kp[k]; r = sqrt((a * s)**2 + 3 * (b * ta)**2)
     assert comb == CI1 or abs(r / FT[k][0] - 1) < 2e-3, (k, r, FT[k][0])
-    P('Tensiones ' + nom, al(r"\sigma_b=\frac{32\cdot" + fm(M, 3) + r"\cdot10^6}{\pi\cdot" + fm(d, 0) + r"^3}=" + u(s, 'MPa', 1) + r"\,,\qquad\tau=\frac{16\cdot" + fm(n.T_PLACA, 0) + r"\cdot10^3}{\pi\cdot" + fm(d, 0) + "^3}=" + u(ta, 'MPa', 1)), 'Shigley 11.ª, sección 3-10 y 3-12', exp)
-    P('Tensión de fatiga', al(r"\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(" + fm(a, 2) + X + fm(s, 1) + r")^2+3\,(" + fm(b, 2) + X + fm(ta, 1) + ")^2}=" + box(r, 'MPa', 1), r"\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}"), 'CMAA 70-2015, 4.11.4.2 (c)', r'La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.')
+    P('Tensiones ' + nom, al(r"\sigma_b=\frac{32\cdot" + fm(M, 3) + r"\cdot10^6}{\pi\cdot" + fm(d, 0) + r"^3}=" + u(s, 'MPa', 1) + r"\,,\qquad\tau=\frac{16\cdot" + fm(n.T_PLACA, 0) + r"\cdot10^3}{\pi\cdot" + fm(d, 0) + "^3}=" + u(ta, 'MPa', 1)), 'Shigley 11.ª, sección 3-10 y 3-12', exp, esq.corte_eje(zc, d, '$M$', '$T_p$', s, ta))
+    P('Tensión de fatiga', al(r"\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(" + fm(a, 2) + X + fm(s, 1) + r")^2+3\,(" + fm(b, 2) + X + fm(ta, 1) + ")^2}=" + box(r, 'MPa', 1), r"\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}"), 'CMAA 70-2015, 4.11.4.2 (c)', r'La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.', esq.ciclo(fr'$+{a * s:.0f}$', fr'$-{a * s:.0f}$'))
 fatiga('Eje: fatiga bajo la rueda', 'Eje: fatiga bajo la rueda', 'cubo', fcub, 85., MC, 'en Ø85', 'Momento $M_c$ de la sección 5.5 y par de placa.')
 MR = (RS_ * 16.5 + MOV * 1e3) / 1e3
 r = fila('Eje: fatiga en el hombro del rodamiento'); USA.pop()
@@ -278,7 +303,7 @@ br_ = .45 * 850 * .875 * pi * 16 * 30 / 1e3; ban('Tornillo de la punta del eje: 
 # --- alojamiento y pared
 R = gR['R']; LCP = 58.; TX.append(r"""\section{Alojamiento y pared del cajón}
 El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 8 M12. La fuerza vertical pasa por apoyo de la espiga; los bulones toman el vuelco y el empuje lateral. En el plano, la pared se cuenta con 12.7\,mm de espesor, porque el resto queda para la rosca y el asiento.
-\begin{center}\includegraphics[width=0.92\linewidth]{pared-lateral.pdf}\\{\small\itshape Pared lateral. Cotas en milímetros, del CAD.}\end{center}
+\begin{center}@@plano_pared@@\\{\small\itshape Pared lateral. Cotas en milímetros, del CAD.}\end{center}
 """)
 ban('Pared: flexión del puente sobre el agujero', 'Pared, contada con 12.7: puente', cb(gR), fs=(1.5, .9))
 MP, MN = R * .160 / 4, 345 * 12.7 * LCP**2 / 4e6
@@ -371,6 +396,8 @@ S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se c
 \item Parker, catálogo \emph{O-Ring}.
 \end{enumerate}
 """)
+for f_ in ('corte_conjunto', 'plano_eje', 'plano_rueda', 'plano_pared'): TX[:] = [x.replace(f'@@{f_}@@', getattr(esq, f_)()) for x in TX]
+FIG.control()
 if __name__ == '__main__':
     top = sorted(range(len(CHQ)), key=lambda i: -CHQ[i][1])[:12]; ix = sorted(top)
     po = portada([CHQ[i] for i in ix], ix.index(gob), [('Rige', 'CMAA 70-2015 y AISC 360-22'), ('Cargas', 'RISA V28, pistones, con ISO 5049-1')], 'memorias/testera-carro/rev-1/memoria\\_1.py',
