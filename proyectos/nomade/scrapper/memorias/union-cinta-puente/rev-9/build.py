@@ -77,6 +77,8 @@ c = lambda i: K[i]
 CAB = r"""
 %% contenido: union, barra, pieza, fatiga
 \usetikzlibrary{patterns.meta}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\tikzset{rotulo/.style={}}
 \usepackage{needspace}\usepackage{tabularx}\usepackage{longtable}
 \definecolor{banda}{HTML}{EEF4EF}
 \providecolor{ok}{HTML}{0A6836}\providecolor{bad}{HTML}{B3261E}
@@ -304,6 +306,7 @@ Borde con corte láser & 26 & 30 & AISC 360-22 t.J3.4M (control)\\\bottomrule
 \end{tabular}\end{center}
 
 % =====================================================================
+\needspace{12cm}
 \section{Poste, cartelas, cubrejuntas y TS}
 % =====================================================================
 """ + C_('K1', 'K2', 'S3', 'S4', 'S4b', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'S8c', 'F1', 'F2', 'F3', 'FGA', 'FGb', 'FHA', 'FHb', 'FIA', 'FIb', 'F11', 'F9') + r"""

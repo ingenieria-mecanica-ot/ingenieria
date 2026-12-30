@@ -15,7 +15,9 @@ CV = json.loads((H.parent / 'rev-4' / 'curvas_iso5049_t20_t21.json').read_text(e
 D = json.loads((H / 'checks.json').read_text(encoding='utf-8'))
 K = {c['id']: c for c in D['checks']}
 FAT = D['FAT']
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10.5, 'axes.labelsize': 9,
+from matplotlib import font_manager as _fm
+for _f in ('regular', 'bold', 'italic'): _fm.fontManager.addfont(f'/usr/share/texmf/fonts/opentype/public/lm/lmroman10-{_f}.otf')     # letra del documento
+plt.rcParams.update({'font.family': ['Latin Modern Roman', 'DejaVu Serif'], 'mathtext.fontset': 'cm', 'font.size': 9, 'axes.titlesize': 10.5, 'axes.labelsize': 9,
                      'legend.fontsize': 8, 'axes.grid': True, 'grid.color': '#c8c8c8', 'grid.linewidth': 0.6,
                      'figure.dpi': 150, 'savefig.bbox': 'tight'})
 AZ, NA, VE, RO, GR = '#2a5fa8', '#e0a000', '#2a9d7a', '#c0392b', '#7a7a7a'

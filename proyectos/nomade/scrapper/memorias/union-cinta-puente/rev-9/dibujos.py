@@ -14,16 +14,19 @@ def cajas(c, tit, k=0):
 fila = lambda *d: r'\par\smallskip\noindent\begin{minipage}{\linewidth}\centering ' + r'\hfill '.join(
     rf'\begin{{tabular}}[b]{{@{{}}c@{{}}}}' + '\n' + rf'{x}\\[2pt]{{\footnotesize\color{{black!70}}{t}}}\end{{tabular}}' for t, x in d) + r'\end{minipage}\par\medskip' + '\n'
 dcl = lambda e: '% esq:dcl\n' + e.out()
-def sn(*a, **k):
-    """Curva S-N común, con el rótulo de la categoría arriba a la derecha (abajo pisaba el punto cuando el rango es chico)."""
-    t = Q.sn(*a, **k).replace('categoría C2', "categoría C''"); top = float(re.search(r'\\draw\[thin,black\] \(0\.00,([\d.]+)\)', t)[1])
-    return re.sub(r'\\node\[anchor=south west,([^\]]*)\] at \([-\d.]+,[-\d.]+\) (\{categoría [^}]*\});', lambda m: rf'\node[anchor=north east,{m[1]}] at (2.75,{top:.2f}) {m[2]};', t)
-def diagramas(curvas, ancho=11., n='diagramas', marcas=()):
-    """Como el común, con rótulo solo en los extremos y en el máximo de cada curva (las curvas de muchos puntos se pisaban)."""
-    t = Q.diagramas(curvas, ancho, n, marcas); ok = {f'{v:.{2 if abs(v) < 100 else 0}f}' for _, _, P in curvas for v in (P[0][1], P[-1][1], max(P, key=lambda p: abs(p[1]))[1])}
-    fuera = {m for m in re.findall(r'\{(-?\d+(?:\.\d+)?)\};', t) if m not in ok}
-    Q.AVISOS[:] = [a_ for a_ in Q.AVISOS if not (a_[0] == n and a_[1] in fuera)]
-    return '\n'.join(l for l in t.split('\n') if not any(l.endswith('{%s};' % m) and l.startswith('\\node') for m in fuera))
+def registra(t, u):
+    """El control por imagen mira Q.FIGS: el dibujo corregido reemplaza al original."""
+    i = next(i for i, (_, x) in enumerate(Q.FIGS) if x in t); Q.FIGS[i] = (Q.FIGS[i][0], u[u.index('\\begin{tikz'):]); return u
+def limpio(curvas, *a, **k):
+    """diagramas() con rótulo solo en los extremos y en el máximo de cada curva: las de muchos puntos se pisaban."""
+    t = diagramas(curvas, *a, **k); ok = set()
+    for _, _, P in curvas:
+        m = max(abs(v) for _, v in P); ok |= {f'{v:.{2 if abs(v) < 10 else 1 if abs(v) < 100 else 0}f}' for v in (P[0][1], P[-1][1], *(v for _, v in P if abs(v) == m)) if abs(v) > .05 * m}
+    return registra(t, '\n'.join(l for l in t.split('\n') if not (x := re.search(r'\{\$(-?\d[\d.]*)\$\};$', l)) or x[1] in ok))
+def mohr(sx, t, *a, **k):
+    """Mohr común; en corte puro el rótulo del punto pisaba el del eje τ y se corre a la derecha."""
+    d = Q.mohr(sx, t, *a, **k)
+    return registra(d, re.sub(r'at \([-\d.]+,[-\d.]+\) (\{\(0, )', lambda m: f'at ({.72 * t:.2f},{.75 * t:.2f}) {m[1]}', d)) if not sx else d
 g1 = lambda v, d=1: f'{v:.{d}f}'
 def tension(sa, sb, rot, n, ancho=3.6, un='MPa', alto=''):
     """Tensión lineal en el espesor o ancho cortado: sa en el borde superior, sb en el inferior (tracción +)."""
@@ -46,7 +49,7 @@ def chapa(F, h, t, fijo, n, a=5.0, h0=80):
     return dcl(e)
 def d_chapa(i, c):
     t = 12.7 if i.endswith('A') else 9.525; F = abs(c['rz']['Ft']) * 1e3; h = cajas(c, 'Brazo') if i != 'G7' else 43.175; s = 6 * F * h / (200 * t**2)
-    return fila(('Chapa cortada en el pie', chapa(F, h, t, 1, i)), ('Corte y momento en la altura', diagramas([('$V$', 'kN', [(0, F / 1e3), (h, F / 1e3)]), ('$M$', r'N\,m', [(0, F * h / 1e3), (h, 0)])], 5.2, i + 'dg', [(0, 'pie'), (h, '$F_t$')])),
+    return fila(('Chapa cortada en el pie', chapa(F, h, t, 1, i)), ('Corte y momento en la altura', diagramas([('V', 'kN', [(0, F / 1e3), (h, F / 1e3)]), ('M', r'N\,m', [(0, F * h / 1e3), (h, 0)])], 5.2, i + 'dg', [(0, 'pie'), (h, '$F_t$')])),
                 ('Tensión en el espesor (MPa)', tension(s, -s, 0, i + 't', 3.4)))
 def d_s12(i, c):
     t = 12.7 if i.endswith('A') else 9.525; F = abs(c['rz']['Ft']) * 1e3; z = cajas(c, 'Brazo'); fn, fv = cajas(c, 'Tensión normal'), cajas(c, 'Corte'); h = 50. if t > 10 else 43.175; C = F * h / z / 1e3
@@ -54,21 +57,21 @@ def d_s12(i, c):
     e.fle((-30, 42), (-1, 42)).tex(-30, 44, rf'$F_t={F / 1e3:.2f}$ kN', 'south').fle((-3, 24), (-3, 7), c=Z).tex(-5, 20, rf'${C:.2f}$ kN', 'east', Z).fle((t + 3, 7), (t + 3, 24), c=Z).tex(t + 5, 20, rf'${C:.2f}$ kN', 'west', Z)
     e.fle((34, -20), (8, -20), c=Z).tex(36, -20, rf'${F / 1e3:.2f}$ kN', 'west', Z).cota((-2, -12.7), (t + 2, -12.7), f'$z={z:.2f}$', -.6)
     return fila(('El momento pasa como par entre los filetes', dcl(e)), ('Tensión en la garganta (MPa)', vector(fn, fv, i + 'v')))
-def vector(fn, fv, n, a=4.2, iso=False):
-    """Suma vectorial en la garganta; iso: con √2·f_v, como el paso que usa √(f_n² + 2 f_v²)."""
+def vector(fn, fv, n, a=4.2, iso=0):
+    """Suma vectorial en la garganta; iso: valor del paso que usa √(f_n² + 2 f_v²); el lado vertical es √2·f_v."""
     fv *= math.sqrt(2) if iso else 1; ev = r'\sqrt2\,f_v' if iso else 'f_v'
     m = max(fn, fv); x, y = 2.2 * fn / m, max(2.2 * fv / m, .28); e = E(a, -.9, 3.5, n)
-    e.fle((0, 0), (x, 0)).tex(x / 2, -.08, rf'$f_n={fn:.1f}$', 'north', R).fle((x, 0), (x, y), c=Z).tex(x + .08, y / 2, rf'${ev}={fv:.1f}$', 'west', Z).fle((0, 0), (x, y), c=N).tex(x / 2, max(y, .3) + .12, rf'$f_w={math.hypot(fn, fv):.1f}$', 'south')
+    e.fle((0, 0), (x, 0)).tex(x / 2, -.08, rf'$f_n={fn:.1f}$', 'north', R).fle((x, 0), (x, y), c=Z).tex(x + .08, y / 2, rf'${ev}={fv:.1f}$', 'west', Z).fle((0, 0), (x, y), c=N).tex(x / 2, max(y, .3) + .12, rf'$f_w={iso or math.hypot(fn, fv):.1f}$', 'south')
     return '% esq:tensiones\n' + e.out()
 # ---------------------------------------------------------------- asiento
 def vol_x(i, q, S, n):
     e = E(5.2, -26, 92, n); e.rer(0, 0, 60, 12.7).rec(0, 12.7, 60, 80).zig((0, -4), (0, 84)); [e.fle((x, 100), (x, 82), e='thin') for x in range(5, 60, 10)]
     e.linea((5, 100), (55, 100), c=R, e='thin').tex(30, 102, rf'$q={q:.2f}$ N/mm', 'south').cota((0, 0), (60, 0), '60', -.4)
-    e.fle((-6, 14), (-6, 44), c=Z).tex(-9, 34, rf'$V={q * .06:.2f}$ kN', 'east', Z).mom(0, 40, 14, 100, 260, c=Z).tex(-9, 66, rf'$M={q * 1.8:.0f}$ N\,m', 'east', Z).tex(62, 40, 'chapa', 'west').tex(62, 6, 'asiento', 'west')
+    e.fle((-24, 14), (-24, 44), c=Z).tex(-27, 29, rf'$V={q * .06:.2f}$ kN', 'east', Z).mom(0, 40, 14, 100, 260, c=Z).tex(-9, 66, rf'$M={q * 1.8:.0f}$ N\,m', 'east', Z).tex(62, 40, 'chapa', 'west').tex(62, 6, 'asiento', 'west')
     return dcl(e)
 def d_s9b(i, c):
     q, S, s = cajas(c, 'Carga'), cajas(c, 'Sección'), cajas(c, 'Tensión'); Pq = [(x, -q * (60 - x)**2 / 2e3) for x in range(0, 61, 5)]
-    return fila(('Voladizo cortado en la pared del poste', vol_x(i, q, S, i)), ('Corte y momento', diagramas([('$V$', 'kN', [(0, q * .06), (60, 0)]), ('$M$', r'N\,m', Pq)], 5.0, i + 'dg', [(0, 'pared')])), ('Tensión en el borde de la chapa (MPa)', seccion_L(i, s)))
+    return fila(('Voladizo cortado en la pared del poste', vol_x(i, q, S, i)), ('Corte y momento', limpio([('V', 'kN', [(0, q * .06), (60, 0)]), ('M', r'N\,m', Pq)], 5.0, i + 'dg', [(0, 'pared')])), ('Tensión en el borde de la chapa (MPa)', seccion_L(i, s)))
 def seccion_L(i, s, tau=None):
     e = E(3.4, -20, 112, i + 'L'); e.rer(0, 0, 100, 12.7).rer(44, 12.7, 56, 80, ang=135); e.tex(50, 84, rf'${s:.1f}$' if tau is None else rf'$\tau={tau:.1f}$', 'south', R).raw(rf'\fill[{R}] {pt((50, 80) if tau is None else (28, 0))} circle ({.05 / e.k:.2f});')
     if tau is None: e.eje((-10, 23), (110, 23))
@@ -76,25 +79,25 @@ def seccion_L(i, s, tau=None):
     return '% esq:tensiones\n' + e.out()
 def d_s9c(i, c):
     T, tau = cajas(c, 'Momento torsor') / 1e3, cajas(c, 'Tensión'); q = cajas(c, 'Carga')
-    return fila(('Voladizo de 60 con torsor', torsor(i, T)), ('Torsor a lo largo', diagramas([('$T$', r'N\,m', [(0, T), (60, 0)])], 4.4, i + 'dg', [(0, 'pared')])), ('Corte en la sección (MPa)', seccion_L(i, 0, tau)), ('Círculo de Mohr', mohr(0, tau, 0, 3.2, i + 'm')))
+    return fila(('Voladizo de 60 con torsor', torsor(i, T)), ('Torsor a lo largo', diagramas([('T', r'N\,m', [(0, T), (60, 0)])], 4.4, i + 'dg', [(0, 'pared')])), ('Corte en la sección (MPa)', seccion_L(i, 0, tau)), ('Círculo de Mohr', mohr(0, tau, 0, 3.2, i + 'm')))
 def torsor(i, T):
     e = E(3.6, -14, 92, i); e.rer(0, 0, 60, 12.7).zig((0, -5), (0, 18)).eje((-12, 6), (90, 6)); e.mom(70, 6, 13, 60, 300, c=R).tex(30, 22, rf'$T={T:.0f}$ N\,m', 'south', R).cota((0, 0), (60, 0), '60', -.35); return dcl(e)
 def d_s9d(i, c):
     M = abs(c['rz']['Mz']); s = cajas(c, 'Tensión'); C = M * 1e3 / 120
     e = E(6.2, -115, 115, i); e.rer(-100, 0, 100, 12.7).rec(-100, 12.7, 100, 92).zig((-40, -4), (-40, -20)).linea((-40, 0), (-40, -28)).linea((40, 0), (40, -28)); [e.cir(x, 62, 7) for x in (-60, 60)]
-    e.fle((-60, 62), (-60, 112)).tex(-60, 114, f'{C:.1f} kN', 'south').fle((60, 112), (60, 71)).tex(60, 114, f'{C:.1f} kN', 'south').cota((-60, 62), (60, 62), '120', -.35)
-    e.mom(0, -26, 16, 200, 340, c=Z).tex(0, -46, rf'$M_z={M:.2f}$ kN\,m', 'north', Z); m = C * 20
-    return fila(('El momento de la cinta entra como par en los bulones', dcl(e)), ('Momento en el voladizo', diagramas([('$M$', r'N\,m', [(0, m), (20, 0), (60, 0)])], 4.4, i + 'dg', [(0, 'pared'), (20, 'bulón')])), ('Tensión (MPa)', seccion_L(i, s)))
+    e.fle((-60, 112), (-60, 71)).tex(-60, 114, f'{C:.1f} kN', 'south').fle((60, 62), (60, 112)).tex(60, 114, f'{C:.1f} kN', 'south').cota((-60, 62), (60, 62), '120', -.35)
+    e.mom(0, -26, 16, 340, 200, c=Z).tex(0, -46, rf'$M_z={M:.2f}$ kN\,m', 'north', Z); m = C * 20
+    return fila(('El momento de la cinta entra como par en los bulones', dcl(e)), ('Momento en el voladizo', diagramas([('M', r'N\,m', [(0, m), (20, 0), (60, 0)])], 4.4, i + 'dg', [(0, 'pared'), (20, 'bulón')])), ('Tensión (MPa)', seccion_L(i, s)))
 def d_s9e(i, c):
     q = cajas(c, 'Carga'); s = cajas(c, 'Tensión'); a, b, L = 37.325, 36.325, 73.65; m = q * a * b / L
     e = E(5.2, -58, 58, i); e.rer(-40, 0, 40, 12.7).linea((-36.8, 0), (-36.8, -24)).linea((36.8, 0), (36.8, -24)); x = -36.8 + a; e.fle((x, 40), (x, 14)).tex(x, 42, rf'$q={q:.2f}$ N/mm', 'south')
     e.fle((-36.8, -40), (-36.8, -25), c=Z).tex(-36.8, -42, f'{q * b / L:.2f} N/mm', 'north', Z).fle((36.8, -40), (36.8, -25), c=Z).tex(36.8, -42, f'{q * a / L:.2f} N/mm', 'north', Z).cota((-36.8, 0), (36.8, 0), '73.65', -.35)
-    return fila(('Faja de 1 mm entre las paredes del poste', dcl(e)), ('Momento por mm', diagramas([('$M$', 'N', [(0, 0), (a, m), (L, 0)])], 4.8, i + 'dg', [(a, 'carga')])), ('Tensión en el espesor (MPa)', tension(-s, s, 0, i + 't', 3.4)))
+    return fila(('Faja de 1 mm entre las paredes del poste', dcl(e)), ('Momento por mm', diagramas([('M', 'N', [(0, 0), (a, m), (L, 0)])], 4.8, i + 'dg')), ('Tensión en el espesor (MPa)', tension(-s, s, 0, i + 't', 3.4)))
 def d_s9f(i, c):
     q = cajas(c, 'Carga'); s = cajas(c, 'Tensión'); ev = 31.35 if i.endswith('A') else 29.76; t = 12.7 if i.endswith('A') else 9.525
     e = E(5.0, -24, 70, i); e.rer(-t / 2, 12.7, t / 2, 56, ang=135).rer(-10, 0, 50, 12.7).filete(t / 2, 12.7, 6, 1, 1); e.fle((ev, 42), (ev, 14)).tex(ev, 44, rf'$q={q:.2f}$ N/mm', 'south')
     e.cota((0, 0), (ev, 0), f'$e_v={ev:.2f}$', -.35).mom(-10, 6, 12, 110, 250, c=Z).fle((-16, -14), (-16, 6), c=Z).tex(-16, -16, rf'$V={q:.2f}$', 'north', Z).tex(-24, 22, rf'$M={q * ev:.0f}$ N', 'south east', Z)
-    return fila(('Franja de 1 mm de la pata horizontal', dcl(e)), ('Momento por mm', diagramas([('$M$', 'N', [(0, -q * ev), (ev, 0)])], 4.6, i + 'dg', [(0, 'chapa'), (ev, 'peso')])), ('Tensión en el espesor (MPa)', tension(s, -s, 0, i + 't', 3.4)))
+    return fila(('Franja de 1 mm de la pata horizontal', dcl(e)), ('Momento por mm', diagramas([('M', 'N', [(0, -q * ev), (ev, 0)])], 4.6, i + 'dg', [(0, 'chapa'), (ev, 'peso')])), ('Tensión en el espesor (MPa)', tension(s, -s, 0, i + 't', 3.4)))
 def d_s9g(i, c):
     p = ' '.join(next(p for p in c['pasos'] if p['t'].startswith('Tensiones'))['q']).replace('{,}', '.')
     s, tau = [float(re.search(rf'{k}\s*(?:&)?=\s*([\d.]+)', p)[1]) for k in (r'f_\{b3\}', 'f_v')]; r = Q.principales(s, tau)
@@ -106,7 +109,7 @@ def d_s10(i, c):
     else: fn, fv = cajas(c, 'Tensión normal'), cajas(c, 'Corte')
     e = E(4.6, -72, 72, i); e.rec(-46, -46, 46, 46).rec(-40, -40, 40, 40).rec(-33.65, -33.65, 33.65, 33.65, e='thin').eje((-58, 0), (58, 0)).eje((0, -58), (0, 58)).raw(rf'\fill[{R}] {pt((40, 40))} circle ({.07 / e.k:.2f});').tex(48, 48, 'punto', 'south west', R).cota((-40, -40), (40, -40), '80', -.55)
     n = -NN * 1e3 / (4 * 54.6 * 4.242) if i != 'S10P' else -NN * 1e3 / (Lw * 4.242)
-    return fila(('Contorno del filete cortado en la garganta', dcl(e)), ('Tensión normal a lo ancho (MPa)', tension(-fn, fn + 2 * n, 0, i + 't', 4.4)), ('Garganta en el punto (MPa)', vector(fn, fv, i + 'v', 4.4, i == 'S10P')))
+    return fila(('Contorno del filete cortado en la garganta', dcl(e)), ('Tensión normal a lo ancho (MPa)', tension(-fn, fn + 2 * n, 0, i + 't', 4.4)), ('Garganta en el punto (MPa)', vector(fn, fv, i + 'v', 4.4, cajas(c, 'Tensión combinada') if i == 'S10P' else 0)))
 def base(n, marca='', F=None, a=5.6):
     """Pie del poste del fijo: poste, TS cortado y las dos cartelas."""
     e = E(a, -128, 128, n); e.rec(-40, 0, 40, 122).linea((-33.65, 0), (-33.65, 122), e='thin').linea((33.65, 0), (33.65, 122), e='thin').zig((-46, 122), (46, 122))
@@ -117,9 +120,9 @@ def base(n, marca='', F=None, a=5.6):
 def d_s3(i, c):
     r = c['rz']; NN, My = r['N'], abs(r['My'])
     A, I = 1273., 6.384e6; f = lambda x: -NN * 1e3 / A - My * 1e6 * x / I
-    e = base(i); e.fle((0, 158), (0, 126)).tex(4, 146, rf'$N={NN:.1f}$ kN', 'west', R).mom(0, 128, 20, 160, 100, c=R).tex(-26, 150, rf'$M_y={My:.2f}$ kN\,m', 'east', R).fle((0, -118), (0, -84), c=Z).tex(4, -108, rf'${NN:.1f}$ kN', 'west', Z).mom(0, -100, 20, 200, 340, c=Z).tex(-26, -112, rf'${My:.2f}$ kN\,m', 'east', Z)
+    e = base(i); e.fle((0, 158), (0, 126)).tex(4, 146, rf'$N={NN:.1f}$ kN', 'west', R).mom(0, 128, 20, 160, 100, c=R).tex(-26, 150, rf'$M_y={My:.2f}$ kN\,m', 'east', R).fle((0, -118), (0, -84), c=Z).tex(4, -112, rf'${NN:.1f}$ kN', 'west', Z).mom(-50, -92, 16, 200, 340, c=Z).tex(-72, -104, rf'${My:.2f}$ kN\,m', 'east', Z)
     d = E(5.6, -128, 128, i + 't'); k = 50 / max(abs(f(105)), abs(f(-105))); d.linea((-105, 0), (105, 0), e='thin').macizo([(-105, 0), (-105, k * f(-105)), (105, k * f(105)), (105, 0)], R, .15).linea((-105, k * f(-105)), (105, k * f(105)), c=R)
-    [d.linea((x, -3), (x, 3), e='thin') for x in (-105, -50, -40, 40, 50, 105)]; d.raw(rf'\fill[{R}] {pt((40, k * f(40)))} circle ({.07 / d.k:.2f});').tex(40, k * f(40) - 6, f'{f(40):+.1f} (verificado)', 'north', R)
+    [d.linea((x, -3), (x, 3), e='thin') for x in (-105, -50, -40, 40, 50, 105)]; d.raw(rf'\fill[{R}] {pt((40, k * f(40)))} circle ({.07 / d.k:.2f});').tex(32, k * f(40) - 6, f'{f(40):+.1f} (verificado)', 'north east', R)
     return fila(('Pie del poste: fuerzas sobre los filetes', dcl(e)), (r'Tensión normal en las gargantas (MPa), con $x$ desde el eje', '% esq:tensiones\n' + d.out()))
 def d_s4(i, c):
     F = cajas(c, 'Fuerza en') / 1e3; s = cajas(c, 'Tensión en la chapa'); M = abs(c['rz']['Mz'] if i == 'S4' else F * .08)
@@ -145,8 +148,8 @@ def pared(F, i):
     p = E(4.0, -46, 46, i + 'p'); p.rec(-34, 0, 34, 60, f='fill=black!7'); [p.fle((x, 78), (x, 62), e='thin') for x in (-14, -7, 0, 7, 14)]; p.tex(0, 80, f'{F:.1f} kN', 'south', R); [p.fle((x, -18), (x, -2), c=Z, e='thin') for x in (-24, -12, 0, 12, 24)]; return dcl(p)
 def cartela(i, F, n, corte=False, a=5.2):
     """Cartela G10 separada: fuerza del TS abajo, reacción en el filete con el poste."""
-    e = E(a, -34, 104, n); e.pol([(0, 10), (10, 0), (65, 0), (65, 32.5), (32.5, 65), (0, 65)], f='fill=black!7').fle((37.5, -34), (37.5, -2)).tex(40, -24, f'$F_c={F:.1f}$ kN', 'west', R)
-    e.linea((0, 10), (0, 65), e='line width=2pt', c='black!75').fle((-6, 58), (-6, 18), c=Z).tex(-20, 46, f'{F:.1f} kN', 'east', Z).cota((0, 65), (37.5, 65), '37.5', .35).mom(0, 37.5, 13, 250, 110, c=Z).tex(-16, 20, rf'$M={cajas(CH["S8c"], "Esfuerzos en"):.3f}$ kN\,m', 'north east', Z)
+    e = E(a, -44, 104, n); e.pol([(0, 10), (10, 0), (65, 0), (65, 32.5), (32.5, 65), (0, 65)], f='fill=black!7').fle((37.5, -34), (37.5, -2)).tex(40, -24, f'$F_c={F:.1f}$ kN', 'west', R)
+    e.linea((0, 10), (0, 65), e='line width=2pt', c='black!75').fle((-20, 62), (-20, 30), c=Z).tex(-23, 48, f'{F:.1f} kN', 'east', Z).cota((0, 65), (37.5, 65), '37.5', .35).mom(0, 37.5, 13, 250, 110, c=Z).tex(-16, 20, rf'$M={cajas(CH["S8c"], "Esfuerzos en"):.3f}$ kN\,m', 'north east', Z)
     return e
 def d_s8(i, c):
     F = cajas(next(q for q in [CH['S6']]), 'Fuerza de la cartela'); s = cajas(c, 'Tensión de comp') if i == 'S8' else 0
@@ -155,7 +158,7 @@ def d_s8(i, c):
     return fila(('Cartela separada: ancho que pandea, del rincón al chaflán', dcl(e)), ('La franja pandea como columna de 68.9', dcl(p)))
 def d_s8b(i, c):
     F = cajas(CH['S6'], 'Fuerza de la cartela')
-    if i == 'S8b': fn, fv = cajas(c, 'Tensión normal'), cajas(c, 'Corte'); r = [('Tensión normal en el filete de 55 (MPa)', tension(-fn, fn, 0, i + 't', 4.2)), ('Garganta en la punta (MPa)', vector(fn, fv, i + 'v', 4.2, True))]
+    if i == 'S8b': fn, fv = cajas(c, 'Tensión normal'), cajas(c, 'Corte'); r = [('Tensión normal en el filete de 55 (MPa)', tension(-fn, fn, 0, i + 't', 4.2)), ('Garganta en la punta (MPa)', vector(fn, fv, i + 'v', 4.2, cajas(c, 'Tensión combinada')))]
     else:
         s, tau = cajas(c, 'Tensiones', 0), cajas(c, 'Tensiones', 1)
         r = [('Tensión normal en el corte de 55 (MPa)', tension(-s, s, 0, i + 't', 4.2)), ('Círculo de Mohr en la punta (MPa)', mohr(s, tau, 0, 4.8, i + 'm'))]
@@ -166,8 +169,8 @@ def d_barra(i, c):
     if r['barra'] not in POSTES[k]: V, L = next(t for t in json.loads((H / 'v28_ts.json').read_text())[k].values() if t['barra'] == r['barra'])['est'][str(r['lc'])], 1500.
     else: V = [POSTES[k][r['barra']][s][str(r['lc'])] for s in '12345']
     d = lambda j, n, u: (n, u, [(L * s / 4, V[s][j]) for s in range(5)])
-    a = [d(0, '$N$', 'kN'), d(1, '$V_y$', 'kN'), d(2, '$V_z$', 'kN')]; b = [d(3, '$T$', r'kN\,m'), d(4, '$M_y$', r'kN\,m'), d(5, '$M_z$', r'kN\,m')]; q = '' if L < 1000 else ' (entre estaciones se unen los valores)'
-    return fila(('Axial y cortes' + q, diagramas(a, 7.2, i + 'a', [(0, 'base' if L < 1000 else 'extremo I'), (L, 'cabeza' if L < 1000 else 'extremo J')])), ('Torsor y momentos', diagramas(b, 7.2, i + 'b', [(0, 'base' if L < 1000 else 'extremo I'), (L, 'cabeza' if L < 1000 else 'extremo J')])))
+    a = [d(0, 'N', 'kN'), d(1, 'V_y', 'kN'), d(2, 'V_z', 'kN')]; b = [d(3, 'T', r'kN\,m'), d(4, 'M_y', r'kN\,m'), d(5, 'M_z', r'kN\,m')]; q = '' if L < 1000 else ' (entre estaciones se unen los valores)'
+    return fila(('Axial y cortes' + q, limpio(a, 7.2, i + 'a', [(0, 'base' if L < 1000 else 'extremo I'), (L, 'cabeza' if L < 1000 else 'extremo J')])), ('Torsor y momentos', limpio(b, 7.2, i + 'b', [(0, 'base' if L < 1000 else 'extremo I'), (L, 'cabeza' if L < 1000 else 'extremo J')])))
 # ---------------------------------------------------------------- bulones del fijo
 def placa(n, a=5.4):
     e = E(a, -130, 130, n); e.rec(-100, 0, 100, 80); [e.cir(x, 50, 11).eje((x - 18, 50), (x + 18, 50)).eje((x, 32), (x, 68)) for x in (-60, 60)]; return e
@@ -205,11 +208,11 @@ def d_clip(i, c):
         if i == 'CW': return fila(('Levantamiento de la cinta sobre el clip', dcl(e)), ('Base en planta: cordones (rojo)', dcl(p)), )
         return fila(('Levantamiento de la cinta sobre el clip', dcl(e)), ('El cordón corta el asiento en su espesor', corte_base(cajas(c, 'Demanda'), i)))
     if i == 'CA':
-        M = GEO['MA']; P_ = [(40 + 2 * k, v / 1e3) for k, v in enumerate(M)]; s = cajas(c, 'Tensión'); e.fle((11.3, 27), (11.3, 58)).tex(11.3, 60, rf'$F_{{up}}={Fu:.2f}$ kN', 'south').mom(40, -6, 13, 110, 250, c=Z).fle((31, 4), (31, -20), c=Z).tex(29, -24, rf'$V$, $M={M[0] / 1e3:.1f}$ N\,m', 'north east', Z).fle((-44, 44), (-22, 44)).tex(-46, 44, rf'$F_t={Ft:.2f}$ kN', 'south', R)
-        return fila(('Asiento en voladizo desde la cara del poste', dcl(e)), ('Momento en el asiento', re.sub(r'\n[^\n]*\{%.2f\};' % (M[0] / 1e3), '', diagramas([('$M$', r'N\,m', P_)], 5.0, i + 'dg', [(40, 'poste')]))), ('Tensión (MPa)', tension(s, -s, 0, i + 't', 3.2)))
+        M = GEO['MA']; P_ = [(40 + 2 * k, v / 1e3) for k, v in enumerate(M)]; s = cajas(c, 'Tensión'); e.fle((11.3, 27), (11.3, 58)).tex(11.3, 60, rf'$F_{{up}}={Fu:.2f}$ kN', 'south').mom(40, -6, 13, 110, 250, c=Z).tex(52, -26, rf'$V={Fu:.2f}$ kN, $M={M[0] / 1e3:.1f}$ N\,m', 'north west', Z).fle((-56, 10), (-26, 10)).tex(-58, 10, rf'$F_t={Ft:.2f}$ kN', 'east')
+        return fila(('Asiento en voladizo desde la cara del poste', dcl(e)), ('Momento en el asiento', limpio([('M', r'N\,m', P_)], 5.0, i + 'dg', [(40, 'poste')])), ('Tensión (MPa)', tension(s, -s, 0, i + 't', 3.2)))
     if i in ('CT', 'CM'):
         B = Fu * (87 - 11.3) / 23; Rr = B - Fu; p = E(6.0, -8, 116, i); p.rer(11.3, 0, 87, 10).fle((11.3, -24), (11.3, -1)).tex(11.3, -26, rf'$F_{{up}}={Fu:.2f}$ kN', 'north').fle((64, 34), (64, 11) , c=Z).tex(64, 36, f'bulón {B:.1f} kN', 'south', Z).fle((87, -24), (87, -1), c=Z).tex(87, -26, f'base {Rr:.1f} kN', 'north', Z).cota((11.3, 10), (64, 10), '52.7', .3).cota((64, 10), (87, 10), '23', .3, lado='b')
-        d = diagramas([('$V$', 'kN', [(11.3, Fu), (64, Fu), (64, -Rr), (87, -Rr)]), ('$M$', r'N\,m', [(11.3, 0), (64, Fu * 52.7), (87, 0)])], 5.6, i + 'dg')
+        d = diagramas([('V', 'kN', [(11.3, Fu), (64, Fu), (64, -Rr), (87, -Rr)]), ('M', r'N\,m', [(11.3, 0), (64, Fu * 52.7), (87, 0)])], 5.6, i + 'dg')
         if i == 'CM': return fila(('Tapa separada: el bulón trabaja con palanca', dcl(p)), ('Corte y momento en la tapa', d))
         s = cajas(c, 'Tensión'); return fila(('Tapa separada', dcl(p)), ('Corte y momento en la tapa', d), ('Tensión en el agujero (MPa)', tension(-s, s, 0, i + 't', 3.2)))
     if i == 'CL': e.fle((-56, 10), (-26, 10)).tex(-58, 10, rf'$F_t={Ft:.2f}$ kN', 'east'); reac(e, 0, Ft); return fila(('La punta del ala empuja la base del clip', dcl(e)))
@@ -221,8 +224,8 @@ def corte_base(q, i):
 CAT = {'C': (4.4, 1 / 3, 6900., 69.), 'D': (2.2, 1 / 3, 6900., 48.), 'E': (1.1, 1 / 3, 6900., 31.), 'F': (1.5, .167, 690., 55.), 'C2': (4.4, 1 / 3, 6900., None), 'G': (.39, 1 / 3, 6900., 48.)}
 def rango(a, b, n):
     """Tensión de servicio entre el mínimo y el máximo de la secuencia."""
-    e = E(4.8, -2.0, 6.6, n + 'r'); m = max(abs(a), abs(b), .1); f = lambda v: 2.0 * v / m; c_, h = (f(a) + f(b)) / 2, (f(b) - f(a)) / 2
-    e.fle((0, 0), (6.4, 0), c=N, e='thin').fle((0, min(f(a), 0) - .3), (0, max(f(b), 0) + .6), c=N, e='thin').tex(6.4, -.1 if b > 0 else .1, 'pasadas', 'north east' if b > 0 else 'south east').raw(rf'\draw[thick,{R}] plot[domain=0:6.0,samples=80] (\x,{{{c_:.3f}-{h:.3f}*cos(120*\x)}});')
+    e = E(5.0, -2.0, 8.4, n + 'r'); m = max(abs(a), abs(b), .1); f = lambda v: 2.0 * v / m; c_, h = (f(a) + f(b)) / 2, (f(b) - f(a)) / 2
+    e.fle((0, 0), (6.4, 0), c=N, e='thin').fle((0, min(f(a), 0) - .3), (0, max(f(b), 0) + .6), c=N, e='thin').tex(6.5, 0, 'pasadas', 'west').raw(rf'\draw[thick,{R}] plot[domain=0:6.0,samples=80] (\x,{{{c_:.3f}-{h:.3f}*cos(120*\x)}});')
     e.tex(-.1, f(b), f'{b:.1f}', 'east', R)
     if abs(f(b) - f(a)) > .35: e.tex(-.1, f(a), f'{a:.1f}', 'east', R)
     return e.out()
@@ -231,7 +234,7 @@ def d_fat(i, c):
     if th is None: k = FS / (C / n)**x; th = k * (C / 10**7.4)**x
     assert abs(max(k * (C / n)**x, th) - FS) < .012 * FS, (i, cat, max(k * (C / n)**x, th), FS)      # la curva dibujada es la del cálculo
     t = ' '.join(' '.join(p['q']) for p in c['pasos'] if p['t'].startswith('Rango de')); m = re.search(r'=\s*(-?[\d.]+)-\(?(-?[\d.]+)\)?', t)
-    d = [(r'Curva de resistencia y punto verificado', sn(C, n, S, FS, th, cat, 5.6, x, k))]
+    d = [(r'Curva de resistencia y punto verificado', sn(C, n, S, FS, th, cat.replace('C2', "C''"), 5.6, x, k))]
     if m: d.insert(0, ('Tensión de servicio en cada pasada (MPa)', rango(float(m[2]), float(m[1]), i)))
     d.insert(0, ('Dónde empieza la fisura', donde(i))); return fila(*d)
 def donde(i):
