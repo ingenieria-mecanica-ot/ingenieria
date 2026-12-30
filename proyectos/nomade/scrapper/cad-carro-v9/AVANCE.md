@@ -8,7 +8,7 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 | Testera propia | Motriz y conducida. Collar del eje de 4, Ø90 h8, rodamiento NSK 22216EAE4 C3, chavetas SAE 1045 |
 | Garra antivuelco (D-CR51) | Centro a 990 en las dos testeras y de los dos lados, con TT20, TT30, TT31, TT32, los M16 y los Ø18 de TT22 y TT23. Quedan 15.0 hasta el soporte del motor |
 | Soporte del motor (D-CR51) | TT33 con R12 en las dos puntas del Ø230; TT36 de 154 de alto, agujeros en el mismo lugar |
-| Punta del eje motriz | M16 × 45 8.8 (ISO 4017) y arandela AR1 Ø70 / Ø17 × 8, 2 de cada uno. Entra 27.0 en el eje. Solo en la Motriz |
+| Punta del eje motriz | M16 × 50 8.8 (ISO 4017) y arandela AR1 Ø70 / Ø17 × 10, 2 de cada uno. Entra 30.0 en el eje. Solo en la Motriz |
 | Lentax KL2 | 108.5 kg asignados por unidad (reductor 85 + motor 23.5; dato del fabricante que pasó el cálculo del carro, no cotejado acá). El STEP daba 22.0 kg con densidad de agua. El centro de gravedad es el de la forma |
 | Masas de comprados | Asignadas, sin tocar la geometría. Cilindro Rexroth: 19.3 kg cada uno sin aceite, 16.321 el cuerpo y 2.979 el vástago, repartidos por volumen (catálogo RE 17051: 14 + 2.2 por 100 mm de carrera + 2.3 de la rótula + 0.8 del vástago prolongado; dato del cálculo, no leído acá; modelo candidato). Rodamiento NSK 2.011 y retén SKF 0.164: volumen del CAD × 7850 kg/m³, no masa de catálogo |
 | Tubos 50×50 | 4.75 de pared; el archivo pasó de `50x50x3.2` a `50x50x4.75` con sus referencias |
@@ -33,13 +33,13 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
   - vástago dentro del cuerpo del cilindro: el STEP de Rexroth trae el cuerpo macizo y perforado solo para la posición abierta.
 - Carro en el puente (`10.03 - Scrapper.SLDASM`, abierto en solo lectura, sin guardar): apunta a `10.04-Carro Redler\V_Actual`, configuración Pistones, y carga la versión nueva. 0 errores y avisos al abrir; 0 errores al regenerar; 95 relaciones sin error. Lo ubica una sola relación, Coincident54, con el puente; SolidWorks lo da como no definido del todo.
 - Choques del carro contra el puente, en la posición guardada: ninguno. Las 4 ruedas tocan el riel sin penetrar. Luces al riel: barrevías 2.42 y tapa de cabecera 5.0; labio de la garra a la HEB 120 lateral 7.85.
-- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos el 29/12 a la noche, con los anillos y los M20:
-  - 539: 90 738 514 bytes, MD5 `1ad85d894607c93b7df12a4faa3f3675`;
-  - 639: 90 737 741 bytes, MD5 `d2916b6b37a880d010cbc59dcd097c7d`. Los trozos .xz ya leídos salieron de G:.
+- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos el 29/12 a la noche, con los anillos, los M20 y los rodamientos de la testera sujetos (D-CR52, `handoffs/2026-12-30_testera-rodamientos-sujetos-en-G.md`):
+  - 539: 90 751 656 bytes, MD5 `78843f018dd626d3e0e062299728e8bf`;
+  - 639: 90 751 106 bytes, MD5 `c95a37c0520863c56f7fc3f016e3a409`. Los trozos .xz ya leídos salieron de G:.
 - Archivos que aparecieron en `Comerciales`, sin usar: el retén SKF nuevo es la misma geometría que el colocado (20 932.99 mm³, 22 caras de igual área); los STEP de Rexroth 539 y 639 son byte a byte los que ya se usaron.
 
 ## Abierto
-1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
+1. Arandela AR1: falta el material (en el modelo dice «A definir»; la memoria 1 de la testera la calcula en F-24). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
 3. Toolbox: archivos y listas de la maestra al día. Falta que se instale en DESKTOP (`TOOLBOX-NUEVOS.md`).
 4. Bulones M20×70 de los 4 anclajes del redler: puestos y en G: (`handoffs/2026-12-29_chaflan-10x10-seeger-y-m20.md`). El carro no lleva grapas.
