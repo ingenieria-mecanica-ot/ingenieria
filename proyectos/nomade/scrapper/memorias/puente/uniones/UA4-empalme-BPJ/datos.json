@@ -22,122 +22,122 @@
  },
  "estatica": {
   "desc": {
-   "dcr": 0.4692883798708729,
-   "pos": "CENTRADO (tensores)",
+   "dcr": 0.4920028960857486,
+   "pos": "CENTRADO",
    "lc": 66,
    "m": "M641"
   },
   "J7": {
-   "dcr": 0.350362249469869,
-   "pos": "CENTRADO (pistón)",
+   "dcr": 0.35472176663920757,
+   "pos": "CENTRADO",
    "lc": 101,
    "m": "M641"
   },
   "corte": {
-   "dcr": 0.15497289299150194,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.16506568677629752,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "trac": {
-   "dcr": 0.06416272908355174,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
+   "dcr": 0.059650877536470026,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
    "lc": 97,
    "m": "M643"
   },
   "inter": {
-   "dcr": 0.06416272908355174,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
+   "dcr": 0.059650877536470026,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
    "lc": 97,
    "m": "M643"
   },
   "desliz": {
-   "dcr": 0.2977998664298353,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.315771720159247,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "apl_w": {
-   "dcr": 0.42889676113360325,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.45682917228969855,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "apl_P": {
-   "dcr": 0.4631754984260233,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.4933403530760562,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "apl_R": {
-   "dcr": 0.10214125020086778,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.10879332047779744,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "ch_v": {
-   "dcr": 0.1858826468115958,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.18968959271545793,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "ch_m": {
-   "dcr": 0.30037726026013434,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.31261709353694844,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 8,
    "m": "M643"
   },
   "ch_mn": {
-   "dcr": 0.29165235071794504,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 109,
+   "dcr": 0.2870696908658994,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 97,
    "m": "M643"
   },
   "iso_T": {
-   "dcr": 0.36023067447226126,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.3822032460872055,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   },
   "iso_N": {
-   "dcr": 0.1871483362892776,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
+   "dcr": 0.17398827401198574,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
    "lc": 97,
    "m": "M643"
   },
   "iso_ch": {
-   "dcr": 0.4404249211439687,
-   "pos": "RUEDA IZQ - CENTRO DERECHO (tensores)",
-   "lc": 11,
+   "dcr": 0.4584265790887962,
+   "pos": "RUEDA IZQ - CENTRO DERECHO",
+   "lc": 12,
    "m": "M643"
   }
  },
  "J14": {
   "b": {
-   "dcr": 0.24361391873163554
+   "dcr": 0.24007187467899463
   },
   "w": {
-   "dcr": 0.7686063627730293
+   "dcr": 0.7574311490978156
   },
   "ch_apl": {
-   "dcr": 0.1873726240244532
+   "dcr": 0.18464830477369382
   },
   "ch_tr": {
-   "dcr": 0.31571924658902245
+   "dcr": 0.3111288213559026
   },
   "ch_bs": {
-   "dcr": 0.16887308538482595
+   "dcr": 0.1664177416554828
   },
   "w_bs": {
-   "dcr": 0.7093009243739825
+   "dcr": 0.6989879868628908
   },
   "riel": {
-   "dcr": 0.2347431523393271
+   "dcr": 0.23133008550402187
   }
  },
  "J14b2": {
-  "dcr_v": 0.024117777954431915,
-  "dcr_t": 0.029065014457905127
+  "dcr_v": 0.023767115593220468,
+  "dcr_t": 0.02864242135593236
  },
  "barrido": {
   "ASN": 54.97787143782138,
@@ -148,10 +148,10 @@
   "u_ap": 0.6256688203334764
  },
  "sin_contacto": {
-  "corte": 0.48722788872229195,
-  "apl": 1.32518338409143,
-  "desl": 0.8891773758367386,
-  "iso": 1.0829912728374016
+  "corte": 0.4801437554031563,
+  "apl": 1.3059157743065788,
+  "desl": 0.8762490291213949,
+  "iso": 1.0672449357786595
  },
- "Pu": 323737.0
+ "Pu": 319030.0
 }

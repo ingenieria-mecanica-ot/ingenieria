@@ -1,5 +1,6 @@
 """Dibujos comunes a las uniones abulonadas y soldadas del puente. Solo dibuja: los valores entran ya calculados."""
 import math
+import re
 from esquemas import FIGS, E, R, Z, N, diagramas
 
 kn = lambda x, d=1: f'{x / 1e3:.{d}f}'
@@ -7,7 +8,8 @@ kn = lambda x, d=1: f'{x / 1e3:.{d}f}'
 
 def registrar(nombre, codigo):
     """Suma al control por imagen una figura escrita a mano."""
-    FIGS.append((nombre, codigo)); return codigo
+    for i, c in enumerate(re.findall(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', codigo, re.S)): FIGS.append((f'{nombre} {i + 1}', c))
+    return codigo
 
 
 def bulon(T=None, V=None, lg=False, area=None, ancho=4.4, rosca=False, nom='bulon'):
