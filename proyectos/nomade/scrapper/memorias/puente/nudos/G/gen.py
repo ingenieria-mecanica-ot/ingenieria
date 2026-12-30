@@ -45,15 +45,15 @@ def p_nervio(r, g, cid):
                 rf"\beta_{{br}} &= \frac{{1}}{{\phi}}\,\frac{{8P_r}}{{L_{{br}}}} = \frac{{8\cdot{fm(x['N'],1)}}}{{0{{,}}75\cdot{fm(x['Lbr'],1)}}} = \boxed{{{fm(x['breq'],1)}\,\mathrm{{kN/mm}}}}"),
                  'AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a', '$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.', DN.nervio(x)),
             paso('Resistencia de los nervios', al(
-                rf"I &= \frac{{t_n(2b_n+t)^3}}{{12}} = \frac{{{fm(x['tn'],2)}\cdot{fm(x['hs'],2)}^3}}{{12}} = {fm(x['I'],0)}\,\mathrm{{mm^4}}",
+                rf"I &= \frac{{t_n\,(h_s^3-h_c^3+t^3)}}{{12}} = \frac{{{fm(x['tn'],2)}\,({fm(x['hs'],2)}^3-{fm(x['hc'],2)}^3+{fm(x['t'],2)}^3)}}{{12}} = {fm(x['I'],0)}\,\mathrm{{mm^4}}",
                 rf"M &= P_{{br}}\,l_n = {fm(x['M'],3)}\kNm,\quad \phi M_n = 0{{,}}90\,F_y S = {fm(x['phiM'],3)}\kNm,\quad U = \boxed{{{fm(x['us']['res'],3)}}}"),
-                 'AISC 360-22 F11 (sin pasar de la fluencia elástica)', 'Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa.'),
+                 'AISC 360-22 F11 (sin pasar de la fluencia elástica)', 'Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa. $h_s = 2b_n+t$: alto total; $h_c = t+20$~mm: tramo del chaflán, que no se cuenta.'),
             paso('Rigidez de los nervios', al(
                 rf"\beta &= \frac{{3EI}}{{l_n^3}} = {fm(x['bet'],1)}\,\mathrm{{kN/mm}},\quad U = \frac{{\beta_{{br}}}}{{\beta}} = \boxed{{{fm(x['us']['rig'],3)}}}"),
                  'Ménsula con carga en la punta', 'No se cuenta la flexibilidad de la pared de la columna.'),
             paso('Filete contra la columna', al(
                 rf"q &= {fm(x['q'],0)}\,\mathrm{{N/mm}},\quad \phi r_n = 0{{,}}75\cdot0{{,}}60F_{{EXX}}\cdot0{{,}}707\cdot6 = {fm(x['phiq'],0)}\,\mathrm{{N/mm}},\quad U = \boxed{{{fm(x['us']['fil'],3)}}}"),
-                 'Método elástico; AISC 360-22 J2-4', 'Filete de 6~mm arriba y abajo de cada nervio.')]
+                 'Método elástico; AISC 360-22 J2-4', 'Filete de 6~mm arriba y abajo de cada nervio, en los 15~mm que deja el chaflán.')]
 
 
 _p_cara = MN.p_cara

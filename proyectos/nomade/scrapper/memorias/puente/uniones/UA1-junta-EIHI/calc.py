@@ -106,7 +106,7 @@ Se verifica la junta del larguero inferior en la unión central del puente recup
 \item \textbf{Fuera del alcance:} los largueros como barras (memorias de barras), los nudos soldados junto a la unión central, las llaves de las columnas (memorias propias).
 \end{itemize}
 """)
-d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).', '3 & 22 dic 2026 & Emisión con la rotura de la sección neta del larguero en las ranuras.'],
+d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['1 & 22 dic 2026 & Emisión a resistencia.', '2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).', '3 & 22 dic 2026 & Emisión con la rotura de la sección neta del larguero en las ranuras.'],
             '@{}llp{11cm}@{}', 'Revisiones.'))
 
 # --------------------------------------------------------------------- 2. normas

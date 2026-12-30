@@ -301,7 +301,7 @@ Nudos del modelo estructural de este tipo (4): N17, N19, N373, N383.
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+1 & 22 dic 2026 & Emisión a resistencia.\\
 2 & 22 dic 2026 & Emisión con el momento de la chapa sobre la pared del larguero según AISC DG 24.\\
 3 & 22 dic 2026 & Emisión con filetes de 8~mm entre BLT-G2 y la placa BLT-G.\\
 4 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
@@ -324,7 +324,7 @@ IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24\\
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1.5; II 1.33; III 1.2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
-\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
+\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara y con el momento de la interfaz, sumados en forma lineal. \hfill\textit{Decisión interna D-90, D-91, D-153}
 \item Filetes de 6~mm, salvo el de la chapa BLT-G2 contra la placa BLT-G, de 8~mm; electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-132}
 \item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 \item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
@@ -450,13 +450,13 @@ $n$ & --- & Factor de seguridad global limpio $= \nu/U_{ISO}$ & Decisión intern
 {\footnotesize\begin{longtable}{@{}p{7.4cm}rrcc@{}}
 \caption{Resumen estático (lados $\pm$ juntos, el peor).}\\
 \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endfirsthead \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endhead \bottomrule\endfoot
-\textbf{Pared superior del larguero bajo BLT-G2} & 23.9 kN & 49.8 kN & 0.93 & \cumple\\
+\textbf{Pared superior del larguero bajo BLT-G2} & interacción & 1.00 & 0.93 & \cumple\\
 Chapa BLT-G2 (diagonal Pratt): metal base del filete con la cara de apoyo placa BLT-G & 914 N/mm & 1\,029 N/mm & 0.89 & \cumple\\
 Chapa BLT-G2 (diagonal Pratt): filete con la cara de apoyo placa BLT-G & 914 N/mm & 1\,222 N/mm & 0.75 & \cumple\\
 Chapa BLT-G2 (diagonal Pratt): sección de Whitmore & interacción & 1.00 & 0.50 & \cumple\\
 Chapa BLT-G2 (diagonal Pratt): metal base del filete con la cara de apoyo larguero & 411 N/mm & 824 N/mm & 0.50 & \cumple\\
 Corte de la pared del larguero a los lados de BLT-G2 & 821 N/mm & 1\,648 N/mm & 0.50 & \cumple\\
-Pared lateral del larguero junto a BLT-G1 & 8.1 kN & 45.5 kN & 0.47 & \cumple\\
+Pared lateral del larguero junto a BLT-G1 & interacción & 1.00 & 0.47 & \cumple\\
 Chapa BLT-G2 (diagonal Pratt): filete con la cara de apoyo larguero & 411 N/mm & 916 N/mm & 0.45 & \cumple\\
 Chapa BLT-G1 (cruz de piso): metal base del filete con la cara de apoyo larguero & 310 N/mm & 824 N/mm & 0.38 & \cumple\\
 Corte de la pared del larguero a los lados de BLT-G1 & 617 N/mm & 1\,648 N/mm & 0.37 & \cumple\\
@@ -596,7 +596,7 @@ Nudo N17, Derecha, LC~12 (caso I, $\nu = 1.50$). Cada fila da los esfuerzos del 
 \end{tikzpicture}
 \caption{Esfuerzos a lo largo de la barra M463, de 1\,415~mm, en las cinco secciones que reporta el modelo estructural ($N>0$: compresión). Los momentos de extremo de las barras de alma no se llevan a la unión (Decisión interna D-107).}\end{figure}
 \needspace{26\baselineskip}\section{Verificaciones de resistencia}
-\chequeo{Pared superior del larguero bajo BLT-G2}{Derecha, LC~12 (caso I, $\nu = 1.50$), nudo N17}{23.9 kN}{49.8 kN}{0.93}{\okbox}
+\chequeo{Pared superior del larguero bajo BLT-G2}{Derecha, LC~12 (caso I, $\nu = 1.50$), nudo N17}{interacción}{1.00}{0.93}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{23.90\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}{\begin{tikzpicture}[x=0.02366cm,y=0.02366cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (54.09,-66.00) -- (54.09,-5.91) -- (-54.09,-5.91) -- (-54.09,-66.00) -- cycle;
 \draw[thick,black] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (54.09,-66.00) -- (54.09,-5.91) -- (-54.09,-5.91) -- (-54.09,-66.00) -- cycle;
@@ -708,7 +708,7 @@ U &= 821/1\,648 = \boxed{0.498}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4;
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-73.95) {$B=120$};
 \end{tikzpicture}}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0.498\cdot0.75 = 0.374,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.374} = \boxed{4.01}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Pared lateral del larguero junto a BLT-G1}{Derecha, LC~40 (caso II, $\nu = 1.33$), nudo N17}{8.1 kN}{45.5 kN}{0.47}{\okbox}
+\chequeo{Pared lateral del larguero junto a BLT-G1}{Derecha, LC~40 (caso II, $\nu = 1.33$), nudo N17}{interacción}{1.00}{0.47}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{8.11\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}{\begin{tikzpicture}[x=0.02366cm,y=0.02366cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (54.09,-66.00) -- (54.09,-5.91) -- (-54.09,-5.91) -- (-54.09,-66.00) -- cycle;
 \draw[thick,black] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (54.09,-66.00) -- (54.09,-5.91) -- (-54.09,-5.91) -- (-54.09,-66.00) -- cycle;

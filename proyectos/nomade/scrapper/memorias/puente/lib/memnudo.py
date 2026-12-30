@@ -263,7 +263,7 @@ def dem_cap(cid, x):
         return f"{fm(x['R']/1e3,1)} kN", f"{fm(min(x['Ry'], 0.75*x['Rc'])/1e3,1)} kN"
     if m.startswith('filete_') or (m == 'filete_tubo'):
         return f"{fm(x['q'],0)} N/mm", f"{fm(x['phiRn'],0)} N/mm"
-    if m == 'cara':
+    if m == 'cara' and 'Mn' not in x:
         return f"{fm(x['R']/1e3,1)} kN", f"{fm(x['Rn']/1e3,1)} kN"
     return 'interacción', '1,00'
 
@@ -352,7 +352,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \begin{{table}}[H]\centering\small\caption{{Control de revisiones.}}
 \begin{{tabular}}{{@{{}}llp{{10cm}}@{{}}}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\{chr(10) + '2 & 22 dic 2026 & ' + meta.REV2 + chr(92)*2 if getattr(meta, 'REV2', '') else ''}\bottomrule\end{{tabular}}\end{{table}}
+1 & 22 dic 2026 & Emisión a resistencia.\\{chr(10) + '2 & 22 dic 2026 & ' + meta.REV2 + chr(92)*2 if getattr(meta, 'REV2', '') else ''}\bottomrule\end{{tabular}}\end{{table}}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
@@ -367,7 +367,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
-""" + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
+""" + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara y con el momento de la interfaz, sumados en forma lineal. \hfill\textit{Decisión interna D-90, D-91, D-153}
 """ if g else "") + r"""\item """ + getattr(meta, 'FILETES', r'Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}') + r"""
 """ + (r"""\item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 """ if g else "") + r"""\item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}

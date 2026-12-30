@@ -301,7 +301,7 @@ Nudos del modelo estructural de este tipo (4): N43, N47, N356, N362.
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+1 & 22 dic 2026 & Emisión a resistencia.\\
 2 & 22 dic 2026 & Emisión con la chapa G6 y sus nervios verificados según AISC 360-22 ap. 6.2 y el ancho de Whitmore centrado en el eje de la barra.\\
 3 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
 4 & 30 dic 2026 & Emisión con las corridas V28, cuerpos libres, diagramas de esfuerzos y tensiones.\\
@@ -323,7 +323,7 @@ IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24\\
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1.5; II 1.33; III 1.2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
-\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
+\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara y con el momento de la interfaz, sumados en forma lineal. \hfill\textit{Decisión interna D-90, D-91, D-153}
 \item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
 \item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 \item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
@@ -652,17 +652,17 @@ Chapa G7 (cruz vertical): metal base del filete con la cara de apoyo transversal
 Chapa G9 (diagonal Pratt): metal base del filete con la cara de apoyo columna & 146 N/mm & 514 N/mm & 0.28 & \cumple\\
 Chapa G6 (refuerzo): metal base del filete con la cara de apoyo columna & 139 N/mm & 514 N/mm & 0.27 & \cumple\\
 Chapa G6 (refuerzo): corte de las paredes de la barra junto a la ranura & 82.3 kN & 307.1 kN & 0.27 & \cumple\\
-Pared inferior de la transversal sobre G7 & 8.1 kN & 47.2 kN & 0.26 & \cumple\\
+Pared inferior de la transversal sobre G7 & interacción & 1.00 & 0.26 & \cumple\\
 Filete columna--ala del HEB & 225 N/mm & 916 N/mm & 0.25 & \cumple\\
 Filete transversal--R-ALA (K5) & interacción & 1.00 & 0.25 & \cumple\\
 Chapa G9 (diagonal Pratt): filete con la cara de apoyo riel & 211 N/mm & 916 N/mm & 0.23 & \cumple\\
 Chapa G6 (refuerzo): filetes barra--chapa & 209 N/mm & 916 N/mm & 0.23 & \cumple\\
-Chapa de cierre R-ALA junto a G5 & 8.8 kN & 60.9 kN & 0.22 & \cumple\\
+Chapa de cierre R-ALA junto a G5 & interacción & 1.00 & 0.22 & \cumple\\
 Chapa G5 (cruz horizontal): metal base del filete con la cara de apoyo riel (R-ALA) & 110 N/mm & 514 N/mm & 0.21 & \cumple\\
 Chapa G5 (cruz horizontal): metal base junto al filete barra--chapa & 105 N/mm & 514 N/mm & 0.20 & \cumple\\
+Chapa G6 (refuerzo): nervios como apoyo contra el pandeo & interacción & 1.00 & 0.20 & \cumple\\
 Chapa G7 (cruz vertical): metal base junto al filete barra--chapa & 104 N/mm & 514 N/mm & 0.20 & \cumple\\
 Chapa G9 (diagonal Pratt): filete con la cara de apoyo columna & 183 N/mm & 916 N/mm & 0.20 & \cumple\\
-Chapa G6 (refuerzo): nervios como apoyo contra el pandeo & interacción & 1.00 & 0.18 & \cumple\\
 Chapa G5 (cruz horizontal): corte de las paredes de la barra junto a la ranura & 26.2 kN & 148.1 kN & 0.18 & \cumple\\
 Chapa G7 (cruz vertical): filete con la cara de apoyo transversal & 154 N/mm & 916 N/mm & 0.17 & \cumple\\
 Alma del HEB sobre la columna (J10) & 47.8 kN & 297.9 kN & 0.16 & \cumple\\
@@ -1135,7 +1135,7 @@ U &= \frac{q}{\phi r} = \frac{139}{514} = \boxed{0.271}\end{aligned}$\par\vspace
 \paso{Resistencia al corte}{Tubo con costura TE-20 (IRAM-IAS U 500-2592): $F_y$ 220, $F_u$ 310 MPa; rige la fluencia (J4-3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(1.00\cdot 0.6F_yA_v;\ 0.75\cdot 0.6F_uA_v) = \min(307.1;\ 324.6) = \boxed{307.1\kN}\\[2pt]
 U &= |N|/\phi R_n = 82.3/307.1 = \boxed{0.268}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4)}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0.268\cdot1.00 = 0.268,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.268} = \boxed{5.60}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Pared inferior de la transversal sobre G7}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N43}{8.1 kN}{47.2 kN}{0.26}{\okbox}
+\chequeo{Pared inferior de la transversal sobre G7}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N43}{interacción}{1.00}{0.26}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{8.15\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}{\begin{tikzpicture}[x=0.03548cm,y=0.03548cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-44.00) -- (-40.00,0.00) -- (40.00,0.00) -- (40.00,-44.00) -- (34.09,-44.00) -- (34.09,-5.91) -- (-34.09,-5.91) -- (-34.09,-44.00) -- cycle;
 \draw[thick,black] (-40.00,-44.00) -- (-40.00,0.00) -- (40.00,0.00) -- (40.00,-44.00) -- (34.09,-44.00) -- (34.09,-5.91) -- (-34.09,-5.91) -- (-34.09,-44.00) -- cycle;
@@ -1244,7 +1244,7 @@ q_{\max} &= \left|\frac{\mathbf F}{L_w} + \boldsymbol\omega\times\mathbf r\right
 U &= \frac{q}{\phi R_n} = \frac{209}{916} = \boxed{0.228}\quad(\text{sin }\phi:\ 0.171)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
 \paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 49.2\MPa,\quad \tau_{w,adm}\,\nu = 158.7\MPa,\quad U_{ISO} = \boxed{0.310}\\[2pt]
 n &= \frac{\nu}{U_{ISO}} = 4.83\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
-\chequeo{Chapa de cierre R-ALA junto a G5}{Derecha, LC~22 (caso II, $\nu = 1.33$), nudo N47}{8.8 kN}{60.9 kN}{0.22}{\okbox}
+\chequeo{Chapa de cierre R-ALA junto a G5}{Derecha, LC~22 (caso II, $\nu = 1.33$), nudo N47}{interacción}{1.00}{0.22}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{8.80\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}{\begin{tikzpicture}[x=0.02366cm,y=0.02366cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (53.65,-66.00) -- (53.65,-6.35) -- (-53.65,-6.35) -- (-53.65,-66.00) -- cycle;
 \draw[thick,black] (-60.00,-66.00) -- (-60.00,0.00) -- (60.00,0.00) -- (60.00,-66.00) -- (53.65,-66.00) -- (53.65,-6.35) -- (-53.65,-6.35) -- (-53.65,-66.00) -- cycle;
@@ -1298,6 +1298,33 @@ U &= \frac{q}{\phi r} = \frac{105}{514} = \boxed{0.204}\end{aligned}$\par\vspace
 \node[anchor=west,bad,inner sep=1.2pt,rotulo] at (8.00,18.00) {$105$ N/mm};
 \end{tikzpicture}}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0.204\cdot0.75 = 0.153,\quad n = \frac{\nu}{U_0} = \frac{1.33}{0.153} = \boxed{8.71}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Chapa G6 (refuerzo): nervios como apoyo contra el pandeo}{Izquierda, LC~8 (caso I, $\nu = 1.50$), nudo N43}{interacción}{1.00}{0.20}{\okbox}
+\pasoesq{Fuerza y rigidez que pide el apoyo}{$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{br} &= 0.01\,P_r = 0.01\cdot82.3 = \boxed{0.82\kN}\\[2pt]
+\beta_{br} &= \frac{1}{\phi}\,\frac{8P_r}{L_{br}} = \frac{8\cdot82.3}{0.75\cdot84.7} = \boxed{10.4\,\mathrm{kN/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a}{\begin{tikzpicture}[x=0.02843cm,y=0.02843cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-14.00,-42.17) -- (0.00,-42.17) -- (0.00,42.17) -- (-14.00,42.17) -- cycle;
+\draw[thick,black] (-14.00,-42.17) -- (0.00,-42.17) -- (0.00,42.17) -- (-14.00,42.17) -- cycle;
+\draw[thick,black,fill=black!5] (0.00,-28.18) -- (100.00,-28.18) -- (100.00,28.18) -- (0.00,28.18) -- cycle;
+\draw[thick,black] (0.00,-3.18) -- (100.00,-3.18) -- (100.00,3.18) -- (0.00,3.18) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (100.00,58.08) -- (100.00,29.93);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (103.52,45.06) {$0.8$ kN};
+\draw[very thin,black!65] (0.00,-29.93) -- (0.00,-42.25) (100.00,-29.93) -- (100.00,-42.25);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (0.00,-40.49) -- (100.00,-40.49);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (50.00,-41.54) {$l_n=100$};
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (135.00,-3.18) -- (161.00,-3.18) -- (161.00,3.18) -- (135.00,3.18) -- cycle;
+\draw[thick,black] (135.00,-3.18) -- (161.00,-3.18) -- (161.00,3.18) -- (135.00,3.18) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (144.82,3.18) -- (151.18,3.18) -- (151.18,28.18) -- (144.82,28.18) -- cycle;
+\draw[thick,black] (144.82,3.18) -- (151.18,3.18) -- (151.18,28.18) -- (144.82,28.18) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (144.82,-28.18) -- (151.18,-28.18) -- (151.18,-3.18) -- (144.82,-3.18) -- cycle;
+\draw[thick,black] (144.82,-28.18) -- (151.18,-28.18) -- (151.18,-3.18) -- (144.82,-3.18) -- cycle;
+\draw[very thin,black!65] (162.76,-28.18) -- (175.07,-28.18) (162.76,28.18) -- (175.07,28.18);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (173.31,-28.18) -- (173.31,28.18);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (174.37,0.00) {$56.4$};
+\end{tikzpicture}}
+\paso{Resistencia de los nervios}{Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa. $h_s = 2b_n+t$: alto total; $h_c = t+20$~mm: tramo del chaflán, que no se cuenta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}I &= \frac{t_n\,(h_s^3-h_c^3+t^3)}{12} = \frac{6.35\,(56.35^3-26.35^3+6.35^3)}{12} = 85\,138\,\mathrm{mm^4}\\[2pt]
+M &= P_{br}\,l_n = 0.082\kNm,\quad \phi M_n = 0.90\,F_y S = 0.639\kNm,\quad U = \boxed{0.129}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (sin pasar de la fluencia elástica)}
+\paso{Rigidez de los nervios}{No se cuenta la flexibilidad de la pared de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= \frac{3EI}{l_n^3} = 51.1\,\mathrm{kN/mm},\quad U = \frac{\beta_{br}}{\beta} = \boxed{0.203}\end{aligned}$\par\vspace{2pt}}{Ménsula con carga en la punta}
+\paso{Filete contra la columna}{Filete de 6~mm arriba y abajo de cada nervio, en los 15~mm que deja el chaflán.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= 88\,\mathrm{N/mm},\quad \phi r_n = 0.75\cdot0.60F_{EXX}\cdot0.707\cdot6 = 916\,\mathrm{N/mm},\quad U = \boxed{0.096}\end{aligned}$\par\vspace{2pt}}{Método elástico; AISC 360-22 J2-4}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0.203\cdot1.00 = 0.203,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.203} = \boxed{7.39}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G7 (cruz vertical): metal base junto al filete barra--chapa}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N43}{104 N/mm}{514 N/mm}{0.20}{\okbox}
 \pasoesq{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: del filete barra--chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0.75\cdot 0.60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{pared} &= 0.75\cdot 0.60\,F_u\,t = 824\,\mathrm{N/mm}\\[2pt]
@@ -1333,33 +1360,6 @@ q &= \max(q_{pico};\ 1.25\,q_{medio}) = \max(146;\ 1.25\cdot146) = \boxed{183\,\
 U &= \frac{q}{\phi R_n} = \frac{183}{916} = \boxed{0.200}\quad(\text{sin }\phi:\ 0.150)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
 \paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 43.1\MPa,\quad \tau_{w,adm}\,\nu = 169.5\MPa,\quad U_{ISO} = \boxed{0.255}\\[2pt]
 n &= \frac{\nu}{U_{ISO}} = 5.89\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
-\chequeo{Chapa G6 (refuerzo): nervios como apoyo contra el pandeo}{Izquierda, LC~8 (caso I, $\nu = 1.50$), nudo N43}{interacción}{1.00}{0.18}{\okbox}
-\pasoesq{Fuerza y rigidez que pide el apoyo}{$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{br} &= 0.01\,P_r = 0.01\cdot82.3 = \boxed{0.82\kN}\\[2pt]
-\beta_{br} &= \frac{1}{\phi}\,\frac{8P_r}{L_{br}} = \frac{8\cdot82.3}{0.75\cdot84.7} = \boxed{10.4\,\mathrm{kN/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a}{\begin{tikzpicture}[x=0.02843cm,y=0.02843cm,font=\scriptsize]
-\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-14.00,-42.17) -- (0.00,-42.17) -- (0.00,42.17) -- (-14.00,42.17) -- cycle;
-\draw[thick,black] (-14.00,-42.17) -- (0.00,-42.17) -- (0.00,42.17) -- (-14.00,42.17) -- cycle;
-\draw[thick,black,fill=black!5] (0.00,-28.18) -- (100.00,-28.18) -- (100.00,28.18) -- (0.00,28.18) -- cycle;
-\draw[thick,black] (0.00,-3.18) -- (100.00,-3.18) -- (100.00,3.18) -- (0.00,3.18) -- cycle;
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (100.00,58.08) -- (100.00,29.93);
-\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (103.52,45.06) {$0.8$ kN};
-\draw[very thin,black!65] (0.00,-29.93) -- (0.00,-42.25) (100.00,-29.93) -- (100.00,-42.25);
-\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (0.00,-40.49) -- (100.00,-40.49);
-\node[anchor=north,black,inner sep=1.2pt,rotulo] at (50.00,-41.54) {$l_n=100$};
-\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (135.00,-3.18) -- (161.00,-3.18) -- (161.00,3.18) -- (135.00,3.18) -- cycle;
-\draw[thick,black] (135.00,-3.18) -- (161.00,-3.18) -- (161.00,3.18) -- (135.00,3.18) -- cycle;
-\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (144.82,3.18) -- (151.18,3.18) -- (151.18,28.18) -- (144.82,28.18) -- cycle;
-\draw[thick,black] (144.82,3.18) -- (151.18,3.18) -- (151.18,28.18) -- (144.82,28.18) -- cycle;
-\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (144.82,-28.18) -- (151.18,-28.18) -- (151.18,-3.18) -- (144.82,-3.18) -- cycle;
-\draw[thick,black] (144.82,-28.18) -- (151.18,-28.18) -- (151.18,-3.18) -- (144.82,-3.18) -- cycle;
-\draw[very thin,black!65] (162.76,-28.18) -- (175.07,-28.18) (162.76,28.18) -- (175.07,28.18);
-\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (173.31,-28.18) -- (173.31,28.18);
-\node[anchor=west,black,inner sep=1.2pt,rotulo] at (174.37,0.00) {$56.4$};
-\end{tikzpicture}}
-\paso{Resistencia de los nervios}{Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}I &= \frac{t_n(2b_n+t)^3}{12} = \frac{6.35\cdot56.35^3}{12} = 94\,683\,\mathrm{mm^4}\\[2pt]
-M &= P_{br}\,l_n = 0.082\kNm,\quad \phi M_n = 0.90\,F_y S = 0.711\kNm,\quad U = \boxed{0.116}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (sin pasar de la fluencia elástica)}
-\paso{Rigidez de los nervios}{No se cuenta la flexibilidad de la pared de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= \frac{3EI}{l_n^3} = 56.8\,\mathrm{kN/mm},\quad U = \frac{\beta_{br}}{\beta} = \boxed{0.182}\end{aligned}$\par\vspace{2pt}}{Ménsula con carga en la punta}
-\paso{Filete contra la columna}{Filete de 6~mm arriba y abajo de cada nervio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= 78\,\mathrm{N/mm},\quad \phi r_n = 0.75\cdot0.60F_{EXX}\cdot0.707\cdot6 = 916\,\mathrm{N/mm},\quad U = \boxed{0.085}\end{aligned}$\par\vspace{2pt}}{Método elástico; AISC 360-22 J2-4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0.182\cdot1.00 = 0.182,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.182} = \boxed{8.22}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G5 (cruz horizontal): corte de las paredes de la barra junto a la ranura}{Derecha, LC~101 (caso II, $\nu = 1.33$), nudo N47}{26.2 kN}{148.1 kN}{0.18}{\okbox}
 \pasoesq{Área de corte}{Cuatro planos de corte en las paredes del tubo, uno por filete de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{v} &= 4\,L_{ov}\,t_d = 4\cdot63.5\cdot4.42 = 1\,122\mm^2\end{aligned}$\par\vspace{2pt}}{CAD; AISC 360-22 B4.2 ($t_d = 0.93\,t$)}{\begin{tikzpicture}[x=0.04114cm,y=0.04114cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-25.00,4.17) -- (-25.00,25.00) -- (25.00,25.00) -- (25.00,4.17) -- (20.58,4.17) -- (20.58,20.58) -- (-20.58,20.58) -- (-20.58,4.17) -- cycle;

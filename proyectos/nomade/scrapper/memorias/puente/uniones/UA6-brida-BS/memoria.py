@@ -157,7 +157,7 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+1 & 22 dic 2026 & Emisión a resistencia.\\
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas

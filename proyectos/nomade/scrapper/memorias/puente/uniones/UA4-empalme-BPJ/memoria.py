@@ -186,7 +186,7 @@ Se verifica a resistencia el empalme del riel HEB 120 en la unión central desmo
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+1 & 22 dic 2026 & Emisión a resistencia.\\
 2 & 22 dic 2026 & Emisión con las interpretaciones de la norma numeradas.\\\bottomrule\end{tabular}\end{table}
 """)
     # ---------- 2. normas

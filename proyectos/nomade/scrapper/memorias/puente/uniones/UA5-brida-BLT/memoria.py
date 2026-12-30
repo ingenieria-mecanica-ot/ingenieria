@@ -239,7 +239,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
       r"\caption{Nervio BLT-G3 de costado: chapa de 12,7~mm, la misma pieza en las dos posiciones. Medidas en mm.}\label{fig:g3}\end{figure}")
     A(r"\begin{figure}[H]\centering" + G_.registrar('figura-corte', esquema_corte()) +
       r"\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$45 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}")
-    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.', '3 & 22 dic 2026 & Emisión con filete de 8 mm entre la cartela BLT-G2 y la placa G.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
+    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión a resistencia.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.', '3 & 22 dic 2026 & Emisión con filete de 8 mm entre la cartela BLT-G2 y la placa G.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
 
     # ================================================================ 2. normas
     A(r"\section{Normas y criterios}")
