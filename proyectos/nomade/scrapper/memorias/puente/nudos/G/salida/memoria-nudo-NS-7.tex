@@ -2130,5 +2130,16 @@ S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & Modelo estructur
 I-NG1 & Interfaz de G6 & solo la columna; cordón de 10~mm con el ala no contado & Interpretación & a confirmar\\
 I-NG2 & Pared de la columna bajo G6 & $R = 2\,q_{\perp,\max}\,l_c$ con DG 24 t.~7-2 & Interpretación (chapa con momento) & a confirmar\\
 \bottomrule\end{tabular}\end{table}
+\needspace{16\baselineskip}\section{Propuestas}\label{sec:prop}
+La fatiga verifica por AISC 360-22, que rige. El control con ISO 5049-1 pasa de 1 en los lugares de esta sección. \hfill\textit{Decisiones internas D-122 y D-151}
+
+\begin{table}[H]\centering\small\caption{Espesor de chapa: uso a fatiga en la sección de Whitmore, AISC 360-22 / ISO 5049-1, con las mismas fuerzas.}
+\begin{tabular}{@{}lccc@{}}\toprule Chapa & 6.35 mm (vigente) & 7.94 mm & 9.53 mm\\\midrule
+Chapa G5 (cruz horizontal) & 0.85 / 1.12 & 0.63 / 0.83 & 0.50 / 0.65\\
+Chapa G6 (refuerzo) & 0.48 / 1.03 & 0.38 / 0.82 & 0.32 / 0.69\\
+Chapa G9 (diagonal Pratt) & 0.42 / 1.00 & 0.31 / 0.75 & 0.24 / 0.59\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Recomendación.} Chapa G5 de 7.94~mm: es la más exigida a fatiga, y con ese espesor cumple también el control. Las demás se mantienen en 6.35~mm: por AISC quedan por debajo de 0.50 y el control apenas pasa de 1.
 
 \end{document}

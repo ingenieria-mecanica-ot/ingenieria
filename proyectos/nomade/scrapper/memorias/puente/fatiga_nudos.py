@@ -13,6 +13,7 @@ from resistencia_nudos import cargar, NS
 import base as B, fatiga as F, verif as V, cartela as CA, nudo as ND, tipo as TP
 
 CON_M = bool(os.environ.get('PUENTE_CON_M'))                          # sensibilidad: con los momentos de extremo que D-107 y D-124 no llevan a la unión
+T_CH = float(os.environ.get('PUENTE_T_CH', 0))                            # propuestas: espesor de chapa supuesto en la sección de Whitmore, a fatiga
 if CON_M: ND.ALMA, ND.AXIL = set(), set()
 REG, CTX = [], []                                                       # registros de una evaluación; pila de contexto
 
@@ -63,7 +64,7 @@ _envolver(V, 'grupo', _grupo); _envolver(V, 'filete', _filete); _envolver(V, 'k5
 V.grupo_comp = lambda *a: (0.0, 0.0)                                 # solo lo usa el control ISO
 _wh = CA.Cartela.whitmore_seccion
 def _whit(self, ac):
-    b, t = self.W['b'], self.t
+    b, t = self.W['b'], T_CH or self.t
     REG.append(dict(id=self.nombre + '.whitmore', d=(ac['N'], ac['Mip'], ac['Mop'], b, t), s=np.array([-ac['N'] * 1e3 / (b * t) + i * ac['Mip'] * 1e6 / (t * b ** 2 / 6) + j * ac['Mop'] * 1e6 / (b * t ** 2 / 6)
                                                                for i in (1, -1) for j in (1, -1)]) / 1.5, h=0))
     return _wh(self, ac)
@@ -130,7 +131,7 @@ def tarea(a):
 
 if __name__ == '__main__':
     tipos = sys.argv[1:] or list(NS)
-    out = AQUI / ('fatiga_nudos_con_M.json' if CON_M else 'fatiga_nudos.json'); R = json.loads(out.read_text()) if out.exists() else {}
+    out = AQUI / ('fatiga_nudos_con_M.json' if CON_M else f'fatiga_nudos_t{T_CH:g}.json' if T_CH else 'fatiga_nudos.json'); R = json.loads(out.read_text()) if out.exists() else {}
     with ProcessPoolExecutor(os.cpu_count(), mp_context=get_context('spawn'), max_tasks_per_child=1) as ex:
         for t in tipos: R.pop(t, None)
         for t, nn, b in ex.map(tarea, [(t, v) for t in tipos for v in F.VARS]):

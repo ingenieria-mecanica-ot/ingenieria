@@ -443,6 +443,8 @@ Para cada punto se arma, para cada combinación del caso~I, la serie de tensione
         d.add(meta.PROPUESTA)
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', meta.SUPUESTOS,
                                                                          '@{}lp{4.2cm}p{3.6cm}p{3.6cm}l@{}', 'Supuestos vigentes.', size='footnotesize'))
+    import memfatiga
+    d.add(memfatiga.propuesta_chapas(carpeta.resolve().name, lambda c: esc(meta.PIEZA[c][0].upper() + meta.PIEZA[c][1:])))
     (carpeta / 'salida').mkdir(exist_ok=True)
     return d.compilar(carpeta / 'salida', meta.ARCHIVO)
 

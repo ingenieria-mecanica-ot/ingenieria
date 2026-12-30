@@ -138,7 +138,7 @@ def sensibilidad(nombre, fm):
     m = [r for k, r in C.items() if not k.endswith('.metal_base')]; u = max((r['U'] for r in m), default=0); n = sum(r['U'] > 1 for r in m)
     fin = f'{n} verificaciones superan 1 y la mayor llega a {fm(u, 2)}' if n > 1 else f'una verificación supera 1 y llega a {fm(u, 2)}' if n else f'la mayor llega a {fm(u, 2)} y todas verifican'
     return (r"\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, " + fin + ('. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma' if n else '') +
-            ('. El control de la chapa G1 por simulación, pendiente, va en documento aparte' if t == 'J1' else '') + r". \hfill\textit{Decisión interna D-134}" + '\n')
+            r". \hfill\textit{Decisión interna D-134}" + '\n')
 
 
 def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
@@ -254,3 +254,33 @@ La unión trabaja por rozamiento: a fatiga rige la sección bruta, que verifica 
 
 \textbf{Recomendación.} Mantener los espesores vigentes. La condición es el apriete controlado de los bulones, que sostiene el rozamiento.
 """
+
+
+def propuesta_chapas(tipo, nombre):
+    """Sección «Propuestas» del nudo cuando el control ISO a fatiga pasa de 1. Alternativas de espesor recalculadas con fatiga_nudos.py (PUENTE_T_CH)."""
+    A = Path(__file__).resolve().parents[1]; J = {t: json.load(open(A / f'fatiga_nudos{s}.json')).get(tipo, {}).get('chequeos', {}) for t, s in ((6.35, ''), (7.94, '_t7.94'), (9.53, '_t9.53'))}
+    malos = {k: r for k, r in J[6.35].items() if r['iso']['U'] > 1 and not r.get('control')}
+    if not malos: return ''
+    fil, vis, otros = [], set(), []
+    for k, r in sorted(malos.items(), key=lambda z: -z[1]['iso']['U']):
+        if not k.endswith('.whitmore#1'): otros.append((k, r)); continue
+        c = k.split('.')[0].rstrip('+-')
+        if c in vis: continue
+        vis.add(c); par = lambda t: rf"{fm(J[t][k]['U'], 2)} / {fm(J[t][k]['iso']['U'], 2)}"
+        fil.append(rf"{nombre(c)} & {par(6.35)} & {par(7.94)} & {par(9.53)}\\")
+    s = r"""\needspace{16\baselineskip}\section{Propuestas}\label{sec:prop}
+La fatiga verifica por AISC 360-22, que rige. El control con ISO 5049-1 pasa de 1 en los lugares de esta sección. \hfill\textit{Decisiones internas D-122 y D-151}
+"""
+    if fil: s += r"""
+\begin{table}[H]\centering\small\caption{Espesor de chapa: uso a fatiga en la sección de Whitmore, AISC 360-22 / ISO 5049-1, con las mismas fuerzas.}
+\begin{tabular}{@{}lccc@{}}\toprule Chapa & 6.35 mm (vigente) & 7.94 mm & 9.53 mm\\\midrule
+""" + '\n'.join(fil) + r"""
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Recomendación.} """ + (r"Chapa G5 de 7.94~mm: es la más exigida a fatiga, y con ese espesor cumple también el control." if 'G5' in vis else '') + (
+        r" Las demás se mantienen en 6.35~mm: por AISC quedan por debajo de 0.50 y el control apenas pasa de 1." if vis - {'G5'} else '') + '\n'
+    for k, r in otros:
+        s += rf"""
+\textbf{{Pared del cordón junto al nudo.}} Uso {fm(r['U'], 2)} por AISC 360-22 y {fm(r['iso']['U'], 2)} en el control. Bajarlo de 1 pide un tubo de pared mayor en todo el cordón. Se recomienda mantener el tubo vigente.
+"""
+    return s

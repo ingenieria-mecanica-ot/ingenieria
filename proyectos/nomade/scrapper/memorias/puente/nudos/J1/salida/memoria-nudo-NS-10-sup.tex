@@ -282,7 +282,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), I-J1 (cruz vertical 50 en el CAD y 80 en el modelo), S-J3 (filetes de G9 junto a la llave).\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-J3 (filetes de G9 junto a la llave).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -331,7 +331,7 @@ IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24\\
 La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano, solapes y ángulos medidos sobre el sólido, con origen en el punto de trabajo (cruce de los ejes de las barras en el CAD). Los cuatro nudos son iguales salvo simetría.
 
 \begin{itemize}[nosep]
-\item \textbf{Cruz vertical:} en el CAD es un tubo 50$\times$50 (piezas CVCUP y CVL-UP); en el modelo estructural, 80$\times$80. La chapa y sus filetes se verifican con el tubo del CAD y los esfuerzos del modelo tal cual. \hfill\textit{Interpretación I-J1}
+\item \textbf{Cruz vertical:} tubo 50$\times$50$\times$4.75 en el CAD y en el modelo estructural. \hfill\textit{Decisión interna D-142}
 \item \textbf{Columna:} queda a 79~mm del extremo del riel (unión central), menos que la altura del perfil: la fluencia local del alma bajo la columna se calcula con la ec.~J10-3.
 \end{itemize}
 \begin{table}[H]\centering\small
@@ -485,7 +485,7 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
 \item \textbf{Barras de alma} (diagonal, cruces): axil y corte del extremo; sin momentos ni torsión de extremo. \hfill\textit{Decisión interna D-107}
 \item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-106}
 \item \textbf{Columna y transversal:} todos sus esfuerzos de extremo, trasladados a la cara de apoyo.
-\item \textbf{Barras del modelo:} los roles se asignan por dirección; en $x = +63$ el modelo rotula la transversal (M632) y una cruz vertical (M633) con grupos de otras barras.
+\item \textbf{Barras del modelo:} los roles se asignan por dirección, no por el nombre del grupo.
 \end{itemize}
 
 \subsection{Nudo de la combinación que gobierna}
@@ -1525,7 +1525,7 @@ U_{AISC} &= 0.0/119.7 = \boxed{0.000}\quad(\text{sin }\phi:\ 0.000)\end{aligned}
 \item El rango es el máximo menos el mínimo de la tensión en un mismo punto, entre las 7 posiciones del carro, sus simétricas y las diez combinaciones. \hfill\textit{Decisiones internas D-125 y D-127}
 \item Ciclos en la vida útil: $1.05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1.2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
 \item En las diagonales se toman los esfuerzos normales y de corte del extremo, sin momentos, para las uniones; la tensión de la barra sí incluye los momentos. \hfill\textit{Decisión interna D-107}
-\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, 6 verificaciones superan 1 y la mayor llega a 5.28. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma. El control de la chapa G1 por simulación, pendiente, va en documento aparte. \hfill\textit{Decisión interna D-134}
+\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, 6 verificaciones superan 1 y la mayor llega a 5.28. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma. \hfill\textit{Decisión interna D-134}
 \item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
 \end{enumerate}
 \begin{table}[H]\centering\footnotesize
@@ -1692,8 +1692,16 @@ ID & Dato & Valor & Origen & Estado\\\midrule
 S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar\\
 S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar\\
 S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & Modelo estructural & a verificar\\
-I-J1 & Cruz vertical del pórtico central & tubo 50$\times$50 (CAD) con esfuerzos del modelo (80$\times$80) & CAD y modelo estructural difieren & a definir\\
 S-J3 & Filetes de G9 contra la columna & 6~mm en todo el largo & Las chapas HS de la llave quedan a 4.2~mm de cada cara de G9 & a verificar\\
 \bottomrule\end{tabular}\end{table}
+\needspace{16\baselineskip}\section{Propuestas}\label{sec:prop}
+La fatiga verifica por AISC 360-22, que rige. El control con ISO 5049-1 pasa de 1 en los lugares de esta sección. \hfill\textit{Decisiones internas D-122 y D-151}
+
+\begin{table}[H]\centering\small\caption{Espesor de chapa: uso a fatiga en la sección de Whitmore, AISC 360-22 / ISO 5049-1, con las mismas fuerzas.}
+\begin{tabular}{@{}lccc@{}}\toprule Chapa & 6.35 mm (vigente) & 7.94 mm & 9.53 mm\\\midrule
+Chapa G5 (cruz de techo) & 0.75 / 1.04 & 0.61 / 0.79 & 0.51 / 0.64\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Recomendación.} Chapa G5 de 7.94~mm: es la más exigida a fatiga, y con ese espesor cumple también el control.
 
 \end{document}
