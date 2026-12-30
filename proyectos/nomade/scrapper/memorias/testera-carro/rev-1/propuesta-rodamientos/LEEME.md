@@ -1,0 +1,25 @@
+# Propuesta: sujetar los dos rodamientos del eje motriz (S-CR66)
+
+Estado: a presentar al responsable. No aplicada en `testera.py`, `calculo.py` ni memorias.
+
+**Problema.** El KL2 va apretado al eje. Hoy solo el 22216 de la punta sujeta el eje a lo largo; mientras recorre su juego (hasta 0.42 mm a cada lado con C3), el empuje lateral de RISA (7.9 kN de servicio, caso II) va al soporte.
+
+- Chapa del soporte (12.7): resistencia 0.70; fatiga del caso I 0.57. Con la oblicuidad en cada movimiento (caso II-2, control extra, 0.575e6 ciclos): 190 MPa contra 136, **1.39**.
+- Punta del eje Ø50: momento 1.65 kN·m (la memoria 3 usa 0.77), fatiga **1.27**, estático 0.81.
+- Empuje axial en el KL2: 7.9 contra 7.52 kN, **1.05**.
+
+**Cambio.** El aro exterior del 22216 del lado motor queda sujeto entre resalte y tapa, como el de la punta, y la posición del alojamiento se ajusta con láminas bajo la brida (1.0 nominal). Cambian dos medidas: fondo del alojamiento exterior motriz de 27.6 a 26.6, y centrado de la tapa exterior motriz de 9.4 a 6.4 (luz de brida de 0 a 0.05). Se conserva el juego interno C3. `testera.patch` es una versión previa, con láminas de 2.0 y tapa a 5.4: controló choques (ninguno) y desarme (libre); falta repetirlo con las medidas finales.
+
+**Ajuste.** Medir con comparador el juego del eje con un solo rodamiento sujeto y con los dos; centrar y correr el alojamiento de +0.07 a +0.15 mm hacia el motor.
+
+| Punto | Uso con +0.07 a +0.15 |
+|---|---|
+| Vida del 22216 lado motor, sin factor medio | 0.78 |
+| Vida del 22216 de la punta | 0.61 |
+| Fatiga de la punta del eje | 0.70 |
+| Pie de la chapa, con oblicuidad en cada movimiento | 0.63 |
+| Empuje axial en el KL2 (2.85 contra 7.52 kN) | 0.38 |
+
+Fuera de esa tolerancia: 0.82 a 0.84 con el eje 40 °C más caliente que el cajón y ajuste 0; 0.83 con +0.25.
+
+**Sin verificar:** pared, resalte y tapa del lado motor con empuje; ángulo real del NSK (medido en el CAD de SKF); rozamiento; temperatura real. `h4.py`, `par.py`, `par2.py`, `jt2.py` y `v.py` se corren desde `rev-1/` con los módulos de `propuesta-soporte/`.

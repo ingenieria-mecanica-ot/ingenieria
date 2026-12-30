@@ -1,0 +1,25 @@
+--- /home/user/ingenieria/proyectos/nomade/scrapper/memorias/testera-carro/rev-1/testera.py	2026-12-29 22:25:40.900687066 +0000
++++ /tmp/claude-0/-home-user/8caa998a-20c3-5338-bd70-8584c4638052/scratchpad/prop/testera-carro/rev-1/testera.py	2026-12-30 00:42:58.510690275 +0000
+@@ -119,17 +119,18 @@
+         for y in BL_Y: w = w.cut(cil(14, (z - 1, z + T_BL + 1), x + dx, y))
+     return w
+ def testera(motriz, V8):
++    AJ = 2. if motriz else 0.      # láminas bajo la brida del alojamiento del lado motor
+     """dict nombre -> (sólido, grupo, cuántas por testera). Lo que se repite del otro lado lleva el nombre terminado en ' ·2'"""
+     N = {}; e, _ = eje(motriz)
+     H = {'Rueda': rueda(), 'Eje': e, 'Chaveta de la rueda': chaveta_rueda(), 'Anillo Seeger interior': see(Z_SEE - 2.575), 'Casquillo de la rueda': anillo(90, 80, Z_RI, Z0 - 35),
+-         'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1]), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
+-         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6), 'Tapa interior': tapa(-1, LI[0], 5.6, False), 'Tapa exterior': tapa(1, LE[1], 9.4, motriz),
+-         'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
++         'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1] + AJ), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
++         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6 + AJ), 'Tapa interior': tapa(-1, LI[0], 5.4, False), 'Tapa exterior': tapa(1, LE[1] + AJ, 5.4 if motriz else 9.4, motriz),
++         'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1] + AJ),
+          'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE, motriz), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
+          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
+          'Barras roscadas de la garra': barra_g(), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
+     if motriz:
+-        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
++        H |= {'Láminas de ajuste': corta(cil(D_BR, (LE[1], LE[1] + AJ)).cut(cil(161, (LE[1] - 1, LE[1] + 3))), [cil(13.5, (LE[1] - 1, LE[1] + 3), *polo(a)) for a in ANG]), 'Retén del reductor': retn(LE[1] + 14 + AJ), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
+               'Bulones M16 de las patas': m16p(), 'Soporte del reductor': soporte(), 'Suplementos del soporte': supl_s(), 'Bulones M16 del soporte': m16s()}
+     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
+     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
