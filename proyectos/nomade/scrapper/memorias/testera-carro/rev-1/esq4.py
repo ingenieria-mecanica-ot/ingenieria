@@ -58,12 +58,12 @@ def garra(k='', F=0., V=0., T=0., M=0., an=4.6):
 def frente():
     """Pierna de frente: distancia libre al borde."""
     e = E(4.2, -120, 120, 'pierna frente'); e.rec(-75, 20, 75, YT).zig((-75, 20), (75, 20)).cir(0, Y2, 9).eje((-16, Y2), (16, Y2)).eje((0, Y2 - 16), (0, YT + 8))
-    e.cota((0, Y2 + 9), (0, YT), '$l_c=21$', -.45, R).fle((30, Y2 - 40), (30, Y2 - 6), '$V$', R)
+    e.cota((0, Y2 + 9), (0, YT), '$l_c$', .45, R).fle((30, Y2 - 40), (30, Y2 - 6), '$V$', R)
     return e.out()
 def voladizo(F0):
     """Punta del cajón con la rueda en el aire."""
     e = E(6.4, 850, 1500, 'voladizo'); e.rec(900, t.YI, 1440, t.YS).zig((900, t.YI - 20), (900, t.YS + 20)).cir(1250, 0, 100, e='thin').eje((990, t.YI - 60), (990, t.YS + 30))
-    e.fle((1250, t.YS + 10), (1250, t.YS + 110), f'$F_0={k_(F0)}$', R).fle((990, t.YI - 10), (990, t.YI - 110), '', Z).tex(980, t.YI - 60, 'garra', 'east', Z).cota((990, t.YI - 130), (1250, t.YI - 130), '260', -.3).linea((990, t.YI), (990, t.YS), e='very thick', c=R)
+    e.fle((1250, t.YS + 10), (1250, t.YS + 110), '', R).tex(1262, t.YS + 60, f'$F_0={k_(F0)}$', 'west', R).fle((990, t.YI - 10), (990, t.YI - 110), '', Z).tex(980, t.YI - 60, 'garra', 'east', Z).cota((990, t.YI - 130), (1250, t.YI - 130), '260', -.3).linea((990, t.YI), (990, t.YS), e='very thick', c=R)
     return e.out()
 def riel(k, F=0.):
     """Riel HEB 120 con el labio: ala o alma en rojo."""

@@ -25,7 +25,7 @@ def placa():
     return e.eje((-100, 0), (100, 0)).eje((0, -90), (0, 90)).mom(0, 0, 52, 200, -20, '$T_p$', en=.42).ref((-30, -21), (-95, -92), 'eje hueco', 'north').ref((14, -14), (95, -92), 'eje Ø50', 'north').tex(-78, 62, 'reductor', 'south east').out()
 def patina(Tr=True):
     e = E(W, -150, 150, 'rueda patinando'); e.cir(0, 0, 100).cir(0, 0, 114, e='thin').cir(0, 0, 65, e='thin').cir(0, 0, 42.5).rec(-150, -140, 150, -100, f='fill=white').tex(-110, -120, 'riel')
-    e.eje((-125, 0), (125, 0)).fle((0, 85), (0, 6), '$N$', N, 'west').fle((128, -95), (4, -95), r'', Z).tex(128, -90, r'$\mu N$', 'south', Z).cota((0, 0), (0, -98), r'$\frac D2$', -.75)
+    e.eje((-125, 0), (125, 0)).fle((0, 85), (0, 6), '$N$', N, 'west').fle((128, -95), (4, -95), r'', Z).tex(128, -90, r'$\mu N$', 'south', Z).cota((0, 0), (0, -98), '', -.75).tex(-48, -30, '$D/2$', 'east')
     return e.mom(0, 0, 53, 160, 20, '').tex(-30, 72, '$T_r$', c=R).out()
 def base(ancho=W, z0=-150, z1=375, n='eje', ray=False):
     e = E(ancho, z0, z1, n); eje(e, chav=False); rueda(e, ray=ray); rod(e, -ZR); rod(e, ZR); return e
@@ -34,7 +34,7 @@ def equilibrio(L):
     e.fle((0, -205), (0, -143), '$N$', a_='west').fle((-120, -104), (-55, -104), '$H$').fle((255, 95), (255, 28), '$S$').mom(300, 0, 42, 60, -60, '$M_S$', en=.03)
     e.fle((-ZR, 150), (-ZR, 73), '$V_1$ punta', Z).fle((ZR, 150), (ZR, 73), '$V_2$ motor', Z)
     e.fle((-96, 55), (-150, 55), '', Z).tex(-153, 55, '$A_1$', 'east', Z).fle((150, 55), (96, 55), '$A_2$', Z, 'west').fle((412, 0), (372, 0), '', Z).tex(414, 8, '$F_z$', 'south east', Z)
-    return e.cota((-ZR, -72), (ZR, -72), f'$L={L:.1f}$', -2.95).out()
+    return e.cota((-ZR, -72), (ZR, -72), f'$L={L:.1f}$', -3.4).out()
 def axial():
     e = base(n='a lo largo'); return e.fle((-115, -107), (-55, -107), '$H$').fle((-92, 55), (-140, 55), '', Z).tex(-118, 62, '$A_1$', 'south', Z).fle((150, 55), (96, 55), '$A_2$', Z).fle((325, 60), (270, 60), '', Z).tex(297, 66, '$F_z$', 'south', Z).out()
 def vertical():
@@ -55,7 +55,7 @@ def cubo(rojo):
     if rojo == 'p':
         e.ray(P).pol(H_, f='fill=white')
         for a in range(0, 360, 30): e.fle((26 * cos(radians(a)), 26 * sin(radians(a))), (41 * cos(radians(a)), 41 * sin(radians(a))))
-        return e.tex(0, 0, '$p$', c=R).cota((-42.5, 0), (42.5, 0), '$d$', -1.95).cota((-65, 0), (65, 0), '$d_o$', 1.95).out()
+        return e.tex(0, 0, '$p$', c=R).cota((-42.5, 0), (42.5, 0), '$d$', -2.3).cota((-65, 0), (65, 0), '$d_o$', 1.95).out()
     e.ray([p for p in P if p[1] >= -1e-6] + [(-65, 0), (-42.5, 0)] + [p for p in H_ if p[1] >= -1e-6][::-1] + [(42.5, 0), (65, 0)])
     for s in (1, -1):
         e.linea((s * 42.5, 0), (s * 42.5, -38), (s * 65, -24), (s * 65, 0), e='thin', c=R)
@@ -74,25 +74,25 @@ def pestana():
     return e.raw(rf'\draw[{R},line width=1.5pt] (0,100) -- (20,100);').tex(-2, 100, 'raíz', 'east', R).out()
 def escalon():
     e = E(W, -45, 45, 'escalón'); e.raw(r'\draw[thick] (-38,30) -- (0,30) -- (0,26.5) arc (180:270:1.5) -- (36,25) (-38,-30) -- (0,-30) -- (0,-26.5) arc (180:90:1.5) -- (36,-25); \draw[thin] (0,-26.5) -- (0,26.5);').zig((-38, -30), (-38, 30)).zig((36, -25), (36, 25)).eje((-44, 0), (42, 0))
-    e.cota((-26, -30), (-26, 30), '$D=60$', -.25).cota((8, -25), (8, 25), '$d=50$', -.02).ref((.5, 25.5), (14, 38), '$r=1.5$', None, R); return e.out()
+    e.cota((-26, -30), (-26, 30), '', -.25).tex(-23, 12, '$D=60$', 'west').cota((8, -25), (8, 25), '', -.02).tex(10, 12, '$d=50$', 'west').ref((.5, 25.5), (14, 38), '$r=1.5$', None, R); return e.out()
 def corte_eje(zc, d, tM, tT, sb, tau, lab_t=None):
     """El eje cortado en zc: qué pasa por la cara, y la tensión en cada punto."""
     e = E(W, -110, 375, f'corte del eje en {zc:.0f}'); eje(e, zmax=zc, chav=False); r = d / 2
     if zc < 330: e.raw(rf'\draw[thin,densely dotted] ({zc},{r}) -- (366,{r}) -- (366,{-r}) -- ({zc},{-r});') if zc > 100 else None
     e.raw(rf'\draw[{R},line width=1.4pt] ({zc},{-r - 6}) -- ({zc},{r + 6});').mom(zc + 6, 0, 45, -75, 75, tM, Z, en=.95)
-    y = -165; R_ = 52; e.cir(-40, y, R_).eje((-105, y), (25, y)).eje((-40, y - 62), (-40, y + 62)).tex(-40, y - R_ - 6, f'Ø{d:.0f}', 'north').mom(-40, y, 32, 150, 30, '', Z).tex(-40, y - 17, tT, 'center', Z)
+    y = -165; R_ = 52; e.cir(-40, y, R_).eje((-105, y), (25, y)).eje((-40, y - 62), (-40, y + 62)).tex(-40, y - R_ - 6, f'Ø{d:.0f}', 'north').mom(-40, y, 32, 150, 30, '', Z).tex(-34, y - 8, tT, 'north west', Z)
     x = 110; e.linea((x, y - R_), (x, y + R_), e='thin').linea((x, y + R_), (x + 45, y + R_), (x - 45, y - R_), (x, y - R_), c=R).tex(x + 2, y + R_ + 4, rf'$\sigma_b={sb:.1f}$', 'south', R).tex(x, y - R_ - 6, 'flexión', 'north')
     for q in (.33, .66): e.fle((x, y + R_ * q), (x + 45 * q, y + R_ * q), e='thin').fle((x, y - R_ * q), (x - 45 * q, y - R_ * q), e='thin')
     x = 270; e.linea((x, y - R_), (x, y + R_), e='thin').linea((x, y + R_), (x + 45, y + R_), (x - 45, y - R_), (x, y - R_), c=R).tex(x + 5, y + R_ + 4, rf'$\tau={tau:.1f}$', 'south', R).tex(x, y - R_ - 6, 'torsión', 'north'); return e.out()
 def corte_v(tau, tv):
-    e = E(W, -70, 260, 'torsión más corte'); e.cir(0, 0, 50).eje((-62, 0), (62, 0)).fle((0, 45), (0, 6), '', Z).tex(6, 28, '$S$', 'west', Z).mom(0, 0, 36, 210, 330, '', Z).tex(0, -20, '$T_r$', 'center', Z).tex(0, -56, 'Ø50', 'north')
+    e = E(W, -70, 260, 'torsión más corte'); e.cir(0, 0, 50).eje((-62, 0), (62, 0)).fle((0, 45), (0, 6), '', Z).tex(6, 28, '$S$', 'west', Z).mom(0, 0, 36, 210, 330, '', Z).tex(8, -8, '$T_r$', 'north west', Z).tex(0, -56, 'Ø50', 'north')
     x = 105; e.linea((x, -50), (x, 50), e='thin').linea((x, 50), (x + 40, 50), (x - 40, -50), (x, -50), c=R).raw(rf'\fill[{R}] ({x},0) circle (3);').tex(x, 56, rf'$\tau={tau:.1f}$', 'south', R).tex(x, -56, 'torsión', 'north')
     x = 195; e.linea((x, -50), (x, 50), e='thin').raw(rf'\draw[thick,{R}] plot[domain=-50:50,samples=40] ({{{x}+34*(1-(\x/50)^2)}},\x);').tex(x + 10, 56, rf'$\tau_V={tv:.1f}$', 'south', R).tex(x + 10, -56, 'corte', 'north'); return e.out()
 def chaveta(caso, rojo):
     """Sección por la chaveta; caso: rueda o reductor."""
     d, b, h, te, D = (85, 22, 14, 9, 130) if caso == 'rueda' else (50, 14, 9, 5.5, 74); r = d / 2; k = 1 if caso == 'rueda' else .62; e = E(W, -75 * k, 75 * k, f'chaveta {caso} {rojo}'); pc = lambda q, a: (q * cos(radians(a)), q * sin(radians(a))); a0 = degrees(asin(b / 2 / r)); yb, yt = r - te, r - te + h
     e.ray([pc(D / 2, a) for a in range(12, 169, 4)] + [pc(r, a) for a in range(168, 11, -4)], -45); e.ray([pc(r, a) for a in range(168, 89 + int(a0), -4)] + [(-b / 2, sqrt(r * r - b * b / 4)), (-b / 2, yb), (b / 2, yb), (b / 2, sqrt(r * r - b * b / 4))] + [pc(r, a) for a in range(88 - int(a0), 11, -4)] + [(0, r * .2)])
-    e.rec(-b / 2, yb, b / 2, yt, f='fill=white').mom(0, 0, r * .55, 130, 50, '', Z).tex(0, r * .27, '$T_r$', 'center', Z, f=True, libre=True)
+    e.rec(-b / 2, yb, b / 2, yt, f='fill=white').mom(0, 0, r * .55, 130, 50, '', Z).tex(0, r * .37, '$T_r$', 'center', Z, f=True, libre=True)
     if rojo == 'cubo': e.raw(rf'\draw[{R},line width=2pt] ({b / 2},{r}) -- ({b / 2},{yt});').ref((b / 2, (r + yt) / 2), (b * 1.6, D / 2 + 6 * k), "$h'$", None, R)
     elif rojo == 'corte': e.raw(rf'\draw[{R},line width=1.6pt] ({-b / 2},{r}) -- ({b / 2},{r});').cota((-b / 2, yt), (b / 2, yt), f'$b={b}$', (D / 2 - yt) * e.k + .2, R)
     else: e.raw(rf'\draw[{R},line width=2pt] ({-b / 2},{yb}) -- ({-b / 2},{r - 1});').ref((-b / 2, yb + te / 2), (-b * 1.7, D / 2 + 6 * k), 'lado del eje', None, R)
@@ -127,8 +127,8 @@ def arandela(rojo):
 def pared(rojo):
     e = E(W, -215, 215, 'pared ' + rojo); q = [(-182, 138), (190, 138), (190, -105), (-73, -105), (-73, -82), (-182, -82)]; e.pol(q).cir(0, 0, 80).zig((-182, -82), (-182, 138)).eje((-95, 0), (95, 0)).eje((0, -92), (0, 150))
     for a in t.ANG: e.cir(93 * cos(radians(a)), 93 * sin(radians(a)), 5, e='thin')
-    if rojo == 'puente': return e.macizo([(80 * cos(radians(a)), 80 * sin(radians(a))) for a in range(180, -1, -6)] + [(80, 138), (-80, 138)]).fle((0, 20), (0, 78), '$R$').cota((0, 80), (0, 138), '$h=58$', -1.55, R).cota((-80, 0), (80, 0), '$d=160$', -.3).out()
-    return e.raw(rf'\draw[{R},line width=1.4pt,dashed] (-80,0) -- (-80,138) (80,0) -- (80,138);').fle((0, 20), (0, 78), '$R$').cota((0, 80), (0, 138), '$l_c=58$', -1.55, R).out()
+    if rojo == 'puente': return e.macizo([(80 * cos(radians(a)), 80 * sin(radians(a))) for a in range(180, -1, -6)] + [(80, 138), (-80, 138)]).fle((0, 20), (0, 78), '').tex(6, 30, '$R$', 'west', R).cota((0, 80), (0, 138), '$h=58$', -1.3, R).cota((-80, 0), (80, 0), r'\hspace{9mm}160', -.3).out()
+    return e.raw(rf'\draw[{R},line width=1.4pt,dashed] (-80,0) -- (-80,138) (80,0) -- (80,138);').fle((0, 20), (0, 78), '').tex(6, 30, '$R$', 'west', R).cota((0, 80), (0, 138), '$l_c=58$', -1.3, R).out()
 ALO = [(-42.9, 52), (-42.9, 80), (0, 80), (0, 111), (12, 111), (12, 70), (-27.6, 70), (-27.6, 64), (-29.6, 64), (-29.6, 55), (-39.9, 55), (-39.9, 52)]
 TAP = [(24.2, 30), (24.2, 111), (12.2, 111), (12.2, 69.9), (5.4, 69.9), (5.4, 64), (18, 64), (18, 30)]
 def aloj(n, z0=-62, z1=62, ancho=W, tapa=True, rodm=True, bul=True):
@@ -155,13 +155,13 @@ def pie_cordon():
     return e.tex(-22, 113, '$S_H$', 'east', R).iso((2.4, 116), (14, 100), '4.8').out()
 def soporte_pared():
     e = E(W, -235, 235, 'momento del soporte'); e.ray([(-182, 0), (190, 0), (190, 19), (-182, 19)]).rer(-186, -70, -182, 0).rer(190, -70, 209, 19)
-    e.tex(-178, -50, 'diafragma', 'west').tex(186, -50, 'cabecera', 'east').rec(-165, 24, 165, 40, e='thin').tex(100, 60, 'soporte del motor').mom(0, 32, 32, 160, 20, r'$\Delta M$')
-    b = -120; return e.linea((-182, b), (190, b), e='thin').linea((-182, b), (0, b - 42), (0, b + 40), (190, b), c=Z).tex(6, b + 44, r'$\beta_v\,\Delta M$', 'west', R).tex(-90, b + 5, 'momento', 'south').out()
+    e.tex(-178, -50, 'diafragma', 'west').tex(186, -50, 'cabecera', 'east').rec(-165, 24, 165, 40, e='thin').tex(130, 62, 'soporte del motor').mom(0, 32, 32, 160, 20, r'$\Delta M$')
+    b = -120; return e.linea((-182, b), (190, b), e='thin').linea((-182, b), (0, b - 42), (0, b + 40), (190, b), c=Z).tex(14, b + 50, r'$\beta_v\,\Delta M$', 'west', R).tex(-90, b + 5, 'momento', 'south').out()
 def circulo8(rojo, r=93):
     e = E(W, -150, 150, 'círculo de bulones ' + rojo); e.cir(0, 0, 111).cir(0, 0, 80, e='thin').cir(0, 0, r, e='very thin,dashed').eje((-125, 0), (125, 0)).eje((0, -122), (0, 122))
     for a in t.ANG:
         x, y = r * cos(radians(a)), r * sin(radians(a)); top = a in (67.5, 112.5); e.cir(x, y, 6.5, c=R if top else N, f=f'fill={R}!30' if top else '')
-    return e.cota((0, 0), (r * cos(radians(337.5)), r * sin(radians(337.5))), '$r=93$', .02).tex(0, 126, '$T_u$ en los dos de arriba', 'south', R).out()
+    return e.cota((0, 0), (r * cos(radians(337.5)), r * sin(radians(337.5))), '', .02).tex(36, -24, '$r=93$', 'north').tex(0, 126, '$T_u$ en los dos de arriba', 'south', R).out()
 def vuelco():
     e = aloj('vuelco'); return e.fle((-11.1, 20), (-11.1, 39), '$R$').eje((-9.5, 74), (-9.5, 146)).fle((34.5, 93), (55, 93), '').tex(50, 96, '$T_u$', 'south', R).cota((-11.1, 146), (-9.5, 146), '1.575', .25, lado='b').out()
 def cabecera_m8(rojo):
@@ -260,7 +260,7 @@ def dcl_tapa(T12, H):
 def plano_rueda():
     e = E(13.2, -165, 330, 'plano rueda'); rueda(e)
     for q in (-35, 35): e.linea((q, 42.5), (q, -42.5), e='thin')
-    e.eje((-70, 0), (70, 0)).cota((-52.5, 114), (52.5, 114), '105', .75).cota((-32.5, 114), (32.5, 114), 'garganta 65', .28).cota((-35, -42.5), (35, -42.5), 'cubo 70', -2.35, d=(1, 0)).cota((-27.5, -85), (27.5, -85), '55', -.95)
+    e.eje((-70, 0), (70, 0)).cota((-52.5, 114), (52.5, 114), '105', .75).cota((-32.5, 114), (32.5, 114), 'garganta 65', .28).cota((-35, -42.5), (35, -42.5), 'cubo 70', -2.6, d=(1, 0)).cota((-27.5, -85), (27.5, -85), '55', -.95)
     for d, z, o, y in ((228, -52.5, 2.6, 60), (200, -32.5, 2.1, 25), (130, -35, 1.6, -15), (85, -35, 1.1, -30)):
         e.cota((z, -d / 2), (z, d / 2), '', o + (z + 52.5) * e.k - .35, d=(0, 1)); xx = -52.5 - (o - .35) / e.k; e.raw(rf'\node[fill=white,inner sep=1pt,rotate=90,font=\scriptsize] at ({xx},{y}) {{Ø{d}{" H7" if d == 85 else ""}}};')
     x = 205; [e.cir(x, 0, q, e=w) for q, w in ((114, 'thick'), (100, 'thin'), (85, 'thin'), (65, 'thick'))]; e.arc(x, 0, 42.5, 105, 435).linea((x - 11, 41), (x - 11, 47.9), (x + 11, 47.9), (x + 11, 41)).eje((x - 122, 0), (x + 122, 0)).eje((x, -122), (x, 122))
@@ -268,7 +268,7 @@ def plano_rueda():
     return e.ref((x + 52.5 * .707 + 4, -52.5 * .707 - 4), (x + 60, -128), '4 M10 en Ø105', 'north').ref((x + 11, 46), (x + 60, 125), 'chavetero 22 P9', 'south').out()
 def plano_eje():
     e = E(15.2, -125, 385, 'plano eje'); eje(e); zs = [EJE[0][1]] + [b for _, _, b in EJE]
-    for i, (a, b) in enumerate(zip(zs, zs[1:])): e.cota((a, -50), (b, -50), k_(b - a, 1).replace('.0', ''), -.45 if b - a > 5 else -.8)
+    for i, (a, b) in enumerate(zip(zs, zs[1:])): e.cota((a, -50), (b, -50), r'\scalebox{.75}{14.4}' if abs(b - a - 14.4) < .01 else k_(b - a, 1).replace('.0', ''), -.45 if b - a > 5 else -.8, lado=None if b - a > 5 else 'a')
     e.cota((zs[0], -50), (zs[-1], -50), k_(zs[-1] - zs[0], 1).replace('.0', ''), -1.35)
     for (d, a, b), (x, y) in zip(EJE, ((-85, 80), (-52, 95), (28, 95), (62, 78), (95, 66), (125, 54), (215, 52))): e.ref(((a + b) / 2 if d != 100 else 37, d / 2), (x, y), f'Ø{d}', 'south')
     return e.ref((0, 11), (-30, 122), 'chavetero 22 P9, 9 de profundidad', 'south').ref((ZF - 60, 7), (ZF - 60, 66), 'chavetero 14 P9, 5.5 de profundidad', 'south').out()
@@ -289,7 +289,7 @@ def plano_pared():
     e.pol(q); e.cir(0, 0, 80).cir(0, 0, 111, e='thin,dashed').cir(0, 0, 93, e='very thin,dashed').eje((-125, 0), (125, 0)).eje((0, -118), (0, 150))
     for a in t.ANG: e.cir(93 * cos(radians(a)), 93 * sin(radians(a)), 5.1)
     e.cota((190, -105), (190, 138), '243', -1.1).cota((190, 0), (190, 138), '138', -.45, d=(0, 1)).cota((0, 138), (190, 138), '190', .4).cota((-182, 138), (0, 138), '182', .4).cota((-182, -82), (-182, 138), '220', .45).cota((-73, -105), (190, -105), '263', -.45)
-    return e.ref((-80 * .87, -40), (-215, -112), 'agujero Ø160', 'north').ref((93 * .3827, 93 * .9239), (105, 118), '8 M12 en Ø186', 'south west').ref((-111 * .707, 111 * .707), (-140, 110), 'brida Ø222', 'south').tex(-150, 0, 'espesor 19.05', 'center', libre=True).out()
+    return e.ref((-80 * .87, -40), (-215, -112), 'agujero Ø160', 'north').ref((93 * .3827, 93 * .9239), (94, 118), '8 M12 en Ø186', 'south west').ref((-111 * .707, 111 * .707), (-140, 110), 'brida Ø222', 'south').tex(-140, 46, 'espesor 19.05', 'center', libre=True).out()
 
 def _marca(f, m):
     return lambda *a, **k: m + f(*a, **k)

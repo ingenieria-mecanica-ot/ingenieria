@@ -25,23 +25,23 @@ def costado(e, x0=0., rayar=True, pared=False):
 def plano_soporte():
     e = E(13.9, -320, 730, 'plano soporte'); frente(e).eje((-200, 0), (200, 0)).eje((0, YN - 12), (0, 105))
     for x in PX: e.eje((x, YP + 14), (x, YN - 8))
-    e.cota((-t.S_W, t.S_Y), (t.S_W, t.S_Y), '340', .4).cota((-t.S_W, YN), (-t.S_W, t.S_Y), f'{t.S_Y - YN:.1f}', .5).cota((XI, YN), (XD, YN), '270', -.45).cota((-BX, -BY), (BX, -BY), '280', -.3).cota((BX, -BY), (BX, BY), '110', -1.5)
-    e.cota((t.S_W, 0), (t.S_W, t.S_Y), '85', -.45).cota((t.S_W, t.S_YW), (t.S_W, 0), '100', -.45).cota((XD, YN), (t.S_W, YN), '70', -.45, d=(1, 0))
-    e.ref((-115 * .643, 115 * .766), (-120, 118), 'agujero Ø230', 'south east').ref((BX + 6, BY + 6), (215, 100), '4 M16', 'west').ref((-BX - 25.5, 40), (-215, 60), 'suplemento $51\\times154$', 'east').ref((XN[0] + 4, YN + 8), (-215, -150), 'nervio 9.5', 'east')
-    e.tex(0, YN - 52, 'Vista desde el motor', 'north')
+    e.cota((-t.S_W, t.S_Y), (t.S_W, t.S_Y), '340', .7).cota((-t.S_W, YN), (-t.S_W, t.S_Y), f'{t.S_Y - YN:.1f}', .5).cota((XI, YN), (XD, YN), '270', -.45).cota((-BX, -BY), (BX, -BY), r'\hspace{9mm}280', -.3).cota((BX, -BY), (BX, BY), '110', -1.5)
+    e.cota((t.S_W, 0), (t.S_W, t.S_Y), '85', -.45).cota((t.S_W, t.S_YW), (t.S_W, 0), r'\raisebox{9pt}[0pt][0pt]{100}', -.45).cota((XD, YN), (t.S_W, YN), '70', -.45, d=(1, 0))
+    e.ref((-115 * .643, 115 * .766), (-178, 118), 'agujero Ø230', 'south east').ref((BX + 6, BY + 6), (215, 100), '4 M16', 'west').ref((-BX - 25.5, 40), (-215, 60), 'suplemento $51\\times154$', 'east').ref((XN[0] + 4, YN + 8), (-215, -150), 'nervio 9.5', 'east')
+    e.tex(0, YN - 78, 'Vista desde el motor', 'north')
     x0 = 395.; costado(e, x0, pared=True).eje((x0 - 45, 0), (x0 + ZF + 15, 0))
     for z in (Z1, Z2): e.eje((x0 + z, YP + 30), (x0 + z, YN - 8))
     e.cota((x0, t.S_Y), (x0 + T, t.S_Y), '12.7', .35, lado='b').cota((x0 + T, YP), (x0 + ZF, YP), f'{ZF - T:.1f}', .5).cota((x0 + T, YN), (x0 + Z1, YN), f'{Z1 - T:.1f}', -.4).cota((x0 + Z1, YN), (x0 + Z2, YN), '165', -.4)
     e.cota((x0 + ZF, YP - T), (x0 + ZF, YP), '12.7', -.4, lado='b')
-    e.cota((x0 + ZF, 0), (x0 + ZF, YP), '180', -1.25, d=(0, 1)).iso((x0 + T + 3, YP + 3), (x0 + 75, YP + 62), 'z6').ref((x0 + T + 5, YP - T - 5), (x0 + 60, YN - 62), 'chaflán $10\\times10$', 'west').ref((x0 + 215, YN + 12), (x0 + 230, YN - 62), 'nervio $9.5\\times30$', 'west')
+    e.cota((x0 + ZF, 0), (x0 + ZF, YP), '180', -1.25, d=(0, 1)).iso((x0 + T + 3, YP + 3), (x0 + 75, YP + 100), 'z6').ref((x0 + T + 5, YP - T - 5), (x0 - 22, YN - 62), 'chaflán $10\\times10$', 'east').ref((x0 + 215, YN + 12), (x0 + 230, YN - 62), 'nervio $9.5\\times30$', 'west')
     e.ref((x0 - 20, -60), (x0 - 45, -85), 'pared 19.05', 'east').tex(x0 + 150, YN - 85, 'Corte por el eje de la rueda', 'north')
     return e.out()
 def dcl_reductor(G, Tm, q, xg, an=8.6):
     """Motorreductor suelto, visto desde la cola del motor. Rojo: fuerzas de afuera. Azul: lo que le hacen el eje y el soporte."""
-    e = E(an, -330, 330, 'dcl reductor'); e.rec(-130, YP, 130, 150, e='thick').cir(0, 0, 30).tex(70, 120, 'KL2', libre=True).eje((-150, 0), (150, 0)).eje((0, YP - 10), (0, 165))
-    e.fle((-xg, 70), (-xg, -40), '').tex(-xg - 6, 70, f'$G={G:.2f}$', 'east', R).mom(0, 0, 62, 30, 240, '').tex(-50, 62, f'$T={Tm:.0f}$', 'south east', R, libre=True)
+    e = E(max(an, 7.4), -330, 330, 'dcl reductor'); e.rec(-130, YP, 130, 150, e='thick').cir(0, 0, 30).tex(70, 120, 'KL2', libre=True).eje((-150, 0), (150, 0)).eje((0, YP - 10), (0, 165))
+    e.fle((-xg, 70), (-xg, -40), '').tex(-xg - 6, 70, f'$G={G:.2f}$', 'east', R).mom(0, 0, 42, 30, 240, '').tex(138, 50, f'$T={Tm:.0f}$', 'west', R, libre=True)
     a = (0, 110) if q[1] > 0 else (0, -110); b = (115, 0) if q[0] > 0 else (-115, 0)
-    e.fle((0, 0), a, '', Z).tex(a[0] + 6, a[1], f'$q_y={abs(q[1]):.2f}$', 'west', Z, libre=True).fle((0, 0), b, '', Z).tex(b[0], b[1] + 6, f'$q_x={abs(q[0]):.2f}$', 'south', Z, libre=True)
+    e.fle((0, 0), a, '', Z).tex(a[0] + 6, a[1], f'$q_y={abs(q[1]):.2f}$', 'west', Z, libre=True).fle((0, 0), b, '', Z).tex(-138, b[1] - 50, f'$q_x={abs(q[0]):.2f}$', 'north east', Z, libre=True)
     for x in PX: e.fle((x, YP - 75), (x, YP - 5), '', Z)
     e.tex(XM, YP - 80, 'soporte', 'north', Z).cota((-xg, 150), (0, 150), f'$x_G={xg:.0f}$', .35)
     return '% esq:dcl\n' + e.out()
@@ -82,32 +82,32 @@ def sec_T(S, pts, b=135., ag=0., an=5.2):
     if not k: return e.tex(-b / 2 - 4, T / 2 + 4, 'A', 'south east', R).tex(b / 2 - 14.75, -T / 2 - hn - 4, 'C', 'north', R).cota((-b / 2, T / 2), (b / 2, T / 2), f'{b:.0f}', .3).out()
     k = 38 / k
     P = [(x0, ya)] + [(x0 + k * q[1], -q[0]) for q in pts] + [(x0, yb)]; e.macizo(P, R, .15).linea(*P[1:-1], c=R).linea((x0, ya + 4), (x0, yb - 4), e='thin')
-    for (y, x, r), a_ in zip(pts, ('south west', 'north west', 'west', 'west')): e.tex(x0 + max(k * x, 0) + 4, -y, f'{r}: {x:.1f}', a_, R, libre=True)
+    for (y, x, r), a_ in zip(pts, ('south west', 'north west', 'west', 'west')): e.tex(*((x0 - 5, -y, f'{r}: {x:.1f}', 'north east') if abs(x) < .05 else (x0 + max(k * x, 0) + 4, -y, f'{r}: {x:.1f}', a_)), R, libre=True)
     return '% esq:tensiones\n' + e.out()
 def patas(F, an=5.4):
     """Las cuatro patas vistas desde arriba, con el tiro de cada bulón (kN). F: {(lado, fila): kN}."""
     e = E(an, XI - 60, XD + 70, 'patas'); e.rec(XI, T, XD, ZF).rer(XI, 0, XD, T); m = max(F.values())
     for i, x in enumerate(PX):
-        for j, z in enumerate((Z1, Z2)): f = F[(-1, 1)[i], j]; e.cir(x, z, 9, c=R if f == m else N).tex(x + 14, z, f'{f:.2f}', 'west', R if f == m else N, libre=True)
+        for j, z in enumerate((Z1, Z2)): f = F[(-1, 1)[i], j]; e.cir(x, z, 9, c=R if f == m else N).tex(x - 14 if x > 0 else x + 14, z, f'{f:.2f}', 'east' if x > 0 else 'west', R if f == m else N, libre=True)
     e.cota((PX[0], Z2), (PX[1], Z2), '150', .75).cota((XD, Z1), (XD, Z2), '165', -.4)
     return e.tex(XM, -8, 'cara vertical', 'north').out()
 def franja(yf, ya, N_, M_):
     """Franja de la cara vertical al costado del agujero, cortada en el borde de los suplementos. Azul: esfuerzos internos en la cara cortada."""
     e = E(5.0, -235, 95, 'franja'); frente(e, sup=False, bul=False, e_='very thin'); xh = sqrt(115**2 - yf**2)
     e.macizo([(-t.S_W, yf), (-xh, yf), (-xh, ya), (-t.S_W, ya)], R, .25).linea((-t.S_W, yf), (-xh, yf), e='very thick', c=Z)
-    xc = -(t.S_W + xh) / 2; e.fle((xc, yf + 4), (xc, yf + 70), '', Z).tex(xc - 8, yf + 74, f'$N={N_ / 1e3:.2f}$ kN', 'south', Z, libre=True).tex(XM, YN - 12, f'$M={M_ / 1e3:.0f}$ N' + chr(183) + 'm', 'north', Z, libre=True)
+    xc = -(t.S_W + xh) / 2; e.fle((xc, yf + 4), (xc, yf + 70), '', Z).tex(xc - 5, yf + 74, '$N$', 'south', Z, libre=True).tex(XM, YN - 12, f'$N={N_ / 1e3:.2f}$ kN, $M={M_ / 1e3:.0f}$ N' + chr(183) + 'm', 'north', Z, libre=True)
     return '% esq:tensiones\n' + e.cota((-t.S_W, yf), (-xh, yf), f'{t.S_W - xh:.1f}', -.25, d=(1, 0)).out()
 def cordones(CD, pto, an=5.4):
     """Grupo de cordones contra la cara vertical, como líneas. En rojo, el punto más cargado."""
     e = E(an, -190, 190, 'cordones')
     for a, b in CD: e.linea(a, b, e='very thick')
-    e.raw(rf'\fill[{R}] {pt(pto)} circle (5);').eje((-160, 0), (160, 0)).eje((0, -40), (0, 20)).tex(165, 0, '$x$', 'west').tex(0, 24, '$y$', 'south')
+    e.raw(rf'\fill[{R}] {pt(pto)} circle (5);').eje((-160, 0), (160, 0)).eje((0, -40), (0, 20)).tex(165, 0, '$x$', 'west').tex(6, 6, '$y$', 'south west')
     return e.cota(CD[0][1], CD[0][0], '270', .5).out()
 def bulones_pared(V, Tt, an=5.4):
     e = E(an, -230, 230, 'bulones pared'); frente(e, sup=False, e_='very thin')
     for sx in (-1, 1):
         for sy in (-1, 1): e.cir(sx * BX, sy * BY, 9, c=R)
-    e.cota((-BX, BY), (BX, BY), '280', .5).cota((BX, -BY), (BX, BY), '110', -.75)
+    e.cota((-BX, BY), (BX, BY), '280', .95).cota((BX, -BY), (BX, BY), '110', -.75)
     return e.tex(0, YN - 14, f'$V={V:.2f}$ kN, $T={Tt:.2f}$ kN por bulón', 'north', R).out()
 def alma(ys):
     """Alma del cajón en la fila de bulones del soporte: sección neta."""
@@ -126,12 +126,18 @@ def mov(k):
     """Pictograma del movimiento del eje: viga sobre los dos rodamientos, con K en voladizo. En rojo, la magnitud del paso."""
     e = E(5.2, -110, 250, 'mov ' + k); e.linea((-90, 0), (230, 0), e='very thin').linea((-70, 0), (0, -9), (70, -3), (215, 22) if k != 'r' else (215, -3), e='thick')
     for x in (-70, 70): e.pol([(x, -3 if x > 0 else 0), (x - 9, -22), (x + 9, -22)], e='thin')
-    e.fle((0, 45), (0, -5), '$N$', N, 'south').raw(rf'\fill[{Z}] (215,{22 if k != "r" else -3}) circle (3);').tex(222, 26 if k != 'r' else 4, 'K', 'south west', Z)
+    e.fle((0, 45), (0, -5), '$N$', N, 'south').raw(rf'\fill[{Z}] (215,{22 if k != "r" else -3}) circle (3);').tex(*((204, 26, 'K', 'south east', Z) if k == 'k' else (222, 26 if k != 'r' else 4, 'K', 'south west', Z)))
     if k == 'r': e.cota((95, 0), (95, -3), r'$\delta_r$', -.2, R, lado='a')
     if k == 't': e.tex(120, 16, r'$\theta$', 'south', R)
     if k == 'k': e.cota((215, 0), (215, 22), r'$\delta_y$', -.25, R, lado='b')
     if k == 'h': e.tex(215, -8, r'$\theta_x,\ \theta_y$', 'north', R)
     return e.out()
+def abanico():
+    """Alojamiento en la pared: la carga del rodamiento se abre en abanico de compresión radial."""
+    e = E(4.8, -115, 115, 'abanico'); e.raw(r'\fill[black!8] (-115,-115) rectangle (115,115); \draw[thin] (-115,-115) rectangle (115,115);\fill[white] (0,0) circle (70); \draw[thick] (0,0) circle (70); \draw[dashed,thin] (0,0) circle (93);')
+    for g in (-60, -30, 0, 30, 60):
+        s_, c_ = sin(radians(g)), cos(radians(g)); l = 38 * c_; e.fle((70 * s_, -70 * c_), ((70 + l) * s_, -(70 + l) * c_), '', R)
+    return e.fle((0, 45), (0, -45), '$Q$', N, 'south').tex(-34, 0, 'Ø140').tex(0, 93, 'bulones', 'south').tex(60, -84, r'$\sigma_r$', 'north west', R).out()
 def rosca():
     """Bulón M16 roscado en la pared de 19.05."""
     e = E(4.2, -60, 60, 'rosca'); e.rer(-45, -19.05, -8, 0).rer(8, -19.05, 45, 0).rec(-8, -16, 8, 22, e='thin').rec(-12, 22, 12, 32)

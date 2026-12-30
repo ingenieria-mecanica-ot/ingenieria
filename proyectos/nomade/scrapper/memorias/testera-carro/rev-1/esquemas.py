@@ -4,6 +4,7 @@ Cada rótulo guarda su caja: avisos() lista los que pisan otro rótulo, una flec
 import math, re
 R, Z, N = 'bad', 'blue!75!black', 'black'
 AVISOS = []
+FIGS = []                                    # (nombre, código) de cada dibujo hecho, para el control por imagen
 def pt(p): return f'({p[0]:.2f},{p[1]:.2f})'
 def largo(s):
     """Ancho aproximado de un rótulo, en cm (letra de 7 pt)."""
@@ -30,7 +31,7 @@ class E:
         s.c.append(r'\draw[thin] ' + ' -- '.join(pt(p) for p in (a, q(.42, 0), q(.47, 1), q(.53, -1), q(.58, 0), b)) + ';'); return s
     def tex(s, x, y, t, a='center', c=N, f=False, w=None, libre=False):
         """Rótulo en (x, y); a: ancla de TikZ. libre: no se controla (rótulo dentro de una pieza rayada, con fondo blanco)."""
-        s.c.append(rf'\node[anchor={a},{c},inner sep=1.2pt{",fill=white" if f else ""}{f",text width={w}cm,align=center" if w else ""}] at {pt((x, y))} {{{t}}};')
+        s.c.append(rf'\node[anchor={a},{c},inner sep=1.2pt{",fill=white" if f else ""}{f",text width={w}cm,align=center" if w else ""},rotulo] at {pt((x, y))} {{{t}}};')
         L = w or max(largo(q) for q in t.split(r'\\')); h = .25 * (math.ceil(largo(t) / w) if w else 1); X, Y = x * s.k, y * s.k
         X -= L / 2 + (L / 2 if 'east' in a else -L / 2 if 'west' in a else 0); Y -= h / 2 + (h / 2 if 'north' in a else -h / 2 if 'south' in a else 0)
         s.r.append((X, Y, X + L, Y + h, t, libre)); return s
@@ -62,6 +63,7 @@ class E:
         if lado in ('a', 'b'):
             p, w = (A, -1) if lado == 'a' else (B, 1); p = (p[0] + ex[0] * w * (q + h), p[1] + ex[1] * w * (q + h)); dx, dy = ex[0] * w, ex[1] * w
             return s.tex(*p, t, ('west' if dx > 0 else 'east') if abs(dx) > .7 else ('south' if dy > 0 else 'north'), c)
+        if not ver and abs(off) >= .4: sg = 1 if m[1] > 0 else -1                                            # el valor va sobre la línea de cota
         M = ((A[0] + B[0]) / 2 + m[0] * h * sg, (A[1] + B[1]) / 2 + m[1] * h * sg); mx, my = m[0] * sg, m[1] * sg
         return s.tex(*M, t, ('west' if mx > 0 else 'east') if abs(mx) > .7 else ('south' if my > 0 else 'north'), c)
     def ref(s, a, b, t, an=None, c=N):
@@ -85,18 +87,18 @@ class E:
                 for j in range(41):
                     x, y = [(p[g] + (q[g] - p[g]) * j / 40) * s.k for g in (0, 1)]
                     if a[0] + .05 < x < a[2] - .05 and a[1] + .05 < y < a[3] - .05: AVISOS.append((s.n, a[4], 'sobre', {'l': 'contorno', 'f': 'flecha', 'c': 'cota'}[tp])); break
-        return rf'\begin{{tikzpicture}}[x={s.k:.5f}cm,y={s.k:.5f}cm,font=\scriptsize]' + '\n' + '\n'.join(s.c) + '\n' + r'\end{tikzpicture}'
+        o = rf'\begin{{tikzpicture}}[x={s.k:.5f}cm,y={s.k:.5f}cm,font=\scriptsize]' + '\n' + '\n'.join(s.c) + '\n' + r'\end{tikzpicture}'; FIGS.append((s.n, o)); return o
 # ---- dibujos que se repiten
 def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
     """Círculo de Mohr del punto con tensiones sx, sy, txy (MPa), con las dos principales y el corte máximo en el plano."""
-    c, r, _ = principales(sx, txy, sy); x0, x1 = min(c - r, 0) - .35 * r, max(c + r, 0) + .55 * r; e = E(ancho, x0, x1, n); d = .045 / e.k
+    c, r, _ = principales(sx, txy, sy); x0, x1 = min(c - r, 0) - .85 * r, max(c + r, 0) + .95 * r; e = E(ancho, x0, x1, n); d = .045 / e.k
     e.fle((x0, 0), (x1, 0), c=N, e='thin').tex(x1, -.05 * r, r'$\sigma$', 'north east').fle((0, -1.15 * r), (0, 1.3 * r), c=N, e='thin').tex(.04 * r, 1.3 * r, r'$\tau$', 'north west')
     e.cir(c, 0, r).linea((sx, txy), (sy, -txy), e='thin').raw(rf'\fill[{R}] {pt((sx, txy))} circle ({d:.2f}) {pt((sy, -txy))} circle ({d:.2f});')
     e.tex(sx + .05 * r, txy + .05 * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
-    e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, f'{c + r:.0f}', 'south west').tex(c - r + .05 * r, .03 * r, f'{c - r:.0f}', 'south west')
+    e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, rf'$\sigma_1={c + r:.0f}$', 'south west').tex(c - r - .04 * r, .03 * r, rf'$\sigma_2={c - r:.0f}$', 'south east')
     e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
 def principales(sx, txy, sy=0.):
-    """Centro, radio y ángulo (grados) de la dirección principal. Shigley 10.ª ed., ec. 3-10, 3-13 y 3-14."""
+    """Centro, radio y ángulo (grados) de la dirección principal. Shigley 11.ª ed. SI, ec. 3-10, 3-13 y 3-14."""
     return (sx + sy) / 2, math.hypot((sx - sy) / 2, txy), math.degrees(math.atan2(2 * txy, sx - sy)) / 2
 def elemento(sx, txy, sy=0., ancho=3.2, n='elemento'):
     """Cubito del punto con sus tensiones. Rojo: tensiones en las caras."""
@@ -109,27 +111,42 @@ def elemento(sx, txy, sy=0., ancho=3.2, n='elemento'):
     if sy: e.tex(.12, 1.95, f'{abs(sy):.0f}', 'west', R)
     if txy: e.tex(-1.2, 1.2, rf'$\tau={abs(txy):.0f}$', 'south east', Z)
     return '% esq:tensiones\n' + e.out()
-def diagramas(curvas, ancho=11., n='diagramas', marcas=()):
-    """Diagramas apilados de esfuerzos internos. curvas: [(nombre, unidad, [(x, valor), ...])], x en la misma unidad; un salto son dos puntos con igual x.
-    marcas: [(x, rótulo)] secciones que se verifican. Los valores salen del cuerpo libre o del modelo estructural; acá no se calcula nada."""
-    xs = [x for _, _, P in curvas for x, _ in P]; a, b = min(xs), max(xs); L = b - a; e = E(ancho, a - .28 * L, b + .1 * L, n); H = .85 / e.k; y = 0; y0 = y
+def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
+    """Diagramas apilados de esfuerzos internos, alineados bajo el esquema de la pieza. curvas: [(símbolo, unidad, [(x, valor), ...])], x en la misma
+    unidad; un salto son dos puntos con igual x. marcas: [(x, rótulo)] secciones que se verifican.
+    viga: dict(apoyo='izq'|'der'|None, cargas=[(x, rótulo, +1 hacia arriba | -1 hacia abajo)], nombre) dibuja arriba la pieza con sus cargas.
+    Los valores salen del cuerpo libre o del modelo estructural; acá no se calcula nada."""
+    xs = [x for _, _, P in curvas for x, _ in P]; a, b = min(xs), max(xs); L = b - a; e = E(ancho, a - .34 * L, b + .22 * L, n); u = 1 / e.k; H = .8 * u; y = 0
+    if viga:
+        h = .16 * u; e.rec(a, -h / 2, b, h / 2)
+        if viga.get('apoyo'):
+            x = a if viga['apoyo'] == 'izq' else b; g = -1 if viga['apoyo'] == 'izq' else 1
+            e.linea((x, -.45 * u), (x, .45 * u)).raw(rf'\path[pattern={{Lines[angle=45,distance=3pt,line width=0.3pt]}},pattern color=black!60] {pt((x, -.45 * u))} rectangle {pt((x + g * .16 * u, .45 * u))};')
+        for x, tx, sg in viga.get('cargas', ()):
+            p0, p1 = ((x, h / 2 + .62 * u), (x, h / 2 + .03 * u)) if sg < 0 else ((x, -h / 2 - .62 * u), (x, -h / 2 - .03 * u)); e.fle(p0, p1)
+            e.tex(x + .05 * u, p0[1], tx, 'south west' if sg < 0 else 'north west', R)
+        if viga.get('nombre'): e.tex(a - .2 * u if viga.get('apoyo') == 'izq' else a - .05 * u, 0, viga['nombre'], 'east')
+        y = -.75 * u
+    y0 = y
     for nom, un, P in curvas:
         m = max(abs(v) for _, v in P) or 1; up = max(max(v for _, v in P), 0) / m * H; dn = min(min(v for _, v in P), 0) / m * H
-        y -= up + .45 / e.k; q = [(x, y + v / m * H) for x, v in P]
-        e.macizo([(P[0][0], y)] + q + [(P[-1][0], y)], Z, .12).linea(*q, c=Z).linea((a, y), (b, y), e='thin').tex(a - .02 * L, y, f'{nom} ({un})', 'east')
+        y -= up + .5 * u; q = [(x, y + v / m * H) for x, v in P]
+        e.macizo([(P[0][0], y)] + q + [(P[-1][0], y)], Z, .14).linea(*q, c=Z).linea((a, y), (b, y), e='semithick')
+        e.linea((P[0][0], y), q[0], e='thin', c=Z).linea((P[-1][0], y), q[-1], e='thin', c=Z)                 # cierre vertical en los extremos
+        e.tex(a - .1 * u, y + (up + dn) / 2, f'${nom}$ ({un})', 'east').tex(b + .05 * u, y, '0', 'west', 'black!60')
         vis = []
         for x, v in sorted(P, key=lambda p: -abs(p[1])):
-            if abs(v) > .02 * m and all(abs(v - u) > .02 * m and (abs(x - w) * e.k > .9 or v * u < 0) for w, u in vis):
-                vis.append((x, v)); d = 2 if abs(v) < 100 else 0
-                e.tex(x, y + v / m * H + (.03 if v > 0 else -.03) / e.k, f'{v:.{d}f}', ('south' if v > 0 else 'north') + (' west' if x == a else ' east' if x == b else ''), R if abs(v) == m else N)
-        y += dn - .35 / e.k
-    for x, t in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0))} -- {pt((x, y))};').tex(x, y0 + .03 / e.k, t, 'south')
+            if abs(v) > .02 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
+                vis.append((x, v)); d = 2 if abs(v) < 10 else 1 if abs(v) < 100 else 0
+                e.tex(x + (.04 * u if x == a else -.04 * u if x == b else 0), y + v / m * H + (.04 if v > 0 else -.04) * u, f'${v:.{d}f}$', ('south' if v > 0 else 'north') + (' west' if x == a or (x != b and (x, v) in P and P.index((x, v)) and P[P.index((x, v)) - 1][0] == x) else ' east' if x == b or x in [q[0] for q in marcas] else ''), R if abs(v) == m else N)
+        y += dn - .3 * u
+    for x, tx in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0 + .2 * u))} -- {pt((x, y))};').tex(x, y - .03 * u, tx, 'north')
     return '% esq:diagramas\n' + e.out()
 def hertz(F, l, d1, d2=math.inf, E1=207e3, E2=207e3, nu=.3):
-    """Contacto de dos cilindros paralelos (N, mm, MPa): semiancho b y presión máxima. d2 infinito: plano; negativo: cara interior. Shigley 10.ª ed., ec. 3-73 y 3-74."""
+    """Contacto de dos cilindros paralelos (N, mm, MPa): semiancho b y presión máxima. d2 infinito: plano; negativo: cara interior. Shigley 11.ª ed. SI, ec. 3-73 y 3-74."""
     b = math.sqrt(2 * F / (math.pi * l) * (1 - nu**2) * (1 / E1 + 1 / E2) / (1 / d1 + 1 / d2)); return b, 2 * F / (math.pi * b * l)
 def hertz_z(u, nu=.3):
-    """sx, sy, sz y tmax a la profundidad u = z/b, sobre la presión máxima. Shigley 10.ª ed., ec. 3-75 a 3-77."""
+    """sx, sy, sz y tmax a la profundidad u = z/b, sobre la presión máxima. Shigley 11.ª ed. SI, ec. 3-75 a 3-77."""
     w = math.sqrt(1 + u * u); s = (-2 * nu * (w - u), -((1 + 2 * u * u) / w - 2 * u), -1 / w); return *s, (max(s) - min(s)) / 2
 def contacto(b, p, ancho=9., nu=.3, n='contacto'):
     """Presión en la franja de contacto (izquierda) y tensiones hacia adentro sobre el eje (derecha). b en mm, p en MPa."""
@@ -145,16 +162,16 @@ def contacto(b, p, ancho=9., nu=.3, n='contacto'):
     return '% esq:contacto\n' + e.out()
 def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     """Curva S-N de AISC 360-22, apéndice 3, con el punto verificado. Escala log-log."""
-    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, FTH) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
+    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, F(10**7.35)) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
     e.linea((0, top + .2), (0, 0), (2.75, 0), e='thin'); q = [10**(4.9 + i * .05) for i in range(50)]; q = [v for v in q if lx(v) <= 2.65]; e.linea(*[(lx(v), ly(F(v))) for v in q])
     for v, t in ((1e5, r'$10^5$'), (1e6, r'$10^6$'), (1e7, r'$10^7$')): e.linea((lx(v), 0), (lx(v), -.05), e='thin').tex(lx(v), -.07, t, 'north')
     e.tex(2.75, -.32, 'ciclos', 'north east').tex(.06, top + .2, r'$S$ (MPa)', 'north west')
-    e.tex(lx(1e5) - .1, .12, f'categoría {cat}', 'south west')
+    e.tex(2.75, top + .2, f'categoría {cat}', 'north east')
     x = lx(n); e.raw(rf'\draw[very thin,dashed] {pt((x, 0))} -- {pt((x, ly(F(n))))} -- {pt((0, ly(F(n))))};').raw(rf'\draw[very thin,dashed,{R}] {pt((0, ly(S)))} -- {pt((x, ly(S)))}; \fill[{R}] {pt((x, ly(S)))} circle (.045);')
     e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(S), f'{S:.0f}', 'east', R); return '% esq:fatiga\n' + e.out()
 def ciclo(s, t, ancho=4.6, inv=True):
     """Tensión en una vuelta: se invierte (inv) o va de 0 al máximo."""
-    e = E(ancho, -1.6, 7.2, 'ciclo'); f = (lambda x: 1.3 * math.sin(x)) if inv else (lambda x: .9 * (1 - math.cos(x))); e.fle((0, 0), (7, 0), c=N, e='thin').fle((0, -1.7 if inv else -.3), (0, 2.3), c=N, e='thin').tex(6.9, -.12, 'giro' if inv else 'tiempo', 'north east').tex(.15, 2.3, r'$\sigma$', 'north west')
+    e = E(ancho, -1.6, 7.2, 'ciclo'); f = (lambda x: 1.3 * math.sin(x)) if inv else (lambda x: .9 * (1 - math.cos(x))); e.fle((0, 0), (7, 0), c=N, e='thin').fle((0, -1.7 if inv else -.3), (0, 2.3), c=N, e='thin').tex(6.95, 0, 'giro' if inv else 'tiempo', 'west').tex(.15, 2.3, r'$\sigma$', 'north west')
     e.raw(rf'\draw[thick] plot[domain=0:6.6,samples=60] (\x,{{{"1.3*sin(deg(\\x))" if inv else "0.9*(1-cos(deg(\\x)))"}}});')
     e.raw(rf'\draw[very thin,dashed] (0,{1.3 if inv else 1.8}) -- (6.6,{1.3 if inv else 1.8});' + (r'\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);' if inv else '')); y1, y0 = (1.3, -1.3) if inv else (1.8, 0)
     e.tex(-.1, y1, s, 'east', R)
@@ -162,15 +179,47 @@ def ciclo(s, t, ancho=4.6, inv=True):
     return e.out()
 # ---- paso con esquema: si la ecuación no entra al lado del dibujo, va debajo, a todo el ancho
 MACRO = r"""\usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 """
+def control_imagen(figs=None, carpeta=None, dpi=170, minimo=4):
+    """Control de superposiciones por imagen. Compila cada dibujo tres veces: sin rótulos, con los rótulos en verde y sin el fondo blanco de los
+    rótulos. Falla si la letra toca una línea, una flecha o un rayado, o si el fondo blanco de un rótulo tapa una línea gruesa del dibujo.
+    Devuelve ([(nombre, motivo, píxeles)], carpeta) y deja en la carpeta la lámina de control `ctl_b.pdf`, con un dibujo por hoja."""
+    import os, subprocess, tempfile
+    from pathlib import Path
+    import numpy as np
+    from PIL import Image, ImageFilter
+    figs = figs or FIGS; figs = [f for i, f in enumerate(figs) if f not in figs[:i]]; d = Path(carpeta or tempfile.mkdtemp()); d.mkdir(parents=True, exist_ok=True); mal = []; PLANT = Path(__file__).resolve().parents[3] / 'plantillas'
+    for f in d.glob('ctl_*'): f.unlink()
+    for v, est in (('a', 'text opacity=0'), ('b', 'text=green'), ('c', 'text opacity=0,fill=none')):
+        (d / f'ctl_{v}.tex').write_text(r'\documentclass[tikz,border=3pt]{standalone}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,amssymb,pgfplots}\pgfplotsset{compat=1.18}\definecolor{bad}{HTML}{B0372B}\usetikzlibrary{patterns.meta,arrows.meta}\IfFileExists{shigley-tikz.sty}{\usepackage{shigley-tikz}}{}'
+                                         + rf'\tikzset{{rotulo/.append style={{{est}}},txtcota/.append style={{{est}}},txtiso/.append style={{{est}}}}}\begin{{document}}' + '\n'.join(c for _, c in figs) + r'\end{document}', encoding='utf-8')
+        p = subprocess.run(['pdflatex', '-interaction=nonstopmode', f'ctl_{v}.tex'], cwd=d, env={**os.environ, 'TEXINPUTS': f'.:{PLANT}:'}, stdout=subprocess.PIPE, text=True, errors='ignore')
+        assert (d / f'ctl_{v}.pdf').exists(), p.stdout[-800:]
+        subprocess.run(['pdftoppm', '-r', str(dpi), '-png', f'ctl_{v}.pdf', f'ctl_{v}'], cwd=d, check=True)
+    L = [sorted(d.glob(f'ctl_{v}-*.png')) for v in 'abc']; assert all(len(l) == len(figs) for l in L), ([len(l) for l in L], len(figs))
+    for (nom, _), fa, fb, fc in zip(figs, *L):
+        a, b, c = (np.asarray(Image.open(f).convert('RGB')).astype(int) for f in (fa, fb, fc))
+        letra = (b[..., 1] > 110) & (b[..., 0] < 110) & (b[..., 2] < 110)
+        letra = np.asarray(Image.fromarray((letra * 255).astype('uint8')).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.MinFilter(13))) > 0; g = letra.copy()   # cierra los huecos entre letras
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (0, 2), (0, -2), (2, 0), (-2, 0)): g |= np.roll(letra, (dy, dx), (0, 1))   # la letra, engrosada dos píxeles (0.3 mm)
+        n1 = int((g & (a.min(2) < 150) & ~letra).sum()) + int((letra & (a.min(2) < 150)).sum())                # letra sobre tinta del dibujo
+        n2 = int(((c.max(2) < 90) & (a.min(2) > 200)).sum())                                           # fondo blanco que tapa una línea gruesa
+        if n1 >= minimo: mal.append((nom, 'letra sobre línea', n1))
+        if n2 >= minimo: mal.append((nom, 'rótulo tapa línea', n2))
+    for f in d.glob('ctl_*'):
+        if f.name != 'ctl_b.pdf': f.unlink()
+    return mal, d
 class Figuras(dict):
+
     """{(verificación, paso): función sin argumentos}. Las claves son comienzos de título; al final no puede quedar ninguna sin usar."""
     def __init__(s, d): super().__init__(d); s.usadas, s.sin = set(), []
     def paso(s, chequeo, tit, eq, ref='', exp='', fig=None):

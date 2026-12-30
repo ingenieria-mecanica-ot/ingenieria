@@ -126,7 +126,8 @@ Cuando la rueda se carga, el eje baja respecto de la pared: cede el rodamiento, 
 DB, DW, TH, FH = c.DB, c.DW, c.TH_, c.FH; rN = max(c.Nw) - min(c.Nw); rk = g.ZK - c.ZR
 P('Corrimiento del rodamiento', al(r"\delta_r=7.7\cdot10^{-5}\,\frac{Q^{0.9}}{l_w^{0.8}}\;\text{por rodillo}\;\Rightarrow\;\Delta\delta_r=" + box(DB - .005, 'mm', 4)), 'Fabricante: NSK E728, sección 5.7, ec. (1)', r'Dos hileras de 21 rodillos de 12\,mm y 8.2°, con juego de hasta 0.12\,mm y hasta el 60\,\% de la carga en un rodamiento. Vale entre la menor y la mayor carga de una rueda motriz, ' + fm(min(c.Nw), 2) + ' y ' + fm(max(c.Nw), 2) + r'\,kN (Modelo estructural: RISA V28, casos I y II sin $\nu$).', fig=e3.mov('r'))
 P('Giro del eje en el rodamiento', al(r"\theta=\frac{\Delta N\,(3L^2-b^2)}{48\,E\,I}=\frac{" + fm(rN * 1e3, 0) + r"\,(3\cdot139.8^2-70^2)}{48\cdot200\,000\cdot\pi\,85^4/64}=" + r"\boxed{" + ci(TH) + r"\,\mathrm{rad}}"), 'Viga apoyada con carga repartida en el cubo', r'Entre rodamientos hay 139.8\,mm y el cubo mide 70\,mm.', fig=e3.mov('t'))
-P('Movimiento del eje en K', al(r"\delta_y=\Delta\delta_r+\delta_a+\delta_w+\theta\,z_K=" + fm(DB - .005, 4) + r"+0.005+0.006+" + ci(TH) + r"\cdot" + fm(rk, 1) + "=" + box(DB + DW + TH * rk, 'mm', 4), r"\delta_x=" + fm(FH, 4) + r"\,\delta_y=" + box(FH * (DB + DW + TH * rk), 'mm', 4)), 'Supuesto S-CR58 ($\\delta_a$); Cálculo ($\\delta_w$)', r'$\delta_a$ y $\delta_w$ son cotas de lo que ceden el alojamiento y la pared. $z_K$ va del rodamiento a K. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.', fig=e3.mov('k'))
+P('Lo que cede el alojamiento', al(r"\sigma_r=\frac{2Q}{\pi\,t\,r}\cos\varphi\;\Rightarrow\;\delta=\frac{2Q}{\pi E}\sum\frac{1}{t}\ln\frac{r_2}{r_1}", r"\delta=\frac{2\cdot" + fm(c.QA_, 0) + r"}{\pi\cdot200\,000}\left(\frac{1}{12}\ln\frac{93}{70}+\frac{1}{19.05}\ln\frac{190}{93}\right)=" + box(c.DA_, 'mm', 4) + r"\le\delta_a=0.005"), 'Cálculo, por energía de deformación', r'El rodamiento empuja media circunferencia. La fuerza se abre en abanico, solo con compresión radial, por el ala del alojamiento hasta sus bulones y por la pared hasta el diafragma. Ese reparto cumple el equilibrio: $\int\sigma_r\cos\varphi\,t\,r\,d\varphi=Q$; el real cede menos. $Q$ es el 60\,\% de la variación de carga de la rueda. Se adopta 0.005\,mm.', fig=e3.abanico())
+P('Movimiento del eje en K', al(r"\delta_y=\Delta\delta_r+\delta_a+\delta_w+\theta\,z_K=" + fm(DB - .005, 4) + r"+0.005+0.006+" + ci(TH) + r"\cdot" + fm(rk, 1) + "=" + box(DB + DW + TH * rk, 'mm', 4), r"\delta_x=" + fm(FH, 4) + r"\,\delta_y=" + box(FH * (DB + DW + TH * rk), 'mm', 4)), 'Cálculo', r'$\delta_a$ y $\delta_w$ son cotas de lo que ceden el alojamiento y la pared. $z_K$ va del rodamiento a K. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.', fig=e3.mov('k'))
 P('Luz de armado', al(r"h=0.03\,\mathrm{mm}\;\Rightarrow\;\theta_x=\frac{0.03}{2\cdot55}\,,\quad\theta_y=\frac{0.03}{2\cdot140}"), 'Exigencia de montaje (sección 13)', 'Luz máxima entre el soporte y la pared en una fila de bulones, que se cierra al apretar. Se prueba en los cuatro sentidos.', fig=e3.mov('h'))
 zg, rg_, kg = max(((z, r, k) for z, r, k in c.AX2 if z['mot'] and k == 1.), key=lambda v: v[1][0])
 t(r"""\subsection{Empuje lateral que llega al soporte}
@@ -172,7 +173,7 @@ t(r"""\subsection{Esfuerzos internos de cada marco}
 Los dos marcos se mueven igual en K, porque la carcasa es rígida. Cada uno toma la parte de $p$ que le toca por su rigidez.
 """)
 P('Parte de cada marco', al(r"p_m=K_m\,C_s\,p\,,\qquad p_{izq}+p_{der}=p"), 'Marcos en paralelo', 'Dentro de cada marco los esfuerzos de una sección salen por estática: son $p_m$ llevado de K a esa sección.')
-t(r"\begin{center}" + "\n" + esq.diagramas(CUR, ancho=11., marcas=[(0, 'A'), (L1 + L2, 'B'), (L1 + L2 + L3, 'C')]) + r"\\{\small\itshape Marco más cargado, en el caso que gobierna la flexión de la chapa horizontal. A: borde de los suplementos. B: rincón entre la cara vertical y la chapa horizontal. C: primera fila de patas. Abscisa en mm, a lo largo de las barras 1, 2 y 3.}\end{center}" + "\n")
+t(r"\begin{center}" + "\n" + esq.diagramas(CUR, ancho=11., marcas=[(0, 'A'), (L1 + L2, 'B'), (L1 + L2 + L3, 'C')], viga=dict(apoyo='izq')) + r"\\{\small\itshape Marco más cargado, en el caso que gobierna la flexión de la chapa horizontal. A: borde de los suplementos. B: rincón entre la cara vertical y la chapa horizontal. C: primera fila de patas. Abscisa en mm, a lo largo de las barras 1, 2 y 3.}\end{center}" + "\n")
 row = lambda nom, v: f"{nom} & {fm(v[0] / 1e3, 2)} & {fm(v[1] / 1e3, 2)} & {fm(v[2] / 1e3, 2)} & {fm(v[3] / 1e3, 0)} & {fm(v[4] / 1e3, 0)} & {fm(v[5] / 1e3, 0)}\\\\\n"
 t(r"""\subsection{Esfuerzos de cada verificación}
 La tabla da, para cada verificación, los esfuerzos del caso que la gobierna, llevados a su sección. Los de resistencia llevan el factor de carga; los rangos de fatiga, no.
@@ -293,9 +294,8 @@ t(r"""\section{Exigencias de fabricación y montaje}
 3 & Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas & Rodar el carro unos metros antes de apretar\\
 4 & Suplementos de chapa bajo las patas, antes de apretar & Sonda bajo cada pata\\\bottomrule\end{tabularx}\end{center}
 Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: """ + fm(O['Fserv'], 1) + r"""\,kN en servicio y """ + fm(O['Fpat'], 1) + r"""\,kN con la rueda patinando, en cualquier dirección, y hasta """ + fm(c.FZ[1.], 1) + r"""\,kN a lo largo del eje.
-\section{Supuestos vigentes y pendientes}\label{sec:sup}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
-S-CR58 & El alojamiento del rodamiento cede 0.005\,mm en la pared. Con eso el corrimiento del rodamiento es """ + fm(DB, 4) + r"""\,mm & Cota calculada de lo que cede el alojamiento\\\bottomrule\end{tabularx}\end{center}
+\section{Supuestos vigentes}\label{sec:sup}
+No quedan supuestos abiertos en esta memoria.
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
 \item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F, H y J y apéndice 3.
@@ -308,4 +308,4 @@ S-CR58 & El alojamiento del rodamiento cede 0.005\,mm en la pared. Con eso el co
 M.cubre((c.SO,))
 if __name__ == '__main__':
     M.emite('memoria-3', 'memoria-soporte-motorreductor-carro', dict(titulo='Soporte del motorreductor del carro', subtitulo='Carro del redler · testera motriz, Lentax KL2 tomado por sus cuatro patas', titulo_corto='Soporte del motorreductor del carro'),
-            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'Lentax 723, RISA V28 e ISO 5049-1')], 'memoria_3.py', 'S-CR58, lo que cede el alojamiento del rodamiento.', rev='2', fecha='30 de diciembre de 2026')
+            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'Lentax 723, RISA V28 e ISO 5049-1')], 'memoria_3.py', '', rev='2', fecha='30 de diciembre de 2026')

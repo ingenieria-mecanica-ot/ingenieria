@@ -213,7 +213,9 @@ def rod(F, cl):                                                     # mm: corrim
     a, b = 0., 1.
     for _ in range(50): m = (a + b) / 2; a, b = (m, b) if f(m) < 0 else (a, m)
     return a
-DB = max(rod(max(Nw) * p * 1e3, c_) - rod(min(Nw) * p * 1e3, c_) for p in (.5, .6) for c_ in (0., .12)) + .005; print('rodamiento: corrimiento', round(DB, 4))      # hasta el juego C3 máximo de 0.12 y el 60 % de la carga en uno; más 0.005 por el alojamiento en la pared (cota, S-CR58)
+DB = max(rod(max(Nw) * p * 1e3, c_) - rod(min(Nw) * p * 1e3, c_) for p in (.5, .6) for c_ in (0., .12)) + .005; print('rodamiento: corrimiento', round(DB, 4))      # hasta el juego C3 máximo de 0.12 y el 60 % de la carga en uno; más 0.005 por el alojamiento en la pared (cota controlada con DA_)
+QA_ = .6 * (max(Nw) - min(Nw)) * 1e3; AA = [(12., 70., 93.), (19.05, 93., 190.)]      # N que cambia en un rodamiento; ala del alojamiento hasta sus bulones y pared hasta el diafragma: espesor, radio interior y exterior
+DA_ = sum(2 * QA_ * np.log(b_ / a_) / (pi * E_ * t_) for t_, a_, b_ in AA); assert DA_ <= .005, DA_      # mm: abanico de tensiones radiales de compresión (admisible: por energía complementaria da de más)
 DW = .006                                                           # mm: pared entre los bulones del soporte (cota; la cuenta da 0.0023 de flexión más 0.0037 de corte)
 TH_ = rg(Nw) * 1e3 * (3 * n.L**2 - 70.**2) / (48 * E_ * pi * 85**4 / 64); DT = DB + DW + TH_ * (ZP - ZR)      # giro del eje en el rodamiento de afuera (viga apoyada, carga repartida en los 70 del cubo); movimiento total en el plano del soporte
 def _X(r): return np.array([[0., -r[2], r[1]], [r[2], 0., -r[0]], [-r[1], r[0], 0.]])

@@ -18,7 +18,7 @@ def lat(e, x0, x1=X1, rueda=True, brd=True, e_='thick'):
 def plano():
     e = E(15.6, -160, 1560, 'plano cajón'); lat(e, 0); e.eje((0, YB - 30), (0, YT + 60)).tex(0, YT + 64, 'centro', 'south')
     for y in t.G_Y: e.cir(t.XG, y, 9, e='thin')
-    e.cota((0, YB), (X0, YB), '1250', -1.0).cota((0, YB), (X1, YB), '1440', -1.4).cota((XL, YB), (X0, YB), '182', -.55).cota((XF, YLB), (X0, YLB), '100', -.25, lado='a').cota((0, YI), (0, YS), '220', .45)
+    e.cota((0, YB), (X0, YB), '1250', -1.0).cota((0, YB), (X1, YB), '1440', -1.4).cota((XL, YB), (X0, YB), '182', -.75).cota((XF, YLB), (X0, YLB), '100', -.25, lado='b').cota((0, YI), (0, YS), '220', .45)
     e.ref((XD, YT + 28.6), (XD - 60, YT + 110), 'brida de la diagonal, 28.6', 'east').ref((XC, YT + 28.6), (XC - 60, YT + 110), 'brida de la columna, 28.6', 'east').ref((X0 + 83, 83), (X1 + 15, YT + 60), 'agujero Ø236', 'west')
     e.ref((t.XG, t.G_Y[1]), (t.XG - 90, 20), 'garra: 2 Ø18', 'east').ref((XL, 60), (XL - 60, -30), 'empieza la pared de 19.05', 'east').ref((XF, YB), (XF - 90, YB - 55), 'termina el fondo', 'east').ref((XF + 12, YI - 8), (X1 + 15, -60), 'rincón R25', 'west')
     return e.ref((400, YT), (330, YT + 60), 'tapa 6.35', 'east').ref((400, YB), (330, YB - 55), 'fondo 6.35', 'east').ref((300, 30), (240, 30), 'alma 4.8', 'east').out()
@@ -32,11 +32,11 @@ def corte_x(an=7.):
     """Lo que queda a la derecha del corte, con los esfuerzos internos en la cara cortada."""
     e = E(an, 600, 1560, 'corte en x'); xc = 850
     e.linea((xc, YS), (X1, YS), (X1, YLB), (XE, YLB)).linea((XF, YI), (xc, YI)).raw(rf'\draw[thick] ({XF},{YI}) -- ({XF + 2},{YI}) arc (90:0:25) -- ({XE},{YLB});').cir(X0, 0, 118, e='thin').linea((xc, YI), (xc, YS), e='very thick', c=Z)
-    e.fle((X0, YLB - 170), (X0, YLB - 8), 'rueda', R).fle((XD, YT + 170), (XD, YT + 6), 'diagonal', R).fle((xc - 8, 60), (xc - 150, 60), '', Z).tex(xc - 155, 60, '$N$', 'east', Z).fle((xc - 40, 130), (xc - 40, -30), '', Z).tex(xc - 46, -30, '$V$', 'east', Z).mom(xc, 28, 190, 200, 160, '$M$', Z)
+    e.fle((X0, YLB - 170), (X0, YLB - 8), 'rueda', R).fle((XD, YT + 170), (XD, YT + 6), 'diagonal', R).fle((xc - 8, 60), (xc - 150, 60), '', Z).tex(xc - 95, 68, '$N$', 'south', Z).fle((xc - 40, 130), (xc - 40, -30), '', Z).tex(xc - 46, -30, '$V$', 'east', Z).mom(xc, 28, 190, 200, 160, '$M$', Z)
     return '% esq:dcl\n' + e.out()
 def seccion_x(x, y=None, txt='', x0=560, an=5.6, tramo=None):
     """Cajón de costado con la sección que se verifica en rojo y el punto donde se mira la tensión."""
-    e = E(an, x0 - 30, 1470, f'sección {x:.0f}'); lat(e, x0, rueda=False); e.linea((x, YB - 22), (x, YT + 22), e='thick,dashed', c=R).tex(x, YB - 26, f'$x={x:.0f}$', 'north', R)
+    e = E(an, x0 - 30, 1470, f'sección {x:.0f}'); lat(e, x0, rueda=False); e.linea((x, YB - 22), (x, YT + 22), e='thick,dashed', c=R).tex(x, YB - 48, f'$x={x:.0f}$', 'north', R)
     for yy in t.G_Y:
         if x0 < t.XG: e.cir(t.XG, yy, 9, e='thin')
     if tramo: e.linea((tramo[0], YI - 3), (tramo[1], YI - 3), e='ultra thick', c=R)
@@ -53,7 +53,7 @@ def caja(e, z=0., pared=False, fondo=True):
 def tens(st, sb, yg, an=4.3, fondo=True):
     """Sección del cajón y reparto lineal de la tensión normal. st, sb: MPa arriba y abajo."""
     e = E(an, -110, 300, 'tensiones'); caja(e, fondo=fondo); x = 170; m = max(abs(st), abs(sb)); f = 70 / m; yc = YI + yg; yb = YB if fondo else YI
-    e.eje((-105, yc), (x + 95, yc)).tex(-105, yc + 3, '$y_g$', 'south west').linea((x, yb), (x, YT), e='thin')
+    e.eje((-105, yc), (x + 95, yc)).tex(-108, yc + 3, '$y_g$', 'south east').linea((x, yb), (x, YT), e='thin')
     e.macizo([(x, YT), (x + st * f, YT), (x + sb * f, yb), (x, yb)]).linea((x + st * f, YT), (x + sb * f, yb), e='thick', c=R)
     e.tex(x + max(st * f, 0) + 4, YT, f'{st:.1f}', 'west', R).tex(x + max(sb * f, 0) + 4, yb, f'{sb:.1f}', 'west', R)
     return '% esq:tensiones\n' + e.out()
@@ -66,7 +66,7 @@ def brida(k, q='', an=4.6):
     """Corte por la brida de la diagonal. k: q (fuerza en cada alma), m (flexión de la brida), w (cordones alma–tapa), c (cordones del contorno)."""
     e = E(an, -135, 135, 'brida ' + k); e.raw(rf'\clip (-135,{YS - 75}) rectangle (135,{YT + 110});'); caja(e, fondo=False); e.rer(-110, YT, 110, YT + 28.6, ang=-45).rec(-4.8, YT + 28.6, 4.8, YT + 95, e='thin').tex(8, YT + 80, 'cartela', 'west')
     if k in ('q', 'm'):
-        for s in (-1, 1): e.fle((s * 83, YS - 60), (s * 83, YS - 6), f'${q}$' if q and s > 0 else '', Z)
+        for s in (-1, 1): e.fle((s * 83, YS - 60), (s * 83, YS - 6), '', Z).tex(92, YS - 40, f'${q}$' if q and s > 0 else '', 'west', Z)
         e.fle((0, YT + 105), (0, YT + 32), '', R)
     if k == 'm': e.cota((-83, YS - 68), (0, YS - 68), '83', -.2).linea((0, YT), (0, YT + 28.6), e='very thick', c=R)
     if k == 'w':
@@ -89,9 +89,9 @@ def pared(k, txt=(), an=6.2):
 def planta(k='', an=5.):
     """Pared lateral vista desde arriba: viga entre el diafragma y la cabecera con el empuje lateral."""
     e = E(an, 1010, 1500, 'planta ' + k); e.rer(XL, 0, X1, 19.05, paso=2.4).rer(XL - 6.35, -60, XL, 19.05, ang=-45).rer(X1, -60, X1 + 19.05, 19.05, ang=-45).eje((X0, -70), (X0, 90))
-    e.fle((X0, -75), (X0, -4), '$H$', R).fle((XL - 3, 85), (XL - 3, 24), r'$\alpha H$', Z).fle((X1 + 9, 85), (X1 + 9, 24), r'$\beta H$', Z).cota((XL, 19.05), (X0, 19.05), '$s_1=182$', .75).cota((X0, 19.05), (X1, 19.05), '$s_2=190$', .75)
+    e.fle((X0, -75), (X0, -4), '$H$', R).fle((XL - 3, 108), (XL - 3, 24), r'$\alpha H$', Z).fle((X1 + 9, 108), (X1 + 9, 24), r'$\beta H$', Z).cota((XL, 19.05), (X0, 19.05), '$s_1=182$', .75).cota((X0, 19.05), (X1, 19.05), '$s_2=190$', .75)
     e.tex(XL, -66, 'diafragma', 'north').tex(X1 + 10, -66, 'cabecera', 'north')
-    if k == 'r': e.linea((XE, -8), (XE, 27), e='thick,dashed', c=R).tex(XE, -10, '1177', 'north', R)
+    if k == 'r': e.linea((XE, -8), (XE, 27), e='thick,dashed', c=R).tex(XE, -16, '1177', 'north', R)
     if k == 'a': e.linea((XL, 0), (XL, 19.05), e='ultra thick', c=R)
     if k == 'b': e.linea((X1, 0), (X1, 19.05), e='ultra thick', c=R)
     return e.out()
@@ -118,7 +118,7 @@ def base_frente(an=4.4, cotas=False):
     e = E(an, -150, 170, 'base frente'); e.rec(-110, YI, 110, YS).eje((0, YI - 12), (0, YS + 12))
     for x in (-82, 82):
         for y in t.BL_Y: e.cir(x, y, 8, e='thin').eje((x - 13, y), (x + 13, y))
-    e.cota((-82, t.BL_Y[0]), (82, t.BL_Y[0]), '164', -.95).cota((110, t.BL_Y[0]), (110, t.BL_Y[1]), '116', -.3)
+    e.cota((-82, t.BL_Y[0]), (82, t.BL_Y[0]), r'\hspace{9mm}164', -1.25).cota((110, t.BL_Y[0]), (110, t.BL_Y[1]), '116', -.3)
     if cotas: e.cota((-110, YS), (110, YS), '220', .3).cota((-110, YI), (-110, YS), '220', .35).ref((82, t.BL_Y[1]), (60, 40), '4 M16', 'east')
     else: e.raw(rf'\fill[{R}] (82,{t.BL_Y[1]}) circle (8);')
     return e.out()
@@ -126,7 +126,7 @@ def base_plano():
     e = E(11.5, -200, 520, 'base plano'); e.rec(-110, YI, 110, YS).eje((0, YI - 12), (0, YS + 12))
     for x in (-82, 82):
         for y in t.BL_Y: e.cir(x, y, 8, e='thin').eje((x - 13, y), (x + 13, y))
-    e.cota((-82, t.BL_Y[0]), (82, t.BL_Y[0]), '164', -.95).cota((110, t.BL_Y[0]), (110, t.BL_Y[1]), '116', -.3).cota((110, t.BL_Y[1]), (110, YS), '44', -.3).cota((-110, YS), (110, YS), '220', .3).cota((-110, YI), (-110, YS), '220', .35)
+    e.cota((-82, t.BL_Y[0]), (82, t.BL_Y[0]), r'\hspace{9mm}164', -.95).cota((110, t.BL_Y[0]), (110, t.BL_Y[1]), '116', -.3).cota((110, t.BL_Y[1]), (110, YS), '44', -.3).cota((-110, YS), (110, YS), '220', .3).cota((-110, YI), (-110, YS), '220', .35)
     e.ref((82 + 5.6, t.BL_Y[0] - 5.6), (120, YI - 30), '4 M16 roscados', 'west').tex(0, YI - 55, 'Vista de frente', 'north')
     z = 300; caja(e, z=z); zb = z + 85.4; e.rer(zb, YI, zb + 22.23, YS, ang=-45).filete(zb, YS, 4, 1, 1).filete(zb, YI, 4, 1, -1).cota((zb, YI), (zb + 22.23, YI), '22.23', -.5, lado='b')
     e.ref((zb + 2, YS + 2), (zb + 50, YS + 40), 'filete de 4 contra la tapa', 'west').ref((zb + 2, YI - 2), (zb + 50, YI + 30), 'filete de 4 contra el fondo', 'west').ref((z + 83, 30), (zb + 50, 60), 'alma, sin cordón', 'west').tex(z, YI - 55, 'Corte', 'north')
