@@ -23,20 +23,27 @@ Esquema: `esquema-travesano-pivote.png`.
 4. Soldadura: filete de 6 mm en todo el borde de la placa contra el larguero, y de 5 mm en todo el borde del tubo contra la placa.
 
 ## 3. Pivote inferior (uno por lado)
-Esquema: `esquema-travesano-pivote.png`.
+Esquema: `../agarres-redler/inferior-horquilla-abulonada.png` (D-CR61). Contornos 1:1 con agujeros, en `../agarres-redler/dxf/`: origen en el eje del perno Ø40, eje Y a lo largo de la rama interior. Travesaño: `esquema-travesano-pivote.png`.
 | Pieza | Hoy (V8) | Versión nueva |
 |---|---|---|
-| EN2, placa del redler | 15.88 mm F-24 | 15.88 mm (⅝″) **F-36**, mismo contorno y mismos 4 M20 |
+| EN2, placa del redler | 15.88 mm F-24, con oreja y topes | 15.88 mm (⅝″) **F-36**, contorno nuevo `inferior-placa-del-redler-EN2.dxf`: sin oreja, con 4 agujeros Ø22 más. Los 4 agujeros al anclaje no se mueven y siguen con M20×70 (paquete de 31.76 mm) |
 | EN1, placa que atraviesa el larguero | 15.88 mm | **12.7 mm (½″)** F-24, mismo contorno. La cara exterior queda donde está; se afina por adentro. La ranura del larguero acompaña |
 | EN3, taco EN4 y nervios EN14 | Colocados | **Salen** |
-| Perno Ø40 | Suelto | Acero **F-24**, soldable, Fy 225 MPa o más (S-CR24); no SAE 4140. **64 mm** de largo, soldado a EN2, sin rosca ni tuerca. Sobresale 12 mm de la cara exterior de EN2 y 6 mm del disco. Soldadura a EN2: del lado de EN1, chaflán de 12 mm a 45° en el agujero de EN2, amolado al ras porque ahí apoya la arandela; del lado de afuera, filete de 10 mm en toda la vuelta |
-| Arandela nueva | – | Ø60 × 3.2 mm, agujero Ø40.5, entre EN1 y EN2 |
-| Disco nuevo en la punta del perno | – | Ø60 × 6.35 mm, agujero Ø40.5, soldado al perno, a 6 mm de la cara interior de EN1 |
+| Perno Ø40 | Suelto | Ø40 × **68 mm**, suelto, sin soldadura, centrado en el paquete de 53.99 mm. Acero con Fy 225 MPa o más (S-CR24). Un anillo Seeger 40 × 1.75 (DIN 471) en cada punta, con 55 mm entre las caras interiores de las ranuras |
+| Arandela nueva | – | Ø60 × 3.2 mm, agujero Ø40.5. **Una sola por pivote, entre EN1 y EN2.** Del lado de la rama interior no va: ahí quedan 4.6 mm libres |
+| Rama interior, nueva | – | 15.88 mm F-36, `inferior-rama-interior.dxf`, con agujero Ø41 para el perno. Su cara queda a 22.23 mm de EN2, del otro lado de EN1 |
+| Suplemento, nuevo | – | Una pieza de 22.23 mm (⅞″) F-24, 140 × 200 mm con esquinas R15, `inferior-suplemento.dxf`, entre EN2 y la rama interior. No se suelda |
+| 4 bulones nuevos | – | M20×**90** 10.9 ISO 7412, tuerca ISO 7414 y 2 arandelas ISO 7416, agujeros Ø22, apriete 179 kN. Paquete de 53.99 mm, la punta asoma 10 mm. Tuerca del lado de afuera |
+| EN5, EN6 y EN16 (topes y disco) | Colocados | **Salen** |
+
+Luces para controlar en el armado, con el redler en todo el giro: 5.3 mm de la rama interior a la placa de anclaje del redler, 5.7 mm del suplemento a esa misma placa, 10 mm del suplemento a EN1 y 12.7 mm de la rama a la diagonal 50×50.
+
+Superficies abulonadas (EN2, suplemento por las dos caras, rama interior y anclaje) sin pintura. En el montaje, en cada pivote, la luz entre EN1 y la rama interior tiene que superar en 1 mm o más la luz de la arandela del otro pivote.
 
 Soldadura de EN1 en la ranura del larguero: filete de 6 mm en los dos lados de la placa, arriba y abajo del tubo, en todo el largo.
 
 ## 4. Cilindros Rexroth (uno por lado)
-Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1: `EN7-contorno.dxf`. Si el DXF y la tangencia difieren en alguna esquina, manda la tangencia.
+Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1, en `../agarres-redler/dxf/`.
 
 **STEP que valen, los dos del CDT3 MP1 80/36, carrera 100, vástago prolongado 105:**
 - `CDT3-MP1-80-36-100-LY105-cerrado-539.stp`: 539 mm entre pernos.
@@ -47,16 +54,18 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 **El modelo todavía se está cotizando: estas placas se dibujan, no se cortan hasta que se elija.**
 
 ### Agarre superior, en el redler
+Esquema: `../agarres-redler/superior-horquilla-abulonada.png` (D-CR61). Contornos 1:1 en `../agarres-redler/dxf/`.
+
 | Pieza | Hoy (V8) | Versión nueva |
 |---|---|---|
-| EN7 | 15.88 mm | **22.23 mm (⅞″)** F-24. Crece hacia afuera: la cara que apoya en la placa del anclaje no se mueve. Los 4 M20 quedan donde están y necesitan bulón 6.35 mm más largo |
-| Punta de EN7 | Redondeo y agujero de hoy | Redondeo **R47** concéntrico al eje del perno, tangente a los bordes, y agujero **Ø41**. Con R47 quedan 2.4 mm hasta el cuello del ojo del vástago |
-| Rama interior, nueva | – | 15.88 mm (⅝″) F-24, con la misma punta de EN7 (R47 y Ø41). Termina en el borde alto del separador |
-| Separador, nuevo | – | 90 × 40 × 31.75 mm (dos chapas de ⅝″), F-24, entre EN7 y la rama interior. El lado de 90 es perpendicular a la línea del cilindro. Su borde más cercano queda a 70 mm del eje del perno. A lo largo, llega a 30 mm de la línea del cilindro del lado angosto de EN7 y a 60 mm del otro |
+| EN7 | 15.88 mm F-24 | 15.88 mm (⅝″) **F-36**, contorno `superior-placa-del-redler-EN7.dxf`: punta con redondeo R47, agujero Ø41 y 2 agujeros Ø22 nuevos, a 84 y 144 mm del eje del perno. Los 4 agujeros al anclaje quedan donde están. Bulones: 4 por placa, iguales a los de EN2, 16 en todo el carro: **M20×70 10.9 ISO 7412**, tuerca ISO 7414 y 2 arandelas ISO 7416, tuerca del lado de afuera, apriete 179 kN. Paquete de 31.76 mm, la punta asoma 12.2 mm (D-CR53) |
+| Rama interior, nueva | – | 15.88 mm F-36, 80 mm de ancho, punta redonda R40 y agujero Ø41, `superior-rama-interior.dxf`. Termina a 174 mm del eje del perno, igual que el suplemento |
+| Suplemento, nuevo | – | **Una sola pieza** de 31.75 mm (1¼″) F-24, 80 × 120 mm con esquinas R15, `superior-suplemento.dxf`, entre EN7 y la rama interior. Va de 54 a 174 mm del eje del perno: 4 mm libres al ojo del cilindro y 4 mm al nervio del anclaje. No se suelda |
+| 2 bulones nuevos | – | M20×**95** 10.9 ISO 7412, tuerca ISO 7414 y 2 arandelas ISO 7416, agujeros Ø22, apriete 179 kN. Paquete de 63.51 mm, la punta asoma 5.5 mm. Tuerca del lado de afuera |
 | Discos EN13 de arriba | Colocados | **Salen** |
-| Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior. **84 mm** de largo, centrado en el paquete de placas (69.86 mm). Propuesta de retención: un anillo elástico DIN 471 de 40 en cada punta, con arista interior de ranura a ranura de 71 mm; ancho y profundidad de la ranura, los del Toolbox. Las ranuras quedan fuera de las placas y no quitan sección al perno |
+| Perno | El de hoy | Ø40 × **78 mm**, suelto, a doble corte entre EN7 y la rama interior, centrado en el paquete de 63.51 mm. Un anillo Seeger 40 × 1.75 (DIN 471) en cada punta (D-CR52), con 64.5 mm entre las caras interiores de las ranuras |
 
-- Soldadura del separador: filete de 6 mm en los dos cantos de 90 mm, contra EN7 y contra la rama interior.
+- Las caras abulonadas de EN7, el suplemento (las dos) y la rama interior van sin pintura.
 - El ojo del cilindro (28 mm de ancho) va centrado entre EN7 y la rama interior, con 1.9 mm libres por lado. Queda 3 mm más adentro que EN11; la rótula lo absorbe (0.32°).
 
 ### Agarre inferior, en la torre
