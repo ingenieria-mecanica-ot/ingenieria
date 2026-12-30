@@ -95,7 +95,7 @@ def equivalente(g, cat):
         x = peor(todos((p,), ifz, lambda v: up(v)*g), cat); x['dE'] = (x['dS']**3 + N2/N1*x['dQ']**3)**(1/3); x['n'], x['FSR'] = N1, fsr(cat, N1)[0]; x['U'] = x['dE']/x['FSR']; c.append(x)
     return max(c, key=lambda x: x['U'])
 R['CTf'] = equivalente((64 - 11.3)/700, 'D'); R['CMf'] = equivalente((87 - 11.3)/(87 - 64)/A16, 'G')
-assert abs(R['CTf']['U'] - .715) < .01      # control a mano: (126.4³ + 11.43·35.1³)^(1/3)/190.3
+assert abs(R['CTf']['U'] - .712) < .005     # control a mano: (126.4³ + 11.43·35.1³)^(1/3)/190.9
 
 # ================================================================== chequeos para la memoria
 from pasos_tex import paso, L, B, MPa
@@ -167,7 +167,7 @@ for i, (tit, cs, que, f) in T.items():
     dem = x['dS']
     if 'dE' in x:                                                        # cada rango con sus ciclos
         dem = x['dE']
-        P[2:3] = [paso('Cantidad de ciclos', 'El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de %s MPa.' % L(x['dQ']), r'n_1 &= 1.05\times10^5\ (\Delta\sigma),\qquad n_2 = 1.2\times10^6\ (\Delta\sigma_q = %s\,\mathrm{MPa})' % L(x['dQ']), ref='Decisión interna D-125'),
+        P[2:3] = [paso('Cantidad de ciclos', 'El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de %s MPa (%.3f veces el total). Como sus ciclos son otros, cada rango se cuenta por separado (I-R8a).' % (L(x['dQ']), x['dQ']/x['dS']), r'n_1 &= 1.05\times10^5\ (\Delta\sigma),\qquad n_2 = 1.2\times10^6\ (\Delta\sigma_q = %s\,\mathrm{MPa})' % L(x['dQ']), ref='Decisión interna D-125'),
                   paso('Rango equivalente', 'Suma del daño de los dos rangos (Palmgren–Miner), llevada a $n_1$ ciclos.', r'\Delta\sigma_e &= \Big(\Delta\sigma^3+\frac{n_2}{n_1}\Delta\sigma_q^3\Big)^{1/3} = \Big(%s^3+\frac{1.2\times10^6}{1.05\times10^5}\cdot%s^3\Big)^{1/3} = %s' % (L(x['dS']), L(x['dQ']), B(x['dE'])), ref='Shigley, 11.ª ed., §6-17; Interpretación I-R8a')]
         P[-1] = paso('Uso', 'Verifica si es menor o igual que 1.', r'U &= \frac{\Delta\sigma_e}{F_{SR}} = \frac{%s}{%s} = %s' % (L(x['dE']), L(x['FSR']), B(x['U'], 2, '')), ref='AISC 360-22 Ap. 3 §3.3')
     OUT.append(dict(id=i, titulo=tit, ref=f'AISC 360-22 Ap. 3, t.A-3.1 caso {cs}', que=que, U=round(x['U'], 4), dem=f"{dem:.1f}~MPa", cap=f"{x['FSR']:.1f}~MPa", tipo='fatiga', pasos=P, eq='', Uc=None, FS=None, nu_cota=False, nota='',
