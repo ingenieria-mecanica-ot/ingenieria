@@ -33,16 +33,16 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
   - vástago dentro del cuerpo del cilindro: el STEP de Rexroth trae el cuerpo macizo y perforado solo para la posición abierta.
 - Carro en el puente (`10.03 - Scrapper.SLDASM`, abierto en solo lectura, sin guardar): apunta a `10.04-Carro Redler\V_Actual`, configuración Pistones, y carga la versión nueva. 0 errores y avisos al abrir; 0 errores al regenerar; 95 relaciones sin error. Lo ubica una sola relación, Coincident54, con el puente; SolidWorks lo da como no definido del todo.
 - Choques del carro contra el puente, en la posición guardada: ninguno. Las 4 ruedas tocan el riel sin penetrar. Luces al riel: barrevías 2.42 y tapa de cabecera 5.0; labio de la garra a la HEB 120 lateral 7.85.
-- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos con estos cambios (antes de asignar las masas de comprados; la geometría es la misma):
-  - 539: 90 358 132 bytes, MD5 `f7006ddcebf29cd0ebd15b64397be3a5`;
-  - 639: 90 358 461 bytes, MD5 `6e2de6e42fe980e7c41c07781f902f8c`. Los trozos .xz ya leídos salieron de G:.
+- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos el 29/12 a la noche, con los anillos y los M20:
+  - 539: 90 738 514 bytes, MD5 `1ad85d894607c93b7df12a4faa3f3675`;
+  - 639: 90 737 741 bytes, MD5 `d2916b6b37a880d010cbc59dcd097c7d`. Los trozos .xz ya leídos salieron de G:.
 - Archivos que aparecieron en `Comerciales`, sin usar: el retén SKF nuevo es la misma geometría que el colocado (20 932.99 mm³, 22 caras de igual área); los STEP de Rexroth 539 y 639 son byte a byte los que ya se usaron.
 
 ## Abierto
 1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
 3. Toolbox: archivos y listas de la maestra al día. Falta que se instale en DESKTOP (`TOOLBOX-NUEVOS.md`).
-4. Bulones M20×70 de los 4 anclajes del redler: puestos en la copia local, sin pasar a G: (`handoffs/2026-12-29_chaflan-10x10-seeger-y-m20.md`). El carro no lleva grapas.
+4. Bulones M20×70 de los 4 anclajes del redler: puestos y en G: (`handoffs/2026-12-29_chaflan-10x10-seeger-y-m20.md`). El carro no lleva grapas.
 5. Cordones de soldadura: no se modelan. Valen los de `CAMBIOS-CAD.md` §7.
 6. Radio R1.5 del eje (S-CR48): sigue como supuesto. Con el chaflán de RU1 y CQ2 ya no pisa la rueda ni el casquillo.
 7. Esquinas vivas por falta de lugar o por llevar soldadura: TT18, TT30, TT33 y TT34.
