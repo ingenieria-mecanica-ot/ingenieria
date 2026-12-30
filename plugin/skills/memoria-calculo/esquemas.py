@@ -94,7 +94,8 @@ def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
     c, r, _ = principales(sx, txy, sy); x0, x1 = min(c - r, 0) - .85 * r, max(c + r, 0) + .95 * r; e = E(ancho, x0, x1, n); d = .045 / e.k
     e.fle((x0, 0), (x1, 0), c=N, e='thin').tex(x1, -.05 * r, r'$\sigma$', 'north east').fle((0, -1.15 * r), (0, 1.3 * r), c=N, e='thin').tex(.04 * r, 1.3 * r, r'$\tau$', 'north west')
     e.cir(c, 0, r).linea((sx, txy), (sy, -txy), e='thin').raw(rf'\fill[{R}] {pt((sx, txy))} circle ({d:.2f}) {pt((sy, -txy))} circle ({d:.2f});')
-    e.tex(sx + .05 * r, txy + (.05 if abs(txy) > .3 * r else .6) * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
+    corte = abs(sx) < .15 * r and txy > 0          # el punto queda bajo el rótulo del eje tau: se corre al costado del círculo
+    e.tex(sx + (.72 if corte else .05) * r, txy * .75 if corte else txy + (.05 if abs(txy) > .3 * r else .6) * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
     e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, rf'$\sigma_1={c + r:.0f}$', 'south west').tex(c - r - .04 * r, .03 * r, rf'$\sigma_2={round(c - r) + 0:.0f}$', 'south east')
     e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
 def principales(sx, txy, sy=0.):
@@ -134,9 +135,9 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
         e.macizo([(P[0][0], y)] + q + [(P[-1][0], y)], Z, .14).linea(*q, c=Z).linea((a, y), (b, y), e='semithick')
         e.linea((P[0][0], y), q[0], e='thin', c=Z).linea((P[-1][0], y), q[-1], e='thin', c=Z)                 # cierre vertical en los extremos
         e.tex(a - .1 * u, y + (up + dn) / 2, f'${nom}$ ({un})', 'east').tex(b + .05 * u, y, '0', 'west', 'black!60')
-        vis = []
-        for x, v in sorted(P, key=lambda p: -abs(p[1])):
-            if abs(v) > .02 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
+        vis = []; rot = P if len(P) <= 8 else [P[0], P[-1], max(P, key=lambda p: abs(p[1]))]          # curva con muchos puntos: extremos y máximo
+        for x, v in sorted(rot, key=lambda p: -abs(p[1])):
+            if abs(v) > .05 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
                 vis.append((x, v)); d = 2 if abs(v) < 10 else 1 if abs(v) < 100 else 0
                 e.tex(x + (.04 * u if x == a else -.04 * u if x == b else 0), y + v / m * H + (.04 if v > 0 else -.04) * u, f'${v:.{d}f}$', ('south' if v > 0 else 'north') + (' west' if x == a else ' east' if x == b else ''), R if abs(v) == m else N)
         y += dn - .3 * u
