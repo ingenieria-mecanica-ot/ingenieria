@@ -74,10 +74,19 @@ def croquis(doc, S: list):
     s = como("ISketch", doc.GetActiveSketch2())
     estado, nombres = s.GetConstrainedStatus(), {n: (h.GetName(), v.GetName()) for n, (h, v) in E.items()}
     sm.InsertSketch(True)
-    f = list(cp.operaciones(doc))[-1]
+    f = [x for x in cp.operaciones(doc) if x.GetTypeName2() == "ProfileFeature"][-1]
     f.Name = "Croquis maestro de planta"
     assert estado == 3, f"el croquis maestro no queda definido ({estado})"
     return nombres
+
+
+def linea_de(doc, croq, nombre) -> bool:
+    """Selecciona un segmento del croquis del conjunto, con marca 1 para la relación."""
+    f = next(f for f in cp.operaciones(doc) if f.Name == croq)
+    g = next(x for x in (como("ISketchSegment", y) for y in como("ISketch", f.GetSpecificFeature2()).GetSketchSegments()) if x.GetName() == nombre)
+    d = como("ISelectData", como("ISelectionMgr", doc.SelectionManager).CreateSelectData())
+    d.Mark = 1
+    return bool(g.Select4(True, d))
 
 
 def ubicar(doc, c, T, lineas=None, croq="Croquis maestro de planta"):
@@ -97,7 +106,7 @@ def ubicar(doc, c, T, lineas=None, croq="Croquis maestro de planta"):
             for inv in (False, True):
                 doc.ClearSelection2(True)
                 ok = ext.SelectByID2(f"{suyos[PLANO_DE_EJE[i]]}@{c.Name2}@{tit}", "PLANE", 0, 0, 0, True, 1, None, 0)
-                ok = ok and (ext.SelectByID2(pl[PLANO_DE_EJE[k]], "PLANE", 0, 0, 0, True, 1, None, 0) if k == 1 or not lineas else ext.SelectByID2(f"{lineas[0 if k == 2 else 1]}@{croq}", "EXTSKETCHSEGMENT", 0, 0, 0, True, 1, None, 0))
+                ok = ok and (ext.SelectByID2(pl[PLANO_DE_EJE[k]], "PLANE", 0, 0, 0, True, 1, None, 0) if k == 1 or not lineas else linea_de(doc, croq, lineas[0 if k == 2 else 1]))
                 assert ok, (c.Name2, k)
                 m, err = a.AddMate5(tipo, alin, inv, d, d, d, 0, 0, 0, 0, 0, False, False, 0, 0)
                 if m is not None and err == 1 and np.abs(matriz(como("IMathTransform", c.Transform2).ArrayData) - T).max() < 1e-2:
