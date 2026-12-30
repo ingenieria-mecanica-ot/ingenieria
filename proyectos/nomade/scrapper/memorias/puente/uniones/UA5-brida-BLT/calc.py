@@ -53,6 +53,7 @@ MU = 0.30                                   # AISC J3.9 clase A; ISO t.12 superf
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}   # ISO t.13
 H_W = 8.0                                   # filete base–testera (cateto) adoptado
 H_C = 6.0                                   # filetes de cartelas G1, G2 a G (D-94)
+H_G2 = 8.0                                  # cartela G2 contra la placa G (D-132)
 CARTELAS = False                            # filetes G1–G y G2–G: memoria del nudo H (NS-8), con la UFM
 
 # ISO 5049-1 §6.3.2 y t.15: lg = arandela + placa G (la rosca está en la base)
@@ -298,15 +299,17 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
         Rn = min(2.4 * G['d'] * G['tG'] * FU_G, 1.2 * lc * G['tG'] * FU_G)
         dcr = Vb[k] / (PHI * Rn)
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
+            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, dir=(float(dx), float(dy)), Rap=2.4 * G['d'] * G['tG'] * FU_G,
                         Rde=1.2 * lc * G['tG'] * FU_G)
     out['aplast_G'] = best
     # flexión de la placa G en las líneas de las caras del cordón (AISC F11; I-UA5-05)
     out['flex_G'] = flex_G(T)
     out['flex_UT'] = flex_UT(T)
     for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
-        r = nervio(T, lin, fo); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        r = nervio(T, lin, fo); sn_, ta = r['M'] / (NV['t'] * NV['Lz'] ** 2 / 6), r['Fz'] / (NV['t'] * NV['Lz'])   # sección del nervio junto al cordón (H3.3)
+        usec = max(sn_ / (0.9 * FY_G), ta / (0.9 * 0.6 * FY_G)); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
         for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
+                     ('nerv_sec', dict(dcr=usec, dem=sn_, cap=0.9 * FY_G, tau=ta)),
                      ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
                      ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
                      ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
@@ -322,13 +325,14 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     # filetes
     for nom, segs, h, FF, MM, rr in (('fil_UT', filete_UT(), H_W, F, M, rN),
                                     ('fil_G1', filete_G1(), H_C, Fb['cruz'], np.zeros(3), rNb),
-                                    ('fil_G2', filete_G2(), H_C, Fb['pratt'], np.zeros(3), rNb)):
+                                    ('fil_G2', filete_G2(), H_G2, Fb['pratt'], np.zeros(3), rNb)):
         Pp, W = grupo_risa(segs, sx, sz)
         q, c, Mc = campo(Pp, W, FF, MM, rr)
         qm = np.linalg.norm(q, axis=1)
         k = int(qm.argmax())
         r = V.filete(qm[k], h, caso, Fy_base=235.0)
-        r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc)
+        j, u = divmod(k * len(segs) / len(W), 1); a_, b_ = (np.array(x, float) for x in segs[int(j)])
+        r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc, punto=tuple(float(x) for x in a_ + u * (b_ - a_)), fuerza=float(np.linalg.norm(FF)), momento=float(np.linalg.norm(Mc)))
         out[nom] = r
         if nom == 'fil_UT':   # metal base: alma de la testera, el espesor menor (J4.2(b); Manual parte 9, ec. 9-2)
             cb = 0.75 * 0.60 * FU_G * T_ALMA
@@ -363,7 +367,7 @@ def evaluar():
                 for k, r in res.items():
                     if k.startswith('_'):
                         continue
-                    rec = dict(r, pos=p, nudo=n, lc=lc, caso=caso, F=F, M=M, Fb=Fb, fp=res['_fp'])
+                    rec = dict(r, pos=p, nudo=n, lc=lc, caso=caso, F=F, M=M, Fb=Fb, fp=res['_fp'], rN=rN)
                     for key in ('todas',) + (('sin40',) if p != P40 else ()):
                         cur = G_.setdefault(k, {}).get(key)
                         if cur is None or r['dcr'] > cur['dcr']:
@@ -375,7 +379,7 @@ def evaluar():
 def fatiga(v2):
     out = {}
     for nom, segs, h, barra in (('fat_UT', filete_UT(), H_W, None), ('fat_G1', filete_G1(), H_C, 'cruz'),
-                                ('fat_G2', filete_G2(), H_C, 'pratt')):
+                                ('fat_G2', filete_G2(), H_G2, 'pratt')):
         best = {}
         for n, (sx, sz) in D.NUDOS.items():
             Pp, W = grupo_risa(segs, sx, sz)

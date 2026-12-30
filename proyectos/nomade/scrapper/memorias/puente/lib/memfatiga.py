@@ -3,6 +3,8 @@ Datos: fatiga_nudos.json, fatiga_uniones.json y barras/fatiga.json. Solo redacta
 import importlib.util, json, math, re, sys
 from pathlib import Path
 import base as B, fatiga as F
+import doc as _doc                                            # agrega esquemas.py al camino
+from esquemas import sn
 AQUI = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AQUI / 'nudos'))
 
@@ -76,6 +78,15 @@ def _cap(r, fm):
                 rf"F_{{SR}} &= 6900\,R_{{FIL}}\left(\frac{{4{{,}}4}}{{n_{{SR}}}}\right)^{{0{{,}}333}} = \boxed{{{fm(r['FSR'], 1)}\MPa}}"), 'AISC 360-22, ap. 3, ec. A-3-5M y A-3-6M'
     c, th = F.CAT[r['cat']]
     return rf"F_{{SR}} &= 6900\left(\frac{{C_f}}{{n_{{SR}}}}\right)^{{0{{,}}333}} = 6900\left(\frac{{{fm(c, 2)}}}{{{n}}}\right)^{{0{{,}}333}} = \boxed{{{fm(r['FSR'], 1)}\MPa}} \ge F_{{TH}} = {th}\MPa", 'AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1'
+
+
+def _sn(r):
+    """Curva de la categoría con el punto verificado, con la misma expresión que _cap."""
+    n = 1.05e5 if r['n'] < 6e5 else 1.2e6
+    if r['cat'] == 'F': a = (1.5, n, r['dS'], r['FSR'], 55., 'F', 5., .167, 690.)
+    elif r['cat'] == 'C2': a = (4.4, n, r['dS'], r['FSR'], 1., "C''", 5., .333, 6900. * F.rfil(r.get('h', 6), r.get('t', 12.7)))
+    else: c, th = F.CAT[r['cat']]; a = (c, n, r['dS'], r['FSR'], th, r['cat'], 5., .333, 6900.)
+    return sn(*a)
 
 
 def _tension(r, fm):
@@ -162,11 +173,11 @@ def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
     for k, r in L:
         if r['cat'] in vistos or r['U'] < .02 or r.get('control'): continue
         vistos.add(r['cat']); ex, eq, ref = _tension(r, fm); cap, rc = _cap(r, fm)
-        s += chequeo(k, f"{_donde(r)}, variante {'tensores' if 'Tens' in r['var'] else 'pistón'}", f"${fm(r['dS'], 1)}\\MPa$", f"${fm(r['FSR'], 1)}\\MPa$", r['U'])
+        s += chequeo(k, f"{_donde(r)}", f"${fm(r['dS'], 1)}\\MPa$", f"${fm(r['FSR'], 1)}\\MPa$", r['U'])
         s += paso('Tensión en los dos estados', al(*eq), ref, ex)
         s += paso('Rango y ciclos', al(rf"f_{{SR}} &= f_{{máx}} = {fm(r['dS'], 1)}\MPa,\quad n_{{SR}} = {_n(r, fm)}"), 'AISC 360-22, ap. 3, 3.4', 'Se toma la mayor cantidad de ciclos.') if r['cat'] == 'G' else paso('Rango y ciclos', al(rf"f_{{SR}} &= {fm(r['dS'], 1)}\MPa,\quad f_{{SR,quieto}} = {fm(r['dQ'], 1)}\MPa = {fm(r['dQ'] / max(r['dS'], 1e-9), 2)}\,f_{{SR}}\ \Rightarrow\ n_{{SR}} = {_n(r, fm)}"), 'Decisión interna D-125', f"Estados: {_est(r['hi'])}; {_est(r['lo'])}.")
-        s += paso(f"Rango admisible, categoría {_cat(r['cat'])} (caso {_caso(k, r)})", al(cap), rc)
-        s += paso('Uso', al(rf"U &= \frac{{f_{{SR}}}}{{F_{{SR}}}} = \frac{{{fm(r['dS'], 1)}}}{{{fm(r['FSR'], 1)}}} = \boxed{{{fm(r['U'], 2)}}}"), 'AISC 360-22, ap. 3, 3.3')
+        s += paso(f"Rango admisible, categoría {_cat(r['cat'])} (caso {_caso(k, r)})", al(cap), rc, 'Rango que la categoría admite para esa cantidad de ciclos.', fig=_sn(r))
+        s += paso('Uso', al(rf"U &= \frac{{f_{{SR}}}}{{F_{{SR}}}} = \frac{{{fm(r['dS'], 1)}}}{{{fm(r['FSR'], 1)}}} = \boxed{{{fm(r['U'], 2)}}}"), 'AISC 360-22, ap. 3, 3.3', 'Cociente entre el rango calculado y el admisible.')
         if r.get('iso'):
             q = r['iso']; s += paso('Control ISO 5049-1', al(rf"\kappa &= {fm(q['kappa'], 2)},\quad \sigma_D = {fm(q['cap'], 1)}\MPa,\quad U_{{ISO}} = \frac{{{fm(q['U'] * q['cap'], 1)}}}{{{fm(q['cap'], 1)}}} = {fm(q['U'], 2)}"), 'ISO 5049-1 §7.3, ' + ('tabla~24' if r['cat'] == 'F' else 'tablas~20 y 21') + f", clase {q['clase']}", 'Informativo: no rige.')
     return s
@@ -204,10 +215,13 @@ def insertar(tex, nombre):
         tex = tex.replace('23 de diciembre de 2026', '24 de diciembre de 2026')
     m = list(re.finditer(rf'^{n - 1} & 2\d dic 2026.*?\\\\', tex, re.M)); assert m, nombre
     tex = tex[:m[-1].end()] + '\n' + fila + '\n' + tex[m[-1].end():]
+    v = int(re.search(r'\\newcommand\{\\Rev\}\{(\d+)\}', tex).group(1)) + 1          # reemisión única con RISA V28
+    tex = re.sub(r'(\\newcommand\{\\Rev\}\{)\d+', rf'\g<1>{v}', tex, 1); tex = re.sub(r'2[34] de diciembre de 2026', '30 de diciembre de 2026', tex)
+    j = max(x.end() for x in re.finditer(rf'^{v - 1} & 2\d dic 2026.*?\\\\', tex, re.M)); tex = tex[:j] + '\n' + f'{v} & 30 dic 2026 & Emisión con las corridas V28, cuerpos libres, diagramas de esfuerzos y tensiones.' + r'\\' + tex[j:]
     if R:
         k, r = max(((k, r) for k, r in R.items() if not r.get('control')), key=lambda z: z[1]['U']); j = tex.index(r'\bottomrule', tex.index(r'\begin{titlepage}'))
         i0 = tex.index(r'\midrule', tex.index(r'\begin{titlepage}')); cab = tex[i0:j]; p = max((x.get('pico', 0) for x in R.values() if not x.get('control')), default=0)
-        u0 = max(float(x.replace('{,}', '.')) for x in re.findall(r'& (?:\\textbf\{)?(\d+\{,\}\d+)', cab)); f = f"Fatiga (AISC 360-22, ap.~3): {k}"
+        u0 = max(float(x.replace('{,}', '.')) for x in re.findall(r'& (?:\\textbf\{)?(\d+(?:\{,\}|\.)\d+)', cab)); f = f"Fatiga (AISC 360-22, ap.~3): {k}"
         if r['U'] > u0: cab = re.sub(r'\\textbf\{((?:[^{}]|\{[^{}]*\})*)\}', r'\1', cab); f = rf'\textbf{{{f}}}'      # la negrita marca la que gobierna
         tex = tex[:i0] + cab + f"{f} & {D.fm(r['U'], 2)} & {D.estado(r['U'])}\\\\\n" + (f"Fatiga: tensión máxima de servicio (AISC 360-22, ap.~3, 3.1) & {D.fm(p, 3)} & {D.estado(p)}\\\\\n" if p > 1 else '') + tex[j:]
     return tex

@@ -10,7 +10,7 @@ from espejo import pares, reflejar
 LCS = list(range(8, 18))
 QUIETO = [0, 1, 2, 3, 4, 5, 8, 9]                                       # LC 8–13 y 16–17: estados de la pasada con el carro quieto
 N1, N2 = 1.05e5, 1.2e6
-VARS = ('V23_Tensores', 'V23_Piston')
+VARS = ('V28_Piston',)
 CAT = {'A': (250, 170), 'B': (120, 110), "B'": (61, 83), 'C': (44, 69), 'D': (22, 48), 'E': (11, 31), "E'": (3.9, 18), 'G': (3.9, 48)}   # tabla A-3.1: Cf y FTH [MPa]
 CAT = {k: (c / 10, f) for k, (c, f) in CAT.items()}
 

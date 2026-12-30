@@ -10,7 +10,7 @@ sys.path.insert(0, str(AQUI / 'lib')); sys.path.insert(0, str(AQUI / 'nudos'))
 import risa, nudo as ND, tipo as TP, base as B
 
 NS = dict(A='NS-2', B='NS-1', C='NS-3', D='NS-4', E='NS-5', F='NS-6 (C50)', F2='NS-6 (C80)', G='NS-7', H='NS-8', J1='NS-10 (J1)', J2='NS-10 (J2)', I='NS-9')
-VAR = ('V23_Tensores', 'V23_Piston')
+VAR = ('V28_Piston',)
 
 
 def cargar(t, d):

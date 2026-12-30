@@ -30,7 +30,7 @@ def usos(t, m, n):
 
 def controlar(tex):
     err, avi = [], []; i = tex.find(r'\begin{document}'); pre, t = tex[:i], tex[i:]
-    marcas = set(re.findall(r'^% esq:(\w+)', t, re.M)); m = re.search(r'^%% contenido:(.*)$', tex, re.M)
+    marcas = set(re.findall(r'(?<!\\)% esq:(\w+)', t, re.M)); m = re.search(r'^%% contenido:(.*)$', tex, re.M)
     cont = [c.strip() for c in m[1].split(',')] if m else []
     if not cont: err.append('falta la línea «%% contenido: …» con lo que trae la memoria (' + ', '.join(PIDE) + ')')
     for c in cont:
@@ -40,7 +40,7 @@ def controlar(tex):
     dib = re.compile(r'\\begin\{tikzpicture\}|\\includegraphics|\\imagen\b')
     sec = [args(t, x.end() - 1, 1)[0][0].lower() for x in re.finditer(r'\\(?:sub)?section\*?\{', t)]
     err += [f'falta la sección de {v}' for k, v in SECCIONES.items() if not any(k in s for s in sec)]
-    if r'\nobox' in t and not any('propuesta' in s for s in sec): err.append('hay algo que no verifica y falta la sección «Propuestas»')
+    if re.search(r'(?<!newcommand\{)\\nobox', t) and not any('propuesta' in s for s in sec): err.append('hay algo que no verifica y falta la sección «Propuestas»')
     ini = [x.start() for x in re.finditer(r'\\chequeo(?![a-zA-Z])', t)]
     if not ini: err.append(r'no hay ninguna verificación con \chequeo')
     for a, b in zip(ini, ini[1:] + [len(t)]):

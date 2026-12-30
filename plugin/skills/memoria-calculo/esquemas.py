@@ -145,7 +145,7 @@ def contacto(b, p, ancho=9., nu=.3, n='contacto'):
     return '% esq:contacto\n' + e.out()
 def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     """Curva S-N de AISC 360-22, apéndice 3, con el punto verificado. Escala log-log."""
-    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, FTH) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
+    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, F(10**7.35)) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
     e.linea((0, top + .2), (0, 0), (2.75, 0), e='thin'); q = [10**(4.9 + i * .05) for i in range(50)]; q = [v for v in q if lx(v) <= 2.65]; e.linea(*[(lx(v), ly(F(v))) for v in q])
     for v, t in ((1e5, r'$10^5$'), (1e6, r'$10^6$'), (1e7, r'$10^7$')): e.linea((lx(v), 0), (lx(v), -.05), e='thin').tex(lx(v), -.07, t, 'north')
     e.tex(2.75, -.32, 'ciclos', 'north east').tex(.06, top + .2, r'$S$ (MPa)', 'north west')
@@ -166,7 +166,7 @@ MACRO = r"""\usetikzlibrary{patterns.meta}
 \newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
   \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering\makebox[\linewidth][c]{#5}\end{minipage}\par
   \ifdim\wd\cajaec>0.62\linewidth #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 """
