@@ -26,8 +26,12 @@ STEP a 639 rehecho (29 dic 17:59 ART, MD5 6e2de6e42fe980e7c41c07781f902f8c), 991
 - Cilindro Rexroth candidato: 19.3 kg cada uno, sin aceite: 14 + 2.2 por 100 mm de carrera (RE 17051, «Weight for cylinder», MP1, 80/36), 0.8 por los 105 mm de vástago prolongado (calculado) y 2.3 de la rótula CGKA 40.
 - Brida BR1-UT2 del lado -x: queda como está en el modelo, simétrica con la del lado +x. Los 4 M16 caen igual en los dos sentidos; solo cambian de lugar los dos accesos de 28 mm.
 
-**STEP posterior (29 dic 20:41 ART), sin controlar en este hilo:** según el hilo de SolidWorks cambian solo las chavetas y los chaveteros de la testera y la tapa TT18, que pierde los 2 M10. MD5 en la rama `claude/project-thread-yvcnnf`, `cad-puente-clip/pasado-a-G-20261229.csv`. Se controla junto con la bulonería, cuando esté dibujada.
+## Control completo, con bulones y Seeger
+STEP a 639 del 29 dic 22:47 ART (MD5 d2916b6b37a880d010cbc59dcd097c7d), 1059 piezas.
+- Contra el anterior se agregan 16 M20×70 con 16 tuercas y 32 arandelas y 4 anillos Seeger 40; cambian solo chavetas, chaveteros y la tapa TT18 de la testera, y el perno superior, por sus ranuras. Tubos, cartelas y placas no cambian: vale el control de ejes contra RISA V20.
+- Choques: 1980 pares, más 32 de los Seeger. Solo aparecen las roscas (bulón dentro de su tuerca o de su agujero roscado) y el solape conocido del perno superior con el ojo del vástago (37 mm³ por lado). Ningún bulón queda suelto.
+- Seeger: 0.67 mm de luz contra EN7 y 0.68 contra EN18.
+- A 539 y 633.7 mm no se controló en este hilo; el de SolidWorks informa que no hay choques.
 
 ## Abierto
-1. Anillos Seeger (DIN 471) del perno superior: aprobados (D-CR52), sin dibujar.
-2. Bulones de los agarres del cilindro y del pivote: 16 M20×70 10.9, definidos en `carro/CAMBIOS-CAD.md`, sin dibujar. Es la única bulonería que falta: las 10 bridas BR1 ya tienen sus 40 M16. El carro no lleva grapas; las tope-grapas de la barra son del puente. Lugar para tuerca y llave, medido sobre el STEP: libre un radio de 20.5 mm y 70 mm de largo hacia afuera, y un radio de 27 mm y 99 mm de largo hacia adentro.
+1. Modelo definitivo del cilindro: en cotización. El CAD lleva el candidato Rexroth.
