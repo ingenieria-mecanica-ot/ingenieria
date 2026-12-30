@@ -1,11 +1,13 @@
 ---
-name: verificacion-analitica
-description: Dimensionar y verificar por norma, con cálculo analítico, uniones (abulonada, soldada, empalme, cartela, nudo, brida, rosca, pasador) y piezas (barra, chapa, nervio, asiento, eje, chaveta). Usar SIEMPRE antes de definir un espesor, un bulón o un cordón, antes de pasar una unión de RISA a SolidWorks, antes de calcular o revisar cualquiera de esas piezas y antes de opinar sobre cómo trabajan o cómo mejorarlas.
+name: verificacion-uniones
+description: Dimensionar y verificar por norma, con cálculo analítico, uniones de estructura de acero, es decir abulonada, soldada, empalme, cartela, nudo, brida, rosca, pasador, placa base. Usar SIEMPRE antes de definir un bulón, un cordón o la chapa de una unión, antes de pasar una unión de RISA a SolidWorks, y antes de calcular, revisar u opinar sobre cómo trabaja una unión. Para barras, chapas y nervios sueltos, verificacion-piezas; para ejes, ruedas, rodamientos y motores, calculo-mecanismos.
 ---
 
-# Verificación analítica de uniones y piezas
+# Verificación analítica de uniones
 
 Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`.
+
+**Tres skills de cálculo, una por tema:** `verificacion-uniones` (esta), `verificacion-piezas` (barra, chapa, nervio, carga puntual, lectura de tensiones) y `calculo-mecanismos` (rueda y riel, ejes, chavetas, ajustes, rodamientos, retenes, motorreductores). Un trabajo puede usar más de una: cada pieza va con la suya.
 
 Una unión se verifica mal por dos motivos: se identifican mal las piezas y el camino de la carga, o se aplica una fórmula que no corresponde al caso. Las cuentas casi nunca son el problema. Por eso **no se calcula nada hasta tener escrita la ficha de la unión** (pasos 1 a 4).
 
@@ -27,7 +29,7 @@ Qué hay que cumplir para pasar de etapa y cuándo se vuelve atrás: `reglas.md`
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
 
 ## Archivos de esta skill
-- `reglas.md`: flujo, factores, reglas vigentes, los 12 casos con lo que se dimensiona y se verifica, y lo que falta definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-verificacion/reglas.json`: no se edita a mano.
+- `reglas.md`: flujo, factores, reglas vigentes, los casos de unión con lo que se dimensiona y se verifica, y lo que falta definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-verificacion/reglas.json`: no se edita a mano.
 - `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
 - `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
 - `ejemplo-empalme-bulones.md`: un empalme abulonado con cubrejuntas resuelto: una vía por fuerza, grupo de bulones con excentricidad, agujero en la pieza más delgada, mínimos de un empalme a tope y comparación con IDEA StatiCa. **Se lee antes de la primera unión abulonada de una tarea.**
