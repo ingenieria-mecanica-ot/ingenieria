@@ -1,0 +1,38 @@
+"""Agarre inferior del redler con horquilla abulonada y perno suelto Ø40 (dos Seeger).
+EN2 (15.88 F-36, x 625.4 a 641.3), suplemento 22.23, rama interior 15.88 (x 587.3 a 603.2), 4 M20 10.9; EN1 (12.7, x 607.7 a 620.4) queda entre las dos ramas.
+Fuerzas: RPD y RPI, RISA V28 Pistón, ×ν de una sola combinación. AISC 360-22: D5/J7 (agujero), F11 (perno y chapas), J3 (bulones, deslizamiento clase A, 179 kN).
+Reparto: estática del perno apoyado en las dos ramas. Ejes de EN2: T transversal, U a lo largo, origen en el perno. Uso: python3 horquilla_inferior.py"""
+import sys, math, pathlib
+import numpy as np
+sys.argv = [sys.argv[0], 'V28']
+A = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(A.parent / 'memorias/carro/lib'), str(A.parent / 'memorias/carro/pivote-v18')]
+import pivote as V, pivotes as P, horquilla as Q
+D, TR, XI, XL, XO, XE = 40., 15.88, 595.23, 614.05, 633.34, 625.4       # perno, espesor de rama, planos medios (rama interior, EN1, EN2), cara de contacto de EN2
+B = np.array([(-76, 132), (-16, 132), (-76, 192), (-16, 192)], float); PRE, FNV = 179., 469.
+AR = math.pi * D ** 2 / 4; FY, FU = 235., 360.
+V.fijar(12.7, 15.88, 'F-36', D); L = XO - XI; a, b = XL - XI, XO - XL
+top = {}
+def pon(k, u, c):
+    if u > top.get(k, (0,))[0]: top[k] = (float(u), *c)
+CU = [s for k in range(0, 181, 5) for d in (30, 35, 45, 55) if (s := Q.seccion(math.radians(k), TR, [], d))]        # cuello de EN2 entre el perno y los bulones de la horquilla
+for c in filter(V.caso, V.D):
+    for R in ('RPD', 'RPI'):
+        f = V.fuerza(c, R); g = np.array([f @ Q.TT, f @ Q.AA]); F = np.linalg.norm(g); Y = abs(f[1]); ri, ro = F * b / L, F * a / L; q = (c, R, round(F, 1), round(ri, 1))
+        for nm, Fy, Fu in (('F-24', 225., 360.), ('1045', 310., 570.)):
+            Mp = .9 * Fy * min(D ** 3 / 6, 1.6 * math.pi * D ** 3 / 32) / 1e3; pon(f'perno {nm}, flexión', F * a * b / L / Mp, q); pon(f'perno {nm}, corte', max(ri, ro) * 1e3 / (.75 * .563 * Fu * AR), q)
+        for k, u in P.oreja(ri, D, D + 1, [(TR, 19.5)], 19.5).items(): pon('rama interior F-24, ' + k, u, q)
+        for k, u in P.oreja(ro, D, D + 1, [(TR, 29.5 / 1.33)], 29.5).items(): pon('EN2 (con Fu de F-24), ' + k, u, q)
+        for k, u in P.oreja(F, D, D + 1, [(12.7, 29.5 / 1.33)], 29.5).items(): pon('EN1 F-24, ' + k, u, q)
+        gi = g * ri / F; cb = B.mean(0); r = B - cb; J = (r ** 2).sum(); M = -cb[0] * gi[1] + cb[1] * gi[0]
+        v = np.linalg.norm(np.c_[gi[0] / len(B) - M * r[:, 1] / J, gi[1] / len(B) + M * r[:, 0] / J], axis=1); ex = XE - XI
+        t = ex * (abs(gi[0]) * abs(r[:, 0]) / (r[:, 0] ** 2).sum() + abs(gi[1]) * abs(r[:, 1]) / (r[:, 1] ** 2).sum())    # cupla por la separación entre la rama y EN2
+        pon('4 M20 de la horquilla, deslizamiento', max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), q); pon('4 M20 de la horquilla, corte', max(v) / (.75 * FNV * math.pi * 100 / 1e3), q)
+        pon('rama interior, cuello de 80 (flexión en el plano con axil)', P.interp(abs(gi[0]) * 72 * 1e3 / (.9 * FY * TR * 80 ** 2 / 4), abs(gi[1]) * 1e3 / (.9 * FY * TR * 80), abs(gi[0]) * 1e3 / (.6 * FY * TR * 80), 0, 0), q)
+        G = np.array([f[0] * a / L, f[1], f[2] * a / L]); pon('EN2 F-36, cuello', Q.en2(G, TR, [], -TR / 2, CU, 355.)['u'], q)
+        G = np.array(f); pon('EN2 F-36, línea del primer bulón al redler', Q.en2(G, TR, [], XE - XL, P.SEC, 355.)['u'], q)
+        T, vb = Q.bulones(G, XE - XL)
+        pon('4 M20 al redler, corte', max(vb) / (.75 * FNV * math.pi * 100 / 1e3), q); pon('4 M20 al redler, deslizamiento', max(vb / (.3 * 1.13 * PRE * (1 - np.maximum(T, 0) / (1.13 * PRE)))), q)
+        assert abs(ri + ro - F) < 1e-9
+        pon('deslizamiento, caso ' + c.split('-')[0].replace('VU', ''), max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), q)
+if __name__ == '__main__':
+    for k, v in sorted(top.items(), key=lambda z: -z[1][0]): print(f'{v[0]:.2f}', k, v[1:])

@@ -32,3 +32,14 @@ Motivo: a Fede no lo convence el perno soldado y pidió buscar en la bibliograf�
 - **Una horquilla en EN2 no entra:** la rama interior y los bulones caen sobre EN1.
 - **Pendiente antes de pasar al CAD:** EN17 y el larguero con el travesaño y el perno a la vez; fatiga de los dos agarres; espacio de montaje; revisión independiente.
 - Cuentas: `carro/horquillas_abulonadas.py`. Esquemas: `carro/esquema_perno_dos_placas.py`.
+
+## Cuarta propuesta: horquilla abulonada también abajo (30 dic, 15:18, pedido de Fede)
+
+Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, el inferior sigue sin gustarme». Falta su aprobación.
+
+- EN2 (15.88 F-36) se ensancha 56 mm hacia la diagonal 50×50; suplemento de 22.23 al costado de la placa del redler (5 mm de luz); rama interior de 15.88 F-24; 4 M20 10.9 a 132 y 192 mm del perno. EN1 queda entre las dos ramas, con una arandela de cada lado, y se le recorta la esquina de arriba para que pase el suplemento en todo el giro.
+- Perno Ø40 suelto con dos Seeger, a doble corte: flexión 0.44 en F-24.
+- Usos (RISA V28, `carro/horquilla_inferior.py`): EN1 en el agujero 0.62; cuello de la rama 0.60; 4 M20 de la horquilla a corte 0.53; deslizamiento de la horquilla 0.88 en el caso I, 0.81 en el II y 1.04 solo en III-5a (apoya en los bulones).
+- Luz con la diagonal 50×50: 19 mm con el cilindro abierto y 6 mm cerrado (539 mm).
+- Sin verificar: EN1 recortada (un borde de la diagonal pasa de 130 a 115 mm de filete), cuello de EN2 con el contorno nuevo, fatiga, acceso de la llave, revisión independiente.
+- Esquema: `carro/esquema_horquilla_inferior.py`.
