@@ -179,17 +179,17 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </g>
 </svg>
 <h1>Tope de fin de vía del puente</h1></div>
-  <div class="sub">Scrapper · vía del puente (riel A75) · AISC 360-22 rige las resistencias, ISO 5049-1 las cargas y el control · RISA V26 · 28 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 3</div>
+  <div class="sub">Scrapper · vía del puente (riel A75) · AISC 360-22 rige las resistencias, ISO 5049-1 las cargas y el control · RISA V28 · 30 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 2</div>
 </header>
 
 
 <h2>Plano de diseño (A3)</h2>
-<p class="small">Fuente <span class="mono">memorias/topes-fin-via-puente/rev-3/plano.py</span>. <a href="../planos/plano-tope-fin-via-puente.pdf?v=135f1f12" target="_blank">Descargar el PDF</a>.</p>
-<figure style="margin:10px 0"><figcaption class="small"><b>Corte por los bulones, vista lateral y planta</b></figcaption><img src="../planos/tope-puente-plano.png?v=d40068ec" alt="Plano del tope de fin de vía del puente: corte transversal por los bulones con el riel A75, la placa base, las barras, los calces, los postes y los bulones M20; vista lateral del poste trapecial con el taco contra la testera; planta" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<p class="small">Fuente <span class="mono">memorias/topes-fin-via-puente/rev-4/plano.py</span>. <a href="../planos/plano-tope-fin-via-puente.pdf?v=dce6f67c" target="_blank">Descargar el PDF</a>.</p>
+<figure style="margin:10px 0"><figcaption class="small"><b>Corte por los bulones, vista lateral y planta</b></figcaption><img src="../planos/tope-puente-plano.png?v=b8eb6ef7" alt="Plano del tope de fin de vía del puente: corte transversal por los bulones con el riel A75, la placa base, las barras, los calces, los postes y los bulones M20; vista lateral del poste trapecial con el taco contra la testera; planta" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
 
 <div class="decision">
   <div class="dcell"><b>Adoptado (D-TR13, D-TR33)</b><span>Tope al patín del riel</span> · placa base y barras de 1½″, postes de 500 y tacos de 3″ (D-TR59)</div>
-  <div class="dcell"><b>Fuerza de diseño</b><span>46.6 kN por tope</span> · μ = 0.25 sobre las 2 ruedas del riel, 186.5 kN (ISO §3.3.4)</div>
+  <div class="dcell"><b>Fuerza de diseño</b><span>46.9 kN por tope</span> · μ = 0.25 sobre las 2 ruedas del riel, 187.5 kN (ISO §3.3.4)</div>
   <div class="dcell"><b>Lo que gobierna</b><span>Largo del bulón, 0.98</span> · tuerca completa sobre la rosca; la placa base y el filete del taco dan 0.65</div>
   <div class="dcell" style="border-left-color:var(--warn)"><b>Supuesto abierto</b><span>S-053</span> · posición de las almas de la testera: 131 y 181 mm del eje del riel (CAD)</div>
 </div>
@@ -218,7 +218,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
   <div class="box"><h3>No puede frenar la rueda</h3><p class="small">El fondo del cajón de la testera queda a 20 mm sobre el hongo del riel y la chapa frontal está 219 mm delante del eje de la rueda (STEP 10.03). Un taco que frene la rueda tendría que medir más de 20 mm y chocaría antes con el cajón.</p></div>
   <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15.9 mm) justo delante de las almas del cajón, de 140 a 200 mm sobre el riel. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
   <div class="box"><h3>No agujerea el riel</h3><p class="small">El A75 es acero de 690 a 880 MPa y el taller no agujerea macizos. Dos barras de mordaza aprietan el patín contra la placa base con 4 bulones que pasan por fuera del patín. Se desarma y se mueve en cada mudanza.</p></div>
-  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 46.6 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1.0 m, S-006).</p></div>
+  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 46.9 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1.0 m, S-006).</p></div>
 </div>
 
 <h2>Verificaciones</h2>
@@ -226,13 +226,13 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><th>Modo de falla (AISC 360-22, caso III con ν = 1.2)</th><th>Uso</th></tr>
 <tr><td>Largo del bulón, tuerca completa</td><td class="n"><b>0.98</b></td></tr>
 <tr><td>Placa base en la línea de bulones (AISC F11)</td><td class="n">0.65</td></tr>
-<tr><td>Filete taco–poste (AISC J2.4)</td><td class="n">0.64</td></tr>
+<tr><td>Filete taco–poste (AISC J2.4)</td><td class="n">0.65</td></tr>
 <tr><td>Barra: flexión por el apriete (AISC F11)</td><td class="n">0.54</td></tr>
 <tr><td>Bulón: tracción con corte (AISC J3.7)</td><td class="n">0.51</td></tr>
-<tr><td>Deslizamiento sobre el patín (AISC J3.9)</td><td class="n">0.38</td></tr>
+<tr><td>Deslizamiento sobre el patín (AISC J3.9)</td><td class="n">0.39</td></tr>
 <tr><td>Alma de la testera: compresión (AISC J4.4)</td><td class="n">0.28</td></tr>
 <tr><td>Barra: corte (AISC J4.2)</td><td class="n">0.25</td></tr>
-<tr><td>Placa base en el borde del patín (AISC F11)</td><td class="n">0.17</td></tr>
+<tr><td>Placa base en el borde del patín (AISC F11)</td><td class="n">0.16</td></tr>
 <tr><td>Filete poste–base (AISC J2.4)</td><td class="n">0.16</td></tr>
 <tr><td>Poste: corte y torsión (AISC J4.2)</td><td class="n">0.16</td></tr>
 <tr><td>Canto del poste: compresión (AISC J4.4)</td><td class="n">0.15</td></tr>
@@ -259,7 +259,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <h2>Pendientes</h2>
 <ul class="small">
   <li>Acceso de la llave a la tuerca junto al poste (CAD).</li>
-  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (46.6 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
+  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (46.9 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
   <li>Asiento de la arista de la barra sobre el ala inclinada del riel: reapretar después de la primera llegada al tope.</li>
   <li>Final de carrera eléctrico antes del tope; variador ≤ 60 Hz (control, terceros).</li>
 </ul>

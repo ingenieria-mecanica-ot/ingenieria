@@ -1,10 +1,10 @@
-"""Recorta las vistas del plano A3 de los topes ⅝″ (memorias/topes-barra-rodadura/rev-2/plano.py) en PNG para el artefacto.
+"""Recorta las vistas del plano A3 de los topes ⅝″ (memorias/topes-barra-rodadura/rev-3/plano.py) en PNG para el artefacto.
 Cajas en mm en coordenadas del tikz del plano (origen abajo a la izquierda)."""
 import subprocess, shutil
 from pathlib import Path
 from PIL import Image
 H = Path(__file__).resolve().parent
-SRC = H.parents[2] / 'memorias/topes-barra-rodadura/rev-2/plano-topes-barra.pdf'
+SRC = H.parents[2] / 'memorias/topes-barra-rodadura/rev-3/plano-topes-barra.pdf'
 shutil.copy(SRC, H / SRC.name)
 subprocess.run(['pdftoppm', '-r', '200', '-png', '-singlefile', str(SRC), str(H / '_hoja')], check=True)
 im = Image.open(H / '_hoja.png'); W, Hh = im.size; k = W / 420.0  # A3 apaisada 420 x 297 mm

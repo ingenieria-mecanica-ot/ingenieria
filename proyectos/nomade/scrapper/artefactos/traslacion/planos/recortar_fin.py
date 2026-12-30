@@ -12,9 +12,9 @@ def vista(src, pag, caja, out, dpi=130):
     b = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).getbbox()
     im = im.crop((max(b[0] - 15, 0), max(b[1] - 15, 0), min(b[2] + 15, im.size[0]), min(b[3] + 15, im.size[1])))
     im.save(H / out, optimize=True); (H / '_hoja.png').unlink(); print(out, im.size)
-PV = M / 'topes-fin-via-puente/rev-3/plano-tope-fin-via-puente.pdf'
-PC = M / 'tope-fin-carro/rev-0/plano-tope-fin-carro.pdf'
+PV = M / 'topes-fin-via-puente/rev-4/plano-tope-fin-via-puente.pdf'
+PC = M / 'tope-fin-carro/rev-1/plano-tope-fin-carro.pdf'
 for p in (PV, PC): shutil.copy(p, H / p.name)
 vista(PV, 1, (.03, .13, .975, .60), 'tope-puente-plano.png')
 vista(PC, 1, (.03, .03, .962, .69), 'tope-carro-plano.png')
-vista(M / 'tope-fin-carro/rev-0/memoria-tope-fin-carro.pdf', 4, (.05, .42, .95, .85), 'tope-carro-vista.png', 200)
+vista(M / 'tope-fin-carro/rev-1/memoria-tope-fin-carro.pdf', 4, (.05, .465, .95, .873), 'tope-carro-vista.png', 200)
