@@ -1,4 +1,4 @@
-"""Cuerpo libre del eje motriz, de la rueda y del soporte del motor, con el mayor empuje lateral de cada caso. Servicio, kN y kN·m. Cada pieza cierra sola."""
+"""Cuerpo libre del eje motriz, de la rueda y del soporte del motor, con el mayor empuje lateral de cada caso. Servicio, kN y kN·m. Suma de fuerzas y momentos con las reacciones de calculo.rueda(): muestra el cierre, no reemplaza a la cuenta independiente del revisor (30 dic 2026, coincidió)."""
 import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()): import calculo as c
 import numpy as np

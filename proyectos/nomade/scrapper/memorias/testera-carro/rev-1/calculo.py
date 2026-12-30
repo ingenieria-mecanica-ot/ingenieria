@@ -8,6 +8,7 @@ import numeros_tapas as nt, testera as t, eje_cmaa as ec
 n = nt.corre(); SC = H.parents[2]; g = lambda s: float(s.replace('.', '').replace(',', '.')) if s else 0.
 TP, TN, M_E = n.T_PAT, n.T_PLACA, nt.W * nt.XG                    # N·m con la rueda patinando (sin nu), de servicio, y del peso del KL2
 F24, FU, F36, FU36, FEXX = 235., 360., 345., 490., 480.           # MPa; F-36 en bridas, paredes y barras roscadas
+FAL = 325.                                                       # F-36 de más de 63 a 80 mm, la barra o chapa de partida del alojamiento (IRAM-IAS U 500-503:2012, tabla 1; 345 de 16 a 40)
 R = []                                                            # (grupo, verificación, demanda, capacidad, unidad)
 def v(gr, nom, d, c, u): R.append((gr, nom, d, c, u, d / c))
 CF = {'B': 12., 'C': 4.4, 'D': 2.2, 'E': 1.1, "E'": .39}; TH = {'B': 110., 'C': 69., 'D': 48., 'E': 31., "E'": 18.}; NC = 1.2e6
@@ -46,8 +47,9 @@ s1, s2 = t.X0 - t.XL, t.X1 - t.X0; ra, rb = s2 / (s1 + s2), s1 / (s1 + s2); mb =
 v('Alojamiento y pared', 'Pared de 19.05: flexión hacia afuera por el empuje lateral', Hm * mb, .9 * F36 * hp * t.T_LAT**2 / 4 / 1e6, 'kN·m')
 SL = lambda M: 2 * HS * M * 1e6 / (hp * t.T_LAT**2 / 6); mw = max(ra * (s1 - 113.5), rb * (s2 - 113.5)) / 1e3      # 113.5: pie del cordón pared-alma del Ø236
 v('Alojamiento y pared', 'Pared de 19.05: fatiga en el cordón con el alma, empuje lateral invertido (cat. E)', SL(mw), fsr('E'), 'MPa')
-# los 8 M12: R entra a 7.55 del medio de la pared y la pared le devuelve al alojamiento la flexión del empuje. El 22216 es oscilante: no le pasa al alojamiento el vuelco H·100 de la rueda, que ya está en las cargas radiales. Una combinación por vez
-_v12 = lambda R, H: (R * 7.55 + H * ra * s1) / 1e3 / (4 * .093)
+# los 8 M12: R entra a E_ROD = 1.575 del medio de la pared (centro del rodamiento a 11.1 de la cara y medio de la pared a 9.525) y la pared le devuelve al alojamiento la flexión del empuje. El 22216 es oscilante: no le pasa al alojamiento el vuelco H·100 de la rueda, que ya está en las cargas radiales. Una combinación por vez
+E_ROD = 11.1 - 9.525; assert abs(t.HI - 11.1 - n.L / 2) < .01
+_v12 = lambda R, H: (R * E_ROD + H * ra * s1) / 1e3 / (4 * .093)
 G12 = max((z for z in n.F if z['nu'] > 1), key=lambda z: _v12(z['R'], z['H']) + z['H'] / 8); TV12 = _v12(G12['R'], G12['H'])
 v('Alojamiento y pared', '8 M12 del alojamiento: vuelco más empuje lateral', TV12, .75 * .75 * 800 * pi * 36 / 1e3, 'kN')
 v('Alojamiento y pared', 'M8 de la cabecera más cargado: deslizamiento', Hm * rb / 2 + Hm * rb * t.YS / (4 * hypot(t.HI - t.E_M8, 108.)), .30 * 1.13 * .7 * 830 * 36.6 / 1e3, 'kN')
@@ -60,8 +62,8 @@ v('Alojamiento y pared', '8 M12: el aro sigue apretado con el empuje lateral', H
 _q12 = lambda z: _v12(z['R'], z['H']) / z['nu'] + z['H'] / z['nu'] / 8; GI12 = max((z for z in n.C12 if z['nu'] == 1.5), key=_q12); P12 = _q12(GI12)      # servicio, todo el empuje en un rodamiento
 AT12 = pi / 4 * (12 - .9382 * 1.75)**2; FSG = lambda N: max(6900 * (.39 / N)**(1 / 3), 48.)      # tabla A-3.1, caso 8.5, categoría G
 v('Alojamiento y pared', '8 M12: fatiga sin contar la precarga (cat. G)', P12 * 1e3 / AT12, FSG(NC), 'MPa')
-v('Alojamiento y pared', 'Alojamiento: resalte del rodamiento, apriete y empuje', 6 * 8 * F12 * 1e3 * 8 / (pi * 134 * 10**2), .9 * F24, 'MPa')      # el aro empuja en Ø134; brazo 8 hasta el medio de la pared de 10; los 8 bulones como el más cargado
-v('Alojamiento y pared', 'Alojamiento: brida con la ranura del O-ring', 4 * 8 * F12 * 1e3 * 18 / (pi * 158.7 * 9.3**2), .9 * F36, 'MPa')      # la pared de Ø140/Ø160 tira en Ø150 y la brida apoya, a lo sumo, en el círculo de los bulones: brazo 18. Quedan 12 - 2.7 = 9.3 bajo la ranura. Módulo plástico, F11
+v('Alojamiento y pared', 'Alojamiento: resalte del rodamiento, apriete y empuje', 6 * 8 * F12 * 1e3 * 8 / (pi * 134 * 10**2), .9 * FAL, 'MPa')      # el aro empuja en Ø134; brazo 8 hasta el medio de la pared de 10; los 8 bulones como el más cargado
+v('Alojamiento y pared', 'Alojamiento: brida con la ranura del O-ring', 4 * 8 * F12 * 1e3 * 18 / (pi * 150 * 9.3**2), .9 * FAL, 'MPa')      # la pared de Ø140/Ø160 tira en Ø150 y la brida apoya, a lo sumo, en el círculo de los bulones: brazo 18. Quedan 12 - 2.7 = 9.3 bajo la ranura. Módulo plástico, F11
 v('Alojamiento y pared', 'Tapas de F-36: aro de 12, apriete y empuje', 4 * 8 * F12 * 1e3 * 26 / (pi * 130 * 12**2), .9 * F36, 'MPa')      # el aro empuja en Ø134 y los bulones toman en Ø186: brazo 26. Módulo plástico, F11
 TB8 = .7 * 830 * 36.6 / 1e3; v('Alojamiento y pared', 'M8 de la cabecera: barrido de rosca en el canto con el pretensado', TB8, .75 * .6 * FU36 * .875 * pi * 8 * 16 / 1e3, 'kN')      # largo roscado tomado 16 de los 25
 F_EX = [x for x in R if x[1].startswith('Extractor')][0][2]

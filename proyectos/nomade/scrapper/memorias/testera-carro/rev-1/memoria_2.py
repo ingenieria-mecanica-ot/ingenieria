@@ -17,7 +17,8 @@ Fuera del alcance, con memoria propia: rueda, eje, rodamientos y alojamientos; s
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
 ISO 5049-1 & Cargas, casos y factor $\nu$: 1.50 caso I, 1.33 caso II, 1.20 caso III\\
 AISC 360-22 (LRFD) & Resistencia, con la carga multiplicada por $\nu$; fatiga por el apéndice 3, sin $\nu$\\
-IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $F_u=490$\,MPa, de 16 a 40\,mm)\\\bottomrule\end{tabularx}\end{center}
+IRAM-IAS U 500-42:2000 & Chapas F-24: $F_y=235$, $F_u=360$\,MPa hasta 16\,mm (Decisión interna D-94)\\
+IRAM-IAS U 500-503:2012 & F-36: $F_y=345$, $F_u=490$\,MPa de 16 a 40\,mm\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
 \item \textbf{Esfuerzos} (Decisión interna D-CR46): RISA V20 del carro para el cajón y las barras que llegan; RISA V28 del puente para las cargas de rueda. Se usan como salen del reporte. Al empuje lateral de RISA se suma el que produce el giro del carro, y se cuenta el de las dos ruedas de un mismo eje en una sola pestaña. El criterio está en la memoria de la rueda y el eje, sección 5.1.
 \item \textbf{Rango de fatiga} (Decisión interna D-CR18): diferencia entre la mayor y la menor carga de las combinaciones del caso I, servicio normal sin viento, dividida por $\nu$. En la rueda se toma la de una misma rueda en las siete posiciones del carro, porque cada punto del cajón solo recibe la carga de su rueda. El empuje lateral cambia de sentido: su rango es el doble. Los tres rangos se suman como si ocurrieran a la vez. Rige la rueda motriz, que suma el par del motor. La oblicuidad y el vaciado del carro se comprueban aparte, en la sección 6.3.
@@ -214,7 +215,8 @@ S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tap
 \item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos D, F, H y J y apéndice 3.
 \item AISC, \emph{Steel Construction Manual}, 15.ª ed., parte 8: grupos de cordones excéntricos.
 \item ISO 5049-1, cargas y casos de carga.
-\item IRAM-IAS U 500-42, chapas de acero.
+\item IRAM-IAS U 500-42:2000, chapas de acero, tabla 1.
+\item IRAM-IAS U 500-503:2012, aceros al carbono para uso estructural, tabla 1.
 \item Lentax, catálogo 723, línea KL.
 \end{enumerate}
 """)

@@ -39,7 +39,7 @@ Nervios, dos & $9.5\times30$ por abajo, a 10 de los bordes & Rigidizan la chapa 
 Cordones & filetes de 6 en todo el contacto & Unen las cuatro chapas & E70\\
 Bulones a la pared, cuatro & M16 8.8 a $\pm140$ y $\pm55$ del eje & Pasan la fuerza al cajón, roscados en 19.05 & Clase 8.8\\
 Bulones de las patas, cuatro & M16 8.8 a $150\times165$ & Toman el motorreductor & Clase 8.8\\\bottomrule\end{tabularx}\end{center}
-F-24: $F_y=235$, $F_u=360$\,MPa. F-36 de la pared: $F_u=490$\,MPa. Chapas según IRAM-IAS U 500-42.
+F-24: $F_y=235$, $F_u=360$\,MPa. F-36 de la pared: $F_u=490$\,MPa. F-24 según IRAM-IAS U 500-42:2000 (Decisión interna D-94) y F-36 según IRAM-IAS U 500-503:2012, tabla 1 de cada una.
 \subsection{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
 $G$ & Peso del motorreductor & """ + fm(W, 3) + r"""\,kN & Lentax 723\\
