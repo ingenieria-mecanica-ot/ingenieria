@@ -59,17 +59,18 @@
 ## 4. Vía del puente (piso)
 
 - **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
-- **Vía** (`via-puente/rev-7`): con durmiente cada 350 mm, tosca 0,90 y riel 0,90; cada 300 mm, 0,81 y 0,86. El empuje lateral sobre el durmiente queda fuera de la memoria.
+- **Vía** (`via-puente/rev-7`): con durmiente cada 350 mm, tosca 0.91 y riel 0.87; cada 300 mm, 0.82 y 0.84. El empuje lateral sobre el durmiente queda fuera de la memoria.
 - **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
 
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
+- **Desactualizadas (Fede, 29 dic):** las memorias de garra, motores y rueda–riel del carro no corresponden a la testera propia; hay que rehacerlas, junto con la del tope de fin de carrera. Hay un aviso en la carpeta de PDF de `10.04-Carro Redler`, que se saca al rehacerlas.
 - **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0.57 y desgaste 0.68. Alternativa FORVIS: 0.45 y 0.53. **Las ruedas Demag salen del diseño (D-RG7).** Desde el 28 dic la testera se diseña completa en el departamento (D-CR24): cabezal integrado, rueda Ø200, chaveta (D-CR25). Memoria `memorias/testera-carro/rev-0/`, **el PDF tiene errores, se rehace**. Montaje del motor: B descartada (D-CR27); propuesta vigente, F2T3 de eje hueco con brida y 4 bujes de goma, y conjunto de rueda que entra armado por abajo (`handoffs/2026-12-28_testera-carro-brida-y-bujes.md`). Espera el visto bueno de Fede.
 - **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0.75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0.49.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0.78. **Garra antivuelco** (`garra-carro/rev-0`): 0.59.
 - **Motores** (`potencia-traslacion-carro/rev-0`): 2 motorreductores Lentax F2T3 de 1,5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Par 0.80 y adherencia 0.37 (al excavar).
-- **Falta:** fijación de la garra a la testera (S-042) y quién agujerea la barra (S-SB01).
+- **Falta:** fijación de la garra a la testera (S-042). Con la testera propia terminada hay que rehacer también la memoria rueda–riel (hoy con rueda Demag), la de motores (hoy con F2T3; Fede sigue con el KL2) y la posición de la rueda en el tope de fin de carrera. La barra la agujerea el taller (S-SB01, cerrado).
 
 ## 6. Carro del redler y contrapeso
 
@@ -99,7 +100,9 @@
 - **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12.7 mm sin agujero y poste de 190.95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
 - **Memoria:** Rev. 8 (`union-cinta-puente/rev-8`), cargas RISA V26. AISC 360-22 en resistencia y en fatiga (apéndice 3), ISO 5049-1 de control (D-UC6). Verifica: resistencia 0.87 (fijo) y 0.61 (deslizante); fatiga 0.24 (fijo) y 0.71 (tapa del clip en M646 y M647).
 - **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
-- **Falta:** cambios en el CAD; comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
+- **CAD:** los 20 deslizantes con clip ya están en G:, dibujados con `memorias/union-cinta-puente/clip-va105/PAQUETE-CAD.md`. La CT Móvil no se toca por ahora (D-UC8): lo de la UPN 140 y los soportes de retorno queda pendiente.
+- **CAD controlado (29 dic):** los STEP nuevos coinciden con el plano. Llave en la tuerca del M16: entra en +4219; en −2169, lado +x, una placa de la cinta deja 22 mm sobre el bulón y se aprieta con llave de boca, de costado.
+- **Falta:** comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; IDEA StatiCa del apoyo con clip, a cargo del hilo de IDEA y Code_Aster (el del apoyo fijo ya está recalculado con V26 en el PR 73).
 
 ## 8. Cintas (solo CAD)
 
