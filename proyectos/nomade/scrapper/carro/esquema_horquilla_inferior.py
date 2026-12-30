@@ -13,7 +13,7 @@ EN1 = Polygon([(873.67, 526.86), (879.07, 532.62), (880.98, 541.41), (849.47, 75
 EN2 = Polygon(glob(Q.P)); B = [(-76, 210), (-16, 210), (-76, 330), (-16, 330)]; H = [(68.8, 151.8), (168.8, 151.8), (68.8, 251.8), (168.8, 251.8)]
 T50 = Polygon([(1342, -305), (760, 609), (802, 636), (1384, -278)])                                      # diagonal 50×50 (STEP V9, corte en x 600)
 sup = rnd(Polygon(glob([(14, 180), (-106, 180), (-106, 360), (14, 360)])), 15)                        # suplemento: rectángulo de 120 × 180 con radios de 15, arriba de la placa del larguero (sin muesca)
-ram = unary_union([sup, Point(*p).buffer(40)]).convex_hull                                            # rama interior: bordes rectos tangentes al extremo redondo
+import horquilla_inferior as HI; ram = Polygon(glob(list(HI.RAMA.exterior.coords)))                    # rama interior: mismo contorno que la cuenta
 gira = lambda g, a: affinity.rotate(g, a, origin=tuple(p))
 bar = unary_union([gira(sup, g) for g in np.arange(-5, .1, .5)]).buffer(6).convex_hull                # barrido del suplemento, cilindro de 539 a 639, con 6 mm de luz
 def corte(al):                                                                                       # muesca de dos bordes rectos a escuadra que contiene el barrido, girada al grados

@@ -9,8 +9,11 @@ A = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(A.parent / 'mem
 import pivote as V, pivotes as P, horquilla as Q
 D, TR, XI, XL, XO, XE = 40., 15.88, 595.23, 614.05, 633.34, 625.4       # perno, espesor de rama, planos medios (rama interior, EN1, EN2), cara de contacto de EN2
 B = np.array([(-76, 210), (-16, 210), (-76, 330), (-16, 330)], float); PRE, FNV = 179., 469.
-from shapely.geometry import Point, box, LineString
-RAMA = Point(0, 0).buffer(40).union(box(-106, 180, 14, 360)).convex_hull     # contorno de la rama interior en (T, U): extremo redondo R40 y suplemento de 120 × 180
+from shapely.geometry import Point, box, LineString, MultiPoint
+_c = Point(0, 0).buffer(49.75); _A = _c.union(box(-106, 180, 14, 360)).convex_hull
+RAMA = _A.intersection(box(-500, 85, 14, 400)).union(_A.intersection(box(-500, -100, 500, 85)).intersection(_c.union(MultiPoint([(14, 85), (-500, 85), (-500, -100)])).convex_hull)).buffer(30).buffer(-30)
+# contorno de la rama interior en (T, U): extremo redondo R49.75 (29.5 de borde, el de la cuenta del agujero), bordes rectos hasta el suplemento de 120 × 180;
+# del lado de la placa de anclaje del redler el borde queda recto en T = 14 desde U = 85 (los nervios del anclaje llegan a T 19.3, U 92.6 en x 595, STEP V9)
 SECR = [(u, c.length, (c.coords[0][0] + c.coords[1][0]) / 2) for u in range(45, 181, 15) for c in [RAMA.intersection(LineString([(-300, u), (300, u)]))]]   # (brazo desde el perno, ancho, corrimiento del centro)
 AR = math.pi * D ** 2 / 4; FY, FU = 235., 360.
 V.fijar(12.7, 15.88, 'F-36', D); L = XO - XI; a, b = XL - XI, XO - XL
