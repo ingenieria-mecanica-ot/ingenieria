@@ -20,6 +20,9 @@
 - Centros de gravedad de EJ1, EJ2, CQ2, TP1 y TP2: a 0.02 mm o menos de `posiciones.csv`, en las dos testeras.
 - Testera desde la copia: Motriz 542.08 kg (antes 541.79), Libre 299.89 kg (antes 299.91), con lo comprado. Mismos pares en contacto que en G: antes del cambio.
 - Carro abierto desde G:: 1324 componentes, 0 errores, 9527.03 kg (antes 9526.76). Choques de las piezas que cambiaron contra todo el carro: solo las roscas, M12 en la pared y M16 en el eje.
+- Peso de las piezas propias, abiertas desde G: 317.46 kg la Motriz y 292.78 kg la Libre, a 7850 kg/m³. El paquete da 318.6 y 294.0. Pieza por pieza coinciden a 0.01 kg, salvo TT18: 6.477 contra 6.524. AR1 no figura en el paquete.
+- Rodamientos centrados en z 680.1 y 819.9; retén del lado del motor corrido 0.2, con la tapa.
+- Luz entre la tapa Ø222 del lado del motor (TP2) y el agujero Ø230 del soporte (TT33): 4.0 medidos en el CAD. El LEEME del paquete dice 3.8.
 - El STEP de 539, releído, trae las piezas nuevas con su volumen y ninguna TP3.
 
 ## STEP del carro (`10.04-Carro Redler\V_Actual\Archivos Exportados\STEP`)
