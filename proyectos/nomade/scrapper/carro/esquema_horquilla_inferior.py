@@ -45,7 +45,7 @@ for i, tit in enumerate(('HOY', 'PROPUESTA')):
     a.set_aspect('equal'); a.set_xlim(410, 1010); a.set_ylim(640, 1160); a.axis('off'); a.set_title(tit + ': vista desde adentro del carro', fontsize=13, weight='bold')
     a = ax[1, i]; rec(a, 572.5, 652.5, -140, -60, 'white', 1); rec(a, 578.85, 646.15, -133.65, -66.35, 'white', 1); nota(a, 'larguero 80×80', (640, -100), (690, -112))
     placa(a, 607.7, 620.4, -152, 48 if not i else 70, '#dfe3df'); placa(a, 625.4, 641.3, -47, 215 if not i else 392, G); rec(a, 609.5, 625.4, 215, 250, '#ece9df', 2) if not i else None; rec(a, 625.4, 641.3, 215, 250, G) if not i else None; rec(a, 622.2, 625.4, 20.25, 30, '#e8c86a', 5); rec(a, 622.2, 625.4, -30, -20.25, '#e8c86a', 5)
-    nota(a, 'placa del redler', (637, 290), (690, 300)); nota(a, 'placa del larguero', (614, -50), (560, -40) if i else (560, 60))
+    nota(a, 'placa del redler', (637, 290 if i else 180), (690, 300 if i else 190)); nota(a, 'placa del larguero', (614, -50), (560, -40) if i else (560, 60))
     if not i:
         rec(a, 589.3, 653.3, -20, 20, AZ, 10); rec(a, 595.4, 601.7, 20.25, 30, RJ, 11); rec(a, 595.4, 601.7, -30, -20.25, RJ, 11)
         for s in (1, -1): a.add_patch(MP([(625.4, s * 32), (637.4, s * 20), (625.4, s * 20)], fc='#d98b3a', ec='#222', zorder=11)); a.add_patch(MP([(641.3, s * 20), (651.3, s * 20), (641.3, s * 30)], fc='#333', zorder=11))
