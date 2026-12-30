@@ -70,12 +70,13 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 
 ## Retenes
 - Cada retén apoya en un resalte de 3 mm del lado de afuera: Ø interior 104, para librar la pestaña de Ø101.6 de la camisa 99352, del lado de la rueda en los alojamientos y del lado del motor en la tapa TP2. Entra desde el lado del rodamiento, antes de montarlo (SKF Sellos, pág. 79).
-- Asiento de 10.3 de profundidad, H8, con la boca en chaflán de 1 a 20° (SKF Sellos, pág. 83: 0.3 más que el retén como mínimo y entrada de 15 a 30°). El chaflán no está en el STEP.
-- La punta libre del casquillo CQ2 lleva un chaflán de Ø90 a Ø85.5 a 20°, para no dañar el labio al calar la tapa (SKF Sellos, tabla 8). En los otros dos se usa manga de montaje.
+- Asiento de 10.3 de profundidad, H8, con la boca en chaflán de 1 a 20° (SKF Sellos, pág. 83: 0.3 más que el retén como mínimo y entrada de 15 a 30°). El chaflán no está en el STEP: se modela en SolidWorks.
+- La punta libre del casquillo CQ2 lleva un chaflán de Ø90 a Ø85.5 a 20°, para no dañar el labio al calar la tapa (SKF Sellos, tabla 8). En los otros dos se usa manga de montaje. El chaflán no está en el STEP: se modela en SolidWorks.
 
 ## O-rings
 - Cierran la luz de 0.05 a 0.30 que queda bajo la brida de cada tapa. Ranura en la cara del alojamiento: Ø148.9 interior, 4.9 ±0.1 de ancho, 2.7 de profundidad, radio de fondo de 0.2 a 0.6 y rugosidad Ra 0.8. Aplastamiento de 15 a 22 %; el catálogo Parker pide de 12 a 25 % en uso estático (pág. 2). Compuesto N3000-70A, nitrilo.
 - La cara de la tapa que apoya en el O-ring va torneada lisa.
+- El radio de fondo de la ranura va solo como nota de plano: 0.2 a 0.6.
 
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |
@@ -91,7 +92,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 
 ## Controles antes de darlo por terminado
 1. Volumen de cada pieza contra `piezas.csv`: diferencia de hasta 0.5 %. Más que eso se explica (radios de esquina, roscas, radios del eje).
-2. Peso sin bulones, rodamientos ni KL2, con 7850 kg/m³: 318.6 kg la motriz y 294.0 kg la conducida. Incluye los retenes y los anillos Seeger (1.5 y 1.1 kg) y no incluye la arandela de la punta (0.3 kg, F-24, Ø70 × 10).
+2. Peso sin bulones, rodamientos ni KL2, con 7850 kg/m³: 319.2 kg la motriz y 294.7 kg la conducida. Incluye los retenes, contados como anillo macizo, y los anillos Seeger (1.5 y 1.0 kg) y no incluye la arandela de la punta (0.3 kg, F-24, Ø70 × 10).
 3. Interferencias: ninguna, salvo las de rosca. Luz de 4 entre el agujero Ø230 del soporte y la tapa Ø222.
 4. Posición de cada pieza contra `posiciones.csv`.
 5. Las esquinas libres llevan el radio de la regla BUL-6. No va radio donde hay cordón. Si un radio se acerca a un agujero, avisar al hilo de la testera.
