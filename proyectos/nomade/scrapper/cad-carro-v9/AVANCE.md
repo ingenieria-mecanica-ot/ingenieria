@@ -42,7 +42,7 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
 3. Toolbox: archivos y listas de la maestra al día. Falta que se instale en DESKTOP (`TOOLBOX-NUEVOS.md`).
-4. Bulones M20 de EN7 (6.35 más largos) y demás agarres, de las grapas y del resto de las uniones del carro: no están en el CAD.
+4. Bulones M20×70 de los 4 anclajes del redler: puestos en la copia local, sin pasar a G: (`handoffs/2026-12-29_chaflan-10x10-seeger-y-m20.md`). El carro no lleva grapas.
 5. Cordones de soldadura: no se modelan. Valen los de `CAMBIOS-CAD.md` §7.
 6. Radio R1.5 del eje (S-CR48): sigue como supuesto. Con el chaflán de RU1 y CQ2 ya no pisa la rueda ni el casquillo.
 7. Esquinas vivas por falta de lugar o por llevar soldadura: TT18, TT30, TT33 y TT34.

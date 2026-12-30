@@ -1,8 +1,0 @@
-sistema;archivo (bajo V_Actual o SOLIDWORKS Data);accion;sha1_copia;sha1_en_G
-puente;10.03.01\10.03.01.03 - Bridas\10.03.01.03 - BLT - G - G3.SLDPRT;reemplazar;ec04b410ca5d3e8184f9b0e6d020658612c40814;8bd2bba7e68de0bad0a5ede36c7e3b9da8d7288f
-puente;10.03.01\10.03.01.02 - Gussets\10.03.01.02 - NS7-G6-N.SLDPRT;reemplazar;cd88ac46d964b615b769583334dff0ed383be90f;e111ee959e3f42ad35d2e756b3743fe1cf61335c
-carro;10.04.05\10.04.05.02 - Enganche superior\10.04.05.02 - EP2.SLDPRT;reemplazar;ba43bde59f36c78854f65fd3cd920980fa718420;51b6948a61e52620de22fe8ad5cc1356dee4aad0
-carro;10.04.05\10.04.05.02 - Enganche superior\10.04.05.02 - Enganche superior.SLDASM;reemplazar;e7f6dfd9d9cb67f09636741d63f2282c490dfbb0;05458eb582efa1fc00fe2ed32dad3c96c903d62d
-toolbox maestra;browser\DIN\retaining rings\external\DIN 471 - 40 x 1.75.SLDPRT;nuevo;171a28699f6048fbe4dd0fddc3a3156e96f0e8e2;
-toolbox maestra;lista-sha1.csv;agregar la fila del anillo;;346795b06c8f189bca96ce186bfb3ea51be8cfb5
-toolbox maestra;piezas-propias.csv;agregar la fila del anillo;;0ea60b5b2e86ea2d34b326360bab51fc07503f9e
