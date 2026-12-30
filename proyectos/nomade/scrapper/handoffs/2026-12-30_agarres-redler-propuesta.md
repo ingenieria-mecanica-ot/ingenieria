@@ -86,3 +86,11 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Agarre superior: los topes EN6 pisaban 6.7 mm el suplemento. Salen todos: la decisión ya sacaba los topes en los dos agarres y la lista de cambios omitía los de arriba. Los 4 M20 de EN7 al anclaje no los necesitan (deslizamiento 0.60, corte 0.32, `carro/agarre_superior_voladizo.py`; no dependen del espesor de EN7).
 - Pivote: 4.85 mm a la placa de anclaje (acá se había medido 5.3 y 5.7). Se acepta: son piezas abulonadas entre sí, sin movimiento relativo, y el juego de los agujeros Ø22 suma como mucho 4 mm en las dos juntas.
 - Peso: unos 22 kg más en el carro (pivote de 11.2 a 25.3 kg por lado; superior de 18.1 a 15.0). RISA no lo incluye.
+
+**Control del STEP con los agarres nuevos (30 dic, copia local, todavía no está en G:): coincide con la lista de cambios.** Archivos: `/mnt/project-files/scrapper/carro/agarres-redler/cad/carro-cilindros-539.STEP` (MD5 b6c2f2f2…) y `-639.STEP` (MD5 1553424b…).
+- Contornos de EN2, EN7, ramas y suplementos contra los DXF, los dos lados y las dos posiciones: desvío máximo 0.54 mm; agujeros, 0.08 mm. Espesores y cotas entre caras según la lista.
+- Bulones: 16 M20×70, 8 M20×90 y 4 M20×95, con 28 tuercas y 56 arandelas; 8 Seeger de 40. No quedan EN5, EN6, EN16 ni el separador viejo. EN1, EN11, EN13 y EN17 no cambiaron.
+- Choques de los agarres con el resto del carro (740 pares a 539 mm y 706 a 639): ninguno, salvo el roce aceptado del perno superior con la rótula (37 a 44 mm³) y la rosca con su tuerca. A 539 mm el vástago figura metido 100 mm en el cuerpo del cilindro: es el STEP de Rexroth, con el cuerpo macizo.
+- Luces mínimas: pivote al anclaje 4.85 mm; superior al anclaje 4.23; ojo del cilindro 1.4 y 1.8 por lado; suplemento de arriba al ojo 3.9; EN2 y rama a la diagonal 50×50, 13.0 a 539 mm.
+- Estructura: los tubos no se movieron respecto del CAD controlado el 29 dic; solo se les sumó el grabado del código. La testera cambió por su propio hilo y no entra en este control.
+- Peso informado: 9549 kg, unos 21 kg más por los agarres. RISA V20 y V28 no lo incluyen.
