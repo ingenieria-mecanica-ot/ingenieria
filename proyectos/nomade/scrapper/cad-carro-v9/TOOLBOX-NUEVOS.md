@@ -20,7 +20,7 @@ Un archivo por diámetro, como los ISO 7412 del puente. Rutas dentro de `browser
 |---|---|---|
 | `ISO/bolts and screws/hex bolts and screws/ISO 4017 - M8.SLDPRT` | M8 x 45 | 16 |
 | `ISO/bolts and screws/hex bolts and screws/ISO 4017 - M12.SLDPRT` | M12 x 40 | 48 |
-| `ISO/bolts and screws/hex bolts and screws/ISO 4017 - M16.SLDPRT` | M16 x 35 / 40 / 45 / 50 / 60 (el 50, solo en LaurusFede: falta en la maestra) | 8 / 32 / 16 / 2 / 8 |
+| `ISO/bolts and screws/hex bolts and screws/ISO 4017 - M16.SLDPRT` | M16 x 35 / 40 / 45 / 50 / 60 | 8 / 32 / 16 / 2 / 8 |
 | `ISO/nuts/hex nuts/ISO 4032 - M16.SLDPRT` | M16 | 8 |
 | `ISO/washers/plain washers/ISO 7089 - M8.SLDPRT` | M8 | 16 |
 | `ISO/washers/plain washers/ISO 7089 - M12.SLDPRT` | M12 | 48 |

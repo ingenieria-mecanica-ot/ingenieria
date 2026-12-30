@@ -36,7 +36,29 @@
 ## Toolbox
 Configuración nueva `ISO 4017 - M16 x 50` en `ISO 4017 - M16.SLDPRT`, solo en LaurusFede (sha1 b3a36d694e5090e5b9711bd5d88a887a02c0b761). Las demás configuraciones no cambiaron. La maestra sigue con la anterior (f6644868f4127c0b514eb9df99a52b24c2b26341).
 
+## Agregado del 30 dic: nervio TT35, AR1 y Toolbox maestra
+Fede autorizó las dos cosas por tarjeta, a las 01:08 ART: «Sí, pasarlo a G:» y «Sí, pasarlo a la maestra».
+
+| Archivo | sha1 anterior | sha1 en G: |
+|---|---|---|
+| `10.04.02.03 - TT35.SLDPRT` | 83cb6cdac9b9c6c1bbef3935d23065ffe68034fa | 3abab648af01ec469d2967708d6f923cc0670dcd |
+| `10.04.02.04 - AR1.SLDPRT` | 94ea73eb8d24cac63806411df0ef92c56b21c919 | 2f8564bb09129f60f484caa1f6cf8d746cef847a |
+| Toolbox maestra, `ISO 4017 - M16.SLDPRT` | f6644868f4127c0b514eb9df99a52b24c2b26341 | b3a36d694e5090e5b9711bd5d88a887a02c0b761 |
+
+- TT35, nervio del soporte del motor (4): chaflán de 10 × 10 en el rincón (regla CAR-14). Volumen 63287 mm³ sin el grabado, igual al paquete (zip MD5 f512eba28923a61ddd363ae13100acfe); 63163 con el grabado.
+- AR1: propiedad Material en «F-24». El material de SolidWorks ya era «Plain Carbon Steel».
+- Carro abierto desde G:: 1324 componentes, 0 errores, 9527.02 kg, ningún choque de TT35 ni de AR1.
+- TT18: sus 4 esquinas tienen radio 19.05; con el grabado, explican los 6088 mm³ de diferencia con el paquete.
+- La luz de 4.0 entre la tapa Ø222 y el soporte es la correcta, según el hilo de cálculo.
+- Toolbox maestra: las 6 configuraciones previas del M16 no cambiaron. `lista-sha1.csv` y `piezas-propias.csv` actualizadas. Los 1900 archivos de la maestra coinciden con la lista.
+- Respaldos: `C:\ingenieria\respaldo-G-20261230-antes-TT35` (piezas y STEP) y `C:\ingenieria\respaldo-G-20261230-antes-M16x50`.
+
+STEP del carro vigentes; reemplazan a los de la tabla de arriba. Releídos los dos: 1349 sólidos, 4 TT35 con chaflán.
+
+| Cilindros a | Bytes | MD5 |
+|---|---|---|
+| 539 | 90754292 | edf51922182d7df7b454ba322e8aecbc |
+| 639 | 90753532 | 1d6c5f79bf818ecacc5cdfa1fbb912b4 |
+
 ## Falta
-1. Sí de Fede para pasar ese archivo a la Toolbox maestra y a sus 2 listas. Hasta entonces, en las otras PC falta el M16 × 50.
-2. `10.03 - Scrapper - con Carro Redler.STEP` quedó viejo: tiene la testera anterior. No se rehízo, por pedido.
-3. Material de AR1: el modelo dice «A definir»; la memoria 1 de la testera la calcula en F-24.
+`10.03 - Scrapper - con Carro Redler.STEP` quedó viejo: tiene la testera y los nervios anteriores. No se rehízo, por pedido.
