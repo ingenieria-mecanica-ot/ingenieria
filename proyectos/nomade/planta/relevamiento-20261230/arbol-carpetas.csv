@@ -1,0 +1,282 @@
+﻿carpeta;nivel;sldprt;sldasm;step;slddrw;otros;MB;ultimo_cambio;tiene_V_Actual;abiertos
+10.00-Planta de Acopio;1;287;86;17;0;22;2177.2;2026-12-28;no;0
+10.00-Planta de Acopio\Archivos exportados;2;0;0;2;0;0;0.1;2026-11-26;no;0
+10.00-Planta de Acopio\Archivos exportados\STEP;3;0;0;2;0;0;0.1;2026-11-26;no;0
+10.00-Planta de Acopio\Otros;2;0;3;2;0;0;61.1;2026-12-16;no;0
+10.00-Planta de Acopio\Sur Técnica;2;284;81;13;0;22;1897.3;2026-12-28;no;0
+10.00-Planta de Acopio\Sur Técnica\CT Colectora FLB;3;77;23;1;0;10;77.0;2026-12-28;no;0
+10.00-Planta de Acopio\Sur Técnica\CT Puente FLB;3;150;38;4;0;2;914.0;2026-12-17;no;0
+10.00-Planta de Acopio\Sur Técnica\CT movil FLB;3;55;18;1;0;0;39.7;2026-10-14;no;0
+10.00-Planta de Acopio\Sur Técnica\Chilindrina;3;0;1;1;0;0;50.6;2026-12-04;no;0
+10.00-Planta de Acopio\Sur Técnica\ELEVADOR_;3;0;0;1;0;1;14.2;2026-10-22;no;0
+10.00-Planta de Acopio\Sur Técnica\Redler;3;0;0;2;0;5;73.8;2026-11-03;no;0
+10.00-Planta de Acopio\Sur Técnica\TRIPPER;3;0;0;0;0;3;0.6;2026-10-22;no;0
+10.00-Planta de Acopio\Sur Técnica\Torre CT Puente;3;2;1;3;0;0;318.7;2026-11-11;no;0
+10.01-Arcos Reticulados;1;212;53;9;3;461;2570.1;2026-12-22;no;0
+10.01-Arcos Reticulados\RISA;2;151;38;4;0;286;1957.6;2026-12-22;no;0
+10.01-Arcos Reticulados\RISA\CT Puente FLB;3;150;38;4;0;2;913.7;2026-12-17;no;0
+10.01-Arcos Reticulados\RISA\Old;3;0;0;0;0;35;286.4;2026-11-18;no;0
+10.01-Arcos Reticulados\RISA\Optimización catenaria;3;1;0;0;0;32;203.1;2026-10-28;no;0
+10.01-Arcos Reticulados\RISA\V10;3;0;0;0;0;10;21.9;2026-11-25;no;0
+10.01-Arcos Reticulados\RISA\V11;3;0;0;0;0;7;34.1;2026-12-17;no;0
+10.01-Arcos Reticulados\RISA\V6;3;0;0;0;0;57;129.4;2026-11-20;no;0
+10.01-Arcos Reticulados\RISA\V7;3;0;0;0;0;29;51.9;2026-11-23;no;0
+10.01-Arcos Reticulados\RISA\V8;3;0;0;0;0;8;36.1;2026-11-24;no;0
+10.01-Arcos Reticulados\RISA\V9;3;0;0;0;0;8;36.1;2026-11-24;no;0
+10.01-Arcos Reticulados\RISA\Vactual;3;0;0;0;0;98;245.0;2026-12-22;no;0
+10.01-Arcos Reticulados\V1;2;5;1;0;0;0;3.1;2026-10-21;no;0
+10.01-Arcos Reticulados\V2;2;16;4;1;0;0;29.5;2026-10-27;no;0
+10.01-Arcos Reticulados\V2\Archivos exportados;3;0;0;1;0;0;16.4;2026-10-27;no;0
+10.01-Arcos Reticulados\V3;2;17;4;1;1;0;30.6;2026-11-07;no;0
+10.01-Arcos Reticulados\V3\10.01-Arco;3;15;4;0;1;0;13.9;2026-11-07;no;0
+10.01-Arcos Reticulados\V3\10.02-Arriostramientos;3;1;0;0;0;0;0.1;2026-11-02;no;0
+10.01-Arcos Reticulados\V3\Archivos exportados;3;0;0;1;0;0;16.4;2026-10-27;no;0
+10.01-Arcos Reticulados\V_actual;2;22;6;3;2;2;32.9;2026-12-21;no;0
+10.01-Arcos Reticulados\V_actual\10.01-Arco;3;17;5;0;0;0;13.0;2026-11-06;no;0
+10.01-Arcos Reticulados\V_actual\10.02-Arriostramientos;3;1;0;0;0;0;0.1;2026-11-02;no;0
+10.01-Arcos Reticulados\V_actual\10.03-Bridas;3;2;0;2;2;2;3.1;2026-11-23;no;0
+10.01-Arcos Reticulados\V_actual\Archivos exportados;3;0;0;1;0;0;16.4;2026-10-27;no;0
+10.01-Arcos Reticulados\V_actual\Izaje;3;2;1;0;0;0;0.3;2026-12-21;no;0
+10.01-Arcos Reticulados\programa_izaje;2;0;0;0;0;172;341.3;2026-11-25;no;0
+10.01-Arcos Reticulados\programa_izaje\programa_izaje;3;0;0;0;0;172;341.3;2026-11-25;no;0
+10.02-Torres CT Puente;1;12;9;9;7;29;1141.2;2026-12-18;no;0
+10.02-Torres CT Puente\V_actual;2;12;9;9;7;29;1141.2;2026-12-18;no;0
+10.02-Torres CT Puente\V_actual\Archivos exportados;3;0;1;9;0;29;977.9;2026-11-25;no;0
+10.03-Scrapper;1;214;66;248;101;1532;25026.0;2026-12-29;sí;77
+10.03-Scrapper\Cotizaciones;2;0;0;0;0;2;1.1;2026-11-11;no;0
+10.03-Scrapper\Cotizaciones\Ruedas DEMAG;3;0;0;0;0;2;1.1;2026-11-11;no;0
+10.03-Scrapper\FEA;2;0;0;0;0;4;234.3;2026-11-17;no;0
+10.03-Scrapper\RISA;2;0;0;0;0;943;23371.4;2026-12-29;sí;0
+10.03-Scrapper\RISA\DatosSURTECNICA;3;0;0;0;0;3;9.3;2026-10-22;no;0
+10.03-Scrapper\RISA\IDEAStatica;3;0;0;0;0;328;3022.2;2026-12-28;no;0
+10.03-Scrapper\RISA\V_Actual;3;0;0;0;0;36;1013.9;2026-12-29;no;0
+10.03-Scrapper\RISA\Verificaciones;3;0;0;0;0;89;129.1;2026-11-13;no;0
+10.03-Scrapper\RISA\_Archivo;3;0;0;0;0;482;19196.9;2026-12-29;no;0
+10.03-Scrapper\V1;2;4;3;0;0;0;2.6;2026-11-02;no;0
+10.03-Scrapper\V1\10.02 - Carro Redler;3;1;0;0;0;0;0.1;2026-11-02;no;0
+10.03-Scrapper\V1\10.03 - Puente;3;3;3;0;0;0;2.5;2026-11-02;no;0
+10.03-Scrapper\V2;2;3;2;0;0;0;7.1;2026-11-04;no;0
+10.03-Scrapper\V2\10.03 - Puente;3;3;2;0;0;0;7.1;2026-11-04;no;0
+10.03-Scrapper\V3;2;2;0;2;0;0;26.2;2026-11-11;no;0
+10.03-Scrapper\V3\10.03 - Puente;3;2;0;2;0;0;26.2;2026-11-11;no;0
+10.03-Scrapper\V4;2;1;0;1;0;0;16.3;2026-11-10;no;0
+10.03-Scrapper\V4\10.03 - Puente;3;1;0;1;0;0;16.3;2026-11-10;no;0
+10.03-Scrapper\V6;2;70;2;46;25;150;292.6;2026-11-23;no;73
+10.03-Scrapper\V6\10.03.01;3;70;1;31;24;59;91.1;2026-11-21;no;73
+10.03-Scrapper\V6\Archivos Exportados;3;0;0;15;0;90;180.6;2026-11-23;no;0
+10.03-Scrapper\V7;2;57;21;70;36;182;228.0;2026-12-03;no;1
+10.03-Scrapper\V7\10.03.01;3;57;20;0;35;9;75.3;2026-12-03;no;0
+10.03-Scrapper\V7\Archivos Exportados;3;0;0;70;0;172;148.5;2026-12-01;no;1
+10.03-Scrapper\V_Actual;2;77;38;129;40;251;846.4;2026-12-29;no;2
+10.03-Scrapper\V_Actual\10.03.01;3;64;23;0;39;18;84.5;2026-12-29;no;2
+10.03-Scrapper\V_Actual\10.03.02;3;0;1;0;0;0;0.1;2026-12-28;no;0
+10.03-Scrapper\V_Actual\10.03.03;3;0;1;0;0;0;0.1;2026-12-09;no;0
+10.03-Scrapper\V_Actual\Archivos Exportados;3;0;0;129;0;229;706.8;2026-12-29;no;0
+10.03-Scrapper\V_Actual\Comerciales;3;13;11;0;0;1;4.6;2026-12-29;no;0
+10.04-Carro Redler;1;1422;425;136;0;322;5308.4;2026-12-30;sí;0
+10.04-Carro Redler\Motores LENTAX;2;1;0;3;0;4;106.0;2026-12-29;no;0
+10.04-Carro Redler\RISA;2;0;0;0;0;161;1581.1;2026-12-29;sí;0
+10.04-Carro Redler\RISA\IDEAStatica;3;0;0;0;0;68;1.0;2026-12-28;no;0
+10.04-Carro Redler\RISA\V_Actual;3;0;0;0;0;6;37.8;2026-12-29;no;0
+10.04-Carro Redler\RISA\_Archivo;3;0;0;0;0;86;1542.3;2026-12-29;no;0
+10.04-Carro Redler\Ruedas DEMAG;2;5;4;3;0;15;73.3;2026-12-28;no;0
+10.04-Carro Redler\Ruedas DEMAG\Rueda Loca;3;0;1;1;0;2;11.9;2026-12-07;no;0
+10.04-Carro Redler\Ruedas DEMAG\Rueda Motriz;3;4;3;1;0;3;32.6;2026-12-07;no;0
+10.04-Carro Redler\V2;2;2;2;2;0;3;21.7;2026-12-17;no;0
+10.04-Carro Redler\V2\10.04.01;3;2;1;0;0;0;0.6;2026-12-17;no;0
+10.04-Carro Redler\V2\Comerciales;3;0;0;2;0;3;21.0;2026-11-24;no;0
+10.04-Carro Redler\V3_Pistones;2;74;30;6;0;7;282.9;2026-12-19;no;0
+10.04-Carro Redler\V3_Pistones\10.04.01;3;8;7;0;0;0;24.7;2026-12-19;no;0
+10.04-Carro Redler\V3_Pistones\10.04.02;3;2;1;0;0;0;11.9;2026-12-19;no;0
+10.04-Carro Redler\V3_Pistones\10.06 - Redler;3;60;21;0;0;1;56.0;2026-12-19;no;0
+10.04-Carro Redler\V3_Pistones\Comerciales;3;4;0;5;0;6;67.6;2026-12-19;no;0
+10.04-Carro Redler\V3_Tensores;2;74;30;6;0;7;248.7;2026-12-19;no;0
+10.04-Carro Redler\V3_Tensores\10.04.01;3;8;7;0;0;0;4.7;2026-12-19;no;0
+10.04-Carro Redler\V3_Tensores\10.04.02;3;2;1;0;0;0;1.9;2026-12-19;no;0
+10.04-Carro Redler\V3_Tensores\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-19;no;0
+10.04-Carro Redler\V3_Tensores\Comerciales;3;4;0;5;0;6;67.1;2026-12-18;no;0
+10.04-Carro Redler\V4_Pistones;2;116;34;6;0;7;253.8;2026-12-21;no;0
+10.04-Carro Redler\V4_Pistones\10.04.01;3;37;11;0;0;0;9.1;2026-12-21;no;0
+10.04-Carro Redler\V4_Pistones\10.04.02;3;15;1;0;0;0;3.1;2026-12-21;no;0
+10.04-Carro Redler\V4_Pistones\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-21;no;0
+10.04-Carro Redler\V4_Pistones\Comerciales;3;4;0;5;0;6;67.1;2026-12-18;no;0
+10.04-Carro Redler\V4_Tensores;2;116;35;6;0;7;254.6;2026-12-21;no;0
+10.04-Carro Redler\V4_Tensores\10.04.01;3;37;12;0;0;0;9.3;2026-12-21;no;0
+10.04-Carro Redler\V4_Tensores\10.04.02;3;15;1;0;0;0;3.1;2026-12-21;no;0
+10.04-Carro Redler\V4_Tensores\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-21;no;0
+10.04-Carro Redler\V4_Tensores\Comerciales;3;4;0;5;0;6;67.1;2026-12-18;no;0
+10.04-Carro Redler\V5_Pistones;2;118;34;6;0;7;271.0;2026-12-21;no;0
+10.04-Carro Redler\V5_Pistones\10.04.01;3;39;11;0;0;0;23.5;2026-12-21;no;0
+10.04-Carro Redler\V5_Pistones\10.04.02;3;15;1;0;0;0;5.2;2026-12-21;no;0
+10.04-Carro Redler\V5_Pistones\10.06 - Redler;3;60;21;0;0;1;55.9;2026-12-21;no;0
+10.04-Carro Redler\V5_Pistones\Comerciales;3;4;0;5;0;6;67.2;2026-12-21;no;0
+10.04-Carro Redler\V5_Tensores;2;118;35;6;0;7;255.4;2026-12-21;no;0
+10.04-Carro Redler\V5_Tensores\10.04.01;3;39;12;0;0;0;9.4;2026-12-21;no;0
+10.04-Carro Redler\V5_Tensores\10.04.02;3;15;1;0;0;0;2.6;2026-12-21;no;0
+10.04-Carro Redler\V5_Tensores\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-21;no;0
+10.04-Carro Redler\V5_Tensores\Comerciales;3;4;0;5;0;6;67.1;2026-12-20;no;0
+10.04-Carro Redler\V6_Pistones;2;121;34;6;0;7;272.6;2026-12-23;no;0
+10.04-Carro Redler\V6_Pistones\10.04.01;3;40;11;0;0;0;26.0;2026-12-23;no;0
+10.04-Carro Redler\V6_Pistones\10.04.02;3;16;1;0;0;0;3.3;2026-12-23;no;0
+10.04-Carro Redler\V6_Pistones\10.06 - Redler;3;60;21;0;0;1;55.9;2026-12-23;no;0
+10.04-Carro Redler\V6_Pistones\Comerciales;3;5;0;5;0;6;67.5;2026-12-21;no;0
+10.04-Carro Redler\V6_Tensores;2;121;35;6;0;7;258.3;2026-12-23;no;0
+10.04-Carro Redler\V6_Tensores\10.04.01;3;40;12;0;0;0;10.0;2026-12-23;no;0
+10.04-Carro Redler\V6_Tensores\10.04.02;3;16;1;0;0;0;3.3;2026-12-23;no;0
+10.04-Carro Redler\V6_Tensores\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-23;no;0
+10.04-Carro Redler\V6_Tensores\Comerciales;3;5;0;5;0;6;67.5;2026-12-21;no;0
+10.04-Carro Redler\V7_Pistones;2;126;35;5;0;7;147.6;2026-12-23;no;0
+10.04-Carro Redler\V7_Pistones\10.04.01;3;44;12;0;0;0;10.7;2026-12-23;no;0
+10.04-Carro Redler\V7_Pistones\10.04.02;3;16;1;0;0;0;3.3;2026-12-23;no;0
+10.04-Carro Redler\V7_Pistones\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-23;no;0
+10.04-Carro Redler\V7_Pistones\Comerciales;3;6;0;5;0;6;67.6;2026-12-21;no;0
+10.04-Carro Redler\V7_Tensores;2;126;35;5;0;7;147.7;2026-12-23;no;0
+10.04-Carro Redler\V7_Tensores\10.04.01;3;44;12;0;0;0;10.7;2026-12-23;no;0
+10.04-Carro Redler\V7_Tensores\10.04.02;3;16;1;0;0;0;3.3;2026-12-23;no;0
+10.04-Carro Redler\V7_Tensores\10.06 - Redler;3;60;21;0;0;1;55.8;2026-12-23;no;0
+10.04-Carro Redler\V7_Tensores\Comerciales;3;6;0;5;0;6;67.6;2026-12-21;no;0
+10.04-Carro Redler\V8;2;140;41;29;0;16;434.2;2026-12-29;no;0
+10.04-Carro Redler\V8\10.04.01;3;38;9;0;0;0;13.2;2026-12-29;no;0
+10.04-Carro Redler\V8\10.04.02;3;20;5;0;0;0;10.3;2026-12-29;no;0
+10.04-Carro Redler\V8\10.04.03;3;2;1;0;0;0;0.3;2026-12-29;no;0
+10.04-Carro Redler\V8\10.04.04;3;5;1;0;0;0;0.6;2026-12-29;no;0
+10.04-Carro Redler\V8\10.04.05;3;9;3;0;0;0;1.7;2026-12-29;no;0
+10.04-Carro Redler\V8\10.06 - Redler;3;60;21;0;0;1;57.0;2026-12-29;no;0
+10.04-Carro Redler\V8\Archivos Exportados;3;0;0;24;0;1;274.1;2026-12-28;no;0
+10.04-Carro Redler\V8\Comerciales;3;6;0;5;0;6;68.2;2026-12-28;no;0
+10.04-Carro Redler\V8\_informe;3;0;0;0;0;6;0.1;2026-12-23;no;0
+10.04-Carro Redler\V_Actual;2;164;41;41;0;53;699.5;2026-12-30;no;0
+10.04-Carro Redler\V_Actual\10.04.01;3;36;8;0;0;0;7.8;2026-12-29;no;0
+10.04-Carro Redler\V_Actual\10.04.02;3;35;5;0;0;0;10.9;2026-12-30;no;0
+10.04-Carro Redler\V_Actual\10.04.03;3;2;1;0;0;0;0.3;2026-12-29;no;0
+10.04-Carro Redler\V_Actual\10.04.04;3;5;1;0;0;0;0.6;2026-12-29;no;0
+10.04-Carro Redler\V_Actual\10.04.05;3;10;3;0;0;0;1.8;2026-12-29;no;0
+10.04-Carro Redler\V_Actual\10.06 - Redler;3;60;21;0;0;1;57.7;2026-12-29;no;0
+10.04-Carro Redler\V_Actual\Archivos Exportados;3;0;0;26;0;36;505.1;2026-12-30;no;0
+10.04-Carro Redler\V_Actual\Comerciales;3;16;1;15;0;8;105.9;2026-12-30;no;0
+10.04-Carro Redler\V_Actual\_informe;3;0;0;0;0;6;0.1;2026-12-23;no;0
+10.05-Antecámaras;1;30;11;0;0;839;12640.8;2026-12-29;no;0
+10.05-Antecámaras\RISA;2;0;0;0;0;834;12619.1;2026-12-29;no;0
+10.05-Antecámaras\RISA\Iteraciones;3;0;0;0;0;47;76.0;2026-12-09;no;0
+10.05-Antecámaras\RISA\Relevamiento bulones;3;0;0;0;0;1;0.8;2026-12-15;no;0
+10.05-Antecámaras\RISA\V1;3;0;0;0;0;3;0.4;2026-11-25;no;0
+10.05-Antecámaras\RISA\V2;3;0;0;0;0;126;540.1;2026-12-02;no;0
+10.05-Antecámaras\RISA\V3;3;0;0;0;0;355;1592.5;2026-12-07;no;0
+10.05-Antecámaras\RISA\V4;3;0;0;0;0;9;14.8;2026-12-09;no;0
+10.05-Antecámaras\RISA\V5;3;0;0;0;0;60;1708.4;2026-12-11;no;0
+10.05-Antecámaras\RISA\V6;3;0;0;0;0;63;1849.2;2026-12-14;no;0
+10.05-Antecámaras\RISA\V7;3;0;0;0;0;70;2431.3;2026-12-15;no;0
+10.05-Antecámaras\RISA\Vactual;3;0;0;0;0;100;4405.6;2026-12-29;no;0
+10.05-Antecámaras\V1;2;2;1;0;0;1;0.8;2026-12-01;no;0
+10.05-Antecámaras\V1\Archivos Exportados;3;0;0;0;0;1;0.0;2026-12-01;no;0
+10.05-Antecámaras\V2;2;5;1;0;0;1;3.3;2026-12-15;no;0
+10.05-Antecámaras\V2\10.04.01-Lateral;3;4;1;0;0;0;3.2;2026-12-15;no;0
+10.05-Antecámaras\V2\Archivos Exportados;3;0;0;0;0;1;0.0;2026-12-01;no;0
+10.05-Antecámaras\V3;2;9;2;0;0;1;7.8;2026-12-18;no;0
+10.05-Antecámaras\V3\10.05.01-Lateral;3;6;1;0;0;0;5.1;2026-12-18;no;0
+10.05-Antecámaras\V3\10.05.02-Techo;3;1;0;0;0;0;1.6;2026-12-16;no;0
+10.05-Antecámaras\V3\10.05.03-Bridas;3;1;0;0;0;0;0.1;2026-12-16;no;0
+10.05-Antecámaras\V3\Archivos Exportados;3;0;0;0;0;1;0.0;2026-12-01;no;0
+10.05-Antecámaras\Vactual;2;14;7;0;0;2;9.8;2026-12-23;no;0
+10.05-Antecámaras\Vactual\10.05.01-Lateral;3;6;1;0;0;0;5.2;2026-12-23;no;0
+10.05-Antecámaras\Vactual\10.05.02-Techo;3;1;1;0;0;0;2.5;2026-12-23;no;0
+10.05-Antecámaras\Vactual\10.05.03-Bridas;3;1;0;0;0;0;0.1;2026-12-16;no;0
+10.05-Antecámaras\Vactual\10.05.04-Uniones abulonadas;3;5;4;0;0;0;0.9;2026-12-23;no;0
+10.05-Antecámaras\Vactual\Archivos Exportados;3;0;0;0;0;1;0.0;2026-12-01;no;0
+10.07 y 10.08 - Cintas;1;146;41;0;0;0;70.4;2026-12-25;sí;0
+10.07 y 10.08 - Cintas\V_Actual;2;146;41;0;0;0;70.4;2026-12-25;no;0
+10.07 y 10.08 - Cintas\V_Actual\10.07 - CT Móvil;3;50;18;0;0;0;23.6;2026-12-25;no;0
+10.07 y 10.08 - Cintas\V_Actual\10.08 - CT Colectora;3;66;21;0;0;0;35.9;2026-12-25;no;0
+10.07 y 10.08 - Cintas\V_Actual\Comerciales;3;30;2;0;0;0;10.8;2026-12-25;no;0
+Anclajes MantaRay;1;0;0;0;0;1;1541.4;2026-11-18;no;0
+Auditoria aire colector ARIEN-X;1;0;0;0;0;40;7.0;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A1 Relevamientos;2;0;0;0;0;2;0.1;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A2 Colector fuente y memoria;2;0;0;0;0;7;0.3;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A3 Numeros de control;2;0;0;0;0;2;0.0;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A4 Modelo termico y clima;2;0;0;0;0;4;0.2;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A5 Planos;2;0;0;0;0;2;4.3;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A6 CFD y secado;2;0;0;0;0;14;1.2;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A6 CFD y secado\caso_5bocas;3;0;0;0;0;5;1.0;2026-11-30;no;0
+Auditoria aire colector ARIEN-X\A7 Referencia y contexto;2;0;0;0;0;4;0.1;2026-11-30;no;0
+CFD (intento);1;0;0;1;0;17;5.6;2026-07-20;no;0
+Containers;1;35;7;2;9;15;154.1;2026-12-18;no;0
+Containers\Control;2;2;2;0;1;0;23.8;2026-12-18;no;0
+Containers\Ventilación;2;30;5;1;8;11;84.2;2026-12-18;no;0
+Containers\Ventilación\Brida adaptacion;3;8;0;0;2;1;1.3;2026-08-04;no;0
+Diseños Diego;1;0;0;5;0;192;1241.1;2026-12-30;no;0
+Diseños Diego\Carpa aridos 2026;2;0;0;3;0;32;109.5;2026-07-20;no;0
+Diseños Diego\Carpa aridos 2026\tizadas;3;0;0;0;0;28;36.7;2026-06-24;no;0
+Diseños Diego\Carpa aridos 23-10-2026;2;0;0;0;0;50;172.1;2026-10-27;no;0
+Diseños Diego\Carpa aridos 23-10-2026\Tizadas nuevas y modificacdas;3;0;0;0;0;10;10.3;2026-10-27;no;0
+Diseños Diego\Carpa aridos 23-10-2026\tizadas;3;0;0;0;0;39;60.2;2026-10-23;no;0
+Diseños Diego\Carpa aridos 23-11-2026;2;0;0;0;0;51;461.4;2026-12-30;no;0
+Diseños Diego\Carpa aridos 23-11-2026\mangas;3;0;0;0;0;9;41.8;2026-11-30;no;0
+Diseños Diego\Carpa aridos 23-11-2026\tizadas;3;0;0;0;0;39;60.2;2026-11-23;no;0
+Diseños Diego\Carpa de aridos 17-11-26;2;0;0;0;0;2;123.2;2026-11-17;no;0
+Diseños Diego\Desarrollo DISEÑO - Santiago Gandolfo;2;0;0;0;0;4;0.7;2026-12-11;no;0
+Diseños Diego\Tizadas cortadas 29-09-26;2;0;0;0;0;2;0.5;2026-09-29;no;0
+Diseños Diego\tizadas-21-9-26;2;0;0;0;0;42;61.2;2026-09-29;no;0
+Diseños Diego\tizadas-21-9-26\tizadas;3;0;0;0;0;42;61.2;2026-09-29;no;0
+Otros;1;250;77;43;89;1247;4201.8;2026-12-17;no;0
+Otros\100 - Modelo de Prueba;2;18;2;1;0;31;8.4;2026-06-12;no;0
+Otros\100 - Modelo de Prueba\DXF;3;0;0;0;0;12;0.3;2026-06-03;no;0
+Otros\100 - Modelo de Prueba\Mail Pedro;3;0;0;0;0;18;6.0;2026-04-30;no;0
+Otros\100 - Modelo de Prueba\PDF;3;0;0;0;0;1;0.0;2026-05-28;no;0
+Otros\100 - Modelo de Prueba\Step;3;0;0;1;0;0;0.5;2026-05-07;no;0
+Otros\ABATIMIENTOS PORTICOS + CINTA PUENTE;2;16;1;1;7;18;4.1;2026-12-16;no;0
+Otros\ABATIMIENTOS PORTICOS + CINTA PUENTE\bisagras_cinta_puente;3;16;1;1;7;10;2.7;2026-12-16;no;0
+Otros\ABATIMIENTOS PORTICOS + CINTA PUENTE\documentos;3;0;0;0;0;1;0.0;2026-12-16;no;0
+Otros\ABATIMIENTOS PORTICOS + CINTA PUENTE\simulador_abatimiento;3;0;0;0;0;6;1.4;2026-12-16;no;0
+Otros\Documentacion compartida con fabricante;2;0;0;0;0;3;1.3;2025-05-22;no;0
+Otros\Estructura de contención;2;188;71;27;69;212;1996.9;2026-09-21;no;0
+Otros\Estructura de contención\3 Tolvas;3;140;51;16;36;110;1122.8;2026-07-17;no;0
+Otros\Estructura de contención\Celda australiana;3;48;20;11;33;102;874.1;2026-09-21;no;0
+Otros\Maqueta;2;0;0;1;0;5;51.0;2026-08-17;no;0
+Otros\Planta;2;6;0;2;6;10;5.3;2025-10-21;no;0
+Otros\Planta\CAD;3;3;0;1;3;5;2.7;2025-10-21;no;0
+Otros\Planta\CAD - 2025;3;3;0;1;3;5;2.7;2025-10-21;no;0
+Otros\Rampas;2;0;0;0;0;1;0.8;2026-07-01;no;0
+Otros\Referencias de Cobertura Laurus para opcion carpa;2;0;0;2;0;0;15.2;2025-05-13;no;0
+Otros\Renders Silo;2;5;2;5;0;119;760.2;2026-12-17;no;0
+Otros\Renders Silo\CAD para Render;3;5;2;5;0;9;378.3;2026-05-23;no;0
+Otros\Renders Silo\Renders 22-09-26;3;0;0;0;0;17;43.1;2026-09-22;no;0
+Otros\Renders Silo\Silo 15kt;3;0;0;0;0;24;171.6;2026-11-25;no;0
+Otros\Renders Silo\Versión carpa 40x25;3;0;0;0;0;32;125.1;2026-05-22;no;0
+Otros\Renders Silo\versión carpa 20x20;3;0;0;0;0;16;16.0;2025-05-17;no;0
+Otros\Renders Silo\versión carpa 35x25;3;0;0;0;0;16;16.6;2026-12-17;no;0
+Otros\Renders Silo\versión silos plasticos;3;0;0;0;0;5;9.5;2025-05-14;no;0
+Otros\Silo 45kt Circular;2;0;0;3;0;0;111.1;2026-10-21;no;0
+Otros\Simulaciones;2;0;0;0;0;96;755.8;2026-12-17;no;0
+Otros\Simulaciones\Calculo Chapa;3;0;0;0;0;33;103.9;2026-03-17;no;0
+Otros\Simulaciones\Simulacion Chapa;3;0;0;0;0;27;385.4;2026-12-17;no;0
+Otros\Simulaciones\Simulaciones Columna;3;0;0;0;0;12;9.9;2025-12-02;no;0
+Otros\Simulaciones\Simulaciones HTML;3;0;0;0;0;24;256.7;2026-12-17;no;0
+Otros\abatimiento_porticos;2;0;0;0;0;2;0.1;2026-12-17;no;0
+Otros\bisagras_cinta_puente;2;16;1;1;7;10;2.7;2026-12-16;no;0
+Otros\bisagras_cinta_puente\SW;3;16;1;0;7;8;1.7;2026-12-16;no;0
+Otros\programa_izaje;2;0;0;0;0;733;487.3;2026-12-17;no;0
+Otros\programa_izaje\app;3;0;0;0;0;87;3.2;2026-12-03;no;0
+Otros\programa_izaje\datos;3;0;0;0;0;438;458.3;2026-12-03;no;0
+Otros\programa_izaje\herramientas;3;0;0;0;0;40;0.2;2026-12-16;no;0
+Otros\programa_izaje\informes;3;0;0;0;0;55;5.4;2026-12-03;no;0
+Otros\programa_izaje\maqueta;3;0;0;0;0;1;0.0;2026-12-03;no;0
+Otros\programa_izaje\perchas;3;0;0;0;0;1;0.0;2026-12-01;no;0
+Otros\programa_izaje\proyectos;3;0;0;0;0;26;1.2;2026-12-03;no;0
+Otros\programa_izaje\tmp;3;0;0;0;0;71;18.8;2026-12-16;no;0
+Otros\simulador_abatimiento;2;0;0;0;0;6;1.4;2026-12-16;no;0
+Planos Sur Técnica;1;581;178;32;0;29;3371.8;2026-12-28;no;1
+Planos Sur Técnica\Redler;2;66;25;4;0;6;260.8;2026-12-16;no;0
+Planos Sur Técnica\Redler\10.06 - Redler;3;66;23;0;0;3;66.7;2026-12-16;no;0
+Planos Sur Técnica\ST + FLB;2;515;149;21;0;19;1352.0;2026-12-28;no;0
+Planos Sur Técnica\ST + FLB\CT Colectora;3;77;23;1;0;11;144.3;2026-12-09;no;0
+Planos Sur Técnica\ST + FLB\CT Movil FLB V2;3;56;19;11;0;1;425.7;2026-12-28;no;0
+Planos Sur Técnica\ST + FLB\CT Puente FLB;3;162;42;3;0;2;291.7;2026-12-16;no;0
+Planos Sur Técnica\ST + FLB\CT Puente FLB-20261014T180047Z-1-001;3;161;41;2;0;2;157.9;2026-10-14;no;0
+Planos Sur Técnica\ST + FLB\CT movil FLB;3;59;21;2;0;1;77.9;2026-12-14;no;0
+Planos Sur Técnica\ST + FLB\Chilindrina;3;0;1;1;0;0;50.7;2026-11-05;no;0
+Planos Sur Técnica\ST + FLB\Elevador;3;0;1;1;0;0;21.4;2026-11-25;no;0
+Planos Sur Técnica\ST + FLB\Redler;3;0;1;0;0;0;17.0;2026-11-06;no;0
+electricidad y automatizacion;1;0;0;0;0;4;0.0;2026-12-17;no;0
+electricidad y automatizacion\Piloto;2;0;0;0;0;1;0.0;2026-12-17;no;0
+electricidad y automatizacion\Segundo Set;2;0;0;0;0;1;0.0;2026-11-20;no;0
+electricidad y automatizacion\Set;2;0;0;0;0;1;0.0;2026-12-01;no;0
