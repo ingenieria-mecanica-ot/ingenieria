@@ -1,0 +1,131 @@
+﻿testera,n,pieza,cg_x,cg_y,cg_z
+motriz,1,Rueda,1250.0,-0.17,750.05
+motriz,1,Rueda,-1250.0,-0.17,750.05
+motriz,2,Eje - motriz,1250.0,-0.36,826.72
+motriz,2,Eje - motriz,-1250.0,-0.36,826.72
+motriz,3,Chaveta de la rueda,1250.0,40.5,750.0
+motriz,3,Chaveta de la rueda,-1250.0,40.5,750.0
+motriz,4,Anillo Seeger de eje 80,1250.0,-0.0,662.27
+motriz,4,Anillo Seeger de eje 80,-1250.0,-0.0,662.27
+motriz,5,Casquillo de la rueda,1250.0,0.0,705.8
+motriz,5,Casquillo de la rueda,-1250.0,0.0,705.8
+motriz,6,Alojamiento de rodamiento,1250.0,-0.0,679.8
+motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,679.8
+motriz,6,Alojamiento de rodamiento,1250.0,-0.0,820.2
+motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,820.2
+motriz,7,Retén 90x110x10,1250.0,-0.0,703.9
+motriz,7,Retén 90x110x10,-1250.0,-0.0,703.9
+motriz,7,Retén 90x110x10,1250.0,-0.0,796.1
+motriz,7,Retén 90x110x10,-1250.0,-0.0,796.1
+motriz,7,Retén 90x110x10,1250.0,-0.0,847.2
+motriz,7,Retén 90x110x10,-1250.0,-0.0,847.2
+motriz,8,Tapa ciega,1250.0,-0.0,650.61
+motriz,8,Tapa ciega,-1250.0,-0.0,650.61
+motriz,9,Tapa del lado del motor - motriz,1250.0,-0.0,848.72
+motriz,9,Tapa del lado del motor - motriz,-1250.0,-0.0,848.72
+motriz,10,Pared lateral,1259.69,25.5,678.53
+motriz,10,Pared lateral,-1259.69,25.5,678.53
+motriz,11,Pared lateral con 4 roscas M16 - motriz,1259.78,25.74,821.48
+motriz,11,Pared lateral con 4 roscas M16 - motriz,-1259.78,25.74,821.48
+motriz,12,Tapa de cabecera,1449.52,22.43,750.0
+motriz,12,Tapa de cabecera,-1449.52,22.43,750.0
+motriz,13,Barrevías,1436.82,-78.75,750.0
+motriz,13,Barrevías,-1436.82,-78.75,750.0
+motriz,14,Barra roscada de la garra,990.0,23.11,821.47
+motriz,14,Barra roscada de la garra,-990.0,23.11,821.47
+motriz,15,Suplemento de la garra,990.0,-45.0,838.2
+motriz,15,Suplemento de la garra,990.0,85.0,838.2
+motriz,15,Suplemento de la garra,-990.0,-45.0,838.2
+motriz,15,Suplemento de la garra,-990.0,85.0,838.2
+motriz,16,Pierna de la garra,990.0,-40.66,846.95
+motriz,16,Pierna de la garra,-990.0,-40.66,846.95
+motriz,17,Labio de la garra,990.0,-182.35,812.8
+motriz,17,Labio de la garra,-990.0,-182.35,812.8
+motriz,18,Casquillo del reductor - motriz,1250.0,-0.0,871.45
+motriz,18,Casquillo del reductor - motriz,-1250.0,-0.0,871.45
+motriz,19,Chaveta del reductor - motriz,1250.0,24.0,1053.64
+motriz,19,Chaveta del reductor - motriz,-1250.0,24.0,1053.64
+motriz,20,"Soporte del reductor, cara vertical - motriz",1236.24,-99.45,846.95
+motriz,20,"Soporte del reductor, cara vertical - motriz",-1236.24,-99.45,846.95
+motriz,21,"Soporte del reductor, cara horizontal - motriz",1215.0,-186.35,987.01
+motriz,21,"Soporte del reductor, cara horizontal - motriz",-1215.0,-186.35,987.01
+motriz,22,"Soporte del reductor, nervio - motriz",1094.75,-205.79,973.37
+motriz,22,"Soporte del reductor, nervio - motriz",1335.25,-205.79,973.37
+motriz,22,"Soporte del reductor, nervio - motriz",-1094.75,-205.79,973.37
+motriz,22,"Soporte del reductor, nervio - motriz",-1335.25,-205.79,973.37
+motriz,23,Suplemento del soporte - motriz,1390.43,0.0,838.2
+motriz,23,Suplemento del soporte - motriz,1109.57,-0.0,838.2
+motriz,23,Suplemento del soporte - motriz,-1390.43,0.0,838.2
+motriz,23,Suplemento del soporte - motriz,-1109.57,-0.0,838.2
+motriz,24,Alma del lado de la vía,-0.0,30.52,666.6
+motriz,25,Alma del lado del motor - motriz,-0.0,30.65,833.4
+motriz,26,Tapa superior,-0.0,141.17,750.0
+motriz,27,Fondo - motriz,-0.0,-85.17,750.0
+motriz,28,Diafragma,-1065.6,28.0,750.0
+motriz,28,Diafragma,-612.5,28.0,750.0
+motriz,28,Diafragma,-0.0,28.0,750.0
+motriz,28,Diafragma,612.5,28.0,750.0
+motriz,28,Diafragma,1065.6,28.0,750.0
+motriz,29,Brida de la columna,612.5,158.64,750.0
+motriz,29,Brida de la columna,-612.5,158.64,750.0
+motriz,30,Brida de la diagonal,1102.97,158.64,750.0
+motriz,30,Brida de la diagonal,-1103.63,158.64,750.0
+conducida,1,Rueda,1250.0,-0.17,750.05
+conducida,1,Rueda,-1250.0,-0.17,750.05
+conducida,3,Chaveta de la rueda,1250.0,40.5,750.0
+conducida,3,Chaveta de la rueda,-1250.0,40.5,750.0
+conducida,4,Anillo Seeger de eje 80,1250.0,-0.0,662.27
+conducida,4,Anillo Seeger de eje 80,-1250.0,-0.0,662.27
+conducida,4,Anillo Seeger de eje 80,1250.0,-0.0,837.73
+conducida,4,Anillo Seeger de eje 80,-1250.0,-0.0,837.73
+conducida,5,Casquillo de la rueda,1250.0,0.0,705.8
+conducida,5,Casquillo de la rueda,-1250.0,0.0,705.8
+conducida,6,Alojamiento de rodamiento,1250.0,-0.0,679.8
+conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,679.8
+conducida,6,Alojamiento de rodamiento,1250.0,-0.0,820.2
+conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,820.2
+conducida,7,Retén 90x110x10,1250.0,-0.0,703.9
+conducida,7,Retén 90x110x10,-1250.0,-0.0,703.9
+conducida,7,Retén 90x110x10,1250.0,-0.0,796.1
+conducida,7,Retén 90x110x10,-1250.0,-0.0,796.1
+conducida,8,Tapa ciega,1250.0,-0.0,650.61
+conducida,8,Tapa ciega,-1250.0,-0.0,650.61
+conducida,8,Tapa ciega,1250.0,-0.0,849.39
+conducida,8,Tapa ciega,-1250.0,-0.0,849.39
+conducida,10,Pared lateral,1259.69,25.5,678.53
+conducida,10,Pared lateral,-1259.69,25.5,678.53
+conducida,10,Pared lateral,1259.69,25.5,821.48
+conducida,10,Pared lateral,-1259.69,25.5,821.48
+conducida,12,Tapa de cabecera,1449.52,22.43,750.0
+conducida,12,Tapa de cabecera,-1449.52,22.43,750.0
+conducida,13,Barrevías,1436.82,-78.75,750.0
+conducida,13,Barrevías,-1436.82,-78.75,750.0
+conducida,14,Barra roscada de la garra,990.0,23.11,821.47
+conducida,14,Barra roscada de la garra,-990.0,23.11,821.47
+conducida,15,Suplemento de la garra,990.0,-45.0,838.2
+conducida,15,Suplemento de la garra,990.0,85.0,838.2
+conducida,15,Suplemento de la garra,-990.0,-45.0,838.2
+conducida,15,Suplemento de la garra,-990.0,85.0,838.2
+conducida,16,Pierna de la garra,990.0,-40.66,846.95
+conducida,16,Pierna de la garra,-990.0,-40.66,846.95
+conducida,17,Labio de la garra,990.0,-182.35,812.8
+conducida,17,Labio de la garra,-990.0,-182.35,812.8
+conducida,24,Alma del lado de la vía,-0.0,30.52,666.6
+conducida,26,Tapa superior,-0.0,141.17,750.0
+conducida,28,Diafragma,-1065.6,28.0,750.0
+conducida,28,Diafragma,-0.0,28.0,750.0
+conducida,28,Diafragma,1065.6,28.0,750.0
+conducida,29,Brida de la columna,612.5,158.64,750.0
+conducida,29,Brida de la columna,-612.5,158.64,750.0
+conducida,30,Brida de la diagonal,1102.97,158.64,750.0
+conducida,30,Brida de la diagonal,-1103.63,158.64,750.0
+conducida,31,Eje - conducida,1250.0,-0.39,751.76
+conducida,31,Eje - conducida,-1250.0,-0.39,751.76
+conducida,32,Alma del lado del motor - conducida,-0.0,30.54,833.4
+conducida,33,Fondo - conducida,-0.0,-85.17,750.0
+conducida,34,Diafragma de 612.5 - conducida,-612.5,31.17,750.0
+conducida,34,Diafragma de 612.5 - conducida,612.5,31.17,750.0
+conducida,35,Platina del diafragma de 612.5 - conducida,-612.5,-78.83,750.0
+conducida,35,Platina del diafragma de 612.5 - conducida,612.5,-78.83,750.0
+conducida,36,Base del larguero - conducida,612.5,27.9,846.95
+conducida,36,Base del larguero - conducida,-612.5,27.9,846.95

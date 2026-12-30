@@ -1,0 +1,54 @@
+--- /home/user/ingenieria/proyectos/nomade/scrapper/memorias/testera-carro/rev-1/testera.py	2026-12-29 22:25:40.900687066 +0000
++++ /tmp/claude-0/-home-user/8caa998a-20c3-5338-bd70-8584c4638052/scratchpad/prop/testera-carro/rev-1/testera.py	2026-12-30 00:10:00.500798169 +0000
+@@ -21,7 +21,7 @@
+ ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
+ PX, PZ, YP = (X0 - 110., X0 + 40.), (ZK - 82.5, ZK + 82.5), -180.      # agujeros de las patas del KL2 y su cara de apoyo
+ # soporte del reductor: una sola chapa plegada en L. La cara vertical rodea la tapa del rodamiento y va a la pared lateral con 4 M16; la horizontal recibe las 4 patas
+-S_T, S_N, S_D, S_B, S_Y = 12.7, (9.5, 30., 15., 10.), 230., (140., 55.), 85.      # espesor, nervios (espesor, alto hasta pasar la primera fila de patas, alto en la punta y distancia al borde, para poder soldarlos por los dos lados), agujero para la tapa Ø222, bulones (± respecto del eje de rueda) y borde superior
++S_T, S_N, S_D, S_B, S_Y = 12.7, (9.5, 30., 15., 10.), 230., (140., 95.), 118.; S_C = 6.35; S_ZG = LE[1] + T_AL + S_C; S_ZE = S_ZG + S_C; YB_S = 72.      # espesor, nervios (espesor, alto hasta pasar la primera fila de patas, alto en la punta y distancia al borde, para poder soldarlos por los dos lados), agujero para la tapa Ø222, bulones (± respecto del eje de rueda) y borde superior
+ S_W, S_YW, S_X, S_Z = 170., -100., (X0 - 170., X0 + 100.), ZK + 110.   # semiancho de la cara vertical hasta S_YW; de ahí se angosta hasta el ancho de la horizontal, S_X; fin de la horizontal
+ S_R = 12.                                            # radio de las dos puntas donde el agujero corta el borde de arriba
+ S_SY = 77.                                           # suplementos entre alma y soporte: semialtura
+@@ -68,7 +68,7 @@
+ E_M8 = T_LAT / 2                                      # el M8 va centrado en el canto de la pared
+ XE = XF + 27.                                          # comienzo de la parte baja de la pared; rincón de R25, tangente en XF + 2
+ def lateral(z, rosca=False):                          # rosca: 4 M16 del soporte del reductor (pared de afuera de la motriz)
+-    if rosca: return corta(lateral(z), [cil(14, z, X0 + a * S_B[0], b * S_B[1]) for a in (1, -1) for b in (1, -1)])
++    if rosca: return corta(lateral(z), [cil(14, z, X0 + a * S_B[0], b * S_B[1]) for a in (1, -1) for b in (1,)])
+     m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 20, XE), (YLB - 20, YI), (z[0] - 1, z[1] + 1)).edges('>X and >Y').fillet(25)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
+ def alma(z, L=()):                                   # L: agujeros Ø18 (x, y) de la mitad derecha
+     w = caja((-X1, X1), (YI, YS), z); w = corta(w, [cil(D_AL, z, s * X0) for s in (1, -1)])
+@@ -86,17 +86,17 @@
+ def labio(): return caja((XG - G_LG / 2, XG + G_LG / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
+ def soporte():
+     b = YP - S_T - S_N[1]                                        # la cara vertical baja hasta el borde de abajo de los nervios
+-    v = cq.Workplane('XY').polyline([(X0 - S_W, S_Y), (X0 + S_W, S_Y), (X0 + S_W, S_YW), (S_X[1], YP), (S_X[1], b), (S_X[0], b), (S_X[0], YP), (X0 - S_W, S_YW)]).close().extrude(S_T).translate((0, 0, ZG))
+-    w = v.union(caja(S_X, (YP - S_T, YP), (ZGE, S_Z)))
+-    for x in (S_X[0] + S_N[3], S_X[1] - S_N[3] - S_N[0]): w = w.union(cq.Workplane('YZ').polyline([(YP - S_T, ZGE), (b, ZGE), (b, PZ[0] + 15), (YP - S_T - S_N[2], S_Z), (YP - S_T, S_Z)]).close().extrude(S_N[0]).translate((x, 0, 0)))      # nervios por abajo
+-    w = corta(w, [cil(S_D, (ZG - 1, ZGE + 1))] + [cil(18, (ZG - 1, ZGE + 1), X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1, -1)] + [cy(18, (YP - S_T - 1, YP + 1), x, z) for x in PX for z in PZ])
+-    e = (S_D**2 / 4 - S_Y**2)**.5; return w.edges(cq.selectors.BoxSelector((X0 - e - 1, S_Y - 1, ZG - 1), (X0 + e + 1, S_Y + 1, ZGE + 1), boundingbox=True)).edges('|Z').fillet(S_R)      # el agujero corta el borde de arriba: esas dos puntas van redondeadas
+-def supl_s(): return une([corta(caja((X0 + p * S_B[0] - 25.4, X0 + p * S_B[0] + 25.4), (-S_SY, S_SY), (LE[1] + T_AL, ZG)).cut(cil(D_AL, (LE[1], ZG + 1))), [cil(18, (LE[1], ZG + 1), X0 + p * S_B[0], q * S_B[1]) for q in (1, -1)]) for p in (1, -1)])
++    v = cq.Workplane('XY').polyline([(X0 - S_W, S_Y), (X0 + S_W, S_Y), (X0 + S_W, S_YW), (S_X[1], YP), (S_X[1], b), (S_X[0], b), (S_X[0], YP), (X0 - S_W, S_YW)]).close().extrude(S_C).translate((0, 0, S_ZG))
++    w = v.union(caja(S_X, (YP - S_T, YP), (S_ZE, S_Z)))
++    for x in (S_X[0] + S_N[3], S_X[1] - S_N[3] - S_N[0]): w = w.union(cq.Workplane('YZ').polyline([(YP - S_T, S_ZE), (b, S_ZE), (b, PZ[0] + 15), (YP - S_T - S_N[2], S_Z), (YP - S_T, S_Z)]).close().extrude(S_N[0]).translate((x, 0, 0)))      # nervios por abajo
++    w = corta(w, [cil(S_D, (S_ZG - 1, S_ZE + 1))] + [cil(18, (S_ZG - 1, S_ZE + 1), X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1,)] + [cy(18, (YP - S_T - 1, YP + 1), x, z) for x in PX for z in PZ])
++    w = w.cut(caja((X0 - S_D / 2, X0 + S_D / 2), (0, S_Y + 1), (S_ZG - 1, S_ZE + 1))); return w.edges(cq.selectors.BoxSelector((X0 - S_W - 1, S_Y - 1, S_ZG - 1), (X0 + S_W + 1, S_Y + 1, S_ZE + 1), boundingbox=True)).edges('|Z').fillet(S_R)      # abierto en U hacia arriba, puntas redondeadas
++def supl_s(): return une([corta(caja((X0 + p * S_B[0] - 25.4, X0 + p * S_B[0] + 25.4), (YB_S, S_Y), (LE[1] + T_AL, S_ZG)).cut(cil(D_AL, (LE[1], S_ZG + 1))), [cil(18, (LE[1], S_ZG + 1), X0 + p * S_B[0], q * S_B[1])  for q in (1,)]) for p in (1, -1)])
+ def m16p():                                          # M16 x 60 de las patas: cabeza arriba, sin arandela (no entra); arandela y tuerca abajo
+     a = YP + 28.; b = YP - S_T; return une([q for x in PX for z in PZ for q in (cy(16, (a - 60, a), x, z), cy(26, (a, a + 10), x, z), cy(30, (b - 3, b), x, z), cy(26, (b - 16, b - 3), x, z))])
+ def m16l(L): return une([cil(16, (ZGE + 3 - 45, ZGE + 3), x, y).union(cil(30, (ZGE, ZGE + 3), x, y)).union(cil(26, (ZGE + 3, ZGE + 13), x, y)) for x, y in L])      # M16 x 45 con la cabeza contra la chapa de 12.7: garra y soporte
+ def m16g(): return m16l([(XG, y) for y in G_Y])
+-def m16s(): return m16l([(X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1, -1)])
++def m16s(): return une([cil(16, (S_ZE + 3 - 40, S_ZE + 3), x, S_B[1]).union(cil(30, (S_ZE, S_ZE + 3), x, S_B[1])).union(cil(26, (S_ZE + 3, S_ZE + 13), x, S_B[1])) for x in (X0 - S_B[0], X0 + S_B[0])])
+ RODAM = []
+ def rodam(a): return cil(140, (a, a + 33)).cut(cil(80, (a - 1, a + 34)))      # envolvente, para los choques
+ def rodam_skf(a):                                    # CAD de SKF del 22216 E (80 × 140 × 33), eje a lo largo de z
+@@ -133,7 +133,7 @@
+               'Bulones M16 de las patas': m16p(), 'Soporte del reductor': soporte(), 'Suplementos del soporte': supl_s(), 'Bulones M16 del soporte': m16s()}
+     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
+     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
+-    N['Alma interior'] = alma((LI[0] - T_AL, LI[0])); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), [(XG, y) for y in G_Y] + ([(X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1, -1)] if motriz else []))
++    N['Alma interior'] = alma((LI[0] - T_AL, LI[0])); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), [(XG, y) for y in G_Y] + ([(X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1,)] if motriz else []))
+     N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); f_ = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90)); P_ = [] if motriz else [q * 612.5 for q in (1, -1)]      # solo la conducida: platina bajo el diafragma y agujero alargado de 42 × 20 en el fondo
+     N['Fondo'] = corta(f_, [cq.Workplane('XZ').center(x, Z0).slot2D(42, 20, 90).extrude(-T_FON - 2).translate((0, YI - T_FON - 1, 0)) for x in P_]) if P_ else f_
+     N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)] + [caja((x - 20, x + 20), (YI, YI + 6.35), (Z0 - 30, Z0 + 30)) for x in P_])
