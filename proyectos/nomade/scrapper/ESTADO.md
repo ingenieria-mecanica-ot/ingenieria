@@ -101,7 +101,7 @@
 - **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
 - **CAD:** los 20 deslizantes con clip ya están en G:, dibujados con `memorias/union-cinta-puente/clip-va105/PAQUETE-CAD.md`. La CT Móvil no se toca por ahora (D-UC8): lo de la UPN 140 y los soportes de retorno queda pendiente.
 - **CAD controlado (29 dic):** los STEP nuevos coinciden con el plano. Llave en la tuerca del M16: entra en +4219; en −2169, lado +x, una placa de la cinta deja 22 mm sobre el bulón y se aprieta con llave de boca, de costado.
-- **Falta:** comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; IDEA StatiCa del apoyo con clip, a cargo del hilo de IDEA y Code_Aster (el del apoyo fijo ya está recalculado con V26 en el PR 73); que Fede confirme I-R8a e I-R8b (fatiga de la tapa del clip).
+- **Falta:** comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; IDEA StatiCa del apoyo con clip, a cargo del hilo de IDEA y Code_Aster (el del apoyo fijo ya está recalculado con V26 en el PR 73).
 
 ## 8. Cintas (solo CAD)
 
