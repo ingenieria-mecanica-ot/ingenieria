@@ -54,7 +54,7 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 | Rama interior, nueva | – | 15.88 mm (⅝″) F-24, con la misma punta de EN7 (R47 y Ø41). Termina en el borde alto del separador |
 | Separador, nuevo | – | 90 × 40 × 31.75 mm (dos chapas de ⅝″), F-24, entre EN7 y la rama interior. El lado de 90 es perpendicular a la línea del cilindro. Su borde más cercano queda a 70 mm del eje del perno. A lo largo, llega a 30 mm de la línea del cilindro del lado angosto de EN7 y a 60 mm del otro |
 | Discos EN13 de arriba | Colocados | **Salen** |
-| Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior. **84 mm** de largo, centrado en el paquete de placas (69.86 mm). Propuesta de retención: un anillo elástico DIN 471 de 40 en cada punta, con arista interior de ranura a ranura de 71 mm; ancho y profundidad de la ranura, los del Toolbox. Las ranuras quedan fuera de las placas y no quitan sección al perno |
+| Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior. **84 mm** de largo, centrado en el paquete de placas (69.86 mm). Retención (D-CR52): un anillo elástico DIN 471 de 40 en cada punta, con arista interior de ranura a ranura de 71 mm; ancho y profundidad de la ranura, los del Toolbox. Las ranuras quedan fuera de las placas y no quitan sección al perno |
 
 - Soldadura del separador: filete de 6 mm en los dos cantos de 90 mm, contra EN7 y contra la rama interior.
 - El ojo del cilindro (28 mm de ancho) va centrado entre EN7 y la rama interior, con 1.9 mm libres por lado. Queda 3 mm más adentro que EN11; la rótula lo absorbe (0.32°).
