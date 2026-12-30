@@ -1,13 +1,12 @@
 """Puente recuperador: barras a resistencia. AISC 360-22 (rige) e ISO 5049-1 §5.3 (control).
 
-Esfuerzos: RISA-3D V23 (tensores y pistón), 7 posiciones del carro, contrapeso 35 kN, tal como salen del reporte (D-46, D-129).
-Cada combinación, posición y variante por separado, sin envolventes (D-68). LC 8–17 caso I, 18–53 II, 54–68 III.
+Esfuerzos: RISA-3D V28 Pistón (D-CR46), 7 posiciones del carro, contrapeso 35 kN, tal como salen del reporte (D-46, D-129).
+Cada combinación y posición por separado, sin envolventes (D-68). LC 8–17 caso I, 18–53 II, 54–68 III.
 
-Capacidad AISC de los tubos: con el espesor de diseño 0,93·t (B4.2). El code check de RISA usa el espesor nominal y esquinas
-vivas (φPnt = 370,4 kN en el 80×80 es A = 1871 mm²), así que se rehace la interacción H1/H3 con los mismos esfuerzos y con
-la longitud del modelo entre nudos (K = 1). Riel HEB: se usan las capacidades del modelo (Fy 235: φPnt = 693 kN = 0,9·235·3277).
+Capacidad AISC de los tubos: con el espesor de diseño 0.93·t (B4.2), que el modelo ya trae cargado (D-154). La interacción H1/H3 se
+rehace con los mismos esfuerzos y con la longitud del modelo entre nudos (K = 1). Riel HEB: capacidades del modelo (Fy 235: φPnt = 693 kN = 0.9·235·3277).
 Diagonales en dos mitades: el cruce soldado las arriostra fuera del plano; U2 repite el uso con el largo completo.
-Uso: PUENTE_V23=<carpeta> python3 calc.py -> datos.json"""
+Uso: PUENTE_V28=<carpeta> python3 calc.py -> datos.json"""
 import csv, json, lzma, sys
 from math import pi, sqrt
 from pathlib import Path
@@ -21,6 +20,7 @@ import base as B
 E, PHI, FY = 200e3, 0.90, B.FY_TUBO
 E_RISA = 203.395e3                                                     # E del modelo [MPa]: deja Lc = L exacto en todas las barras
 MITAD = {'1_Pratt C80': 1450, '1_Cruces C50': 1300, '1_Cruces Verticales C80': 1300}   # largo máximo de una media diagonal [mm]
+MOD = {'80X80X6.35': (328.769, 8.958), '50X50X4.75': (149.527, 2.494), '120X120X6.35': (515.855, 21.805)}      # φPnt [kN] y φMn [kN·m] que informa el modelo (V28)
 IW = 11 * 120 ** 3 / 12 * 109 ** 2 / 2; JT = B.HEB120['Wt'] * 11       # HEB 120: alabeo [mm⁶] y torsión uniforme [mm⁴]
 
 
@@ -43,22 +43,18 @@ def z_tubo(b, t, ro, ri):
 
 
 def capacidades(sh):
-    """Tubo sh: capacidades de diseño con td = 0,93·t (radios 2t y t, S-046) y las nominales con esquinas vivas (las de RISA)."""
+    """Tubo sh: capacidades de diseño con td = 0.93·t (radios 2t y t, S-046) y las que informa el modelo."""
     b, tn = B.PERFIL[sh]
     s = B.SEC[sh]; t = s['t']
     Z = z_tubo(b, t, 2 * t, t)
     r = sqrt(s['I'] / s['A'])
     h = b - 3 * t                                                     # G4 y B4.1b: ancho plano
-    An = b ** 2 - (b - 2 * tn) ** 2; In = (b ** 4 - (b - 2 * tn) ** 4) / 12
     c = dict(b=b, tn=tn, t=t, A=s['A'], r=r, Z=Z, S=s['Sy'], h=h, ht=h / t,
              lim_c=1.40 * sqrt(E / FY), lim_f=1.12 * sqrt(E / FY), lim_w=2.42 * sqrt(E / FY), lim_v=1.10 * sqrt(5 * E / FY),
              lim_t=2.45 * sqrt(E / FY),
              Pnt=PHI * FY * s['A'] / 1e3, Mn=PHI * FY * Z / 1e6, Vn=PHI * .6 * FY * 2 * h * t / 1e3,
-             C=2 * (b - t) ** 2 * t - 4.5 * (4 - pi) * t ** 3, r_mod=sqrt(In / An), A_mod=An,
-             Pnt_mod=PHI * FY * An / 1e3, Mn_mod=PHI * FY * z_tubo(b, tn, 0, 0) / 1e6)
+             C=2 * (b - t) ** 2 * t - 4.5 * (4 - pi) * t ** 3, Pnt_mod=MOD[sh][0], Mn_mod=MOD[sh][1])
     c['Tn'] = PHI * .6 * FY * c['C'] / 1e6
-    c['Tn_mod'] = PHI * .6 * FY * (2 * (b - tn) ** 2 * tn - 4.5 * (4 - pi) * tn ** 3) / 1e6
-    c['Vn_mod'] = PHI * .6 * FY * 2 * (b - 3 * tn) * tn / 1e3
     assert c['ht'] <= min(c['lim_c'], c['lim_f'], c['lim_w'], c['lim_v'], c['lim_t'])     # compacta: sin pandeo local
     return c
 
@@ -80,9 +76,8 @@ def lam_modelo(Pnc, Pnt):
 
 def cap_risa(pos):
     """{(lc, barra): (UC, UC corte, ec, φPnc, φPnt, φMny, φMnz)} del bloque de code check del reporte."""
-    v = pos[pos.index('(') + 1:-1]; f = {'tensores': 'V23 Tensores', 'pistón': 'V23 Piston'}[v]
     import os
-    ruta = Path(os.environ.get('PUENTE_V23', '/mnt/project-files/scrapper/datos-risa-V23')) / f"{pos.split(' (')[0]} - {f}.txt.xz"
+    ruta = Path(os.environ.get('PUENTE_V28', '/mnt/project-files/scrapper/datos-risa-V28')) / f"{pos} - V28 Piston.txt.xz"
     out = {}
     with lzma.open(ruta, 'rt', encoding='latin-1') as h:
         for l in h:
@@ -121,18 +116,18 @@ def una(pos):
             uc, uv, ec, Pnc, Pnt, Mny, Mnz = cap[(lc, m)]
             N, Vy, Vz, T, My, Mz = f.T
             cs = B.caso(lc)
-            base = dict(barra=m, pos=pos, lc=lc, caso=cs, uc=uc, ec_risa=ec, uv=uv)
+            base = dict(barra=m, pos=pos, lc=lc, caso=cs, uc=uc, ec_risa=ec, uv=uv, Lb=L, f5=f.tolist())
             s, sg, ta = scp(f, B.SEC[sh]); e = int(s.argmax()); U = float(s[e] / B.SEC[sh]['Fy'])
             if U > iso.get(st, dict(U=-1))['U']:
                 iso[st] = dict(base, U=U, est=e + 1, sig=float(sg[e]), tau=float(ta[e]), scp=float(s[e]), f=f[e].tolist(), n=B.NU[cs] / U)
             un, pn, mn = h1(N, My, Mz, np.where(N > 0, Pnc, Pnt), Mny, Mnz)            # con las capacidades del modelo
             if tubo:
                 c = CAP[sh]; Lc = L; lr = Lc / c['r']
-                if L > 100: assert abs(lam_modelo(Pnc, Pnt) * c['r_mod'] / L - 1) < 2e-3      # el modelo usa K = 1 y L entre nudos
+                if L > 100: assert abs(lam_modelo(Pnc, Pnt) * c['r'] / L - 1) < 2e-3      # el modelo usa K = 1 y L entre nudos
                 Pc = np.where(N > 0, PHI * Fn(lr) * c['A'] / 1e3, c['Pnt'])
                 u, p, mm = h1(N, My, Mz, Pc, c['Mn'], c['Mn'])
                 V = np.maximum(np.abs(Vy), np.abs(Vz))
-                un, _, _ = h3(un, pn, mn, V, T, c['Vn_mod'], c['Tn_mod'])
+                un, _, _ = h3(un, pn, mn, V, T, c['Vn'], c['Tn'])
                 u, kv, kt = h3(u, p, mm, V, T, c['Vn'], c['Tn'])
                 e = int(u.argmax()); ue = float(u[e])
                 if L < MITAD.get(st, 0):
@@ -182,8 +177,9 @@ CAP = {sh: capacidades(sh) for sh in B.PERFIL}
 
 def main():
     # control de z_tubo y de las capacidades del modelo contra el reporte
-    assert abs(CAP['80X80X6.35']['Pnt_mod'] - 370.401) < .01 and abs(CAP['80X80X6.35']['Mn_mod'] - 10.255) < .001
-    assert abs(CAP['120X120X6.35']['Mn_mod'] - 24.385) < .001 and abs(CAP['50X50X4.75']['Mn_mod'] - 2.899) < .001
+    # el modelo ya trae td = 0.93·t (D-154): φPnt y φMn propios contra los del reporte
+    for sh, (P_, M_) in MOD.items():
+        assert abs(CAP[sh]['Pnt'] / P_ - 1) < .003 and abs(CAP[sh]['Mn'] / M_ - 1) < .025
     from concurrent.futures import ProcessPoolExecutor
     res, iso, val, doble, alab = {}, {}, [], {}, {}; rd = dict(R=-1.0)
     with ProcessPoolExecutor(2) as ex:
