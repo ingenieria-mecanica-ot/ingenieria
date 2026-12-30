@@ -81,3 +81,8 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 **Entregado:** `carro/CAMBIOS-CAD.md` §3 y §4, contornos en `/mnt/project-files/scrapper/carro/agarres-redler/dxf/` (`carro/agarres_dxf.py`) y artefacto del carro. Los largos M20×90 y M20×95, con ISO 7412 sin leer: confirmar en la Toolbox.
 
 **Largos de los bulones nuevos (30 dic).** La pieza de Toolbox de Fede (ISO 7412 M20) llega a 75 mm: faltan 90 y 95, y el hilo de SolidWorks le preguntó a Fede si los agrega. En una búsqueda web figura el M20×90 10.9 (DIN 6914 / ISO 7412 / EN 14399-4) en varios proveedores del exterior (Aspen Fasteners, Zoro, Peiner) y el M20×95 en uno solo, por el título de un repuesto Fabory, sin abrir la ficha. **Abierto:** disponibilidad en el país y largos de la norma (ISO 7412 sin leer en este hilo). Confirmar antes de comprar.
+
+**Copia local de SolidWorks, primeras luces (30 dic 20:24).** Informado por el hilo de SolidWorks; falta controlarlo contra el STEP.
+- Agarre superior: los topes EN6 pisaban 6.7 mm el suplemento. Salen todos: la decisión ya sacaba los topes en los dos agarres y la lista de cambios omitía los de arriba. Los 4 M20 de EN7 al anclaje no los necesitan (deslizamiento 0.60, corte 0.32, `carro/agarre_superior_voladizo.py`; no dependen del espesor de EN7).
+- Pivote: 4.85 mm a la placa de anclaje (acá se había medido 5.3 y 5.7). Se acepta: son piezas abulonadas entre sí, sin movimiento relativo, y el juego de los agujeros Ø22 suma como mucho 4 mm en las dos juntas.
+- Peso: unos 22 kg más en el carro (pivote de 11.2 a 25.3 kg por lado; superior de 18.1 a 15.0). RISA no lo incluye.

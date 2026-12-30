@@ -58,8 +58,9 @@ Esquema: `../agarres-redler/superior-horquilla-abulonada.png` (D-CR61). Contorno
 
 | Pieza | Hoy (V8) | Versión nueva |
 |---|---|---|
-| EN7 | 15.88 mm F-24 | 15.88 mm (⅝″) **F-36**, contorno `superior-placa-del-redler-EN7.dxf`: punta con redondeo R47, agujero Ø41 y 2 agujeros Ø22 nuevos, a 84 y 144 mm del eje del perno. Los 4 agujeros al anclaje quedan donde están. Bulones: 4 por placa, iguales a los de EN2, 16 en todo el carro: **M20×70 10.9 ISO 7412**, tuerca ISO 7414 y 2 arandelas ISO 7416, tuerca del lado de afuera, apriete 179 kN. Paquete de 31.76 mm, la punta asoma 12.2 mm (D-CR53) |
+| EN7 | 22.23 mm F-24 | 15.88 mm (⅝″) **F-36**, contorno `superior-placa-del-redler-EN7.dxf`: punta con redondeo R47, agujero Ø41 y 2 agujeros Ø22 nuevos, a 84 y 144 mm del eje del perno. Los 4 agujeros al anclaje quedan donde están. Bulones: 4 por placa, iguales a los de EN2, 16 en todo el carro: **M20×70 10.9 ISO 7412**, tuerca ISO 7414 y 2 arandelas ISO 7416, tuerca del lado de afuera, apriete 179 kN. Paquete de 31.76 mm, la punta asoma 12.2 mm (D-CR53) |
 | Rama interior, nueva | – | 15.88 mm F-36, 80 mm de ancho, punta redonda R40 y agujero Ø41, `superior-rama-interior.dxf`. Termina a 174 mm del eje del perno, igual que el suplemento |
+| EN6 (topes soldados a EN7) | Colocados | **Salen todos**, en los dos lados. Los 4 M20 al anclaje toman la fuerza solos: deslizamiento 0.60, corte 0.32 |
 | Suplemento, nuevo | – | **Una sola pieza** de 31.75 mm (1¼″) F-24, 80 × 120 mm con esquinas R15, `superior-suplemento.dxf`, entre EN7 y la rama interior. Va de 54 a 174 mm del eje del perno: 4 mm libres al ojo del cilindro y 4 mm al nervio del anclaje. No se suelda |
 | 2 bulones nuevos | – | M20×**95** 10.9 ISO 7412, tuerca ISO 7414 y 2 arandelas ISO 7416, agujeros Ø22, apriete 179 kN. Paquete de 63.51 mm, la punta asoma 5.5 mm. Tuerca del lado de afuera |
 | Discos EN13 de arriba | Colocados | **Salen** |
