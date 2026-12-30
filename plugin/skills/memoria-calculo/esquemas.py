@@ -63,7 +63,7 @@ class E:
         if lado in ('a', 'b'):
             p, w = (A, -1) if lado == 'a' else (B, 1); p = (p[0] + ex[0] * w * (q + h), p[1] + ex[1] * w * (q + h)); dx, dy = ex[0] * w, ex[1] * w
             return s.tex(*p, t, ('west' if dx > 0 else 'east') if abs(dx) > .7 else ('south' if dy > 0 else 'north'), c)
-        if not ver and abs(off) >= .4: sg = 1 if m[1] > 0 else -1                                            # ISO 129-1: el valor va sobre la línea de cota
+        if not ver and abs(off) >= .4: sg = 1 if m[1] > 0 else -1                                            # el valor va sobre la línea de cota
         M = ((A[0] + B[0]) / 2 + m[0] * h * sg, (A[1] + B[1]) / 2 + m[1] * h * sg); mx, my = m[0] * sg, m[1] * sg
         return s.tex(*M, t, ('west' if mx > 0 else 'east') if abs(mx) > .7 else ('south' if my > 0 else 'north'), c)
     def ref(s, a, b, t, an=None, c=N):
