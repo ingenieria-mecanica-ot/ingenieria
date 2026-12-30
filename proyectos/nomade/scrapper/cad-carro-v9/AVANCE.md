@@ -34,8 +34,8 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 - Carro en el puente (`10.03 - Scrapper.SLDASM`, abierto en solo lectura, sin guardar): apunta a `10.04-Carro Redler\V_Actual`, configuración Pistones, y carga la versión nueva. 0 errores y avisos al abrir; 0 errores al regenerar; 95 relaciones sin error. Lo ubica una sola relación, Coincident54, con el puente; SolidWorks lo da como no definido del todo.
 - Choques del carro contra el puente, en la posición guardada: ninguno. Las 4 ruedas tocan el riel sin penetrar. Luces al riel: barrevías 2.42 y tapa de cabecera 5.0; labio de la garra a la HEB 120 lateral 7.85.
 - STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos el 30/12, con los anillos, los M20, los rodamientos de la testera sujetos y el chaflán de los nervios TT35 (D-CR52 y CAR-14, `handoffs/2026-12-30_testera-rodamientos-sujetos-en-G.md`):
-  - 539: 90 754 292 bytes, MD5 `edf51922182d7df7b454ba322e8aecbc`;
-  - 639: 90 753 532 bytes, MD5 `1d6c5f79bf818ecacc5cdfa1fbb912b4`. Los trozos .xz ya leídos salieron de G:.
+  - 539: 90 926 984 bytes, MD5 `1bb2b43afd377290a98dba9ee5d5cc87`;
+  - 639: 90 926 025 bytes, MD5 `325e26895829285fb0611de529a91302`. Los trozos .xz ya leídos salieron de G:.
 - Archivos que aparecieron en `Comerciales`, sin usar: el retén SKF nuevo es la misma geometría que el colocado (20 932.99 mm³, 22 caras de igual área); los STEP de Rexroth 539 y 639 son byte a byte los que ya se usaron.
 
 ## Abierto
