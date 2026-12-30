@@ -1,0 +1,15 @@
+﻿sistema;archivo;componentes;archivos;no_cargados;ensambles;piezas;sin_material;tipos_chicos;instancias_chicas;fijos;docs_con_error;suprimidos;apertura_s;total_s
+Container ventilación;Containers\Ventilación\Container ventilación.SLDASM;124;27;0;5;23;23;0;0;1;3;0;8;19
+Elevador;Planos Sur Técnica\ST + FLB\Elevador\Elevador - Ensamble - 3ero.SLDASM;17;12;0;4;9;9;0;0;0;0;30;2;5
+CT Colectora FLB;10.00-Planta de Acopio\Sur Técnica\CT Colectora FLB\FLB - REV K - CT Colectora.SLDASM;6225;90;0;17;74;22;4;1921;0;0;57;18;63
+CT Puente nativo FLB;Planos Sur Técnica\ST + FLB\CT Puente FLB\FLB - REV K - Cinta puente conjunto.SLDASM;4161;183;0;29;155;50;9;1305;781;0;45;43;101
+CT Puente + Anclajes R01;10.00-Planta de Acopio\Sur Técnica\CT Puente FLB\CT Puente + Anclajes R01 (B852mm).SLDASM;4110;554;0;315;240;240;24;1028;0;0;0;32;125
+10.08 - CT Colectora;10.07 y 10.08 - Cintas\V_Actual\10.08 - CT Colectora\10.08 - CT Colectora.SLDASM;6718;101;0;22;80;35;6;1893;0;0;0;11;71
+10.07 - CT Móvil;10.07 y 10.08 - Cintas\V_Actual\10.07 - CT Móvil\10.07 - CT Móvil.SLDASM;4476;86;0;19;68;68;10;1265;0;0;0;7;49
+10.02 Torre;10.02-Torres CT Puente\V_actual\10.02-Torre CT Puente.SLDASM;89;12;0;4;9;0;0;0;0;0;8;2;6
+Container control;Containers\Control\Container control.SLDASM;24;10;0;2;9;9;0;0;1;0;0;4;10
+10.01 Arco;10.01-Arcos Reticulados\V_actual\10.01-Arco\10.01-Arco.SLDASM;179;22;0;5;18;0;0;0;0;0;0;5;13
+10.05 Antecámara;10.05-Antecámaras\Vactual\10.05-Antecámara.SLDASM;808;18;0;7;12;5;0;0;0;0;100;5;16
+Chilindrina;10.00-Planta de Acopio\Sur Técnica\Chilindrina\Chil - Ens tranporte - STEP.SLDASM;1980;300;0;148;153;153;25;498;1980;0;0;15;63
+10.06 Redler;10.04-Carro Redler\V_Actual\10.06 - Redler\10.06 - Redler.SLDASM;344;82;0;18;65;14;6;37;344;0;0;7;29
+10.03 Scrapper;10.03-Scrapper\V_Actual\10.03 - Scrapper.SLDASM;13940;638;0;208;431;182;42;4529;0;0;409;163;356

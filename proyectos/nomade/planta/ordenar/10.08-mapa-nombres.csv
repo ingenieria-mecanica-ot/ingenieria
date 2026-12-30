@@ -1,0 +1,43 @@
+﻿nombre_en_STEP;archivo_nuevo;material
+Elevador - Ensamble - 3ero;10.08 - Elevador.SLDASM;
+Base_Predeterminado<Como mecanizada>;10.08.01 - Estructura\10.08.01.01 - Base.SLDPRT;Plain Carbon Steel
+Capota mandio;10.08.01 - Estructura\10.08.01.02 - Capota cabezal motriz.SLDPRT;Plain Carbon Steel
+Chute EG a CT - R1_Predeterminado<Como mecanizada>;10.08.01 - Estructura\10.08.01.03 - Descarga a la cinta.SLDPRT;Plain Carbon Steel
+Modulo Mando Conjunto;10.08.02 - Cabezal motriz\10.08.02 - Cabezal motriz.SLDASM;
+Modulo mando - Estructura_Predeterminado<Como mecanizada>;10.08.02 - Cabezal motriz\10.08.02.01 - Estructura cabezal motriz.SLDPRT;Plain Carbon Steel
+EL - Tambor de mando - Caño;10.08.02 - Cabezal motriz\10.08.02.02 - Tambor motriz - Caño.SLDPRT;Plain Carbon Steel
+EL - Tambor mando - Eje;10.08.02 - Cabezal motriz\10.08.02.03 - Tambor motriz - Eje.SLDPRT;Plain Carbon Steel
+Maza Tambor TEK 130 110 x 155_Mando;10.08.02 - Cabezal motriz\10.08.02.04 - Tambor motriz - Maza.SLDPRT;Plain Carbon Steel
+EL - Tambor Mando - CTO Rolo;10.08.02 - Cabezal motriz\10.08.02.05 - Tambor motriz - Rolo.SLDASM;
+EL - Tambor Mando - CTO;10.08.02 - Cabezal motriz\10.08.02.06 - Tambor motriz.SLDASM;
+Modulo tensor Conjunto;10.08.03 - Cabezal tensor\10.08.03 - Cabezal tensor.SLDASM;
+Modulo tensor - Estructura_Predeterminado<Como mecanizada>;10.08.03 - Cabezal tensor\10.08.03.01 - Estructura cabezal tensor.SLDPRT;Plain Carbon Steel
+EL - Tambor tensor - Caño centrador;10.08.03 - Cabezal tensor\10.08.03.02 - Tambor tensor - Caño centrador.SLDPRT;Plain Carbon Steel
+EL - Tambor tensor - Planchuelas;10.08.03 - Cabezal tensor\10.08.03.03 - Tambor tensor - Planchuela.SLDPRT;Plain Carbon Steel
+EL - Tambor tensor - Platina central;10.08.03 - Cabezal tensor\10.08.03.04 - Tambor tensor - Platina central.SLDPRT;Plain Carbon Steel
+EL - Tambor tensor - Platina extremos;10.08.03 - Cabezal tensor\10.08.03.05 - Tambor tensor - Platina extrema.SLDPRT;Plain Carbon Steel
+EL - Tambor Tensor - Cono;10.08.03 - Cabezal tensor\10.08.03.06 - Tambor tensor - Cono.SLDPRT;Plain Carbon Steel
+EL - Tambor Tensor - Eje;10.08.03 - Cabezal tensor\10.08.03.07 - Tambor tensor - Eje.SLDPRT;Plain Carbon Steel
+Maza Tambor TEK 130 110 x 155;10.08.03 - Cabezal tensor\10.08.03.08 - Tambor tensor - Maza.SLDPRT;Plain Carbon Steel
+Tolva de carga_Predeterminado<Como mecanizada>;10.08.03 - Cabezal tensor\10.08.03.09 - Tolva de carga.SLDPRT;Plain Carbon Steel
+Placa tensor_Predeterminado<Como mecanizada>;10.08.03 - Cabezal tensor\10.08.03.10 - Placa tensora.SLDPRT;Plain Carbon Steel
+Basrra tensora;10.08.03 - Cabezal tensor\10.08.03.11 - Barra tensora.SLDPRT;Plain Carbon Steel
+Planchueka eporietre tensor;10.08.03 - Cabezal tensor\10.08.03.12 - Planchuela porta-espárrago tensor.SLDPRT;Plain Carbon Steel
+Tapa corredera plegada;10.08.03 - Cabezal tensor\10.08.03.13 - Tapa corredera plegada.SLDPRT;Plain Carbon Steel
+Tapa inspeccion;10.08.03 - Cabezal tensor\10.08.03.14 - Tapa de inspección.SLDPRT;Plain Carbon Steel
+Tapa cangilon;10.08.03 - Cabezal tensor\10.08.03.15 - Tapa de cangilones.SLDPRT;Plain Carbon Steel
+EL - Tambor tensor - CTO Rolo;10.08.03 - Cabezal tensor\10.08.03.16 - Tambor tensor - Rolo.SLDASM;
+EL - Tambor tensor - CTO;10.08.03 - Cabezal tensor\10.08.03.17 - Tambor tensor.SLDASM;
+banda y cangilon;10.08.04 - Banda y cangilones\10.08.04 - Banda y cangilones.SLDASM;
+CANGILON METALICO;10.08.04 - Banda y cangilones\10.08.04.01 - Cangilón metálico.SLDPRT;Plain Carbon Steel
+esquema tambores y banda;10.08.04 - Banda y cangilones\10.08.04.02 - Banda (esquema).SLDPRT;
+Acople BR 110 30hp;Comerciales\Acople BR 110.SLDPRT;
+plain washer grade a_din_Washer DIN 125 - A 25;Comerciales\DIN 125 - A 25.SLDPRT;Plain Carbon Steel
+unidades_conica_de_fijacion_tlk_130_110x155;Comerciales\Fijación cónica TLK 130 110x155.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M24 - N;Comerciales\ISO 4034 - M24.SLDPRT;Plain Carbon Steel
+WEG 30HP M1.stp;Comerciales\Motorreductor WEG 30 HP M1.SLDPRT;
+SNL 524-620_b;Comerciales\SKF SNL 524 - base.SLDPRT;
+M20x110-20x110_001;Comerciales\SKF SNL 524 - bulón M20x110.SLDPRT;Plain Carbon Steel
+M10_eyebolt;Comerciales\SKF SNL 524 - cáncamo M10.SLDPRT;Plain Carbon Steel
+SNL 524-620_c;Comerciales\SKF SNL 524 - tapa.SLDPRT;
+SKF_SNL 524-620;Comerciales\SKF SNL 524.SLDASM;
