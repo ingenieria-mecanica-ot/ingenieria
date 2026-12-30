@@ -63,6 +63,7 @@ class E:
         if lado in ('a', 'b'):
             p, w = (A, -1) if lado == 'a' else (B, 1); p = (p[0] + ex[0] * w * (q + h), p[1] + ex[1] * w * (q + h)); dx, dy = ex[0] * w, ex[1] * w
             return s.tex(*p, t, ('west' if dx > 0 else 'east') if abs(dx) > .7 else ('south' if dy > 0 else 'north'), c)
+        if not ver and abs(off) >= .4: sg = 1 if m[1] > 0 else -1                                            # ISO 129-1: el valor va sobre la línea de cota
         M = ((A[0] + B[0]) / 2 + m[0] * h * sg, (A[1] + B[1]) / 2 + m[1] * h * sg); mx, my = m[0] * sg, m[1] * sg
         return s.tex(*M, t, ('west' if mx > 0 else 'east') if abs(mx) > .7 else ('south' if my > 0 else 'north'), c)
     def ref(s, a, b, t, an=None, c=N):
@@ -192,16 +193,16 @@ def control_imagen(figs=None, carpeta=None, dpi=170, minimo=4):
     """Control de superposiciones por imagen. Compila cada dibujo tres veces: sin rótulos, con los rótulos en verde y sin el fondo blanco de los
     rótulos. Falla si la letra toca una línea, una flecha o un rayado, o si el fondo blanco de un rótulo tapa una línea gruesa del dibujo.
     Devuelve ([(nombre, motivo, píxeles)], carpeta) y deja en la carpeta la lámina de control `ctl_b.pdf`, con un dibujo por hoja."""
-    import subprocess, tempfile
+    import os, subprocess, tempfile
     from pathlib import Path
     import numpy as np
     from PIL import Image, ImageFilter
-    figs = figs or FIGS; figs = [f for i, f in enumerate(figs) if f not in figs[:i]]; d = Path(carpeta or tempfile.mkdtemp()); d.mkdir(parents=True, exist_ok=True); mal = []
+    figs = figs or FIGS; figs = [f for i, f in enumerate(figs) if f not in figs[:i]]; d = Path(carpeta or tempfile.mkdtemp()); d.mkdir(parents=True, exist_ok=True); mal = []; PLANT = Path(__file__).resolve().parents[3] / 'plantillas'
     for f in d.glob('ctl_*'): f.unlink()
     for v, est in (('a', 'text opacity=0'), ('b', 'text=green'), ('c', 'text opacity=0,fill=none')):
-        (d / f'ctl_{v}.tex').write_text(r'\documentclass[tikz,border=3pt]{standalone}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,amssymb,pgfplots}\pgfplotsset{compat=1.18}\definecolor{bad}{HTML}{B0372B}\usetikzlibrary{patterns.meta,arrows.meta}'
-                                         + rf'\tikzset{{rotulo/.style={{{est}}}}}\begin{{document}}' + '\n'.join(c for _, c in figs) + r'\end{document}', encoding='utf-8')
-        p = subprocess.run(['pdflatex', '-interaction=nonstopmode', f'ctl_{v}.tex'], cwd=d, stdout=subprocess.PIPE, text=True, errors='ignore')
+        (d / f'ctl_{v}.tex').write_text(r'\documentclass[tikz,border=3pt]{standalone}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,amssymb,pgfplots}\pgfplotsset{compat=1.18}\definecolor{bad}{HTML}{B0372B}\usetikzlibrary{patterns.meta,arrows.meta}\IfFileExists{shigley-tikz.sty}{\usepackage{shigley-tikz}}{}'
+                                         + rf'\tikzset{{rotulo/.append style={{{est}}},txtcota/.append style={{{est}}},txtiso/.append style={{{est}}}}}\begin{{document}}' + '\n'.join(c for _, c in figs) + r'\end{document}', encoding='utf-8')
+        p = subprocess.run(['pdflatex', '-interaction=nonstopmode', f'ctl_{v}.tex'], cwd=d, env={**os.environ, 'TEXINPUTS': f'.:{PLANT}:'}, stdout=subprocess.PIPE, text=True, errors='ignore')
         assert (d / f'ctl_{v}.pdf').exists(), p.stdout[-800:]
         subprocess.run(['pdftoppm', '-r', str(dpi), '-png', f'ctl_{v}.pdf', f'ctl_{v}'], cwd=d, check=True)
     L = [sorted(d.glob(f'ctl_{v}-*.png')) for v in 'abc']; assert all(len(l) == len(figs) for l in L), ([len(l) for l in L], len(figs))

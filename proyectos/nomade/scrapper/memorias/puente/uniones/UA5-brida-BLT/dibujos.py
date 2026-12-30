@@ -2,14 +2,19 @@
 u hacia el interior del puente, v hacia arriba [mm]. Solo dibuja: los valores entran ya calculados."""
 import math
 import numpy as np
-from esquemas import E, R, Z, N, mohr, elemento, diagramas
+from esquemas import FIGS, E, R, Z, N, mohr, elemento, diagramas
 
 U0, U1, V0, V1, BC, EV = -150, 150, -137.5, 187.5, 60, -12.5              # placa G, medio cordón y altura de su eje
 kn = lambda x, d=1: f'{x / 1e3:.{d}f}'
 
 
+def registrar(nombre, codigo):
+    """Suma al control por imagen una figura escrita a mano."""
+    FIGS.append((nombre, codigo)); return codigo
+
+
 def frente(P, ancho=4.6, nom='', tubo=True, m=60):
-    e = E(ancho, U0 - m, U1 + m, nom); e.rec(U0, V0, U1, V1)
+    e = E(ancho, U0 - m, U1 + m, nom); e.rec(U0, V0, U1, V1, e=f'thick,rounded corners={31.75 * e.k:.3f}cm')
     if tubo:
         e.rer(-BC, EV - BC, BC, EV + BC, paso=2.4).rec(-BC + 6, EV - BC + 6, BC - 6, EV + BC - 6, f='fill=white', e='thin')
         e.rer(-6.35, V0 + 5, 6.35, EV - BC, paso=2, e='thin').rer(-BC - 60, EV - 6.35, -BC, EV + 6.35, paso=2, e='thin')
@@ -82,7 +87,7 @@ def borde(P, i, lc, d, ancho=4.0):
 
 def seccion_g(P, Vt, ancho=4.6):
     """Sección bruta de la placa G que toma el corte."""
-    e = frente(P, ancho, 'seccion', m=30); e.linea((U0 - 12, 40), (U1 + 12, 40), e='very thick', c=R).cota((U0, V0), (U1, V0), '300', -.35).fle((U1 + 14, 25 if Vt[1] < 0 else -20), (U1 + 14, -20 if Vt[1] < 0 else 25)).tex(U1 + 20, 2, f'${kn(math.hypot(*Vt), 1)}$ kN', 'west', R)
+    e = frente(P, ancho, 'seccion', m=30); e.linea((U0 - 12, 40), (U1 + 12, 40), e='very thick', c=R).cota((U0, V0), (U1, V0), '300', -.5).fle((U1 + 14, 25 if Vt[1] < 0 else -20), (U1 + 14, -20 if Vt[1] < 0 else 25)).tex(U1 + 20, 2, f'${kn(math.hypot(*Vt), 1)}$ kN', 'west', R)
     return e.out()
 
 
@@ -92,7 +97,7 @@ def linea_flex(P, lin, beff, bmax, ini, ancho=4.8):
     a, b = ini, ini + beff; f = V0 if lin == 'abajo' else V1 if lin == 'arriba' else U0 if lin == 'afuera' else U1
     q = [(a, c), (b, c), (b, f), (a, f)] if h else [(c, a), (c, b), (f, b), (f, a)]
     e.macizo(q, R, .18).linea(q[0], q[1], e='very thick', c=R)
-    if h: e.cota((a, f), (b, f), f'$b_{{ef}}={beff:.0f}$', -.35 if s < 0 else .35, c=R)
+    if h: e.cota((a, f), (b, f), f'$b_{{ef}}={beff:.0f}$', -.5 if s < 0 else .5, c=R)
     else: e.cota((f, a), (f, b), f'$b_{{ef}}={beff:.0f}$', .35 if s < 0 else -.35, c=R)
     return e.out()
 
@@ -146,14 +151,14 @@ def grupo(segs, h, q, lados, ancho=4.4, nom='grupo', marca=None):
     e = E(ancho, xm - .8 * L, xm + .8 * L, nom)
     for a, b in segs: e.linea(a, b, e='line width=2pt')
     if marca: e.raw(rf'\fill[{R}] ({marca[0]:.1f},{marca[1]:.1f}) circle ({.07 / e.k:.1f});').ref(marca, (marca[0] + .12 * L, marca[1] + .16 * L), f'$q={q:.0f}$ N/mm', c=R)
-    a, b = segs[lados]; e.cota(a, b, f'{math.hypot(b[0] - a[0], b[1] - a[1]):.0f}', -.3 if a[1] == b[1] else .3)
+    a, b = segs[lados]; e.cota(a, b, f'{math.hypot(b[0] - a[0], b[1] - a[1]):.0f}', -.5 if a[1] == b[1] else .3)
     e.tex(min(xs) - .1 * L, max(ys) + .1 * L, f'$\\triangle\\,z{h:.0f}$', 'south east'); return e.out()
 
 
 def filete(h, ancho=3.8):
     """Garganta del filete."""
     e = E(ancho, -30, 34, 'filete'); e.rer(-26, -12, 26, 0, paso=2.4).rer(-26, 0, -14 + 8, 26, ang=-45, paso=2.4)
-    e.pol([(-6, 0), (10, 0), (-6, 16)], f='fill=black!15').linea((-6, 0), (2, 8), e='very thick', c=R).ref((-1, 5), (10, 18), f'$a=0.707\\cdot{h:.0f}$', c=R).cota((-6, 0), (10, 0), f'$z={h:.0f}$', -.75); return e.out()
+    e.pol([(-6, 0), (10, 0), (-6, 16)], f='fill=black!15').linea((-6, 0), (2, 8), e='very thick', c=R).ref((-1, 5), (10, 18), f'$a=0.707\\cdot{h:.0f}$', c=R).cota((-6, 0), (10, 0), f'$z={h:.0f}$', -1.05); return e.out()
 
 
 def seccion_nervio(s, t, ancho=4.8):

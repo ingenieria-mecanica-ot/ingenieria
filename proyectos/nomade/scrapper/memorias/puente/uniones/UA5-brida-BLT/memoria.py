@@ -80,29 +80,29 @@ def esquema_frente():
 """ + h + r"""
 \sgcentro{150,125}{70}
 % cotas desde bordes de la placa G
-\draw[ext] (0,0) -- (0,-34); \draw[ext] (300,0) -- (300,-34);
-\draw[cota] (0,-30) -- node[txtcota]{300} (300,-30);
-\draw[ext] (0,325) -- (-54,325); \draw[ext] (0,0) -- (-54,0);
-\draw[cota] (-50,0) -- node[txtcota,rotate=90]{325} (-50,325);
-\draw[ext] (55,65) -- (55,-14); \draw[ext] (103.73,30) -- (103.73,-14);
-\draw[cota] (0,-10) -- node[txtcota,below=1pt]{55} (55,-10);
-\draw[cota] (55,-10) -- node[txtcota,below=1pt]{48,7} (103.73,-10);
-\draw[cota] (103.73,-10) -- node[txtcota,below=1pt]{92,5} (196.27,-10);
-\draw[ext] (0,30) -- (-34,30); \draw[ext] (0,65) -- (-20,65); \draw[ext] (0,210) -- (-20,210); \draw[ext] (0,245) -- (-34,245);
-\draw[cota] (-30,0) -- node[txtcota]{30} (-30,30);
-\draw[cota] (-16,0) -- node[txtcota]{65} (-16,65);
-\draw[cota] (-16,65) -- node[txtcota]{145} (-16,210);
-\draw[cota] (-30,210) -- node[txtcota]{35} (-30,245);
-\draw[cota] (-30,245) -- node[txtcota]{80} (-30,325);
-\draw[ext] (25,-2) -- (25,-54); \draw[ext] (275,-2) -- (275,-54);
-\draw[cota] (25,-50) -- node[txtcota]{250 (base UT)} (275,-50);
-\draw[cota] (0,-50) -- node[txtcota,below=1pt]{25} (25,-50);
+\draw[ext] (0,0) -- (0,-74); \draw[ext] (300,0) -- (300,-49);
+\draw[cota] (0,-45) -- node[txtiso]{300} (300,-45);
+\draw[ext] (0,325) -- (-68,325); \draw[ext] (0,0) -- (-68,0);
+\draw[cota] (-64,0) -- node[txtiso,rotate=90]{325} (-64,325);
+\draw[ext] (55,65) -- (55,-24); \draw[ext] (103.73,30) -- (103.73,-24); \draw[ext] (196.27,30) -- (196.27,-24);
+\draw[cota] (0,-20) -- node[txtiso,pos=0.73]{55} (55,-20);
+\draw[cota] (55,-20) -- node[txtiso]{48,7} (103.73,-20);
+\draw[cota] (103.73,-20) -- node[txtiso]{92,5} (196.27,-20);
+\draw[ext] (0,30) -- (-42,30); \draw[ext] (0,65) -- (-20,65); \draw[ext] (0,210) -- (-20,210); \draw[ext] (0,245) -- (-42,245);
+\draw[cota] (-38,0) -- node[txtiso,rotate=90]{30} (-38,30);
+\draw[cota] (-16,0) -- node[txtiso,pos=0.75,rotate=90]{65} (-16,65);
+\draw[cota] (-16,65) -- node[txtiso,rotate=90]{145} (-16,210);
+\draw[cota] (-38,210) -- node[txtiso,rotate=90]{35} (-38,245);
+\draw[cota] (-38,245) -- node[txtiso,rotate=90]{80} (-38,325);
+\draw[ext] (25,-2) -- (25,-74); \draw[ext] (275,-2) -- (275,-74);
+\draw[cota] (25,-70) -- node[txtiso]{250 (base UT)} (275,-70);
+\draw[cota] (0,-70) -- node[txtiso]{25} (25,-70);
 \node[rotulo,anchor=south] at (345,133) {G1};
 \node[rotulo,anchor=west] at (160,400) {G2};
-\node[rotulo] at (105,195) {G};
+\node[rotulo] at (265,297) {G};
 \node[rotulo] at (172,14) {G3};
 \node[rotulo] at (60,146) {G3};
-\node[rotulo,fill=white,inner sep=1pt] at (150,100) {cordón};
+\node[rotulo] at (180,150) {cordón};
 \end{tikzpicture}"""
 
 
@@ -110,14 +110,14 @@ def esquema_nervio():
     """Nervio G3 visto de costado: placa G a la izquierda, pared del cordón arriba. Medidas en mm."""
     return r"""
 \begin{tikzpicture}[x=0.7mm,y=0.7mm,font=\footnotesize]
-\draw[chapa corte] (-12.7,-85) rectangle (0,25);
+\draw[chapa corte] (-12.7,-90) rectangle (0,25);
 \draw[perfil corte] (0,0) rectangle (150,6.35);
 \draw[chapa vista] (10,0) -- (120,0) -- (120,-20) -- (20,-60) -- (0,-60) -- (0,-10) -- cycle;
-\draw[ext] (120,-22) -- (120,-78); \draw[ext] (20,-62) -- (20,-70);
-\draw[cota] (0,-74) -- node[txtcota,below=1pt]{120} (120,-74);
-\draw[cota] (0,-66) -- node[txtcota,right=6pt]{20} (20,-66);
+\draw[ext] (120,-22) -- (120,-85); \draw[ext] (20,-62) -- (20,-73);
+\draw[cota] (0,-81) -- node[txtiso]{120} (120,-81);
+\draw[cota] (0,-70) -- node[txtiso]{20} (20,-70);
 \draw[ext] (-14,0) -- (-28,0); \draw[ext] (-14,-60) -- (-28,-60);
-\draw[cota] (-24,-60) -- node[txtcota,rotate=90]{60} (-24,0);
+\draw[cota] (-24,-60) -- node[txtiso,rotate=90]{60} (-24,0);
 \node[rotulo] at (45,-25) {G3};
 \node[rotulo,anchor=south] at (75,8) {pared del cordón};
 \node[rotulo,anchor=south] at (-6,27) {G};
@@ -133,7 +133,7 @@ def esquema_corte():
 % alma de la testera (comercial) en corte, sin agujeros
 \fill[pattern={Lines[angle=45,distance=3.2pt,line width=0.35pt]},pattern color=black!50] (-15.9,-40) rectangle (0,450);
 \draw[sg/visible] (0,-40) -- (0,450); \draw[sg/fina] (-15.9,-40) -- (-15.9,450);
-\node[rotulo,rotate=90] at (-30,120) {alma de la testera};
+\node[rotulo,rotate=90,anchor=south] at (-19,120) {alma de la testera};
 % base UT y placa G
 \draw[chapa corte inv] (0,0) rectangle (31.75,275);
 \draw[chapa corte] (31.75,0) rectangle (44.45,325);
@@ -149,23 +149,23 @@ def esquema_corte():
 \draw[hex] (48.55,228) rectangle (61.05,262);
 \draw[bulon] (3.55,235) rectangle (44.45,255);
 \draw[eje gris] (-25,245) -- (75,245);
-\draw[eje gris] (-25,125) -- (245,125);
+\draw[eje gris] (-15.9,125) -- (245,125);
 % cotas desde las caras de las piezas
-\draw[ext] (0,-12) -- (0,-34); \draw[ext] (31.75,-2) -- (31.75,-34); \draw[ext] (44.45,-2) -- (44.45,-34);
-\draw[cota] (0,-30) -- node[txtcota,below=2pt]{31,75} (31.75,-30);
-\draw[cota1] (70,-20) -- (44.45,-20); \draw[cota1] (6,-20) -- (31.75,-20); \node[txtcota] at (88,-20) {12,7};
+\draw[ext] (0,-12) -- (0,-54); \draw[ext] (31.75,-2) -- (31.75,-54); \draw[ext] (44.45,-2) -- (44.45,-34);
+\draw[cota] (0,-50) -- (31.75,-50); \node[rotulo,anchor=west] at (34,-50) {31,75};
+\draw[cota1] (70,-20) -- (44.45,-20); \draw[cota1] (6,-20) -- (31.75,-20); \node[rotulo] at (90,-20) {12,7};
 \draw[ext] (-11.45,233) -- (-11.45,208);
-\draw[cota] (-11.45,212) -- (0,212); \node[txtcota,anchor=east] at (-18,205) {11,45};
+\draw[cota] (-11.45,212) -- (0,212); \node[rotulo,anchor=east] at (-18,212) {11,45};
 \draw[ext] (44.45,435) -- (44.45,455); \draw[ext] (176.04,362) -- (176.04,455);
-\draw[cota] (44.45,450) -- node[txtcota]{131,6} (176.04,450);
+\draw[cota] (44.45,450) -- node[txtiso]{131,6} (176.04,450);
 % símbolo ISO 2553: filete z 8, lado de la flecha, todo alrededor
 \draw[sg/fina,-{Stealth[length=4pt]}] (-45,380) -- (1,284);
 \draw[sg/fina] (-45,380) -- (-125,380);
 \draw[sg/fina] (-45,380) circle (4);
 \draw[sg/fina] (-85,380) -- (-85,370) -- (-75,380);
 \node[anchor=east,inner sep=1pt] at (-88,371) {z8};
-\node[rotulo] at (16,140) {UT}; \node[rotulo] at (38,30) {G}; \node[rotulo] at (110,300) {G2};
-\node[rotulo] at (150,125) {cordón};
+\draw[sg/fina] (22,30) -- (80,30); \fill (22,30) circle (1.6); \node[rotulo,anchor=west] at (80,30) {UT, base roscada}; \draw[sg/fina] (38,8) -- (80,8); \fill (38,8) circle (1.6); \node[rotulo,anchor=west] at (80,8) {G, placa}; \node[rotulo] at (110,300) {G2};
+\node[rotulo] at (150,150) {cordón};
 \end{tikzpicture}"""
 
 
@@ -233,11 +233,11 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 \item \textbf{Fuera del alcance:} filetes barra--chapa, cartela--cordón y cordón--placa G, y los modos de las barras en la unión (memoria del nudo NS-8); el alma de la testera (pieza comercial, Fabricante).
 \end{itemize}
 """)
-    A(r"\begin{figure}[H]\centering" + esquema_frente() +
+    A(r"\begin{figure}[H]\centering" + G_.registrar('figura-frente', esquema_frente()) +
       r"\caption{Brida BLT vista desde el puente: placa G, base UT detrás (oculta), cordón, cartelas y nervios G3 en corte. Cotas en mm, desde los bordes de G. Los nervios G3 los fija la Decisión interna D-136; el resto es del STEP.}\label{fig:esq}\end{figure}")
-    A(r"\begin{figure}[H]\centering" + esquema_nervio() +
+    A(r"\begin{figure}[H]\centering" + G_.registrar('figura-nervio', esquema_nervio()) +
       r"\caption{Nervio BLT-G3 de costado: chapa de 12,7~mm, la misma pieza en las dos posiciones. Medidas en mm.}\label{fig:g3}\end{figure}")
-    A(r"\begin{figure}[H]\centering" + esquema_corte() +
+    A(r"\begin{figure}[H]\centering" + G_.registrar('figura-corte', esquema_corte()) +
       r"\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$45 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}")
     A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.', '3 & 22 dic 2026 & Emisión con filete de 8 mm entre la cartela BLT-G2 y la placa G.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
 
