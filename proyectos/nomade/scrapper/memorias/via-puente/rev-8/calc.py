@@ -57,7 +57,7 @@ DIN 536-1 & Riel A75: $W_x$, $I_x$ y masa (tabla de propiedades); resistencia, t
 \end{itemize}
 \section{Datos de entrada}
 \begin{center}""" + ESQ + r"""\\[2pt]{\footnotesize Vista lateral de la vía con las dos ruedas de una testera (mm). Separación dibujada: 350.}\end{center}
-\begin{center}\small\begin{tabular}{@{}llrrl@{}}\toprule Uso & Criterio & $P_1$ (kN) & $P_2$ (kN) & Corrida y combinación\\\midrule
+\begin{center}\footnotesize\begin{tabular}{@{}llrrl@{}}\toprule Uso & Criterio & $P_1$ (kN) & $P_2$ (kN) & Corrida y combinación\\\midrule
 """ + par + r"""\bottomrule\end{tabular}\\[2pt]{\footnotesize Modelo estructural RISA V28 Pistón, 7 corridas (7 posiciones del carro).}\end{center}
 \section{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
