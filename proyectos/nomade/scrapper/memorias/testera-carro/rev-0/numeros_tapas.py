@@ -5,8 +5,8 @@ import types
 from math import pi, sqrt
 from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
-M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 1013 - 821.9, 906.4 - 846.95; W = M * g; RS, RA, MR = 12.0, 1.0, .60      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado, kN; MR: momento del reductor sobre el eje en el rodamiento de afuera, kN·m (ver «Soporte del reductor» en rev-1/calculo.py)
-# ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 25.05. Los dos momentos son de signo contrario: vale el mayor
+M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 1013 - 819.9, 906.4 - 846.95; W = M * g; RS, RA, MR, MB, MP = 11.0, 1.0, .89, 1.17, .56      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado, kN; MR y MB: momento del reductor sobre el eje, en el rodamiento de afuera y en la boca del eje hueco, con el empuje a lo largo que toma el soporte, kN·m (ver «Soporte del reductor» en rev-1/calculo.py)
+# ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 27.05. Los dos momentos son de signo contrario: vale el mayor
 def hombro(D, d, r=1.5):
     """Kt a flexión y Kts a torsión de un escalón de eje: Peterson 3.ª ed., gráficos 3.10 y 3.12 (la torsión, para t/r de 0.25 a 4)."""
     t = (D - d) / 2; h = t / r; q = sqrt(h); x = 2 * t / D; assert .1 <= h <= 20
@@ -19,13 +19,14 @@ def corre():
     s = AQ.read_text(encoding='utf-8')
     i = s.index('G_MOT, X_MOT, R_BUJ'); j = s.index('   #', i); s = s[:i] + f'G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = {W}, {ZG}, 150., 8.9, 15., {ZB}, 0.' + s[j:]
     i = s.index('fb = 4 * K_BUJ'); j = s.index('if mot else 0.;', i); s = s[:i] + f'fb = {RS + RA} ' + s[j:]      # fuerza vertical del soporte sobre el eje, en el plano de la chapa del brazo
-    for a, b in (('D_CUB, D_ROD, D_PUN = 200., 161.2, 80., 65., 50.', 'D_CUB, D_ROD, D_PUN = 200., 141.8, 85., 80., 50.'), ("('escalon', Ri * 37.5, D_ROD)", "('escalon', Ri * 39., D_ROD)"), ("Rr * 34.7 + Mov, 75.)", "Rr * 34.7 + Mov, 90.)"), ('Rr * 15.5 + Mov', 'Rr * 16.5 + Mov'),
+    for a, b in (('D_CUB, D_ROD, D_PUN = 200., 161.2, 80., 65., 50.', 'D_CUB, D_ROD, D_PUN = 200., 139.8, 85., 80., 50.'), ("('escalon', Ri * 37.5, D_ROD)", "('escalon', Ri * 39., D_ROD)"), ("Rr * 34.7 + Mov, 75.)", "Rr * 34.7 + Mov, 90.)"), ('Rr * 15.5 + Mov', 'Rr * 16.5 + Mov'),
                  ('D_ESP, L_ESP, PCD, N_M12 = 150.', 'D_ESP, L_ESP, PCD, N_M12 = 160.'), ('C_, C0, HV = 221., 230.', 'C_, C0, HV = 264., 275.'), ('R + 2.8 * H if H <= .24 * R else .67 * R + 4.2 * H', 'R + 3.1 * H if H <= .22 * R else .67 * R + 4.6 * H')):
         assert a in s, a; s = s.replace(a, b)
     # reacción con sus dos direcciones: vertical (rueda, empuje lateral, peso del reductor) y a lo largo del riel (tracción). El par del reductor sale por el soporte como cupla: no carga el eje
     for a, b in (('N = hypot(N, max(Lo, 2 * T / D))', 'Lx = max(Lo, 2 * T / D); N0 = N; N = hypot(N, Lx)'),
-                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + (K_ * (G_MOT * (1 + X_MOT / L) + RA_ * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA))),
-                 ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = K_ * max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)'),
+                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + (K_ * RA_ if mot else 0.) + (K_ * MR_ / L if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA)).replace('MR_', str(MR * 1e3))),
+                 ("f['Mov'] / n, f['fb'] / n)", f"{MP * 1e3} if f['mot'] else 0., f['fb'] / n)"),      # rueda patinando: el rozamiento se agota a lo largo del riel y no hay empuje lateral de oblicuidad; MP es el momento de ese caso
+                 ('mov = (G_MOT * X_MOT + fb * X_BUJ)', f'mov = K_ * {max(MR, MB) * 1e3}'),
                  ('def reac(N, H, T, Lo):', 'def reac(N, H, T, Lo, K_=1.):'), ("f['Nr'] = reac(N, H, T, Lo)", "f['Nr'] = reac(N, H, T, Lo, nu(lc))"),      # K_: el nu de la combinación, también en el peso y en la fuerza del soporte
                  ('9550 * 1.5 / 1420 * 44.23', '9550 * 1.5 / 1410 * 42.72')):      # KL2 de 33 rpm, Lentax 723, pág. 20
         assert a in s, a; s = s.replace(a, b)
@@ -41,7 +42,7 @@ if __name__ == '__main__':
     kv = (60 * n.RPM * 40000 / 1e6)**.3; q_ = n.C12
     pf = max(z['r'][0] for z in q_)
     def fijo(z):
-        m = z['nu']; Rf = sqrt((z['N'] / m * .518 + ((RS + RA) * 25.05 / n.L + W * 100 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * n.T_PLACA / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
+        m = z['nu']; Rf = sqrt((z['N'] / m * .5 + (MR * 1e3 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * n.T_PLACA / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
         return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
     f('Rodamiento 22216 flotante (lado motor): vida, CMAA clase F', pf * kv, 264., 'kN'); f('Rodamiento 22216 fijo (punta): vida con el empuje lateral', max(map(fijo, q_)) * kv, 264., 'kN')
     f('Rodamiento 22216: carga estática, con empuje', max(z['R'] + 3. * z['H'] for z in n.F), 275., 'kN')

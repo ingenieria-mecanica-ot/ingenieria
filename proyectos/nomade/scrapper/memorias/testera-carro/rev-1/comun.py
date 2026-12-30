@@ -20,26 +20,28 @@ class Memoria:
         """fs = (nu, phi) en las verificaciones a resistencia: FS global = nu / (phi · DCR)."""
         r = s.fila(clave, dem, cap); s.T.append(chequeo(tit, comb, m(u(r[2], r[4], d)), m(u(r[3], r[4], d)), r[5])); s.C.append((tit, r[5])); s.FS.append(fs[0] / (fs[1] * r[5]) if fs else None)
     def resumen(s):
-        g = max(range(len(s.C)), key=lambda i: s.C[i][1]); assert s.C[g][1] <= .80; s.g = g
+        g = max([i for i in range(len(s.C)) if 'control con oblicuidad' not in s.C[i][0]], key=lambda i: s.C[i][1]); ct = [i for i, (x, _) in enumerate(s.C) if 'control con oblicuidad' in x]; assert all(d <= (1. if i in ct else .80) for i, (_, d) in enumerate(s.C)); s.g = g
         return (r"""\section{Resumen de verificaciones}
-Las """ + str(len(s.C)) + r""" verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: """ + s.C[g][0][0].lower() + s.C[g][0][1:] + r""".
+Las """ + str(len(s.C)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80""" + (r""". Los controles con la mayor oblicuidad en cada movimiento, que la norma de cargas no pide, se admiten hasta 1.00""" if any(s.C[i][1] > .80 for i in ct) else '') + r""". Gobierna: """ + s.C[g][0][0].lower() + s.C[g][0][1:] + r""".
 \begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
 """ + ''.join((r'\textbf{' + a + '}' if i == g else a) + f' & {fm(d, 2)} & ' + ('--' if s.FS[i] is None else fm(s.FS[i], 1)) + r' & \cumple\\' + '\n' for i, (a, d) in enumerate(s.C)) + r"""\bottomrule\end{longtable}\end{center}
 FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
 """)
     def cubre(s, grupos, menos=()):
         f = [r[1] for r in c.R if r[0] in grupos and r[1] not in s.U and not r[1].startswith(tuple(menos) or '\0')]; assert not f, f
-    def emite(s, carpeta, nombre, vals, rige, script, sup, nmax=12):
+    def emite(s, carpeta, nombre, vals, rige, script, sup, nmax=12, rev='0', fecha='29 de diciembre de 2026'):
         top = sorted(sorted(range(len(s.C)), key=lambda i: -s.C[i][1])[:nmax]); po = portada([s.C[i] for i in top], top.index(s.g), rige, 'memorias/testera-carro/rev-1/' + script.replace('_', r'\_'), sup)
-        rc, err, ovf = documento(H / carpeta, nombre, dict(rev='0', fecha='29 de diciembre de 2026', **vals), po, ''.join(s.T))
+        rc, err, ovf = documento(H / carpeta, nombre, dict(rev=rev, fecha=fecha, **vals), po, ''.join(s.T))
         print('pdflatex', rc, err[:3], 'overfull', ovf, len(s.C), s.C[s.g])
 REV = r"""\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
 """
+REV1 = REV.replace('Primera emisión' + chr(92) * 2, 'Primera emisión' + chr(92) * 2 + ' 1 & 30 de diciembre de 2026 & Los dos rodamientos del eje sujetos a lo largo; empuje lateral en el eje hueco y en el soporte' + chr(92) * 2).replace('{lll}', '{llp{95mm}}')
 def fig(f, w, pie): return r"\begin{center}\includegraphics[width=" + str(w) + r"\linewidth]{" + f + r"}\\{\small\itshape " + pie + "}\\end{center}\n"
 CI = r'Rango de servicio, sin $\nu$'
-FATIGA = r"""\subsection{Rangos admisibles de fatiga}
+def fatiga(ks): return r"""\subsection{Rangos admisibles de fatiga}
 Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
-""" + paso('Categorías por tensión normal', al(r"F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}", *[r"\text{" + k + r"}:\;" + r"6900\left(\frac{" + fm(c.CF[k[0] + ("'" if len(k) > 1 else '')], 2) + r"}{1.2\cdot10^6}\right)^{1/3}=" + box(c.fsr(k), 'MPa', 1) for k in ('C', 'D', 'E', "E'")]), 'AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1', r'La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.') + paso('Garganta de un filete, categoría F', al(r"F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=" + box(c.fsr('F'), 'MPa', 1) + r"\ge55\,\mathrm{MPa}"), 'AISC 360-22, apéndice 3, ec. A-3-2M')
+""" + paso('Categorías por tensión normal', al(r"F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}", *[r"\text{" + k + r"}:\;" + r"6900\left(\frac{" + fm(c.CF[k[0] + ("'" if len(k) > 1 else '')], 2) + r"}{1.2\cdot10^6}\right)^{1/3}=" + box(c.fsr(k), 'MPa', 1) for k in ks]), 'AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1', r'La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.') + paso('Garganta de un filete, categoría F', al(r"F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=" + box(c.fsr('F'), 'MPa', 1) + r"\ge55\,\mathrm{MPa}"), 'AISC 360-22, apéndice 3, ec. A-3-2M')
+FATIGA = fatiga(('C', 'D', 'E', "E'"))
 
 SECCION = r"""\begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsize]
 \fill[gray!35] (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);

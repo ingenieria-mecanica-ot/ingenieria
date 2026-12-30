@@ -12,7 +12,7 @@ t(r"""\section{Objeto, alcance y revisiones}
 Se verifica el cajón soldado de la testera del carro del redler, con sus cordones y la base roscada donde se abulona el larguero. El carro lleva dos testeras: la motriz, con los dos motorreductores, y la conducida. El cajón es el mismo en las dos.
 
 Fuera del alcance, con memoria propia: rueda, eje, rodamientos y alojamientos; soporte del motorreductor; garra antivuelco.
-""" + REV + r"""
+""" + REV1.replace("; empuje lateral en el eje hueco y en el soporte", "; reacción mayor del rodamiento sobre la pared") + r"""
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
 ISO 5049-1 & Cargas, casos y factor $\nu$: 1.50 caso I, 1.33 caso II, 1.20 caso III\\
@@ -215,4 +215,4 @@ S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tap
 M.cubre(('Cordones', 'Cajón', 'Base del larguero'))
 if __name__ == '__main__':
     M.emite('memoria-2', 'memoria-cajon-testera-carro', dict(titulo='Cajón de la testera del carro', subtitulo='Carro del redler · cajón soldado, cordones y base del larguero', titulo_corto='Cajón de la testera del carro'),
-            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'RISA V20 y V28, pistones, con ISO 5049-1')], 'memoria_2.py', 'reparto del empuje lateral en la pared.')
+            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'RISA V20 y V28, pistones, con ISO 5049-1')], 'memoria_2.py', 'reparto del empuje lateral en la pared.', rev='1', fecha='30 de diciembre de 2026')

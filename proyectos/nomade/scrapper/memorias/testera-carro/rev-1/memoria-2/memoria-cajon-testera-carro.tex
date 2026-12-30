@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Carro del redler · cajón soldado, cordones y base del larguero}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Cajón de la testera del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
-\newcommand{\FechaRev}{29 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -261,7 +261,7 @@ Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga 
 Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.72 & \cumple\\
 Cordones que le entregan la fuerza a la pared: fatiga & 0.40 & \cumple\\
 Tapa de cabecera: golpe contra el tope & 0.61 & \cumple\\
-Pared–alma: fatiga de la garganta & 0.54 & \cumple\\
+Pared–alma: fatiga de la garganta & 0.55 & \cumple\\
 Rosca M16 en la base: barrido & 0.66 & \cumple\\
 Fondo en el extremo de la base: fatiga & 0.44 & \cumple\\
 Fondo en el agujero alargado, sección neta: fatiga & 0.40 & \cumple\\
@@ -285,7 +285,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica el cajón soldado de la testera del carro del redler, con sus cordones y la base roscada donde se abulona el larguero. El carro lleva dos testeras: la motriz, con los dos motorreductores, y la conducida. El cajón es el mismo en las dos.
 
 Fuera del alcance, con memoria propia: rueda, eje, rodamientos y alojamientos; soporte del motorreductor; garra antivuelco.
-\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{llp{95mm}}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos del eje sujetos a lo largo; reacción mayor del rodamiento sobre la pared\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -328,12 +328,12 @@ $\Delta V$ & Rango de la carga de una rueda, sin $\nu$ & 9.14\,kN & RISA V28\\
 $H_m$ & Empuje lateral de la rueda motriz en el caso I, sin $\nu$ & 1.95\,kN & RISA V28\\
 $H_s$ & Mayor empuje lateral de cualquier rueda, casos I y II, sin $\nu$; se usa en la flexión de la pared & 8.12\,kN & RISA V28\\
 $T_p$ & Par de placa del motorreductor en la rueda & 434\,N·m & Lentax 723\\
-$R$ & Reacción mayor del rodamiento sobre la pared & 63.83\,kN & Memoria de la rueda\\
+$R$ & Reacción mayor del rodamiento sobre la pared & 64.70\,kN & Memoria de la rueda\\
 $w$ & Cateto de un filete & mm & CAD\\
 $x$ & Distancia al centro de la testera; la rueda está en 1250 & mm & CAD\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 34 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: alma donde termina el fondo: fatiga.
+Las 34 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: alma donde termina el fondo: fatiga.
 \begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
 Cajón junto a la rueda: axial, flexión y par del motor & 0.63 & 2.7 & \cumple\\
 Almas: corte con la torsión del empuje lateral & 0.23 & 7.3 & \cumple\\
@@ -351,8 +351,8 @@ Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.72 & -- 
 Cordones que le entregan la fuerza a la pared: fatiga & 0.40 & -- & \cumple\\
 Brida de la diagonal de 28.6: flexión entre almas & 0.22 & 7.6 & \cumple\\
 Tapa de cabecera: golpe contra el tope & 0.61 & 2.2 & \cumple\\
-Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia & 0.27 & 7.4 & \cumple\\
-Pared–alma: fatiga de la garganta & 0.54 & -- & \cumple\\
+Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia & 0.27 & 7.3 & \cumple\\
+Pared–alma: fatiga de la garganta & 0.55 & -- & \cumple\\
 Pared–alma: fatiga del alma & 0.24 & -- & \cumple\\
 Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia & 0.30 & 6.7 & \cumple\\
 Alma–tapa superior: fatiga de la garganta & 0.16 & -- & \cumple\\
@@ -472,12 +472,12 @@ Cada filete se controla en su garganta y en las dos piezas que une. El electrodo
 \text{alma de 4.8, F-24}:\;0.75\cdot0.6\cdot360\cdot4.8=778\ \mathrm{N/mm}\\[2pt]
 \text{tapa o fondo de 6.35, F-24}:\;0.75\cdot0.6\cdot360\cdot6.35=1\,029\ \mathrm{N/mm}\\[2pt]
 \text{pared de 19.05, F-36}:\;0.75\cdot0.6\cdot490\cdot19.05=4\,201\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4, ec. J2-3 y J4.2, ec. J4-4}
-\chequeo{Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia}{RISA V28, Izquierda, combinación 12, rueda M508}{$184.72\,\mathrm{N/mm}$}{$687.20\,\mathrm{N/mm}$}{0.27}{\okbox}
-\paso{Fuerza por milímetro}{Solo trabaja la media vuelta de arriba. Se cuenta con Ø220, menor que el real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{R}{\pi\,d/2}=\frac{63\,833}{\pi\cdot220/2}=\boxed{184.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\chequeo{Pared–alma: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$38.71\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.54}{\okbox}
-\paso{Rango en la garganta}{Se cuenta la reacción mayor completa, como si la rueda se descargara del todo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{0.707\,w}=\frac{123.1}{0.707\cdot4.5}=\boxed{38.7\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
-\chequeo{Pared–alma: fatiga del alma}{Rango de servicio, sin $\nu$}{$25.66\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.24}{\okbox}
-\paso{Rango en el alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{t}=\frac{123.1}{4.8}=\boxed{25.7\,\mathrm{MPa}}\le106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia}{RISA V28, Izquierda, combinación 12, rueda M508}{$187.22\,\mathrm{N/mm}$}{$687.20\,\mathrm{N/mm}$}{0.27}{\okbox}
+\paso{Fuerza por milímetro}{Solo trabaja la media vuelta de arriba. Se cuenta con Ø220, menor que el real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{R}{\pi\,d/2}=\frac{64\,697}{\pi\cdot220/2}=\boxed{187.2\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Pared–alma: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$39.23\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.55}{\okbox}
+\paso{Rango en la garganta}{Se cuenta la reacción mayor completa, como si la rueda se descargara del todo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{0.707\,w}=\frac{124.8}{0.707\cdot4.5}=\boxed{39.2\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Pared–alma: fatiga del alma}{Rango de servicio, sin $\nu$}{$26.00\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.24}{\okbox}
+\paso{Rango en el alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{t}=\frac{124.8}{4.8}=\boxed{26.0\,\mathrm{MPa}}\le106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
 \chequeo{Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia}{RISA V20, diagonal M170, combinación I-1d}{$183.51\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.30}{\okbox}
 \paso{Fuerza por milímetro}{Dos cordones de $l=220$ separados $b=166$. $N=70.13$\,kN, $M_z=0.116$, $M_y=0.379$ y $T=0.204$\,kN·m, $V=0.43$\,kN. Las cuatro partes se suman como si fueran paralelas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{N}{2\,l}+\frac{3\,M_z}{l^2}+\frac{M_y+T}{b\,l}+\frac{V}{2\,l}=159.4+7.2+16.0+1.0=\boxed{183.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \chequeo{Alma–tapa superior: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$11.45\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.16}{\okbox}

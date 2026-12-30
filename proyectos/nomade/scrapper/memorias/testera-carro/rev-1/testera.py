@@ -47,7 +47,7 @@ def rueda():
     w = cq.Workplane('XY').polyline([(r, z) for z, r in pr]).close().revolve(360, (0, 0, 0), (0, 1, 0)).rotate((0, 0, 0), (1, 0, 0), 90).translate((X0, 0, Z0))
     w = w.cut(caja((X0 - 11, X0 + 11), (0, 47.9), (Z0 - 40, Z0 + 40))).cut(chaflan(85, Z0 + 35, -1))      # solo contra el collar: del otro lado el casquillo de Ø90 apoya entre Ø85 y Ø90
     return corta(w, [cil(8.5, (Z0 - 36, Z0 - 10), *polo(a, 52.5)) for a in (45, 135, 225, 315)])
-Z_RI, Z_RE = LI[0] + 27.6, LE[1] - 25.6              # cara interna de los rodamientos (fijo y flotante)
+Z_RI, Z_RE = LI[0] + 27.6, LE[1] - 27.6              # cara interna de los rodamientos, los dos fijos
 Z_SEE = Z_RI - 33.                                   # cara externa del rodamiento fijo = cara del anillo
 def eje(motriz):
     a = Z_SEE - 8.; t = [(80, a, Z0 - 33), (85, Z0 - 33, Z0 + 35), (100, Z0 + 35, Z0 + 39), (90, Z0 + 39, Z_RE), (80, Z_RE, Z_RE + 32.4 if motriz else Z_RE + 33 + 2.65 + 5.35)]
@@ -60,7 +60,7 @@ LCR, LCD = 60., 100.                                  # largo de la chaveta de l
 def chaveta_rueda(c=LCR / 2 - 11): return caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - c, Z0 + c)).union(cy(22, (33.5, 47.5), X0, Z0 - c)).union(cy(22, (33.5, 47.5), X0, Z0 + c))
 def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 10 - LCD, Z1 + LH - 10)).union(cy(14, (19.5, 28.5), X0, Z1 + LH - 10 - LCD))
 def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -39.6, 0))).cut(cil(140, zz(s, p, -27.6, 20))).cut(cil(128, zz(s, p, -29.6, 0))).cut(cil(110, zz(s, p, -42, 0))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
-def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado (5.6 fija el rodamiento; 9.4 lo deja flotar)
+def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado (5.6 fija el rodamiento)
     t = cil(D_BR, zz(s, p, 12, 24)).union(cil(139.8, zz(s, p, h, 12))).cut(cil(128, zz(s, p, 0, 12 if paso else 18)))
     if paso: t = t.cut(cil(92, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 14, 25)))
     return corta(t, [cil(13.5, zz(s, p, 11, 25), *polo(a)) for a in ANG])
@@ -123,13 +123,13 @@ def testera(motriz, V8):
     N = {}; e, _ = eje(motriz)
     H = {'Rueda': rueda(), 'Eje': e, 'Chaveta de la rueda': chaveta_rueda(), 'Anillo Seeger interior': see(Z_SEE - 2.575), 'Casquillo de la rueda': anillo(90, 80, Z_RI, Z0 - 35),
          'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1]), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
-         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6), 'Tapa interior': tapa(-1, LI[0], 5.6, False), 'Tapa exterior': tapa(1, LE[1], 9.4, motriz),
+         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6), 'Tapa interior': tapa(-1, LI[0], 5.6, False), 'Tapa exterior': tapa(1, LE[1], 5.6, motriz),
          'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
          'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE, motriz), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
          'Barras roscadas de la garra': barra_g(), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
     if motriz:
-        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
+        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 10)), cil(70, (Z1 + LH, Z1 + LH + 10)), cil(26, (Z1 + LH + 10, Z1 + LH + 20))]),
               'Bulones M16 de las patas': m16p(), 'Soporte del reductor': soporte(), 'Suplementos del soporte': supl_s(), 'Bulones M16 del soporte': m16s()}
     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')

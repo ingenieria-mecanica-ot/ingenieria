@@ -167,7 +167,7 @@ def planta_patas():
     p.dh(0, xs[0], 420, n(xs[0]), (0, zs[0])).dh(xs[0], xs[1], 420, n(xs[1] - xs[0]), (zs[0], zs[0])).dh(xs[1], A, 420, n(A - xs[1]), (zs[0], 0)).dh(0, A, 448, n(A), (0, 0)).dv(300, 0, zs[0], n(zs[0]), 0).dv(300, zs[0], zs[1], n(zs[1] - zs[0]), 0).dv(268, 0, B, n(B), 0).dh(xs[0], e, 40, n(t.X0 - t.PX[0]), (zs[1], B)).ref(xs[1], zs[1], 800, 60, '4 Ø18, espesor 12.7', 'start').ref(A / 2, 0, 740, 380, 'cara vertical', 'start'); return p.svg('Cara horizontal del soporte, vista de arriba')
 def anillos():
     p = P(760, 300, 1.7, 90, 150); x = 0
-    for D, d, L, tx in ((90, 80, t.Z0 - 35 - t.Z_RI, 'Casquillo de la rueda'), (90, 60, t.Z1 - t.Z_RE - 33, 'Casquillo del reductor'), (70, 17, 8, 'Arandela de la punta')):
+    for D, d, L, tx in ((90, 80, t.Z0 - 35 - t.Z_RI, 'Casquillo de la rueda'), (90, 60, t.Z1 - t.Z_RE - 33, 'Casquillo del reductor'), (70, 17, 10, 'Arandela de la punta')):
         c = 2 if d == 60 else 0      # chaflán contra el rodamiento, libra el radio del eje
         for s in (1, -1): p.pol([(x + c, s * d / 2), (x + L, s * d / 2), (x + L, s * D / 2), (x, s * D / 2), (x, s * (d / 2 + c))])
         if c: p.ref(x + 1, -d / 2 - 1, p.X(x) + 10, 22, 'chaflán 2 × 45°, solo de este lado')
