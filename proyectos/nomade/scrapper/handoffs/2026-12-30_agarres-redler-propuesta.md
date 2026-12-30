@@ -14,3 +14,10 @@ Pedido (Fede, 30 dic 12:43 ART): más detalle de diseño en las uniones del carr
 **Alternativa.** Mantener la horquilla con separador de una pieza y rama interior sin puntas: verifica (0.77), con más piezas y soldadura.
 
 **Falta si se aprueba:** revisión independiente, fatiga formal del perno superior (rangos de 17 MPa en el perno y 25 en EN7), `CAMBIOS-CAD.md`, decisión, artefacto y aviso al hilo de SolidWorks. Esquemas: `/mnt/project-files/scrapper/carro/agarres-redler/`, con `carro/esquema_agarres_redler.py`.
+
+**Respuesta de Fede (14:59 ART):** «Si, de todas formas fijate que creo que hay filetes al reves en los esquemas, el perno tiene que ir soldado si o si? No hay otra forma?». Aprueba la propuesta; queda abierto si el perno va soldado.
+- El triángulo de adentro es un chaflán de 12 × 45° hecho en la placa y relleno al ras; se rotuló aparte del filete de 10 de afuera.
+- Solo se puede poner placa por afuera: la del redler tiene nervios por adentro (`Anclaje 4xM20`, medido en el STEP V9). Con una sola placa el perno trabaja en voladizo y tiene que quedar empotrado.
+- Sin soldar: B, horquilla (dos Seeger, separador soldado; abajo habría que agregar rama y separador, sin calcular); C, resalte torneado y tuerca M36, precarga de unos 177 kN y 1270 N·m (estimado con K = 0.2, sin verificar la rosca).
+- En la horquilla de hoy la rama interior termina al ras del separador: arriba no hay lugar para el filete calculado. Si se elige B, la rama sigue unos 15 mm más.
+- Fatiga del perno superior soldado, AISC apéndice 3, contra el umbral de la categoría (V28, rango 4.8 kN): perno 0.24, EN7 0.37, garganta 0.14. A revisar.

@@ -23,6 +23,9 @@ def recorta(q, eje, lim, r=20):                                                 
     b = [-999, -999, 999, 999]; b[2 + eje] = lim; return np.array(S(q).intersection(box(*b)).buffer(-r).buffer(r).exterior.coords)
 def bulones(ax, H):
     for h in H: ax.add_patch(Circle(h, 16, fc='#9aa19b', ec='#222', zorder=6)); ax.add_patch(Circle(h, 10, fc='#7d857f', ec='#222', lw=.6, zorder=7))
+def soldadura(ax, x0, x1, r=20):                                                 # perno en una placa: x0 cara del lado de la carga (chaflán de 12 a 45°, relleno al ras), x1 cara libre (filete de 10)
+    for s in (1, -1):
+        ax.add_patch(Polygon([(x0, s * (r + 12)), (x0 + 12, s * r), (x0, s * r)], fc='#d98b3a', ec='#222', lw=.8, zorder=11)); ax.add_patch(Polygon([(x1, s * r), (x1 + 10, s * r), (x1, s * (r + 10))], fc='#333', ec='#222', lw=.8, zorder=11))
 def seeger(ax, x, r=20):                                                          # x: cara contra la pieza; la ranura va hacia la punta
     for s in (1, -1): rec(ax, x - 1.75, x, min(s * (r - 1.25), s * (r + 5)), max(s * (r - 1.25), s * (r + 5)), '#222', 12)
 
@@ -43,13 +46,13 @@ for i, tit in enumerate(('HOY', 'PROPUESTA')):
     rec(a, 607.7, 620.4, -52, -20.5, '#dfe3df'); rec(a, 607.7, 620.4, 20.5, 95, '#dfe3df'); rec(a, 625.4, 641.3, -47, 130, G)
     for s in (1, -1): rec(a, 622.2, 625.4, *sorted((s * 20.25, s * 30)), '#e8c86a', 4)
     tip = 589.3 if i == 0 else 593.3
-    for s in (1, -1): a.add_patch(Polygon([(641.3, s * 20), (651.3, s * 20), (641.3, s * 30)], fc='#333', zorder=11)); a.add_patch(Polygon([(625.4, s * 20), (637.4, s * 20), (625.4, s * 32)], fc='#333', zorder=11))
+    soldadura(a, 625.4, 641.3)
     rec(a, tip, 653.3, -20, 20, AZ, 10)
     if not i:
         for s in (1, -1): rec(a, 595.4, 601.7, *sorted((s * 20.25, s * 30)), RJ, 11)
         nota(a, 'disco soldado:\nno se desarma', (598, 26), (572, 66)); nota(a, '64', (621, 0), (621, 0))
     else: seeger(a, 601.7); nota(a, 'Seeger\nen ranura', (600.8, 25), (572, 62)); nota(a, '60', (623, 0), (623, 0))
-    nota(a, '6 mm de luz', (604.7, -24), (577, -44)); nota(a, 'arandela: recibe el\nempuje de costado', (623.8, -29), (598, -76)); nota(a, 'perno Ø40 soldado a EN2\n(dos cordones)', (648, -24), (676, -56)); nota(a, 'EN2 15.88', (641, 90), (670, 100)); nota(a, 'EN1 12.7', (608, 85), (580, 100))
+    nota(a, '6 mm de luz', (604.7, -24), (577, -44)); nota(a, 'arandela: recibe el\nempuje de costado', (623.8, -29), (598, -76)); nota(a, 'filete de 10\npor afuera', (645, -24), (676, -46)); nota(a, 'chaflán de 12 × 45°\nrelleno y al ras', (629, 26), (672, 52)); nota(a, 'EN2 15.88', (641, 90), (670, 100)); nota(a, 'EN1 12.7', (608, 85), (580, 100))
     fin(a, 'Corte por el eje del perno', (550, 705), (-90, 135))
 f.suptitle('Agarre inferior (pivote del redler)', fontsize=15, weight='bold'); f.tight_layout(); f.savefig(OUT / 'agarre-inferior-hoy-propuesta.png', dpi=110); plt.close(f)
 
@@ -74,8 +77,22 @@ for i, tit in enumerate(('HOY', 'PROPUESTA')):
         rec(a, 577.8, 593.7, -47, 110, RJ); rec(a, 593.7, 609.5, 70, 110, '#d9a59a'); rec(a, 609.5, 625.4, 70, 110, '#d9a59a'); rec(a, 570.7, 654.7, -20, 20, AZ, 10); seeger(a, 577.1); a.add_patch(Rectangle((648.3, 18.75), 1.75, 6.25, fc='#222', zorder=12)); a.add_patch(Rectangle((648.3, -25), 1.75, 6.25, fc='#222', zorder=12))
         nota(a, 'separador:\ndos chapas\napiladas', (601, 105), (560, 118)); nota(a, 'rama\ninterior', (580, 50), (552, 55)); nota(a, 'EN7\n22.23 F-24', (647, 80), (678, 90)); nota(a, '84', (613, 0), (613, 0)); nota(a, 'dos Seeger', (649, -24), (678, -45))
     else:
-        x1 = 641.3
-        for s in (1, -1): a.add_patch(Polygon([(x1, s * 20), (x1 + 10, s * 20), (x1, s * 30)], fc='#333', zorder=11)); a.add_patch(Polygon([(625.4, s * 20), (637.4, s * 20), (625.4, s * 32)], fc='#333', zorder=11))
-        rec(a, 585.3, 653.3, -20, 20, AZ, 10); seeger(a, 593.6); nota(a, 'Seeger', (592.8, 25), (565, 55)); nota(a, 'EN7\n15.88 F-36', (641, 80), (674, 90)); nota(a, 'perno Ø40\nsoldado a EN7', (648, -24), (678, -52)); nota(a, '68', (619, 0), (619, 0))
+        soldadura(a, 625.4, 641.3)
+        rec(a, 585.3, 653.3, -20, 20, AZ, 10); seeger(a, 593.6); nota(a, 'Seeger', (592.8, 25), (565, 55)); nota(a, 'EN7\n15.88 F-36', (641, 80), (674, 90)); nota(a, 'filete de 10\npor afuera', (645, -24), (676, -50)); nota(a, 'chaflán de 12 × 45°\nrelleno y al ras', (629, 26), (674, 50)); nota(a, '68', (619, 0), (619, 0))
     fin(a, 'Corte por el eje del perno', (535, 700), (-105, 170))
 f.suptitle('Agarre superior (cilindro con redler)', fontsize=15, weight='bold'); f.tight_layout(); f.savefig(OUT / 'agarre-superior-hoy-propuesta.png', dpi=110)
+
+# ---------------- superior: tres formas de sujetar el perno ----------------
+plt.close(f); f, ax = plt.subplots(1, 3, figsize=(19, 8.5))
+def ojo(a, d=0): a.add_patch(Rectangle((595.5 - d, -36), 28, 72, fc='#5f8fc0', ec='#222', zorder=5)); a.add_patch(Rectangle((601 - d, -100), 17, 64, fc='#5f8fc0', ec='#222', zorder=4))
+for a in ax: rec(a, 609.5, 625.4, 130, 165, CL); ojo(a, 4.1 if a is ax[2] else 0); nota(a, 'placa del redler', (612, 150), (570, 158))
+a = ax[0]; rec(a, 625.4, 641.3, -47, 165, G); soldadura(a, 625.4, 641.3); rec(a, 585.3, 653.3, -20, 20, AZ, 10); seeger(a, 593.6)
+nota(a, 'chaflán relleno', (629, 26), (668, 50)); nota(a, 'filete', (645, -24), (668, -45)); nota(a, 'un Seeger', (592.8, 25), (562, 50)); fin(a, 'A. Perno soldado (recomendada)', (535, 700), (-105, 170))
+a = ax[1]; rec(a, 625.4, 647.6, -47, 165, G); rec(a, 577.8, 593.7, -47, 125, G); rec(a, 593.7, 625.4, 70, 110, '#dfe3df'); rec(a, 570.7, 654.7, -20, 20, AZ, 10); seeger(a, 577.1)
+for y in (18.75, -25): rec(a, 648.3, 650.05, y, y + 6.25, '#222', 12)
+for x, d in ((625.4, -6), (593.7, 6)):
+    for y, e in ((110, 6), (70, -6)): a.add_patch(Polygon([(x, y), (x + d, y), (x, y + e)], fc='#333', zorder=11))
+nota(a, 'separador de una pieza,\nsoldado a las dos placas', (603, 90), (552, 48)); nota(a, 'perno suelto,\ndos Seeger', (650, -22), (676, -48)); fin(a, 'B. Horquilla con perno suelto', (535, 700), (-105, 170))
+a = ax[2]; rec(a, 625.4, 641.3, -47, 165, G); rec(a, 581.2, 625.4, -20, 20, AZ, 10); rec(a, 619.4, 625.4, -30, 30, AZ, 11); rec(a, 625.4, 676, -18, 18, AZ, 10); rec(a, 645.3, 671, -28, 28, '#9aa19b', 11); rec(a, 641.3, 645.3, -33, 33, '#e8c86a', 11); seeger(a, 589.5)
+nota(a, 'resalte torneado', (622, 28), (585, 62)); nota(a, 'tuerca M36,\nmuy apretada', (660, 27), (680, 62)); fin(a, 'C. Perno con resalte y tuerca', (535, 700), (-105, 170))
+f.suptitle('Agarre superior: tres formas de sujetar el perno', fontsize=15, weight='bold'); f.tight_layout(); f.savefig(OUT / 'agarre-superior-formas-de-sujetar-el-perno.png', dpi=100)
