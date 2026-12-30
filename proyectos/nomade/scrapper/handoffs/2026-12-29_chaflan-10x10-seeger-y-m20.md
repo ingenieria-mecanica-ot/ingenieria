@@ -50,6 +50,8 @@
 - **Diferencias con los del 24/12, por pieza:** entran 8 nervios BLT-G3, 4 planchuelas NS7-G6-N y 20 clips; salen los 20 conjuntos de apoyo horizontal con sus bulones M20. En Completo y en el de la CT Colectora faltan además 198 tornillos, 198 arandelas de presión y 198 planas DIN: ya no están en el ensamble de la CT Colectora, guardado el 28/12 a las 14:24 fuera de este trabajo.
 - **Corte:** contorno 1:1 en la capa `CORTE`, con la orientación del anterior, y el grabado en una capa aparte, `GRABADO` (el anterior no lo tenía). Área del DXF igual a la cara lisa de la pieza (5150 y 2450 mm²); STEP releídos con el volumen de la pieza. Copia en `cad-chaflan-10x10/corte/`.
 
+**Planos Rev. 1** (en `PDF\Planos\Nervios y refuerzos`; autorizados en la tarjeta «Sí, reemplazarlos», 23:24 ART; hechos en la rama `claude/project-thread-qa0yor`, `planos/nervios/`): `SCR-NR-01.pdf` MD5 c7ff5d0c25c1e071a2d1083cd702bc1f y `SCR-NR-02.pdf` MD5 3815f9ff605eb0eb06b3de4be7dffd5a. El contorno dibujado coincide con el de las piezas del CAD. Respaldo: `C:\ingenieria\respaldo-G-20261229-antes-planos-rev1`.
+
 ## Bulones M20 de los anclajes del redler (en G:)
 - 16 iguales, 4 por anclaje: ISO 7412 M20 x 70, tuerca ISO 7414 y 2 arandelas ISO 7416, con las configuraciones existentes. Van como piezas sueltas de Toolbox: el conjunto KBP M20x70 del puente tiene la tuerca fija para 38.1 de paquete y no sirve en EN2.
 - Semilla en el primer agujero (concéntrica al agujero, contra las caras) y patrón según los agujeros `Bulones` de EN2 y EN7. Sin Fix, todo definido, separado por configuración.
@@ -58,5 +60,5 @@
 - Sin choques también a 539 y 639. Lista con sha1: `cad-chaflan-10x10/pasado-a-G.csv`. Los de la copia local, antes de los M20, están en `C:\ingenieria\carro-v9-20261229\apartado-antes-M20`.
 
 ## Falta
-1. Rehacer los planos `SCR-NR-01.pdf` (BLT-G3) y `SCR-NR-02.pdf` (NS7-G6-N), que muestran la forma sin chaflán de 10×10 (`planos/nervios/planos.py`), y `STEP\Conjuntos\Scrapper.zip`: son del 24/12 y no se tocaron.
+1. `STEP\Conjuntos\Scrapper.zip` es del 24/12 y no se tocó.
 2. Material de los tubos del tambor del redler: sin respuesta de Fede.
