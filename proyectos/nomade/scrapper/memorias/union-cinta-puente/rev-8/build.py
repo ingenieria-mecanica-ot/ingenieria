@@ -250,7 +250,7 @@ Resistencia & $\phi R_n$ de la Norma AISC 360-22 para cada modo de falla.\\
 Verificación & DCR $=$ esfuerzo $\times\nu$ $/$ $\phi R_n \le 1$.\\
 Control & Norma ISO 5049-1: esfuerzo $\times\nu$ contra la resistencia sin dividir (Decisión interna D-65).\\
 Fatiga & Cargas del caso I divididas por 1,5 (cargas de servicio), sin $\phi$. Rige la Norma AISC 360-22, apéndice 3: el rango de tensión se compara con el rango admisible $F_{SR}$. Control: Norma ISO 5049-1 §7, clase C.\\
-Ciclos & $1{,}05\times10^5$ pasadas completas del carro; $1{,}2\times10^6$ si el rango con el carro quieto pasa de 0,25 veces el total (Decisión interna D-125).\\
+Ciclos & $1{,}05\times10^5$ pasadas completas del carro; $1{,}2\times10^6$ si el rango con el carro quieto pasa de 0,25 veces el total (Decisión interna D-125). En la tapa y el bulón M16 del clip, cada rango con sus propios ciclos (I-R8a).\\
 Combinación & Una sola por verificación (barra, combinación y corrida), la que da el mayor DCR.\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -306,7 +306,7 @@ La cinta tiene 1 módulo de 6 m, 2 de 3 m y 4 de 2 m, intercambiables (Decisión
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
 Orden adoptado, desde el tensor & 2 – 2 – 6 (girado 180°) – 2 – 3 – 2 – 3\\
 Empalme más cercano a un apoyo & 355 (mínimo 325)\\
-Diagonal sobre el bulón & solo en +4219: controlar en el CAD el acceso de la llave a la tuerca del M16, que se aprieta desde arriba\\
+Acceso de la llave al M16 & libre desde arriba, salvo en −2169, lado +x: una placa de la cinta queda 22 sobre la punta del bulón y se aprieta con llave de boca (CAD)\\
 Soportes de retorno a correr (Tercero) & −4219: 21; +6269: 145; +8319: 129\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -344,7 +344,7 @@ B['CASOS'] = [fila('Deslizantes (20)', f'asiento {PA}, chapa {PC}, clip VA 105/3
 B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila(f'Fatiga, AISC 360-22 Ap. 3: uso máximo ({tx(cf["titulo"])})', fm(Uf, 2), estado(Uf))]
 B['REVISIONES'] = [fila('6', '14 de diciembre de 2026', 'Emisión.'), fila('7', '28 de diciembre de 2026', 'Apoyos deslizantes con clip soldable.'), fila('8', P['fecha'], 'Fatiga por AISC 360-22, apéndice 3, y cargas RISA V26.')]
 B['TABLA_NORMAS'] = [fila('ANSI/AISC 360-22 (LRFD)', 'B4.2, E3, F1, F11, H3.1, J2.4 (t.J2.4, t.J2.5), J3.3, J3.5 (t.J3.4M), J3.7–J3.11 (t.J3.1M, t.J3.2), J4.1–J4.4, J10.2, J10.10', 'Rige la resistencia'),
-                     fila('ANSI/AISC 360-22, apéndice 3', '§3.1–3.4; t.A-3.1 casos 5.7, 5.8, 7.1, 8.2 y 8.5; (A-3-1M) a (A-3-7M)', 'Rige la fatiga'),
+                     fila('ANSI/AISC 360-22, apéndice 3', '§3.1–3.4; t.A-3.1 casos 1.5, 5.7, 5.8, 7.1, 8.2 y 8.5; (A-3-1M) a (A-3-7M)', 'Rige la fatiga'),
                      fila('ISO 5049-1:1994', '§3.2.5; §4 t.4; §5.3; §6.1 t.10; §6.3; §7.1–7.3, t.18, t.21, t.24 (clase C)', 'Rige las cargas; control de resistencia y de fatiga'),
                      fila('CIRSOC 302-2005', '§8.1 (b) ec. 8.1.3 y 8.1.4; §8.2 (b) ec. 8.2.2', 'Resistencia de las paredes de la TS'),
                      fila('IRAM-IAS U 500-42:2000', 't.1: chapas F-24, $F_y=235$, $F_u=360\\MPa$', 'Material'),
@@ -352,14 +352,15 @@ B['TABLA_NORMAS'] = [fila('ANSI/AISC 360-22 (LRFD)', 'B4.2, E3, F1, F11, H3.1, J
                      fila('IRAM-IAS U 500-509-2', 'UPN 140: ala con pendiente 8 \\%, $t_1=7{,}6$', 'Geometría de la cinta'),
                      fila('ISO 7412, ISO 4775, ISO 7416', 'Bulón, tuerca y arandela 10.9 de los fijos', 'Producto'),
                      fila('Shigley, 9.ª ed. en español', 'Caps. 6, 8 y 9', 'Control con factor de seguridad'),
+                     fila('Shigley, 11.ª ed.', '§6-17', 'Suma de daño de Palmgren–Miner en la tapa y el bulón del clip'),
                      fila('VA 105 Technical Data Sheet', 'Clip soldable 105/36/13: 120 kN de carga lateral, M16 8.8 a 175 N·m, garganta 4', 'Producto (Fabricante)'),
                      fila('RISA-3D V26', 'Esfuerzos por barra, estación y combinación, ya $\\times\\nu$', 'Dato')]
 B['INTERPRETACIONES'] = ['\\item \\textbf{I-R7a}: la goma se toma como contacto sin apriete: no suma rozamiento ni carga al bulón. — Decisión interna D-UC2.',
                          '\\item \\textbf{I-R7b}: el asiento en voladizo se verifica con un ancho de 80, el del poste, de los 200 que tiene (lado seguro); ni la AISC ni la ISO dan el ancho para esta carga. — Decisión interna D-UC5.',
                          '\\item \\textbf{I-R7c}: RISA aplica las fuerzas de la cinta en el eje del poste y el cálculo las aplica en la nariz y en la base del clip, donde ocurre el contacto. El par entre los dos puntos queda en la UPN de la cinta, que lo toma a torsión. — Decisión interna D-UC5.',
-                         '\\item \\textbf{I-R7d}: la ficha del clip no declara un límite de levantamiento ni el acero de la tapa. La tapa y el bulón M16 se verifican con las reglas de la AISC 360-22, con la tapa como F-24, y la capacidad de la ficha se usa solo para el empuje lateral. — Decisión interna D-UC5.',
-                         '\\item \\textbf{I-R8a}: en la tapa y el bulón M16 del clip cada rango se cuenta con sus propios ciclos, sumados por Palmgren–Miner. El rango con el carro quieto se cuenta entero, aunque queda por debajo del umbral $F_{TH}$ de la AISC 360-22. En las demás verificaciones se usa la regla simplificada de la Decisión interna D-125, que es del lado seguro.',
-                         '\\item \\textbf{I-R8b}: el agujero de la tapa va en la categoría D (caso 1.5, agujero abierto), aunque lleva bulón, porque el par de 175 N·m no llega al pretensado de la AISC 360-22: lado seguro frente a la categoría C.',
+                         '\\item \\textbf{I-R7d}: la ficha del clip no declara un límite de levantamiento. La tapa y el bulón M16 se verifican con las reglas de la AISC 360-22, a resistencia y a fatiga; la tapa, de acero St 52-3 según la ficha, se calcula con la fluencia del F-24 (lado seguro), y la capacidad de la ficha se usa solo para el empuje lateral.',
+                         '\\item \\textbf{I-R8a}: en la tapa y el bulón M16 del clip cada rango se cuenta con sus propios ciclos, sumados por Palmgren–Miner (Shigley, 11.ª ed., §6-17), porque la AISC 360-22 no trae una regla para sumar rangos distintos. El rango con el carro quieto se cuenta entero, aunque queda por debajo del umbral $F_{TH}$ de la AISC 360-22. En las demás verificaciones se usa la regla simplificada de la Decisión interna D-125; donde esa regla no cuenta el rango chico, la diferencia es menor que 6 \\%. — Decisión interna D-UC9.',
+                         '\\item \\textbf{I-R8b}: el agujero de la tapa va en la categoría D (caso 1.5, agujero abierto), aunque lleva bulón, porque el par de 175 N·m no llega al pretensado de la AISC 360-22: lado seguro frente a la categoría C. — Decisión interna D-UC9.',
                          '\\item \\textbf{I-R6c}: en la sección en L y en la tensión combinada de flexión y corte se compara la tensión equivalente con $\\phi_b F_y$ (AISC no da fórmula propia). — Decisión interna D-100.',
                          '\\item \\textbf{I-R6d}: bulonería ISO 7412 10.9 + ISO 4775 + ISO 7416 tomada como grupo 150 de AISC (misma resistencia a la rotura), pretensado 179 kN, bulones nuevos en cada mudanza. — Decisión interna D-93.',
                          '\\item \\textbf{I-R6e}: paredes de la TS con la resistencia nominal de CIRSOC 302 §8.1 y §8.2 y los $\\phi$ de AISC J10.2 y J4.5 (AISC no trae fórmula para chapa sobre tubo rectangular). — Decisión interna D-100.',
@@ -383,7 +384,7 @@ for _ids in (FIJO, DESL):
         _M = [K[i] for i in _ids if i in K and K[i]['U'] and (K[i]['tipo'] == 'fatiga') == _f]
         if _M: _GOB.append(max(_M, key=lambda c_: _dcr(c_['id'])))
 B['TABLA_RESUMEN'] = [fila(f"{{\\footnotesize {'Fijo' if c_['id'] in FIJO else 'Deslizante'}, {'fatiga' if c_['tipo'] == 'fatiga' else 'resistencia'}}}", f"{{\\footnotesize {tx(c_['titulo'])}: {'uso' if c_['tipo'] == 'fatiga' else 'DCR'} {fm(_dcr(c_['id']), 2)}}}", f"{{\\footnotesize {estado(_dcr(c_['id']))}}}") for c_ in _GOB]
-B['PENDIENTES'] = ['\\item CAD de los deslizantes: asiento ½″ sin agujero y postes de 190,95, iguales a los de los fijos. En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
+B['PENDIENTES'] = ['\\item En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
                    '\\item Correr en el CAD los 3 soportes de retorno de la cinta que caen sobre el asiento (Tercero); controlar en el CAD la luz de la llave contra el filete asiento–poste.',
                    '\\item Planos: filete mínimo 6 donde el espesor lo permite; en los bordes de 6,35 (calce, cartelas y cubrejuntas) se indica «filete al espesor total» (AISC 360-22 J2.2(b); Decisión interna D-102).',
                    '\\item Control con IDEA StatiCa del fijo cuando se disponga de la licencia; no condiciona la emisión (Decisión interna D-102).']
