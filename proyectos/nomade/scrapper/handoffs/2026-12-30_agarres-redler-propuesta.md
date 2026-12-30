@@ -56,3 +56,9 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Superior, corrección de la propuesta: el suplemento iba de 48 a 175 mm del perno y tocaba el ojo del cilindro (R50) y quedaba a 3 mm del nervio del anclaje. Pasa a 54–174 (120 × 80), M20 a 84 y 144 mm; luz de 4 mm a cada lado. Deslizamiento 0.40.
 - Llave: vaso de Ø42 (supuesto) libra 9.3 mm arriba y 14.9 mm abajo contra el anclaje del redler.
 - Fatiga (caso I, `carro/fatiga_horquillas.py`): agujero de la placa del larguero 0.19, rama 0.13, perno 0.10. El filete de la placa del larguero sobre el larguero sigue en 0.79, igual que antes: depende de la fuerza lateral.
+
+**En pausa (Fede, 30 dic 15:58).** Para retomar, en este orden:
+1. Revisión independiente de los dos agarres: empezada y cortada, sin resultado. Nada de esto está cerrado hasta pasarla. Puntos a mirar: suplemento como relleno, desgarro y bloque de corte en los M20, fuerza lateral en cada pieza, categorías de fatiga.
+2. Largo de los M20 nuevos y del perno Ø40 de cada agarre (sin definir).
+3. `carro/CAMBIOS-CAD.md`, secciones 3 y 4: siguen con el diseño anterior. El hilo de SolidWorks todavía no fue avisado de D-CR61.
+4. Artefacto del carro y contornos en DXF.
