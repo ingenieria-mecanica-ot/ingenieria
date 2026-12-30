@@ -58,5 +58,5 @@
 - Sin choques también a 539 y 639. Lista con sha1: `cad-chaflan-10x10/pasado-a-G.csv`. Los de la copia local, antes de los M20, están en `C:\ingenieria\carro-v9-20261229\apartado-antes-M20`.
 
 ## Falta
-1. Revisar los PDF de `Nervios y refuerzos` que muestran BLT-G3 y NS7-G6-N, y `STEP\Conjuntos\Scrapper.zip`: son del 24/12, no se tocaron.
+1. Rehacer los planos `SCR-NR-01.pdf` (BLT-G3) y `SCR-NR-02.pdf` (NS7-G6-N), que muestran la forma sin chaflán de 10×10 (`planos/nervios/planos.py`), y `STEP\Conjuntos\Scrapper.zip`: son del 24/12 y no se tocaron.
 2. Material de los tubos del tambor del redler: sin respuesta de Fede.
