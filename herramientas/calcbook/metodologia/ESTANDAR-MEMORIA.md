@@ -21,6 +21,32 @@ Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-8
 - Esquema de línea chico con **solo la magnitud de ese paso en rojo**.
 - Ningún número sin origen: es un dato de la tabla de entrada o el resultado de un paso anterior, nombrado.
 
+## 2 bis. Desarrollo completo y diagramas obligatorios (Fede, 30 dic 2026)
+El cálculo se escribe como un ejemplo resuelto de Shigley: con la memoria sola, alguien lo rehace a mano y llega al mismo número. El orden de cada pieza es siempre el mismo:
+
+1. **Pieza y función:** qué hace, cómo se apoya y qué la carga, con un esquema acotado.
+2. **Cuerpo libre:** la pieza sola, con todas las fuerzas y momentos de afuera y su valor. Debajo, las ecuaciones de equilibrio con los números puestos y la suma que da cero.
+3. **Esfuerzos internos:** diagramas de axial, corte, flector y torsor, alineados debajo de la pieza, con el valor en cada salto y en cada sección que se verifica. En barras del modelo estructural se dibujan los valores que reporta el modelo, sin interpolar.
+4. **Secciones críticas:** se listan todas (cambio de diámetro, chavetero, borde de cordón, agujero) y se dice por qué se verifica cada una.
+5. **Tensiones en los puntos de la sección:** la cara cortada con la distribución de cada tensión, la expresión de cada una y el valor en cada punto que importa.
+6. **Estado de tensión del peor punto:** elemento con sus tensiones, círculo de Mohr, principales y corte máximo; después, la tensión que pide la norma.
+7. **Verificación por norma:** fórmula, valores, resultado y uso.
+8. **Fatiga:** tensión máxima y mínima, ciclos, y la curva de la norma con el punto marcado.
+
+| La memoria contiene | Lleva sin excepción |
+|---|---|
+| `union`: bulones, cordones, cartelas, bridas | Cuerpo libre por pieza, reparto por bulón o por cordón y un esquema por verificación |
+| `barra`: perfiles de la estructura | Diagramas de esfuerzos y tensiones en los puntos de la sección |
+| `eje` | Cuerpo libre, diagramas, tensiones y círculo de Mohr en cada sección crítica |
+| `pieza`: chapa a flexión, nervio, soporte, cajón | Cuerpo libre, diagramas, tensiones y círculo de Mohr del peor punto |
+| `contacto`: rueda y riel, rodillo, pasador apoyado | Lo que pide la norma y, al lado, la tensión de Hertz: franja de contacto, presión máxima y tensiones hacia adentro (Shigley, 10.ª ed., 3-19) |
+| `fatiga` | Ciclo de tensión y curva con el punto |
+
+- El círculo de Mohr no se dibuja donde no dice nada: un bulón a corte puro o un cordón verificado por la fuerza resultante.
+- Hertz se informa; decide la norma del mecanismo.
+- **Sin modelos numéricos propios.** Una placa resuelta por mallas, diferencias finitas o franjas programadas no es cálculo analítico. Se usa la expresión de la norma, del manual o del libro. Si no existe una que cubra el caso, se declara y se propone el control con IDEA StatiCa o FEA, que va en su anexo.
+- Los dibujos salen de `plugin/skills/memoria-calculo/esquemas.py` (cuerpos, cotas, cordones, `diagramas`, `elemento`, `mohr`, `contacto`, `sn`, `ciclo`). No se hacen otros por memoria.
+
 ## 3. Redacción (D-96)
 1. **Impersonal:** "se verifica", "se adopta", "se toma". Nunca primera persona, nombres de personas ni "el responsable".
 2. **Vocabulario fijo para el origen de un dato o criterio:** Decisión interna (D-NN), Supuesto (S-NN), Interpretación (I-NN), Proveedor, Fabricante, Tercero, Norma.
@@ -49,4 +75,4 @@ Toda unión se verifica con el procedimiento de la skill `verificacion-estructur
 Ejemplos escritos del razonamiento: `plugin/skills/verificacion-estructural/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
 
 ## 6. Antes de emitir
-Checklist de las normas de trabajo §15, revisión independiente y control de este estándar punto por punto.
+`python3 plugin/skills/memoria-calculo/control_memoria.py memoria.tex` tiene que terminar en «cumple la forma»: controla secciones, cuerpos libres, diagramas, Mohr, contacto, referencias, punto decimal, redacción y modelos numéricos. No controla que el cálculo esté bien. Después: checklist de las normas de trabajo §15, revisión independiente y control de este estándar punto por punto.

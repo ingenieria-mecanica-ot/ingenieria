@@ -97,6 +97,8 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 7.11. **Redacción impersonal.** Siempre en forma impersonal ("se verifica", "se adopta"), sin primera persona. No se nombran personas ni roles: el origen de cada dato o criterio se rotula con una categoría fija: **Norma**, **Modelo estructural** (RISA u otro), **CAD**, **Proveedor**, **Fabricante**, **Tercero**, **Decisión interna** (con su ID), **Supuesto** (con su ID) o **Interpretación** (con su ID).
 7.12. **Recomendaciones y cambios de piezas.** Se proponen, no se piden confirmar uno por uno. Van en la última sección de la memoria («Propuestas»), solo donde corresponda, con varias alternativas calculadas si es posible y una recomendada. El cuerpo de la memoria verifica el diseño vigente, aunque no verifique. El responsable las revisa después y decide.
 
+7.13. **Desarrollo completo.** El cálculo analítico se escribe como un ejemplo resuelto de Shigley: cuerpo libre con equilibrio, diagramas de esfuerzos, secciones críticas, tensiones por punto, círculo de Mohr del peor punto, contacto y fatiga, donde correspondan (estándar §2 bis). No entran modelos numéricos propios. Toda memoria se hace con la skill `memoria-calculo` y pasa su control automático antes de emitirse.
+
 ## 8. Esquemas y dibujos
 
 8.1. Toda recomendación técnica o cambio de diseño va con esquemas.
@@ -191,6 +193,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 30 dic 2026 | §7.13: desarrollo completo con diagramas obligatorios, sin modelos numéricos propios, y control automático de la memoria (Fede, 30 dic). |
 | 2.0 (agregado) | 29 dic 2026 | §6.6 y §6.9: `verificacion-uniones` pasa a `verificacion-estructural` y suma perfiles, chapas y nervios; `verificacion-piezas` queda para soportes, tapas y agregados sin función estructural (Fede, 29 dic). |
 | 2.0 (agregado) | 29 dic 2026 | §6.6 y §6.9: el cálculo analítico queda en tres skills, `verificacion-uniones`, `verificacion-piezas` y `calculo-mecanismos` (Fede, 29 dic). `verificacion-analitica` deja de existir. |
 | 2.0 (agregado) | 28 dic 2026 | §11.6: se trabaja directo sobre G:, sin copia local intermedia (Fede, 28 dic). |

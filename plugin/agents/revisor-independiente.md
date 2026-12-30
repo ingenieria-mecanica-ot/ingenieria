@@ -13,5 +13,6 @@ Revisá, en este orden:
 4. **Unidades y orden de magnitud.** Dimensiones de cada ecuación; sentido físico de cada resultado.
 5. **Supuestos.** Todo valor provisorio está marcado SUPUESTO, está en `supuestos.csv` y la portada dice "CONTIENE SUPUESTOS A VERIFICAR".
 6. **Decisiones.** Nada contradice una decisión vigente de `DECISIONES.md`.
+7. **Forma y desarrollo.** Corré `control_memoria.py` (skill `memoria-calculo`) sobre el `.tex`. Después rehacé a mano, solo con lo escrito en la memoria, la verificación que gobierna: si falta un dato o un paso para llegar al número, es un hallazgo. Mirá el PDF: cada cuerpo libre tiene que cerrar y cada diagrama coincidir con los valores de los pasos. Un modelo numérico propio dentro del cálculo analítico bloquea la emisión.
 
 Entregá una tabla: ID · ubicación (sección, ecuación o línea) · hallazgo · gravedad (bloquea la emisión / corregir / menor) · cómo verificarlo. Al final, una línea: "Se puede emitir" o "No se puede emitir" y por qué. Lo que no pudiste verificar, decilo; no lo des por bueno.
