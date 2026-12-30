@@ -1,14 +1,21 @@
 """Memoria 4 de la testera del carro: garra antivuelco. Formato C. Uso: python3 memoria_4.py"""
 from math import pi, sqrt, hypot
 from comun import *
-M = Memoria(); P, t, ban, fila = M.P, M.t, M.ban, M.fila; n, g, TN = c.n, c.t, c.TN
+import esq4 as e4
+FIGS = {('', 'Equilibrio de la garra'): lambda: e4.garra('dcl', F, F / 2, MG / 130, MG / 1e3, 6.2), ('Pierna y labio', 'Momento'): lambda: e4.garra('M', F, M=MG / 1e3), ('Cordón entre', 'Fuerza'): lambda: e4.garra('w', F),
+        ('Bulones M16: corte', 'Corte'): lambda: e4.garra('V'), ('Bulones M16: tracción', 'Tracción'): lambda: e4.garra('T'), ('Rosca M16', 'Pretensado'): lambda: e4.garra('r'), ('Pierna: aplastamiento', 'Resistencia'): e4.frente,
+        ('Bulones M16: deslizamiento', 'Resistencia'): lambda: e4.garra('d'), ('Cordones de la barra', 'Fuerza'): lambda: e4.garra('b'), ('Barra roscada: flexión', 'Momento'): lambda: e4.garra('fb'), ('Alma entre la punta', 'Tensión'): lambda: e4.garra('al'),
+        ('Cajón: flexión', 'Tensión'): lambda: e4.voladizo(c.n.FG), ('Alma en la punta', 'Rango'): lambda: SNf('C', SV['b']), ('Alma en los agujeros', 'Rango'): lambda: SNf('D', SV['h']),
+        ('Ala del riel', 'Tensión'): lambda: e4.riel('ala', c.FG), ('Alma del riel', 'Tensión'): lambda: e4.riel('alma', c.FG)}
+SV = {}; SNf = lambda cat, S: esq.sn(c.CF[cat], c.NC, S, c.fsr(cat), c.TH[cat], cat)
+M = Memoria(FIGS, 'union, fatiga'); P, t, ban, fila = M.P, M.t, M.ban, M.fila; n, g, TN = c.n, c.t, c.TN
 gG = n.gG; F0, F, MG, eg = n.FG, c.FG, c.MG, c.eg; LG = g.G_LG; Ab = pi * 64; ey = c.ey; I, A, yg = c.Ic, c.AS, c.yg
 CV = f"RISA V28, {gG['p'].replace(' · Piston', '').capitalize()}, combinación {gG['lc']} (vuelco)"; FS1 = lambda phi: (1., phi)
 t(r"""\section{Objeto, alcance y revisiones}
 Se verifica la garra que impide que el carro del redler se levante del riel. Hay una junto a cada rueda, a 990 del centro de la testera; es igual en la testera motriz y en la conducida. También se verifica el riel de apoyo, un HEB 120, donde la garra lo toma.
 
 Fuera del alcance, con memoria propia: cajón de la testera; soporte del motorreductor; rueda y eje. Tampoco se verifica acá la fijación del HEB 120 al puente, que recibe el tiro de la garra, $F$, hacia arriba.
-""" + REV + r"""
+""" + REV.replace("Primera emisión" + chr(92) * 2, "Primera emisión" + chr(92) * 2 + " 1 & 30 de diciembre de 2026 & Cuerpo libre de la garra y un esquema por verificación" + chr(92) * 2) + r"""
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
 ISO 5049-1 & Cargas y combinaciones de vuelco\\
@@ -21,7 +28,7 @@ IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $
 \end{itemize}
 
 \section{Datos de entrada}
-""" + fig('garra.pdf', .95, 'Garra antivuelco con su unión al alma del cajón. Cotas en milímetros, del CAD.') + r"""
+""" + r"\begin{center}" + e4.plano() + r"\\{\small\itshape Garra antivuelco con su unión al alma del cajón. Cotas en milímetros, del CAD.}\end{center}"  + r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l l X l@{}}\toprule Pieza & Medida (mm) & Función & Material\\\midrule
 Pierna & $12.7\times150$ & Baja del cajón hasta debajo del ala del riel & F-24\\
 Labio & $12.7\times150$ & Toma el ala del riel desde abajo & F-24\\
@@ -43,15 +50,12 @@ DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{ce
 e_ = {q: n.d[gG['p']]['E'][q][str(gG['lc'])]['I'][0] for q in ('M509', 'M510')}
 t(r"""\section{Demanda: de dónde sale cada fuerza}
 El vuelco intenta levantar una punta de la testera. La testera gira apoyada en la rueda de la otra punta, y la garra tira hacia abajo para impedirlo.
-\begin{center}\begin{tikzpicture}[x=0.05mm,y=0.05mm,font=\scriptsize]
-\fill[gray!18] (-1440,0) rectangle (1440,220); \draw (-1440,0) rectangle (1440,220); \foreach \x in {-1250,1250} \draw (\x,82) circle (118);
-\draw[red,thick,-stealth] (1250,230) -- (1250,640) node[above] {$F_0$}; \draw[blue,thick,-stealth] (990,0) -- (990,-380) node[below] {$F$ garra}; \draw[blue,thick,-stealth] (-1250,-400) -- (-1250,-45) node[at start,below] {apoyo};
-\draw[|<->|] (-1250,-620) -- node[below] {1250+990} (990,-620); \draw[|<->|] (-1250,830) -- node[above] {2500} (1250,830);
-\end{tikzpicture}\\{\small\itshape Testera a punto de volcar. En rojo, la fuerza que reporta RISA en la rueda que se levanta; en azul, las reacciones.}\end{center}
+""" + "\\begin{center}\n" + e4.vuelco(F0, F) + r"""\\{\small\itshape Testera a punto de volcar, de costado. En rojo, la fuerza que reporta RISA en la rueda que se levanta; en azul, las reacciones (kN).}\end{center}
 """)
 P('Levantamiento', al(r"F_0=\sum\max(0,-N)=" + "+".join(fm(max(0., -v), 2) for v in e_.values()) + "=" + box(F0, 'kN')), CV + ', ruedas M509 y M510', 'Es el mayor de las siete posiciones del carro y de todas las combinaciones.')
-P('Tiro sobre la garra', al(r"F=F_0\,\frac{2500}{1250+990}=" + fm(F0, 3) + r"\cdot1.116=" + box(F, 'kN')), 'Estática, momentos respecto de la otra rueda')
+P('Tiro sobre la garra', al(r"F=F_0\,\frac{2500}{1250+990}=" + fm(F0, 3) + r"\cdot1.116=" + box(F, 'kN')), 'Estática, momentos respecto de la otra rueda', 'La garra está más cerca del apoyo que la rueda, así que tira más que el levantamiento.')
 P('Momento sobre la pierna', al(r"M=F\,e=" + fm(F, 3) + X + fm(eg, 2) + "=" + box(MG, 'N·m', 1)), 'Estática', 'El ala del riel empuja el labio a un costado de la pierna. Se cuenta el contacto en la punta del labio, que es el peor caso para la garra. Para el riel, el peor caso es el contacto en el borde del ala y se usa ese.')
+P('Equilibrio de la garra', al(r"\sum F_y:\;F-2\,V=" + fm(F, 2) + r"-2\cdot" + fm(F / 2, 2) + "=0", r"\sum M:\;F\,e-T\cdot130=" + fm(MG, 1) + "-" + fm(MG / 130, 3) + r"\cdot130=0"), 'Estática', 'La garra se aísla. En rojo, lo que le hace el ala del riel; en azul, lo que le devuelven los dos bulones: corte $V$ y una cupla de tracción y compresión $T$ (kN).')
 t(FATIGA)
 t(r"\section{Garra y sus bulones}" + "\n"); mp = .9 * 235 * 150 * 12.7**2 / 4 / 1e6
 ban('Pierna y labio: flexión', 'Pierna y labio', CV, MG / 1e3, mp, FS1(.9)); P('Momento y resistencia', al(r"M=" + fm(MG / 1e3, 3) + r"\,\mathrm{kN\cdot m}\,,\quad\phi M_n=0.9\,F_y\,\frac{l\,t^2}{4}=0.9\cdot235\cdot\frac{150\cdot12.7^2}{4}\cdot10^{-6}=" + box(mp, 'kN·m')), 'AISC 360-22, F11, ec. F11-1', 'El labio y la pierna reciben el mismo momento en la esquina.')
@@ -63,9 +67,9 @@ ban('Bulones M16: corte', 'M16 8.8: corte del bulón', CV, V1, .945 * .75 * 360 
 fn = min(600., 780 - 600 / 270 * V1 * 1e3 / Ab); nb = [r for r in c.R if r[0] == c.GA and r[1] == 'M16 8.8: tracción con corte'][0]
 def ban3(tit, nom, dem, cap, fs, comb=CV):                         # filas con el mismo nombre en otro grupo
     r = [r for r in c.R if r[0] == c.GA and r[1].startswith(nom)]; assert len(r) == 1, (nom, len(r)); r = r[0]; assert abs(dem / r[2] - 1) < 2e-3 and abs(cap / r[3] - 1) < 2e-3, (nom, dem, cap, r)
-    M.U.append(r[1]); M.T.append(chequeo(tit, comb, m(u(r[2], r[4])), m(u(r[3], r[4])), r[5])); M.C.append((tit, r[5])); M.FS.append(fs[0] / fs[1] / r[5])
+    M.U.append(r[1]); M.T.append(chequeo(tit, comb, m(u(r[2], r[4])), m(u(r[3], r[4])), r[5])); M.C.append((tit, r[5])); M.FS.append(fs[0] / fs[1] / r[5]); M.D.append((comb, m(u(r[2], r[4])), m(u(r[3], r[4])))); M.q = tit
 ban3('Bulones M16: tracción con corte', 'M16 8.8: tracción', T1, .75 * fn * Ab / 1e3, FS1(.75)); P('Tracción por bulón', al(r"T=\frac{M}{130}=\frac{" + fm(MG, 1) + "}{130}=" + box(T1, 'kN')), 'Estática', 'El momento lo toman los dos bulones como una cupla.')
-P('Resistencia', al(r"F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=" + u(780 - 600 / 270 * V1 * 1e3 / Ab, 'MPa', 0) + r"\le600\;\Rightarrow\;\phi R_n=0.75\cdot600\,A_b=" + box(.75 * fn * Ab / 1e3, 'kN')), 'AISC 360-22, J3.8, ec. J3-3a')
+P('Resistencia', al(r"F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=" + u(780 - 600 / 270 * V1 * 1e3 / Ab, 'MPa', 0) + r"\le600\;\Rightarrow\;\phi R_n=0.75\cdot600\,A_b=" + box(.75 * fn * Ab / 1e3, 'kN')), 'AISC 360-22, J3.8, ec. J3-3a', 'La tracción admisible baja si el bulón lleva corte a la vez. Acá el corte es chico y no la reduce.')
 rr = .45 * 490 * .875 * pi * .256; ban3('Rosca M16 en la barra: barrido', 'M16: barrido', 91 + T1, rr, FS1(.75)); P('Pretensado más tracción', al(r"91+" + fm(T1, 2) + "=" + box(91 + T1, 'kN') + r"\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=" + box(rr, 'kN')), 'AISC 360-22, J4.2, ec. J4-4, y tabla J3.1M', 'Se cuentan 16 de los 19\\,mm roscados.')
 br = .75 * 1.2 * 21 * 12.7 * 360 / 1e3; ban3('Pierna: aplastamiento y desgarro', 'M16: aplastamiento', V1, br, FS1(.75)); P('Resistencia', al(r"\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot21\cdot12.7\cdot360\cdot10^{-3}=" + box(br, 'kN')), 'AISC 360-22, J3.11a, ec. J3-6c', 'El borde está a 30: $l_c=30-9$.')
 sl = .85 * .50 * 1.13 * .85 * 91 * (1 - T1 / 1.13 / 91); ban3('Bulones M16: deslizamiento', 'M16 pretensados', V1, sl, FS1(.85)); P('Resistencia', al(r"\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{" + fm(T1, 2) + r"}{1.13\cdot91}\right)=" + box(sl, 'kN')), 'AISC 360-22, J3.9, ec. J3-4, y J3.10', 'Caras granalladas sin pintar, clase B, con $h_f=0.85$ por los dos rellenos. Se cuenta $\\phi=0.85$, menor que el de agujeros estándar.')
@@ -80,27 +84,26 @@ ban('Alma entre la punta de la barra y la tapa: flexión', 'Alma entre la punta'
 sc = F0 * (1250 - 990) * 1e3 * (226.35 - yg) / I; ban('Cajón: flexión por el tiro de la garra', 'Cajón: flexión por el tiro', CV, sc, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{F_0\,(1250-990)\,(226.35-y_g)}{I}=\frac{" + fm(F0 * 1e3, 0) + r"\cdot260\cdot" + fm(226.35 - yg, 1) + "}{" + fm(I / 1e6, 2) + r"\cdot10^6}=" + box(sc, 'MPa', 1)), 'AISC 360-22, F', 'Con la rueda en el aire, el tramo entre la rueda y la garra trabaja en voladizo.')
 dN = c.dN / 1.5; dV = c.DV; mo = dV * .1467 + 4 * TN / 1e3; s0 = lambda h: dN * 1e3 / A + (mo + c.MG2) * 1e6 * h / I + c.sh(1103.3)
 assert abs((g.X0 - 1103.3) / 1e3 - .1467) < 1e-6
-hb = max(abs(y - g.YI - yg) for y in g.BG_Y); hh = max(abs(y - g.YI - yg) for y in (g.G_Y[0] - 9, g.G_Y[1] + 9)); s1 = s0(hb); sh = s0(hh) * c.KN * 220 / 184
+hb = max(abs(y - g.YI - yg) for y in g.BG_Y); hh = max(abs(y - g.YI - yg) for y in (g.G_Y[0] - 9, g.G_Y[1] + 9)); s1 = s0(hb); sh = s0(hh) * c.KN * 220 / 184; SV.update(b=s1, h=sh)
 def fq(h): return r"\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A, 0) + r"}+\frac{(" + fm(mo, 2) + "+" + fm(c.MG2, 2) + r")\cdot10^6\cdot" + fm(h, 0) + "}{" + fm(I / 1e6, 2) + r"\cdot10^6}+" + fm(c.sh(1103.3), 1)
 ban('Alma en la punta de la barra: fatiga', 'Alma junto a la barra', CI, s1); P('Rango de tensión', al(r"S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}+S_L", "S=" + fq(hb) + "=" + box(s1, 'MPa', 1)), 'AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28', r'$\Delta N$, $\Delta V$, el criterio y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. $\Delta M_{RISA}=' + fm(c.MG2, 2) + r'$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.')
 ban('Alma en los agujeros Ø18: fatiga', 'Alma en los Ø18 de la garra', CI, sh); P('Rango en la sección neta', al(r"S=\left[" + fq(hh) + r"\right]" + fm(c.KN, 3) + r"\cdot\frac{220}{184}=" + box(sh, 'MPa', 1)), 'AISC 360-22, tabla A-3.1, categoría D', 'Se descuentan los dos agujeros, en la inercia y en la altura del alma.')
 # --- riel
 t(r"""\section{Riel de apoyo HEB 120}
 El labio tira hacia arriba de una sola ala del riel. Se cuenta el peor caso: el labio apoya en el borde del ala, a 60 del centro, y trabaja solo el largo de la garra, 150.
-\begin{center}\begin{tikzpicture}[x=0.3mm,y=0.3mm,font=\scriptsize]
-\fill[gray!30] (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49); \draw (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49);
-\draw[red,thick,-stealth] (58,5) -- (58,47) node[at start,below] {$F$}; \draw[|<->|] (0,78) -- node[above] {60} (60,78); \draw (-3.25,-20) -- (-35,-25) node[left] {alma, 6.5}; \draw (-60,54) -- (-75,54) node[left] {ala, 11};
-\end{tikzpicture}\end{center}
 """); s1 = F * 1e3 * 56.75 / (150 * 121 / 4); sn = F * 1e3 / (150 * 6.5); s2 = F * 1e3 * 60 / (150 * 6.5**2 / 4) / (1 - (sn / 211.5)**2)
 ban('Ala del riel: flexión', 'Ala del riel', CV, s1, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{F\,(60-3.25)}{l\,t_f^2/4}=\frac{" + fm(F * 1e3, 0) + r"\cdot56.75}{150\cdot11^2/4}=" + box(s1, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', 'Ala en voladizo desde la cara del alma.')
-ban('Alma del riel: flexión por el tiro de un solo lado', 'Alma del riel', CV, s2, 211.5, FS1(.9)); P('Tracción del alma', al(r"\sigma_N=\frac{F}{l\,t_w}=\frac{" + fm(F * 1e3, 0) + r"}{150\cdot6.5}=" + box(sn, 'MPa', 1)), 'AISC 360-22, D2')
+ban('Alma del riel: flexión por el tiro de un solo lado', 'Alma del riel', CV, s2, 211.5, FS1(.9)); P('Tracción del alma', al(r"\sigma_N=\frac{F}{l\,t_w}=\frac{" + fm(F * 1e3, 0) + r"}{150\cdot6.5}=" + box(sn, 'MPa', 1)), 'AISC 360-22, D2', 'El tiro del labio cuelga del alma del riel en el largo de la garra.')
 P('Tensión', al(r"\sigma=\frac{F\cdot60}{l\,t_w^2/4}\cdot\frac{1}{1-\left(\sigma_N/\phi F_y\right)^2}=\frac{" + fm(F * 1e3, 0) + r"\cdot60}{150\cdot6.5^2/4}\cdot\frac{1}{1-(" + fm(sn, 1) + "/211.5)^2}=" + box(s2, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', 'El alma toma entero el momento del ala, sin abrirlo a lo largo del riel. La tracción ocupa una franja del centro del espesor y le quita al alma una parte muy chica del momento plástico: es el equilibrio de la sección rectangular en fluencia.')
 M.T[IR] = M.resumen()
 t(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
-No hay supuestos abiertos propios de esta memoria. Queda pendiente comprobar que la fijación del riel al puente resiste el tiro $F$ de la garra hacia arriba, aplicado en el borde del ala. Para el montaje hay dos condiciones:
+No hay supuestos abiertos propios de esta memoria.
+\section{Exigencias de fabricación y montaje}
 \begin{itemize}\itemsep1pt
+\item Queda por verificar la fijación del riel HEB 120 al puente con el tiro $F$ de la garra hacia arriba, aplicado en el borde del ala. No es parte de la testera.
 \item En la testera motriz, los dos bulones de la garra se aprietan antes de montar el motorreductor. Después quedan 40\,mm y solo entra una llave fija.
 \item Controlar en el montaje que el labio no toque el ala del riel con el carro apoyado.
+\item Bulones M16 pretensados a 91\,kN, con las caras de apoyo granalladas y sin pintar.
 \end{itemize}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
@@ -112,4 +115,4 @@ No hay supuestos abiertos propios de esta memoria. Queda pendiente comprobar que
 fil = [r for r in c.R if r[0] == c.GA]; assert len(M.C) == len(fil), (len(M.C), len(fil), [r[1] for r in fil if r[1] not in M.U])
 if __name__ == '__main__':
     M.emite('memoria-4', 'memoria-garra-antivuelco-carro', dict(titulo='Garra antivuelco del carro', subtitulo='Carro del redler · garra de la testera y su apoyo en el riel HEB 120', titulo_corto='Garra antivuelco del carro'),
-            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'RISA V28 y V20, pistones, con ISO 5049-1')], 'memoria_4.py', '')
+            [('Rige', 'AISC 360-22 (LRFD)'), ('Cargas', 'RISA V28 y V20, pistones, con ISO 5049-1')], 'memoria_4.py', '', rev='1', fecha='30 de diciembre de 2026')

@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Carro del redler · garra de la testera y su apoyo en el riel HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Garra antivuelco del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
-\newcommand{\FechaRev}{29 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -261,8 +261,8 @@ Bulones M16: deslizamiento & 0.06 & \cumple\\
 Cordones de la barra con el alma, filete de 4: resistencia & 0.06 & \cumple\\
 Barra roscada: flexión entre fondo y tapa & 0.07 & \cumple\\
 Alma entre la punta de la barra y la tapa: flexión & 0.47 & \cumple\\
-Alma en la punta de la barra: fatiga & 0.15 & \cumple\\
-Alma en los agujeros Ø18: fatiga & 0.20 & \cumple\\
+Alma en la punta de la barra: fatiga & 0.19 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.26 & \cumple\\
 Ala del riel: flexión & 0.26 & \cumple\\
 \textbf{Alma del riel: flexión por el tiro de un solo lado} & 0.79 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
@@ -279,11 +279,21 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{titlepage}
 \tableofcontents
 \newpage
+
+%% contenido: union, fatiga
+\usetikzlibrary{patterns.meta}
+\newsavebox{\cajaec}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
+  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \section{Objeto, alcance y revisiones}
 Se verifica la garra que impide que el carro del redler se levante del riel. Hay una junto a cada rueda, a 990 del centro de la testera; es igual en la testera motriz y en la conducida. También se verifica el riel de apoyo, un HEB 120, donde la garra lo toma.
 
 Fuera del alcance, con memoria propia: cajón de la testera; soporte del motorreductor; rueda y eje. Tampoco se verifica acá la fijación del HEB 120 al puente, que recibe el tiro de la garra, $F$, hacia arriba.
-\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Cuerpo libre de la garra y un esquema por verificación\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -297,8 +307,83 @@ IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $
 \end{itemize}
 
 \section{Datos de entrada}
-\begin{center}\includegraphics[width=0.95\linewidth]{garra.pdf}\\{\small\itshape Garra antivuelco con su unión al alma del cajón. Cotas en milímetros, del CAD.}\end{center}
-
+\begin{center}\begin{tikzpicture}[x=0.02444cm,y=0.02444cm,font=\scriptsize]
+\draw[thick,black] (-265.00,-195.00) -- (-115.00,-195.00) -- (-115.00,115.00) -- (-265.00,115.00) -- cycle;
+\draw[thin,dashed,black] (-265.00,-176.00) -- (-115.00,-176.00);
+\draw[thin,dashed,black] (-265.00,-188.70) -- (-115.00,-188.70);
+\draw[thick,black] (-190.00,-45.00) circle (9.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-206.00,-45.00) -- (-174.00,-45.00);
+\draw[thick,black] (-190.00,85.00) circle (9.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-206.00,85.00) -- (-174.00,85.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-190.00,-207.00) -- (-190.00,127.00);
+\draw[very thin,black!65] (-265.00,117.05) -- (-265.00,131.36) (-115.00,117.05) -- (-115.00,131.36);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-265.00,129.32) -- (-115.00,129.32);
+\node[anchor=south,black,inner sep=1.2pt] at (-190.00,130.55) {150};
+\draw[very thin,black!65] (-267.05,-195.00) -- (-285.45,-195.00) (-267.05,115.00) -- (-285.45,115.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-283.41,-195.00) -- (-283.41,115.00);
+\node[anchor=east,black,inner sep=1.2pt] at (-284.64,-40.00) {310};
+\draw[very thin,black!65] (-112.95,-45.00) -- (-96.59,-45.00) (-112.95,85.00) -- (-96.59,85.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-98.64,-45.00) -- (-98.64,85.00);
+\node[anchor=west,black,inner sep=1.2pt] at (-97.41,20.00) {130};
+\draw[very thin,black!65] (-112.95,85.00) -- (-96.59,85.00) (-112.95,115.00) -- (-96.59,115.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-98.64,85.00) -- (-98.64,115.00);
+\node[anchor=west,black,inner sep=1.2pt] at (-97.41,100.00) {30};
+\draw[very thin,black] (-183.60,-51.40) -- (-160.00,-105.00); \fill[black] (-183.60,-51.40) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (-158.36,-105.00) {2 Ø18};
+\node[anchor=north,black,inner sep=1.2pt] at (-190.00,-217.00) {Vista de frente};
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thin,black] (-8.00,-168.15) -- (60.00,-168.15) -- (60.00,-157.15) -- (-8.00,-157.15) -- cycle;
+\draw[thin,black] (-3.25,-228.15) -- (3.25,-228.15) -- (3.25,-168.15) -- (-3.25,-168.15) -- cycle;
+\draw[thin,black] (-8.00,-157.15) -- (28.60,-157.15) -- (28.60,-138.15) -- (-8.00,-138.15) -- cycle;
+\draw[thin] (-8.00,-132.15) -- (-8.00,-174.15) -- (-4.32,-179.15) -- (-11.68,-185.15) -- (-8.00,-190.15) -- (-8.00,-232.15);
+\draw[very thin,black!65] (90.60,117.05) -- (90.60,129.32) (103.30,117.05) -- (103.30,129.32);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (81.60,127.27) -- (90.60,127.27); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (112.30,127.27) -- (103.30,127.27);
+\node[anchor=west,black,inner sep=1.2pt] at (113.53,127.27) {12.7};
+\draw[very thin,black!65] (35.00,-190.75) -- (35.00,-205.06) (90.60,-190.75) -- (90.60,-205.06);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (35.00,-203.02) -- (90.60,-203.02);
+\node[anchor=north,black,inner sep=1.2pt] at (62.80,-204.25) {55.6};
+\draw[very thin,black!65] (32.95,-188.70) -- (20.68,-188.70) (32.95,-176.00) -- (20.68,-176.00);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (22.73,-197.70) -- (22.73,-188.70); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (22.73,-167.00) -- (22.73,-176.00);
+\node[anchor=north,black,inner sep=1.2pt] at (22.73,-198.93) {12.7};
+\draw[very thin,black!65] (59.90,-70.00) -- (43.54,-70.00) (59.90,116.00) -- (43.54,116.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (45.59,-70.00) -- (45.59,116.00);
+\node[anchor=east,black,inner sep=1.2pt] at (44.36,23.00) {186};
+\draw[very thin,black] (83.40,20.00) -- (190.00,30.00); \fill[black] (83.40,20.00) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,30.00) {alma del cajón 4.8};
+\draw[very thin,black] (69.95,100.00) -- (190.00,125.00); \fill[black] (69.95,100.00) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,125.00) {barra roscada $48\times19.05$};
+\draw[very thin,black] (88.00,105.00) -- (190.00,150.00); \fill[black] (88.00,105.00) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,150.00) {suplemento 4.8};
+\draw[very thin,black] (113.30,-45.00) -- (190.00,-45.00); \fill[black] (113.30,-45.00) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,-45.00) {M16 8.8};
+\draw[very thin,black] (87.60,-173.00) -- (190.00,-136.00); \fill[black] (87.60,-173.00) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,-136.00) {filete de 5, los dos lados};
+\draw[very thin,black] (40.00,-163.15) -- (190.00,-208.15); \fill[black] (40.00,-163.15) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,-208.15) {ala del riel HEB 120};
+\draw[very thin,black] (20.00,-148.15) -- (190.00,-108.15); \fill[black] (20.00,-148.15) circle (1.02);
+\node[anchor=west,black,inner sep=1.2pt] at (191.64,-108.15) {barra de rodadura};
+\draw[very thin,black!65] (62.05,-176.00) -- (74.32,-176.00) (62.05,-168.15) -- (74.32,-168.15);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (72.27,-185.00) -- (72.27,-176.00); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (72.27,-159.15) -- (72.27,-168.15);
+\node[anchor=south,black,inner sep=1.2pt] at (72.27,-157.92) {7.8};
+\node[anchor=north,black,inner sep=1.2pt] at (70.60,-217.00) {Corte por la garra};
+\end{tikzpicture}\\{\small\itshape Garra antivuelco con su unión al alma del cajón. Cotas en milímetros, del CAD.}\end{center}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l l X l@{}}\toprule Pieza & Medida (mm) & Función & Material\\\midrule
 Pierna & $12.7\times150$ & Baja del cajón hasta debajo del ala del riel & F-24\\
 Labio & $12.7\times150$ & Toma el ala del riel desde abajo & F-24\\
@@ -317,35 +402,89 @@ $T_p$ & Par de placa en la rueda & 434\,N·m & Memoria de la rueda\\
 $A$, $I$, $y_g$ & Área, inercia y altura del centro del cajón & 4\,398\,mm², 37.80$\cdot10^6$\,mm$^4$, 110\,mm & CAD\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 15 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: alma del riel: flexión por el tiro de un solo lado.
-\begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
-Pierna y labio: flexión & 0.21 & 5.2 & \cumple\\
-Cordón entre labio y pierna, dos filetes de 5: resistencia & 0.21 & 6.5 & \cumple\\
-Bulones M16: corte & 0.04 & 31.1 & \cumple\\
-Bulones M16: tracción con corte & 0.02 & 57.6 & \cumple\\
-Rosca M16 en la barra: barrido & 0.60 & 2.2 & \cumple\\
-Pierna: aplastamiento y desgarro & 0.03 & 52.4 & \cumple\\
-Bulones M16: deslizamiento & 0.06 & 19.5 & \cumple\\
-Cordones de la barra con el alma, filete de 4: resistencia & 0.06 & 23.0 & \cumple\\
-Barra roscada: flexión entre fondo y tapa & 0.07 & 16.2 & \cumple\\
-Alma entre la punta de la barra y la tapa: flexión & 0.47 & 2.4 & \cumple\\
-Cajón: flexión por el tiro de la garra & 0.01 & 74.5 & \cumple\\
-Alma en la punta de la barra: fatiga & 0.15 & -- & \cumple\\
-Alma en los agujeros Ø18: fatiga & 0.20 & -- & \cumple\\
-Ala del riel: flexión & 0.26 & 4.3 & \cumple\\
-\textbf{Alma del riel: flexión por el tiro de un solo lado} & 0.79 & 1.4 & \cumple\\
+Las 15 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: alma del riel: flexión por el tiro de un solo lado.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.8cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
+Pierna y labio: flexión & RISA V28, Izquierda, combinación 91 (vuelco) & $0.27\,\mathrm{kN\cdot m}$ & $1.28\,\mathrm{kN\cdot m}$ & 0.21 & 5.2 & \cumple\\
+Cordón entre labio y pierna, dos filetes de 5: resistencia & RISA V28, Izquierda, combinación 91 (vuelco) & $157.70\,\mathrm{N/mm}$ & $763.56\,\mathrm{N/mm}$ & 0.21 & 6.5 & \cumple\\
+Bulones M16: corte & RISA V28, Izquierda, combinación 91 (vuelco) & $2.20\,\mathrm{kN}$ & $51.30\,\mathrm{kN}$ & 0.04 & 31.1 & \cumple\\
+Bulones M16: tracción con corte & RISA V28, Izquierda, combinación 91 (vuelco) & $2.10\,\mathrm{kN}$ & $90.48\,\mathrm{kN}$ & 0.02 & 57.6 & \cumple\\
+Rosca M16 en la barra: barrido & RISA V28, Izquierda, combinación 91 (vuelco) & $93.10\,\mathrm{kN}$ & $155.17\,\mathrm{kN}$ & 0.60 & 2.2 & \cumple\\
+Pierna: aplastamiento y desgarro & RISA V28, Izquierda, combinación 91 (vuelco) & $2.20\,\mathrm{kN}$ & $86.41\,\mathrm{kN}$ & 0.03 & 52.4 & \cumple\\
+Bulones M16: deslizamiento & RISA V28, Izquierda, combinación 91 (vuelco) & $2.20\,\mathrm{kN}$ & $36.39\,\mathrm{kN}$ & 0.06 & 19.5 & \cumple\\
+Cordones de la barra con el alma, filete de 4: resistencia & RISA V28, Izquierda, combinación 91 (vuelco) & $35.45\,\mathrm{N/mm}$ & $610.85\,\mathrm{N/mm}$ & 0.06 & 23.0 & \cumple\\
+Barra roscada: flexión entre fondo y tapa & RISA V28, Izquierda, combinación 91 (vuelco) & $65\,644\,\mathrm{N\cdot mm}$ & $957\,790\,\mathrm{N\cdot mm}$ & 0.07 & 16.2 & \cumple\\
+Alma entre la punta de la barra y la tapa: flexión & RISA V28, Izquierda, combinación 91 (vuelco) & $98.55\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.47 & 2.4 & \cumple\\
+Cajón: flexión por el tiro de la garra & RISA V28, Izquierda, combinación 91 (vuelco) & $3.15\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.01 & 74.5 & \cumple\\
+Alma en la punta de la barra: fatiga & Rango de servicio, sin $\nu$ & $19.78\,\mathrm{MPa}$ & $106.40\,\mathrm{MPa}$ & 0.19 & -- & \cumple\\
+Alma en los agujeros Ø18: fatiga & Rango de servicio, sin $\nu$ & $21.82\,\mathrm{MPa}$ & $84.45\,\mathrm{MPa}$ & 0.26 & -- & \cumple\\
+Ala del riel: flexión & RISA V28, Izquierda, combinación 91 (vuelco) & $55.01\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.26 & 4.3 & \cumple\\
+\textbf{Alma del riel: flexión por el tiro de un solo lado} & RISA V28, Izquierda, combinación 91 (vuelco) & $166.64\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & \textbf{0.79} & 1.4 & \cumple\\
 \bottomrule\end{longtable}\end{center}
-FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
+DCR es la demanda dividida por la capacidad. FS es el factor de seguridad global: la resistencia sin reducir dividida por el esfuerzo sin el factor de carga $\nu$. En fatiga no se define.
 \section{Demanda: de dónde sale cada fuerza}
 El vuelco intenta levantar una punta de la testera. La testera gira apoyada en la rueda de la otra punta, y la garra tira hacia abajo para impedirlo.
-\begin{center}\begin{tikzpicture}[x=0.05mm,y=0.05mm,font=\scriptsize]
-\fill[gray!18] (-1440,0) rectangle (1440,220); \draw (-1440,0) rectangle (1440,220); \foreach \x in {-1250,1250} \draw (\x,82) circle (118);
-\draw[red,thick,-stealth] (1250,230) -- (1250,640) node[above] {$F_0$}; \draw[blue,thick,-stealth] (990,0) -- (990,-380) node[below] {$F$ garra}; \draw[blue,thick,-stealth] (-1250,-400) -- (-1250,-45) node[at start,below] {apoyo};
-\draw[|<->|] (-1250,-620) -- node[below] {1250+990} (990,-620); \draw[|<->|] (-1250,830) -- node[above] {2500} (1250,830);
-\end{tikzpicture}\\{\small\itshape Testera a punto de volcar. En rojo, la fuerza que reporta RISA en la rueda que se levanta; en azul, las reacciones.}\end{center}
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.00303cm,y=0.00303cm,font=\scriptsize]
+\draw[thick,black] (-1440.00,0.00) -- (1440.00,0.00) -- (1440.00,220.00) -- (-1440.00,220.00) -- cycle;
+\draw[thick,black] (-1250.00,82.00) circle (118.00);
+\draw[thick,black] (1250.00,82.00) circle (118.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1250.00,250.00) -- (1250.00,640.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (1250.00,660.00) {$F_0=3.94$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (990.00,0.00) -- (990.00,-380.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (990.00,-400.00) {garra: $F=4.40$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1250.00,-400.00) -- (-1250.00,-45.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (-1250.00,-416.52) {apoyo: $0.46$};
+\draw[very thin,black!65] (-1250.00,-576.52) -- (-1250.00,-675.65) (990.00,-576.52) -- (990.00,-675.65);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1250.00,-659.13) -- (990.00,-659.13);
+\node[anchor=north,black,inner sep=1.2pt] at (-130.00,-669.04) {1250 + 990};
+\draw[very thin,black!65] (-1250.00,716.52) -- (-1250.00,898.26) (1250.00,716.52) -- (1250.00,898.26);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1250.00,881.74) -- (1250.00,881.74);
+\node[anchor=south,black,inner sep=1.2pt] at (0.00,891.65) {2500};
+\end{tikzpicture}\\{\small\itshape Testera a punto de volcar, de costado. En rojo, la fuerza que reporta RISA en la rueda que se levanta; en azul, las reacciones (kN).}\end{center}
 \paso{Levantamiento}{Es el mayor de las siete posiciones del carro y de todas las combinaciones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_0=\sum\max(0,-N)=3.94+0.00=\boxed{3.94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, Izquierda, combinación 91 (vuelco), ruedas M509 y M510}
-\paso{Tiro sobre la garra}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=F_0\,\frac{2500}{1250+990}=3.941\cdot1.116=\boxed{4.40\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, momentos respecto de la otra rueda}
+\paso{Tiro sobre la garra}{La garra está más cerca del apoyo que la rueda, así que tira más que el levantamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=F_0\,\frac{2500}{1250+990}=3.941\cdot1.116=\boxed{4.40\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, momentos respecto de la otra rueda}
 \paso{Momento sobre la pierna}{El ala del riel empuja el labio a un costado de la pierna. Se cuenta el contacto en la punta del labio, que es el peor caso para la garra. Para el riel, el peor caso es el contacto en el borde del ala y se usa ese.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F\,e=4.398\cdot 61.95=\boxed{272.5\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\pasoesq{Equilibrio de la garra}{La garra se aísla. En rojo, lo que le hace el ala del riel; en azul, lo que le devuelven los dos bulones: corte $V$ y una cupla de tracción y compresión $T$ (kN).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum F_y:\;F-2\,V=4.40-2\cdot2.20=0\\[2pt]
+\sum M:\;F\,e-T\cdot130=272.5-2.096\cdot130=0\end{aligned}$\par\vspace{2pt}}{Estática}{
+% esq:dcl
+\begin{tikzpicture}[x=0.02340cm,y=0.02340cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thin,black] (-8.00,-168.15) -- (60.00,-168.15) -- (60.00,-157.15) -- (-8.00,-157.15) -- cycle;
+\draw[thin,black] (-3.25,-228.15) -- (3.25,-228.15) -- (3.25,-168.15) -- (-3.25,-168.15) -- cycle;
+\draw[thin,black] (-8.00,-157.15) -- (28.60,-157.15) -- (28.60,-138.15) -- (-8.00,-138.15) -- cycle;
+\draw[thin] (-8.00,-132.15) -- (-8.00,-174.15) -- (-4.15,-179.15) -- (-11.85,-185.15) -- (-8.00,-190.15) -- (-8.00,-232.15);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (38.00,-121.00) -- (38.00,-175.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (38.00,-118.86) {$F=4.40$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (119.30,-79.00) -- (119.30,-49.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (119.30,-81.14) {$2.20$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (153.30,-37.00) -- (117.30,-37.00);
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (155.44,-37.00) {$2.10$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (119.30,51.00) -- (119.30,81.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (119.30,48.86) {$2.20$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (117.30,93.00) -- (153.30,93.00);
+\node[anchor=south west,blue!75!black,inner sep=1.2pt] at (115.16,93.00) {$2.10$};
+\draw[very thin,black!65] (38.00,-190.84) -- (38.00,-212.21) (96.95,-190.84) -- (96.95,-212.21);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (38.00,-210.07) -- (96.95,-210.07);
+\node[anchor=north,black,inner sep=1.2pt] at (67.48,-211.35) {$e$};
+\end{tikzpicture}}
 \subsection{Rangos admisibles de fatiga}
 Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
 \paso{Categorías por tensión normal}{La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}\\[2pt]
@@ -353,25 +492,196 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \text{D}:\;6900\left(\frac{2.20}{1.2\cdot10^6}\right)^{1/3}=\boxed{84.4\,\mathrm{MPa}}\\[2pt]
 \text{E}:\;6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\\[2pt]
 \text{E'}:\;6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3}=\boxed{47.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1}
-\paso{Garganta de un filete, categoría F}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
+\paso{Garganta de un filete, categoría F}{Rango admisible del corte en la garganta de cualquier filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
 \section{Garra y sus bulones}
 \chequeo{Pierna y labio: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$0.27\,\mathrm{kN\cdot m}$}{$1.28\,\mathrm{kN\cdot m}$}{0.21}{\okbox}
-\paso{Momento y resistencia}{El labio y la pierna reciben el mismo momento en la esquina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=0.272\,\mathrm{kN\cdot m}\,,\quad\phi M_n=0.9\,F_y\,\frac{l\,t^2}{4}=0.9\cdot235\cdot\frac{150\cdot12.7^2}{4}\cdot10^{-6}=\boxed{1.28\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
+\pasoesq{Momento y resistencia}{El labio y la pierna reciben el mismo momento en la esquina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=0.272\,\mathrm{kN\cdot m}\,,\quad\phi M_n=0.9\,F_y\,\frac{l\,t^2}{4}=0.9\cdot235\cdot\frac{150\cdot12.7^2}{4}\cdot10^{-6}=\boxed{1.28\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}{\begin{tikzpicture}[x=0.02632cm,y=0.02632cm,font=\scriptsize]
+\clip (-15,-207.0) rectangle (175,-93.15);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thin,black] (-8.00,-168.15) -- (60.00,-168.15) -- (60.00,-157.15) -- (-8.00,-157.15) -- cycle;
+\draw[thin,black] (-3.25,-228.15) -- (3.25,-228.15) -- (3.25,-168.15) -- (-3.25,-168.15) -- cycle;
+\draw[thin,black] (-8.00,-157.15) -- (28.60,-157.15) -- (28.60,-138.15) -- (-8.00,-138.15) -- cycle;
+\draw[thin] (-8.00,-132.15) -- (-8.00,-174.15) -- (-4.58,-179.15) -- (-11.42,-185.15) -- (-8.00,-190.15) -- (-8.00,-232.15);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (38.00,-121.00) -- (38.00,-175.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (38.00,-119.10) {$F=4.40$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (88.74,-204.55) arc (250:20:24.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (125.30,-162.00) {$M=0.272$};
+\fill[bad,opacity=0.25] (90.60,-188.70) -- (103.30,-188.70) -- (103.30,-176.00) -- (90.60,-176.00) -- cycle;
+\end{tikzpicture}}
 \chequeo{Cordón entre labio y pierna, dos filetes de 5: resistencia}{RISA V28, Izquierda, combinación 91 (vuelco)}{$157.70\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.21}{\okbox}
-\paso{Fuerza por milímetro}{El momento se toma como una cupla entre los dos filetes, separados el espesor del labio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l}+\frac{M}{t\,l}=\frac{4\,398}{300}+\frac{272\,483}{12.7\cdot150}=\boxed{157.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\pasoesq{Fuerza por milímetro}{El momento se toma como una cupla entre los dos filetes, separados el espesor del labio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l}+\frac{M}{t\,l}=\frac{4\,398}{300}+\frac{272\,483}{12.7\cdot150}=\boxed{157.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.02196cm,y=0.02196cm,font=\scriptsize]
+\clip (-15,-207.0) rectangle (240,-93.15);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thin,black] (-8.00,-168.15) -- (60.00,-168.15) -- (60.00,-157.15) -- (-8.00,-157.15) -- cycle;
+\draw[thin,black] (-3.25,-228.15) -- (3.25,-228.15) -- (3.25,-168.15) -- (-3.25,-168.15) -- cycle;
+\draw[thin,black] (-8.00,-157.15) -- (28.60,-157.15) -- (28.60,-138.15) -- (-8.00,-138.15) -- cycle;
+\draw[thin] (-8.00,-132.15) -- (-8.00,-174.15) -- (-3.90,-179.15) -- (-12.10,-185.15) -- (-8.00,-190.15) -- (-8.00,-232.15);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (38.00,-121.00) -- (38.00,-175.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (38.00,-118.72) {$F=4.40$};
+\fill[bad,opacity=0.9] (90.60,-176.00) -- (81.60,-176.00) -- (90.60,-167.00) -- cycle;
+\fill[bad,opacity=0.9] (90.60,-188.70) -- (81.60,-188.70) -- (90.60,-197.70) -- cycle;
+\draw[very thin,bad] (86.60,-172.00) -- (130.00,-131.00); \fill[bad] (86.60,-172.00) circle (1.14);
+\node[anchor=west,bad,inner sep=1.2pt] at (131.82,-131.00) {dos filetes de 5};
+\end{tikzpicture}}
 \paso{Resistencia}{Vale la garganta, que es menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot5=\boxed{763.6\,\mathrm{N/mm}}\\[2pt]
 \text{chapa de 12.7, dos filetes}:\;0.75\cdot0.6\cdot360\cdot\frac{12.7}{2}=1\,029\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4, ec. J2-3, y J4.2, ec. J4-4}
 \chequeo{Bulones M16: corte}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$51.30\,\mathrm{kN}$}{0.04}{\okbox}
-\paso{Corte por bulón y resistencia}{El 0.945 descuenta los 9.6\,mm de relleno, alma más suplemento, entre la pierna y la barra: $1-0.0154\,(t-6)$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac F2=\boxed{2.20\,\mathrm{kN}}\,,\quad\phi R_n=0.945\cdot0.75\cdot360\cdot201.1\cdot10^{-3}=\boxed{51.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1, y J5.2}
+\pasoesq{Corte por bulón y resistencia}{El 0.945 descuenta los 9.6\,mm de relleno, alma más suplemento, entre la pierna y la barra: $1-0.0154\,(t-6)$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac F2=\boxed{2.20\,\mathrm{kN}}\,,\quad\phi R_n=0.945\cdot0.75\cdot360\cdot201.1\cdot10^{-3}=\boxed{51.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1, y J5.2}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\clip (30,25.0) rectangle (170,152.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (131.30,-85.00) -- (131.30,-49.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (137.30,-67.00) {$V$};
+\draw[very thick,bad] (90.60,-54.00) -- (90.60,-36.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (131.30,45.00) -- (131.30,81.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (137.30,63.00) {$V$};
+\draw[very thick,bad] (90.60,76.00) -- (90.60,94.00);
+\end{tikzpicture}}
 \chequeo{Bulones M16: tracción con corte}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.10\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.02}{\okbox}
-\paso{Tracción por bulón}{El momento lo toman los dos bulones como una cupla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M}{130}=\frac{272.5}{130}=\boxed{2.10\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\paso{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=756\,\mathrm{MPa}\le600\;\Rightarrow\;\phi R_n=0.75\cdot600\,A_b=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
+\pasoesq{Tracción por bulón}{El momento lo toman los dos bulones como una cupla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M}{130}=\frac{272.5}{130}=\boxed{2.10\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.02000cm,y=0.02000cm,font=\scriptsize]
+\clip (0,-200.0) rectangle (170,150.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (115.30,-45.00) -- (158.30,-45.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (160.30,-45.00) {$T$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (158.30,85.00) -- (115.30,85.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (160.80,85.00) {$T$};
+\draw[very thin,black!65] (53.45,-45.00) -- (35.95,-45.00) (53.45,85.00) -- (35.95,85.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (38.45,-45.00) -- (38.45,85.00);
+\node[anchor=east,black,inner sep=1.2pt] at (36.95,20.00) {130};
+\end{tikzpicture}}
+\paso{Resistencia}{La tracción admisible baja si el bulón lleva corte a la vez. Acá el corte es chico y no la reduce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=756\,\mathrm{MPa}\le600\;\Rightarrow\;\phi R_n=0.75\cdot600\,A_b=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
 \chequeo{Rosca M16 en la barra: barrido}{RISA V28, Izquierda, combinación 91 (vuelco)}{$93.10\,\mathrm{kN}$}{$155.17\,\mathrm{kN}$}{0.60}{\okbox}
-\paso{Pretensado más tracción}{Se cuentan 16 de los 19\,mm roscados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}91+2.10=\boxed{93.10\,\mathrm{kN}}\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4, y tabla J3.1M}
+\pasoesq{Pretensado más tracción}{Se cuentan 16 de los 19\,mm roscados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}91+2.10=\boxed{93.10\,\mathrm{kN}}\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4, y tabla J3.1M}{\begin{tikzpicture}[x=0.02174cm,y=0.02174cm,font=\scriptsize]
+\clip (-80,40.0) rectangle (150,152.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\fill[bad,opacity=0.6] (64.95,-53.00) -- (81.00,-53.00) -- (81.00,-37.00) -- (64.95,-37.00) -- cycle;
+\fill[bad,opacity=0.6] (64.95,77.00) -- (81.00,77.00) -- (81.00,93.00) -- (64.95,93.00) -- cycle;
+\draw[very thin,bad] (71.95,85.00) -- (31.95,115.00); \fill[bad] (71.95,85.00) circle (1.15);
+\node[anchor=east,bad,inner sep=1.2pt] at (30.11,115.00) {rosca: 16 útiles};
+\end{tikzpicture}}
 \chequeo{Pierna: aplastamiento y desgarro}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$86.41\,\mathrm{kN}$}{0.03}{\okbox}
-\paso{Resistencia}{El borde está a 30: $l_c=30-9$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot21\cdot12.7\cdot360\cdot10^{-3}=\boxed{86.41\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}
+\pasoesq{Resistencia}{El borde está a 30: $l_c=30-9$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot21\cdot12.7\cdot360\cdot10^{-3}=\boxed{86.41\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}{\begin{tikzpicture}[x=0.01750cm,y=0.01750cm,font=\scriptsize]
+\draw[thick,black] (-75.00,20.00) -- (75.00,20.00) -- (75.00,115.00) -- (-75.00,115.00) -- cycle;
+\draw[thin] (-75.00,20.00) -- (-12.00,20.00) -- (-4.50,25.14) -- (4.50,14.86) -- (12.00,20.00) -- (75.00,20.00);
+\draw[thick,black] (0.00,85.00) circle (9.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-16.00,85.00) -- (16.00,85.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,69.00) -- (0.00,123.00);
+\draw[very thin,bad!65] (2.86,94.00) -- (28.57,94.00) (2.86,115.00) -- (28.57,115.00);
+\draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (25.71,81.43) -- (25.71,94.00); \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (25.71,127.57) -- (25.71,115.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (27.43,104.50) {$l_c=21$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (30.00,45.00) -- (30.00,79.00);
+\node[anchor=north,bad,inner sep=1.2pt] at (30.00,42.14) {$V$};
+\end{tikzpicture}}
 \chequeo{Bulones M16: deslizamiento}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$36.39\,\mathrm{kN}$}{0.06}{\okbox}
-\paso{Resistencia}{Caras granalladas sin pintar, clase B, con $h_f=0.85$ por los dos rellenos. Se cuenta $\phi=0.85$, menor que el de agujeros estándar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{2.10}{1.13\cdot91}\right)=\boxed{36.39\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10}
+\pasoesq{Resistencia}{Caras granalladas sin pintar, clase B, con $h_f=0.85$ por los dos rellenos. Se cuenta $\phi=0.85$, menor que el de agujeros estándar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{2.10}{1.13\cdot91}\right)=\boxed{36.39\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10}{\begin{tikzpicture}[x=0.02500cm,y=0.02500cm,font=\scriptsize]
+\clip (30,40.0) rectangle (230,152.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[very thick,bad] (90.60,-70.40) -- (90.60,-19.60);
+\draw[very thick,bad] (90.60,59.60) -- (90.60,110.40);
+\draw[very thin,bad] (90.60,105.00) -- (135.00,130.00); \fill[bad] (90.60,105.00) circle (1.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (136.60,130.00) {caras que rozan};
+\end{tikzpicture}}
 \section{Barra roscada y alma del cajón}
 \begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsize]
 \fill[gray!35] (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
@@ -381,36 +691,192 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \draw (90,223) -- (135,235) node[right] {tapa superior, 6.35}; \draw (85.4,60) -- (135,50) node[right] {alma, 4.8}; \draw (90,-3) -- (135,-15) node[right] {fondo, 6.35};
 \end{tikzpicture}\\{\small\itshape Sección del cajón, en milímetros.}\end{center}
 \chequeo{Cordones de la barra con el alma, filete de 4: resistencia}{RISA V28, Izquierda, combinación 91 (vuelco)}{$35.45\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.06}{\okbox}
-\paso{Fuerza por milímetro}{Dos cordones de 186. Las dos partes se suman como si fueran paralelas. El alma de 4.8 resiste 778\,N/mm y la barra, más.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l_b}+\frac{3\,M}{l_b^2}=\frac{4\,398}{2\cdot186}+\frac{3\cdot272\,483}{186^2}=\boxed{35.5\,\mathrm{N/mm}}\\[2pt]
-\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot4=610.8\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Estática; AISC 360-22, J2.4 y J4.2}
+\pasoesq{Fuerza por milímetro}{Dos cordones de 186. Las dos partes se suman como si fueran paralelas. El alma de 4.8 resiste 778\,N/mm y la barra, más.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l_b}+\frac{3\,M}{l_b^2}=\frac{4\,398}{2\cdot186}+\frac{3\cdot272\,483}{186^2}=\boxed{35.5\,\mathrm{N/mm}}\\[2pt]
+\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot4=610.8\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Estática; AISC 360-22, J2.4 y J4.2}{\begin{tikzpicture}[x=0.01867cm,y=0.01867cm,font=\scriptsize]
+\clip (-60,-200.0) rectangle (240,150.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[very thick,bad] (81.00,-70.00) -- (81.00,116.00);
+\draw[very thin,bad] (81.00,-20.00) -- (123.30,-20.00); \fill[bad] (81.00,-20.00) circle (1.34);
+\node[anchor=west,bad,inner sep=1.2pt] at (125.44,-20.00) {dos filetes de 4};
+\draw[very thin,black!65] (59.27,-70.00) -- (40.52,-70.00) (59.27,116.00) -- (40.52,116.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (43.20,-70.00) -- (43.20,116.00);
+\node[anchor=east,black,inner sep=1.2pt] at (41.59,23.00) {$l_b=186$};
+\end{tikzpicture}}
 \chequeo{Barra roscada: flexión entre fondo y tapa}{RISA V28, Izquierda, combinación 91 (vuelco)}{$65\,644\,\mathrm{N\cdot mm}$}{$957\,790\,\mathrm{N\cdot mm}$}{0.07}{\okbox}
-\paso{Momento y resistencia}{La cupla de los bulones llega a la tapa y al fondo como dos fuerzas de $T\cdot130/220$. $a$ es la distancia mayor del bulón al apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=T\,\frac{130}{220}\,a=2\,096\cdot0.591\cdot53=\boxed{65\,644\,\mathrm{N\cdot mm}}\\[2pt]
-\phi M_n=0.9\cdot345\cdot\frac{(48-14)\cdot19.05^2}{4}=\boxed{957\,790\,\mathrm{N\cdot mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\pasoesq{Momento y resistencia}{La cupla de los bulones llega a la tapa y al fondo como dos fuerzas de $T\cdot130/220$. $a$ es la distancia mayor del bulón al apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=T\,\frac{130}{220}\,a=2\,096\cdot0.591\cdot53=\boxed{65\,644\,\mathrm{N\cdot mm}}\\[2pt]
+\phi M_n=0.9\cdot345\cdot\frac{(48-14)\cdot19.05^2}{4}=\boxed{957\,790\,\mathrm{N\cdot mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02250cm,y=0.02250cm,font=\scriptsize]
+\clip (-10,-142.0) rectangle (150,198.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,-45.00) -- (125.30,-45.00);
+\draw[thin,black,fill=white] (103.30,-57.00) -- (113.30,-57.00) -- (113.30,-33.00) -- (103.30,-33.00) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (49.95,85.00) -- (125.30,85.00);
+\draw[thin,black,fill=white] (103.30,73.00) -- (113.30,73.00) -- (113.30,97.00) -- (103.30,97.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (21.95,-45.00) -- (59.95,-45.00);
+\node[anchor=east,bad,inner sep=1.2pt] at (19.73,-45.00) {$T$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (59.95,85.00) -- (21.95,85.00);
+\node[anchor=east,bad,inner sep=1.2pt] at (19.95,85.00) {$T$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (70.95,178.00) -- (70.95,146.00);
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (70.95,180.22) {tapa};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (70.95,-122.00) -- (70.95,-90.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (70.95,-124.22) {fondo};
+\end{tikzpicture}}
 \chequeo{Alma entre la punta de la barra y la tapa: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$98.55\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.47}{\okbox}
-\paso{Tensión}{La barra termina a 22 de la tapa. Ese tramo lo salva el alma sola, contada en el ancho de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\cdot0.591\cdot22}{48\cdot4.8^2/4}=\frac{27\,248}{276.5}=\boxed{98.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\pasoesq{Tensión}{La barra termina a 22 de la tapa. Ese tramo lo salva el alma sola, contada en el ancho de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\cdot0.591\cdot22}{48\cdot4.8^2/4}=\frac{27\,248}{276.5}=\boxed{98.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02500cm,y=0.02500cm,font=\scriptsize]
+\clip (30,55.0) rectangle (230,152.0);
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[thick,black] (81.00,-82.00) -- (85.80,-82.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\draw[thick,black] (61.95,-70.00) -- (81.00,-70.00) -- (81.00,116.00) -- (61.95,116.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\draw[thick,black] (90.60,-195.00) -- (103.30,-195.00) -- (103.30,115.00) -- (90.60,115.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thick,black] (35.00,-188.70) -- (90.60,-188.70) -- (90.60,-176.00) -- (35.00,-176.00) -- cycle;
+\draw[thin,black] (21.00,138.00) -- (85.80,138.00) -- (85.80,144.35) -- (21.00,144.35) -- cycle;
+\draw[thin,black] (21.00,-88.35) -- (85.80,-88.35) -- (85.80,-82.00) -- (21.00,-82.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-176.00) -- (85.60,-176.00) -- (90.60,-171.00) -- cycle;
+\filldraw[thin,fill=black!75] (90.60,-188.70) -- (85.60,-188.70) -- (90.60,-193.70) -- cycle;
+\draw[thin,black] (85.80,-70.40) -- (90.60,-70.40) -- (90.60,-19.60) -- (85.80,-19.60) -- cycle;
+\draw[thin,black] (85.80,59.60) -- (90.60,59.60) -- (90.60,110.40) -- (85.80,110.40) -- cycle;
+\fill[bad,opacity=0.8] (81.00,116.00) -- (85.80,116.00) -- (85.80,138.00) -- (81.00,138.00) -- cycle;
+\draw[very thin,bad] (83.40,127.00) -- (135.00,133.00); \fill[bad] (83.40,127.00) circle (1.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (136.60,133.00) {alma sola, 22};
+\end{tikzpicture}}
 \chequeo{Cajón: flexión por el tiro de la garra}{RISA V28, Izquierda, combinación 91 (vuelco)}{$3.15\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.01}{\okbox}
-\paso{Tensión}{Con la rueda en el aire, el tramo entre la rueda y la garra trabaja en voladizo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F_0\,(1250-990)\,(226.35-y_g)}{I}=\frac{3\,941\cdot260\cdot116.3}{37.80\cdot10^6}=\boxed{3.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F}
-\chequeo{Alma en la punta de la barra: fatiga}{Rango de servicio, sin $\nu$}{$15.59\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.15}{\okbox}
-\paso{Rango de tensión}{$\Delta N$, $\Delta V$, el criterio y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. $\Delta M_{RISA}=1.37$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}+S_L\\[2pt]
-S=\frac{6\,889}{4\,398}+\frac{(3.08+1.37)\cdot10^6\cdot98}{37.80\cdot10^6}+2.5=\boxed{15.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28}
-\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$16.71\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.20}{\okbox}
-\paso{Rango en la sección neta}{Se descuentan los dos agujeros, en la inercia y en la altura del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{6\,889}{4\,398}+\frac{(3.08+1.37)\cdot10^6\cdot82}{37.80\cdot10^6}+2.5\right]1.020\cdot\frac{220}{184}=\boxed{16.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
+\pasoesq{Tensión}{Con la rueda en el aire, el tramo entre la rueda y la garra trabaja en voladizo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F_0\,(1250-990)\,(226.35-y_g)}{I}=\frac{3\,941\cdot260\cdot116.3}{37.80\cdot10^6}=\boxed{3.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F}{\begin{tikzpicture}[x=0.00985cm,y=0.00985cm,font=\scriptsize]
+\draw[thick,black] (900.00,-82.00) -- (1440.00,-82.00) -- (1440.00,138.00) -- (900.00,138.00) -- cycle;
+\draw[thin] (900.00,-102.00) -- (900.00,7.20) -- (890.86,20.20) -- (909.14,35.80) -- (900.00,48.80) -- (900.00,158.00);
+\draw[thin,black] (1250.00,0.00) circle (100.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (990.00,-142.00) -- (990.00,168.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1250.00,148.00) -- (1250.00,248.00);
+\node[anchor=north,bad,inner sep=1.2pt] at (1250.00,142.92) {$F_0=3.94$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (990.00,-92.00) -- (990.00,-192.00);
+\node[anchor=east,blue!75!black,inner sep=1.2pt] at (980.00,-142.00) {garra};
+\draw[very thin,black!65] (990.00,-217.08) -- (990.00,-247.55) (1250.00,-217.08) -- (1250.00,-247.55);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (990.00,-242.47) -- (1250.00,-242.47);
+\node[anchor=north,black,inner sep=1.2pt] at (1120.00,-245.52) {260};
+\draw[very thick,bad] (990.00,-82.00) -- (990.00,138.00);
+\end{tikzpicture}}
+\chequeo{Alma en la punta de la barra: fatiga}{Rango de servicio, sin $\nu$}{$19.78\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.19}{\okbox}
+\pasoesq{Rango de tensión}{$\Delta N$, $\Delta V$, el criterio y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. $\Delta M_{RISA}=1.37$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}+S_L\\[2pt]
+S=\frac{6\,889}{4\,398}+\frac{(3.08+1.37)\cdot10^6\cdot98}{37.80\cdot10^6}+6.7=\boxed{19.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.44) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,2.09) -- (0.25,2.06) -- (0.30,2.03) -- (0.35,2.01) -- (0.40,1.98) -- (0.45,1.96) -- (0.50,1.93) -- (0.55,1.90) -- (0.60,1.88) -- (0.65,1.85) -- (0.70,1.83) -- (0.75,1.80) -- (0.80,1.78) -- (0.85,1.75) -- (0.90,1.72) -- (0.95,1.70) -- (1.00,1.67) -- (1.05,1.65) -- (1.10,1.62) -- (1.15,1.59) -- (1.20,1.57) -- (1.25,1.54) -- (1.30,1.52) -- (1.35,1.49) -- (1.40,1.47) -- (1.45,1.44) -- (1.50,1.41) -- (1.55,1.39) -- (1.60,1.36) -- (1.65,1.34) -- (1.70,1.31) -- (1.75,1.28) -- (1.80,1.26) -- (1.85,1.23) -- (1.90,1.21) -- (1.95,1.18) -- (2.00,1.18) -- (2.05,1.18) -- (2.10,1.18) -- (2.15,1.18) -- (2.20,1.18) -- (2.25,1.18) -- (2.30,1.18) -- (2.35,1.18) -- (2.40,1.18) -- (2.45,1.18) -- (2.50,1.18) -- (2.55,1.18) -- (2.60,1.18);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt] at (0.06,2.44) {$S$ (MPa)};
+\node[anchor=south west,black,inner sep=1.2pt] at (0.20,0.12) {categoría C};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.48) -- (0.00,1.48);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt] at (-0.05,1.48) {106};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.34) {20};
+\end{tikzpicture}}
+\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$21.82\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.26}{\okbox}
+\pasoesq{Rango en la sección neta}{Se descuentan los dos agujeros, en la inercia y en la altura del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{6\,889}{4\,398}+\frac{(3.08+1.37)\cdot10^6\cdot82}{37.80\cdot10^6}+6.7\right]1.020\cdot\frac{220}{184}=\boxed{21.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.21) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,1.86) -- (0.25,1.84) -- (0.30,1.81) -- (0.35,1.79) -- (0.40,1.76) -- (0.45,1.73) -- (0.50,1.71) -- (0.55,1.68) -- (0.60,1.66) -- (0.65,1.63) -- (0.70,1.61) -- (0.75,1.58) -- (0.80,1.55) -- (0.85,1.53) -- (0.90,1.50) -- (0.95,1.48) -- (1.00,1.45) -- (1.05,1.42) -- (1.10,1.40) -- (1.15,1.37) -- (1.20,1.35) -- (1.25,1.32) -- (1.30,1.30) -- (1.35,1.27) -- (1.40,1.24) -- (1.45,1.22) -- (1.50,1.19) -- (1.55,1.17) -- (1.60,1.14) -- (1.65,1.11) -- (1.70,1.09) -- (1.75,1.06) -- (1.80,1.04) -- (1.85,1.01) -- (1.90,0.99) -- (1.95,0.96) -- (2.00,0.93) -- (2.05,0.91) -- (2.10,0.88) -- (2.15,0.87) -- (2.20,0.87) -- (2.25,0.87) -- (2.30,0.87) -- (2.35,0.87) -- (2.40,0.87) -- (2.45,0.87) -- (2.50,0.87) -- (2.55,0.87) -- (2.60,0.87);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt] at (0.06,2.21) {$S$ (MPa)};
+\node[anchor=south west,black,inner sep=1.2pt] at (0.20,0.12) {categoría D};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.25) -- (0.00,1.25);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt] at (-0.05,1.25) {84};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.34) {22};
+\end{tikzpicture}}
 \section{Riel de apoyo HEB 120}
 El labio tira hacia arriba de una sola ala del riel. Se cuenta el peor caso: el labio apoya en el borde del ala, a 60 del centro, y trabaja solo el largo de la garra, 150.
-\begin{center}\begin{tikzpicture}[x=0.3mm,y=0.3mm,font=\scriptsize]
-\fill[gray!30] (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49); \draw (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49);
-\draw[red,thick,-stealth] (58,5) -- (58,47) node[at start,below] {$F$}; \draw[|<->|] (0,78) -- node[above] {60} (60,78); \draw (-3.25,-20) -- (-35,-25) node[left] {alma, 6.5}; \draw (-60,54) -- (-75,54) node[left] {ala, 11};
-\end{tikzpicture}\end{center}
 \chequeo{Ala del riel: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$55.01\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.26}{\okbox}
-\paso{Tensión}{Ala en voladizo desde la cara del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\,(60-3.25)}{l\,t_f^2/4}=\frac{4\,398\cdot56.75}{150\cdot11^2/4}=\boxed{55.0\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\pasoesq{Tensión}{Ala en voladizo desde la cara del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\,(60-3.25)}{l\,t_f^2/4}=\frac{4\,398\cdot56.75}{150\cdot11^2/4}=\boxed{55.0\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02000cm,y=0.02000cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-11.00) -- (60.00,-11.00) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\draw[thick,black] (-60.00,-11.00) -- (60.00,-11.00) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-109.00) -- (3.25,-109.00) -- (3.25,-11.00) -- (-3.25,-11.00) -- cycle;
+\draw[thick,black] (-3.25,-109.00) -- (3.25,-109.00) -- (3.25,-11.00) -- (-3.25,-11.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-120.00) -- (60.00,-120.00) -- (60.00,-109.00) -- (-60.00,-109.00) -- cycle;
+\draw[thick,black] (-60.00,-120.00) -- (60.00,-120.00) -- (60.00,-109.00) -- (-60.00,-109.00) -- cycle;
+\draw[thin,black] (-28.60,0.00) -- (28.60,0.00) -- (28.60,30.00) -- (-28.60,30.00) -- cycle;
+\draw[thin,black] (22.00,-32.00) -- (78.00,-32.00) -- (78.00,-19.00) -- (22.00,-19.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (58.00,-62.00) -- (58.00,-33.00);
+\node[anchor=north,bad,inner sep=1.2pt] at (58.00,-64.50) {$F=4.40$};
+\draw[very thin,black!65] (0.00,32.50) -- (0.00,47.50) (60.00,32.50) -- (60.00,47.50);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (0.00,45.00) -- (60.00,45.00);
+\node[anchor=south,black,inner sep=1.2pt] at (30.00,46.50) {60};
+\draw[very thick,bad] (3.25,-11.00) -- (3.25,0.00);
+\draw[very thin,bad!65] (3.25,-13.50) -- (3.25,-51.00) (60.00,-13.50) -- (60.00,-51.00);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (3.25,-48.50) -- (60.00,-48.50);
+\node[anchor=north,bad,inner sep=1.2pt] at (31.62,-50.00) {56.75};
+\end{tikzpicture}}
 \chequeo{Alma del riel: flexión por el tiro de un solo lado}{RISA V28, Izquierda, combinación 91 (vuelco)}{$166.64\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.79}{\okbox}
-\paso{Tracción del alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_N=\frac{F}{l\,t_w}=\frac{4\,398}{150\cdot6.5}=\boxed{4.5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, D2}
-\paso{Tensión}{El alma toma entero el momento del ala, sin abrirlo a lo largo del riel. La tracción ocupa una franja del centro del espesor y le quita al alma una parte muy chica del momento plástico: es el equilibrio de la sección rectangular en fluencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\cdot60}{l\,t_w^2/4}\cdot\frac{1}{1-\left(\sigma_N/\phi F_y\right)^2}=\frac{4\,398\cdot60}{150\cdot6.5^2/4}\cdot\frac{1}{1-(4.5/211.5)^2}=\boxed{166.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\paso{Tracción del alma}{El tiro del labio cuelga del alma del riel en el largo de la garra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_N=\frac{F}{l\,t_w}=\frac{4\,398}{150\cdot6.5}=\boxed{4.5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, D2}
+\pasoesq{Tensión}{El alma toma entero el momento del ala, sin abrirlo a lo largo del riel. La tracción ocupa una franja del centro del espesor y le quita al alma una parte muy chica del momento plástico: es el equilibrio de la sección rectangular en fluencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\cdot60}{l\,t_w^2/4}\cdot\frac{1}{1-\left(\sigma_N/\phi F_y\right)^2}=\frac{4\,398\cdot60}{150\cdot6.5^2/4}\cdot\frac{1}{1-(4.5/211.5)^2}=\boxed{166.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}{\begin{tikzpicture}[x=0.02000cm,y=0.02000cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-11.00) -- (60.00,-11.00) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\draw[thick,black] (-60.00,-11.00) -- (60.00,-11.00) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-109.00) -- (3.25,-109.00) -- (3.25,-11.00) -- (-3.25,-11.00) -- cycle;
+\draw[thick,black] (-3.25,-109.00) -- (3.25,-109.00) -- (3.25,-11.00) -- (-3.25,-11.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-60.00,-120.00) -- (60.00,-120.00) -- (60.00,-109.00) -- (-60.00,-109.00) -- cycle;
+\draw[thick,black] (-60.00,-120.00) -- (60.00,-120.00) -- (60.00,-109.00) -- (-60.00,-109.00) -- cycle;
+\draw[thin,black] (-28.60,0.00) -- (28.60,0.00) -- (28.60,30.00) -- (-28.60,30.00) -- cycle;
+\draw[thin,black] (22.00,-32.00) -- (78.00,-32.00) -- (78.00,-19.00) -- (22.00,-19.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (58.00,-62.00) -- (58.00,-33.00);
+\node[anchor=north,bad,inner sep=1.2pt] at (58.00,-64.50) {$F=4.40$};
+\draw[very thin,black!65] (0.00,32.50) -- (0.00,47.50) (60.00,32.50) -- (60.00,47.50);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (0.00,45.00) -- (60.00,45.00);
+\node[anchor=south,black,inner sep=1.2pt] at (30.00,46.50) {60};
+\draw[very thick,bad] (-3.25,-11.00) -- (3.25,-11.00);
+\draw[very thin,black] (-3.25,-60.00) -- (-40.00,-70.00); \fill[black] (-3.25,-60.00) circle (1.25);
+\node[anchor=east,black,inner sep=1.2pt] at (-42.00,-70.00) {alma 6.5};
+\end{tikzpicture}}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
-No hay supuestos abiertos propios de esta memoria. Queda pendiente comprobar que la fijación del riel al puente resiste el tiro $F$ de la garra hacia arriba, aplicado en el borde del ala. Para el montaje hay dos condiciones:
+No hay supuestos abiertos propios de esta memoria.
+\section{Exigencias de fabricación y montaje}
 \begin{itemize}\itemsep1pt
+\item Queda por verificar la fijación del riel HEB 120 al puente con el tiro $F$ de la garra hacia arriba, aplicado en el borde del ala. No es parte de la testera.
 \item En la testera motriz, los dos bulones de la garra se aprietan antes de montar el motorreductor. Después quedan 40\,mm y solo entra una llave fija.
 \item Controlar en el montaje que el labio no toque el ala del riel con el carro apoyado.
+\item Bulones M16 pretensados a 91\,kN, con las caras de apoyo granalladas y sin pintar.
 \end{itemize}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
