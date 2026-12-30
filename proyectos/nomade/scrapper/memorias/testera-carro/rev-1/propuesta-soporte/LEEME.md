@@ -1,6 +1,8 @@
 # Propuesta: soporte del motor con cara flexible (S-CR66)
 
-Estado: espera la aprobación del responsable. No está aplicada en `testera.py`, `calculo.py` ni en las memorias 1 y 3.
+**Estado: DESCARTADA (Fede, 29 dic 21:32 ART).** Partía de un error: los 377 MPa del soporte vigente contaban solo 44 mm de ancho en el pie de la cara. Con el modelo por láminas (`soporte_vigente.py`) y todo el empuje de RISA en el soporte, la chapa de 12.7 verifica: resistencia 149 MPa contra 211.5 (0.70), fatiga del caso I 61 MPa contra 106 (0.57). Queda abierto: momento en la punta del eje 1.65 kN·m (la memoria 3 usa 0.77), empuje axial en el KL2 7.9 kN contra 7.52, tensión local en el borde de los suplementos (no converge). Empuje en ruedas motrices: caso II 7.9 kN, caso I 1.95 kN de servicio (`empuje_motrices.py`). Lo que sigue es la propuesta tal como se presentó.
+
+No está aplicada en `testera.py`, `calculo.py` ni en las memorias 1 y 3.
 
 **Motivo.** El tornillo de la punta aprieta el eje hueco del KL2 contra el eje. El eje se corre hasta 0.5 mm a cada lado por el juego del 22216 fijo, y el soporte vigente (cara de 12.7 con 4 M16) no lo admite: 377 MPa con 0.3 mm, contra 211.5.
 
