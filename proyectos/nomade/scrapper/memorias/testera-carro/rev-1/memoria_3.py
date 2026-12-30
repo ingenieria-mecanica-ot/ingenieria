@@ -55,7 +55,7 @@ $I_h$, $W_h$ & Inercia y módulo de la chapa horizontal con sus nervios & secci�
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 """); IR = len(M.T); t('')
 # --- demanda
-d = OD['Fpat']; L4 = np.ix_(c.LIB, c.LIB); CS, CE, q, dl = d['C'][L4], c.CE * d['k'], d['q'], d['d']; e0 = c.ext(W * 1e3, d['T'] * 1e3); r0 = (d['C'] @ e0)[c.LIB] - dl
+d = OD['Fpat']; L4 = np.ix_(c.LIB, c.LIB); CS, CE, q, dl = d['C'][L4], c.CE * d['k'], d['q'], d['d']; e0 = c.ext(W * 1e3, d['T'] * 1e3, d['p'][2]); r0 = (d['C'] @ e0)[c.LIB] - dl
 assert np.allclose(np.linalg.solve(CS + CE, r0), q)
 t(r"""\section{Demanda: de dónde sale cada fuerza}
 \subsection{Fuerzas de afuera}
@@ -87,15 +87,15 @@ Cuando la rueda recibe un empuje de costado, el eje se corre hasta que los rodil
 \\draw[red,thick,-stealth] (-10,-95) -- (60,-95) node[right] {$H$}; \\draw[blue,thick,stealth-] (-125,-28) -- (-86,-28) node[at start,left] {$A_1$}; \\draw[blue,thick,stealth-] (88,-28) -- (125,-28) node[right=-1pt] {$A_2$}; \\draw[blue,thick,stealth-] (255,-62) -- (300,-62) node[right] {$F_z$};
 \\end{tikzpicture}\\\\{\\small\\itshape Eje visto de costado. En rojo, el empuje de la rueda; en azul, lo que toman los dos rodamientos y el soporte.}\\end{center}
 """.replace('\\\\', '\\'))
-P('Equilibrio a lo largo del eje', al(r"H=A_1(u)+A_2(u)+k_s\,(u-u_0)\,,\qquad F_z=k_s\,(u-u_0)"), 'Estática y compatibilidad', r'$u$ es el corrimiento del eje y $u_0$, el que ya tenía al apretar las patas del motorreductor. $A_1$ y $A_2$ son lo que dan los rodamientos, con la fuerza por rodillo de la NSK E728 y los rodillos a 8.2°.')
+P('Equilibrio a lo largo del eje', al(r"H=A_1(u)+A_2(u)+k_s\,(u-u_0)\,,\qquad F_z=k_s\,(u-u_0)"), 'Estática y compatibilidad', r'$u$ es el corrimiento del eje y $u_0$, el que ya tenía al apretar el soporte contra la pared. $A_1$ y $A_2$ son lo que dan los rodamientos, con la fuerza por rodillo de la NSK E728 y los rodillos a 8.2°.')
 P('Rigidez del soporte a lo largo del eje', al(r"k_s=\frac{1}{C_{zz}-C_{zr}\,(C_s+C_e)^{-1}\,C_{rz}}=" + box(c.KS[1.] / 1e3, 'kN/mm', 1)), 'Modelo de placa', 'Con el eje unido al reductor. Con el eje tres y diez veces más flexible baja a ' + fm(c.KS[3.] / 1e3, 1) + ' y ' + fm(c.KS[10.] / 1e3, 1) + r'\,kN/mm, y el soporte toma menos.')
-P('Error de armado', r'La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.15$\,mm, con la dilatación del eje incluida. Se prueban los dos extremos y el centro, con el juego interno del rodamiento montado entre 0.06 y 0.12\,mm.', 'Requisito de fabricación, Supuesto S-CR67')
-P('Corrimiento al apretar las patas', al(r'|u_0|=' + box(c.U_AR, 'mm')), 'Requisito de montaje, Supuesto S-CR67', r'Las patas se aprietan con el carro apoyado en sus ruedas: cada rodamiento lleva 8\,kN o más y queda, como máximo, 1\,kN de empuje lateral. Los rodillos cargados centran el eje.')
+P('Error de armado', r'La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm, con la dilatación del eje incluida. Se prueban los dos extremos y el centro, con el juego interno del rodamiento montado entre 0.06 y 0.12\,mm.', 'Requisito de fabricación, Supuesto S-CR67')
+P('Corrimiento al apretar el soporte', al(r'|u_0|=' + box(c.U_AR, 'mm')), 'Requisito de montaje, Supuesto S-CR67', r'Los bulones del soporte a la pared se aprietan con el carro apoyado en sus ruedas: cada rodamiento lleva 8\,kN o más y queda, como máximo, 1\,kN de empuje lateral. Los rodillos cargados centran el eje. Antes de apretar se rueda el carro unos metros, para soltar el empuje que haya quedado.')
 P('Empuje sobre el soporte', al(r"H=" + u(zg['H'] / zg['nu'], 'kN') + r"\;\Rightarrow\;F_z=" + box(c.FZ[1.], 'kN') + r"\,,\qquad u-u_0=\frac{F_z}{k_s}=" + u(c.FZ[1.] / c.KS[1.] * 1e3, 'mm')), 'Mayor de los casos I y II', 'Solo con el empuje del caso I, el soporte recibe ' + fm(c.FZ1[1.], 2) + r'\,kN, y su rango es ' + fm(c.FR[1.], 2) + r'\,kN.')
 t(r"""\subsection{Reparto entre el eje y el soporte}
 Entre el eje y el reductor hay cinco esfuerzos: $q_x$, $q_y$, $m_x$, $m_y$ y la fuerza a lo largo, $F_z$, que ya se conoce. Los otros cuatro se obtienen con una condición: en el centro del reductor, el soporte y el eje tienen que moverse lo mismo.
 """)
-P('Condición', al(r"(C_s+C_e)\,q=C_s\,p_0-\delta"), 'Método de las fuerzas; Shigley 11.ª, capítulo 4', r'$p_0$ son el peso y el par, llevados al centro del reductor. $C_s$ es la del modelo de placa del soporte; la carcasa se toma rígida. $C_e$ es la del eje entre el rodamiento y el reductor.')
+P('Condición', al(r"(C_s+C_e)\,q=C_s\,p_0-\delta"), 'Método de las fuerzas; Shigley 11.ª, capítulo 4', r'$p_0$ son el peso y el par, llevados al centro del reductor, y el empuje $F_z$, que entra por la arandela de la punta, en el eje. $C_s$ es la del modelo de placa del soporte; la carcasa se toma rígida. $C_e$ es la del eje entre el rodamiento y el reductor.')
 P('Caso que da la mayor fuerza en el eje', al(r"C_s=" + mat(CS), r"C_e=" + mat(CE)), 'Unidades: mm, N y rad', 'Orden de filas y columnas: $x$, $y$, giro en $x$, giro en $y$. Rueda patinando, eje con su rigidez.')
 t(r"\small" + al(r"C_s\,p_0-\delta=" + SV([ci(float(x), 3) for x in r0]) + r"\;\Rightarrow\;q=" + SV([fm(q[0] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[1] / 1e3, 2) + r"\,\mathrm{kN}", fm(q[2] / 1e6, 3) + r"\,\mathrm{kN\cdot m}", fm(q[3] / 1e6, 3) + r"\,\mathrm{kN\cdot m}"])) + r"\normalsize" + "\n\n")
 ban('Fuerza a lo largo del eje hueco del KL2', 'Fuerza a lo largo del eje hueco', 'Mayor empuje de los casos I y II, sin factor', c.FZ[1.], 7.52)
@@ -205,10 +205,10 @@ t(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 S-CR58 & Corrimiento del rodamiento con su alojamiento: """ + fm(DB, 4) + r"""\,mm & Confirmar lo que cede el alojamiento, contado en 0.005\\
 S-CR59 & Luz de hasta 0.03\,mm entre el soporte y sus suplementos & Medir con sonda al montar, con el carro sobre sus cuatro ruedas\\
 S-CR62 & Suplementos empotrados en el modelo de placa, sin leer los 5\,mm contra su borde a fatiga & Inspección visual de ese borde en el mantenimiento\\
-S-CR67 & Error de armado de hasta $\pm0.15$\,mm entre los dos rodamientos, con la dilatación incluida; al apretar las patas, 8\,kN o más en cada rodamiento y 1\,kN de costado como máximo & Tolerancias del plano y control de medidas antes de armar\\\bottomrule\end{tabularx}\end{center}
+S-CR67 & Error de armado de hasta $\pm0.10$\,mm entre los dos rodamientos, con la dilatación incluida; al apretar el soporte a la pared, 8\,kN o más en cada rodamiento y 1\,kN de costado como máximo & Medir la diferencia en el armado y tornear a medida un alojamiento; rodar el carro unos metros antes de apretar\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
 \item \textbf{Pedido del KL2:} informar la fuerza sobre el eje hueco, """ + fm(O['Fserv'], 1) + r"""\,kN en servicio y """ + fm(O['Fpat'], 1) + r"""\,kN con la rueda patinando, en cualquier dirección, y hasta """ + fm(c.FZ[1.], 1) + r"""\,kN a lo largo del eje. El catálogo pide consultar cuando la fuerza no va hacia la base.
-\item \textbf{Montaje:} las patas del motorreductor se aprietan al final, con el carro apoyado en sus ruedas. Si se aprietan con el eje en el aire y corrido a un lado, el soporte recibe más empuje que el calculado. La base pide suplementos de chapa bajo las patas antes de apretar. Los dos bulones del lado del motor tienen 27\,mm para la llave.
+\item \textbf{Montaje:} los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Si se aprietan con el eje en el aire y corrido a un lado, el soporte recibe más empuje que el calculado. La base pide suplementos de chapa bajo las patas antes de apretar. Los dos bulones del lado del motor tienen 27\,mm para la llave.
 \end{itemize}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt

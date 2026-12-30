@@ -22,7 +22,7 @@ class Memoria:
     def resumen(s):
         g = max([i for i in range(len(s.C)) if 'control con oblicuidad' not in s.C[i][0]], key=lambda i: s.C[i][1]); ct = [i for i, (x, _) in enumerate(s.C) if 'control con oblicuidad' in x]; assert all(d <= (1. if i in ct else .80) for i, (_, d) in enumerate(s.C)); s.g = g
         return (r"""\section{Resumen de verificaciones}
-Las """ + str(len(s.C)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80""" + (r""". Los controles con la mayor oblicuidad en cada movimiento, que la norma de cargas no pide, se admiten hasta 1.00""" if any(s.C[i][1] > .80 for i in ct) else '') + r""". Gobierna: """ + s.C[g][0][0].lower() + s.C[g][0][1:] + r""".
+Las """ + str(len(s.C)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80""" + (r""". Los controles con la mayor oblicuidad en cada movimiento no los pide la norma de cargas: se informan aparte y se comparan con 1.00""" if any(s.C[i][1] > .80 for i in ct) else '') + r""". Gobierna: """ + s.C[g][0][0].lower() + s.C[g][0][1:] + r""".
 \begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
 """ + ''.join((r'\textbf{' + a + '}' if i == g else a) + f' & {fm(d, 2)} & ' + ('--' if s.FS[i] is None else fm(s.FS[i], 1)) + r' & \cumple\\' + '\n' for i, (a, d) in enumerate(s.C)) + r"""\bottomrule\end{longtable}\end{center}
 FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.

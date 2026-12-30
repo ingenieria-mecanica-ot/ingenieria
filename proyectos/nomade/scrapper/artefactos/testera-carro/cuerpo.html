@@ -27,8 +27,8 @@
 <div class="panel plano">@@CORTE@@</div>
 <div class="tbl"><table><thead><tr><th>Qué tiene que pasar</th><th>Qué pieza lo hace</th></tr></thead><tbody>
 <tr><td>La rueda no se corre sobre el eje</td><td>Queda apretada entre el collar Ø100 y el casquillo; la chaveta de 22 × 14 le pasa el giro</td></tr>
-<tr><td>El empuje lateral llega al cajón</td><td>Solo por el rodamiento del lado de la vía: anillo Seeger, rodamiento, alojamiento y tapa ciega</td></tr>
-<tr><td>El eje se dilata sin trabarse</td><td>El rodamiento del lado del motor tiene 2 mm libres de cada lado</td></tr>
+<tr><td>El empuje lateral llega al cajón</td><td>Por los dos rodamientos. Cada uno queda sujeto entre el alojamiento y su tapa, y empuja al eje por su apoyo</td></tr>
+<tr><td>El eje se dilata sin trabarse</td><td>El juego interno C3 de los rodamientos absorbe la dilatación y la diferencia de armado, hasta 0.10 mm hacia cada lado</td></tr>
 <tr><td>La carga pasa al cajón</td><td>El alojamiento apoya en el agujero Ø160 de la pared de 19.05. Los bulones M12 no llevan la carga</td></tr>
 <tr><td>El reductor no gira</td><td>Sus 4 patas van abulonadas a la cara horizontal de un soporte en L, soldado y con dos nervios por abajo. La cara vertical rodea la tapa del rodamiento y pasa el par a la pared lateral por 4 bulones M16</td></tr>
 <tr><td>No entra arena</td><td>Un retén en cada alojamiento, contra la rueda, y otro en la tapa del motor. Los rodamientos se llenan de grasa al armar</td></tr>
@@ -59,10 +59,10 @@
 <tr><td>1</td><td>La rueda entra por la punta del cajón, con la tapa de cabecera sacada</td><td>Se calienta para calarla</td></tr>
 <tr><td>2</td><td>El eje entra desde el lado del motor, con su chaveta, retén, alojamiento y rodamiento ya puestos</td><td>Llega a tope con el collar</td></tr>
 <tr><td>3</td><td>Del lado de la vía van casquillo, alojamiento con retén, rodamiento y anillo Seeger</td><td>El rodamiento se calienta para calarlo y después se llena de grasa</td></tr>
-<tr><td>4</td><td>Se ponen las dos tapas; los mismos 6 bulones M12 aprietan tapa y alojamiento</td><td>Girar la rueda a mano</td></tr>
+<tr><td>4</td><td>Se mide la distancia entre rodamientos en el eje y en el cajón, y se tornea a medida la cara de apoyo del alojamiento del lado de la vía, que llega con 0.5 mm de más. Después van las dos tapas; los mismos 6 bulones M12 toman tapa y alojamiento, a 20 N·m y con fijador de rosca</td><td>La tapa aprieta el rodamiento y queda una luz de 0.05 a 0.3 bajo su brida. Girar la rueda a mano</td></tr>
 <tr><td>5</td><td>Se abulonan la garra y la tapa de cabecera. Los M16 de la garra se pretensan ahora: con el KL2 puesto quedan 40 libres y solo entra una llave fija. Aparte, el soporte se abulona a las 4 patas del KL2</td><td>Las caras que aprietan los M16, granalladas y sin pintar. Pretensado de 91 kN. Si una pata no apoya, la luz se llena con lámina antes de apretar</td></tr>
 <tr><td>6</td><td>El KL2 se enchufa en el eje con el soporte ya puesto. Se aprieta el tornillo M16 de la punta</td><td>Eje con pasta antiagarre. El soporte pasa alrededor de la tapa sin tocarla: queda 4 mm de luz en todo el contorno</td></tr>
-<tr><td>7</td><td>Se aprietan los 4 bulones M16 del soporte contra la pared</td><td>Con el carro apoyado en las 4 ruedas. Los agujeros Ø18 dejan que el reductor se acomode solo al eje. La luz entre soporte y suplementos no pasa de 0.03 mm, medida con sonda</td></tr>
+<tr><td>7</td><td>Se aprietan los 4 bulones M16 del soporte contra la pared</td><td>Siempre al final. Rodar el carro unos metros y apretar con el carro apoyado en las 4 ruedas: así el eje queda centrado en sus rodamientos. Los agujeros Ø18 dejan que el reductor se acomode solo al eje. La luz entre soporte y suplementos no pasa de 0.03 mm, medida con sonda</td></tr>
 </tbody></table></div>
 <p class="nota">Para cambiar la rueda se hace al revés: el eje sale hacia el motor y la rueda por la punta. El cubo tiene 4 roscas M10 para el extractor.</p>
 <h2 id="cargas">De dónde sale cada fuerza</h2>
@@ -76,7 +76,7 @@
 <h2 id="calculo">Verificaciones</h2>
 <div class="grid2">
 <div class="eqb"><h3>Rueda</h3><p>\[P_{eq}=N\,C_s\,S_m=@@PEQ@@\,\mathrm{kN}\le D\,W\,K=\boxed{@@PAD@@\,\mathrm{kN}}\]</p><small>CMAA 70-2015, 4.13.3, clase F</small></div>
-<div class="eqb"><h3>Rodamiento fijo 22216</h3><p>\[C_{req}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=@@CREQ@@\,\mathrm{kN}\le C=\boxed{@@CC@@\,\mathrm{kN}}\]</p><small>Con \(L_h=40\,000\) h, clase F de la CMAA. El uso es @@UROD@@.</small></div>
+<div class="eqb"><h3>Rodamiento 22216, el más cargado</h3><p>\[C_{req}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=@@CREQ@@\,\mathrm{kN}\le C=\boxed{@@CC@@\,\mathrm{kN}}\]</p><small>Con \(L_h=40\,000\) h, clase F de la CMAA. El uso es @@UROD@@.</small></div>
 </div>
 <div class="tbl"><table><thead><tr><th>Verificación</th><th>Demanda</th><th>Capacidad</th><th>Uso</th></tr></thead><tbody>@@FILAS@@</tbody></table></div>
 <h2 id="pend">Por definir</h2>

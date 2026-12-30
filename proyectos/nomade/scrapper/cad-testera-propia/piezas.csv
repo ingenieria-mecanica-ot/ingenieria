@@ -1,13 +1,13 @@
 ﻿n,codigo,pieza,subensamble,material,fabricacion,motriz,motriz_espejada,conducida,conducida_espejada,caja_x,caja_y,caja_z,volumen_mm3,kg,cg_x,cg_y,cg_z,step
 1,RU1,Rueda,10.04.02.04 - Rueda y Accionamiento,acero de 262 BHN,torneado y mecanizado,2,0,2,0,228.0,228.0,105.0,2326917,18.266,1250.0,-0.17,750.05,01 - Rueda.step
-2,EJ1,Eje - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 4140 bonificado, 30 HRC o más",torneado y mecanizado,2,0,0,0,100.0,100.0,450.8,1547303,12.146,1250.0,-0.36,826.71,02 - Eje - motriz.step
+2,EJ1,Eje - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 4140 bonificado, 30 HRC o más",torneado y mecanizado,2,0,0,0,100.0,100.0,450.8,1540234,12.091,1250.0,-0.36,826.72,02 - Eje - motriz.step
 3,CH1,Chaveta de la rueda,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, fluencia 430 a 550 MPa",mecanizado,2,0,2,0,22.0,14.0,60.0,17026,0.134,1250.0,40.5,750.0,03 - Chaveta de la rueda.step
 4,DIN 471 80 x 2.5,Anillo Seeger de eje 80,10.04.02.04 - Rueda y Accionamiento,comercial,comercial,2,0,4,0,87.0,87.0,2.5,3371,0.026,1250.0,-0.0,662.27,04 - Anillo Seeger de eje 80.step
 5,CQ1,Casquillo de la rueda,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, Ø90 templado a 45 HRC",torneado y mecanizado,2,0,2,0,90.0,90.0,18.4,24567,0.193,1250.0,0.0,705.8,05 - Casquillo de la rueda.step
 6,AL1,Alojamiento de rodamiento,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,4,0,4,0,222.0,222.0,51.6,520026,4.082,1250.0,-0.0,677.19,06 - Alojamiento de rodamiento.step
 7,SKF 90X110X10 HMSA10 RG,Retén 90x110x10,10.04.02.04 - Rueda y Accionamiento,comercial,comercial,6,0,4,0,110.0,110.0,10.0,31416,0.247,1250.0,-0.0,703.6,07 - Retén 90x110x10.step
-8,TP1,"Tapa ciega, rodamiento fijo",10.04.02.04 - Rueda y Accionamiento,F-24,torneado y mecanizado,2,0,2,0,222.0,222.0,18.4,392861,3.084,1250.0,-0.0,650.78,"08 - Tapa ciega, rodamiento fijo.step"
-9,TP2,Tapa del lado del motor - motriz,10.04.02.04 - Rueda y Accionamiento,F-24,torneado y mecanizado,2,0,0,0,222.0,222.0,14.6,352309,2.766,1250.0,-0.0,848.79,09 - Tapa del lado del motor - motriz.step
+8,TP1,Tapa ciega,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,4,0,222.0,222.0,18.8,393854,3.092,1250.0,-0.0,650.61,08 - Tapa ciega.step
+9,TP2,Tapa del lado del motor - motriz,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,0,0,222.0,222.0,18.8,362733,2.847,1250.0,-0.0,848.68,09 - Tapa del lado del motor - motriz.step
 10,TT16,Pared lateral,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,4,0,372.0,243.0,19.05,1282298,10.066,1259.67,25.44,678.53,10 - Pared lateral.step
 11,TT17,Pared lateral con 4 roscas M16 - motriz,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,0,0,372.0,243.0,19.05,1270568,9.974,1259.76,25.67,821.48,11 - Pared lateral con 4 roscas M16 - motriz.step
 12,TT18,Tapa de cabecera,10.04.02.01 - Cajón,F-36,corte láser,2,0,2,0,19.05,249.35,180.0,831124,6.524,1449.52,22.43,750.0,12 - Tapa de cabecera.step
@@ -16,7 +16,7 @@
 15,TT32,Suplemento de la garra,10.04.02.02 - Antivuelco,F-24,corte láser,4,0,4,0,150.0,50.8,4.8,35355,0.278,990.0,-45.0,838.2,15 - Suplemento de la garra.step
 16,TT30,Pierna de la garra,10.04.02.02 - Antivuelco,F-24,corte láser,2,0,2,0,150.0,310.0,12.7,584086,4.585,990.0,-40.66,846.95,16 - Pierna de la garra.step
 17,TT31,Labio de la garra,10.04.02.02 - Antivuelco,F-24,corte láser,2,0,2,0,150.0,12.7,55.6,105918,0.831,990.0,-182.35,812.8,17 - Labio de la garra.step
-18,CQ2,Casquillo del reductor - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, Ø90 templado a 45 HRC",torneado y mecanizado,2,0,0,0,90.0,90.0,68.0,239946,1.884,1250.0,0.0,872.45,18 - Casquillo del reductor - motriz.step
+18,CQ2,Casquillo del reductor - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, Ø90 templado a 45 HRC",torneado y mecanizado,2,0,0,0,90.0,90.0,70.0,247015,1.939,1250.0,-0.0,871.45,18 - Casquillo del reductor - motriz.step
 19,CH2,Chaveta del reductor - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, fluencia 430 a 550 MPa",mecanizado,2,0,0,0,14.0,9.0,107.0,13293,0.104,1250.0,24.0,1053.64,19 - Chaveta del reductor - motriz.step
 20,TT33,"Soporte del reductor, cara vertical - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,2,0,0,0,340.0,307.7,12.7,751493,5.899,1236.24,-99.45,846.95,"20 - Soporte del reductor, cara vertical - motriz.step"
 21,TT34,"Soporte del reductor, cara horizontal - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,2,0,0,0,270.0,12.7,268.1,906388,7.115,1215.0,-186.35,987.01,"21 - Soporte del reductor, cara horizontal - motriz.step"
@@ -29,10 +29,9 @@
 28,TT27,Diafragma,10.04.02.01 - Cajón,F-24,corte láser,5,0,3,0,4.8,220.0,162.0,171072,1.343,-1065.6,28.0,750.0,28 - Diafragma.step
 29,BR1-UT1,Brida de la columna,10.04.02.01 - Cajón,F-36,corte láser y roscado,2,0,2,0,220.0,28.58,164.0,1007209,7.907,612.5,158.64,750.0,29 - Brida de la columna.step
 30,BR1-UT2,Brida de la diagonal,10.04.02.01 - Cajón,F-36,corte láser y roscado,2,0,2,0,220.0,28.57,164.0,972019,7.63,1102.97,158.64,750.0,30 - Brida de la diagonal.step
-31,EJ2,Eje - conducida,10.04.02.04 - Rueda y Accionamiento,"SAE 4140 bonificado, 30 HRC o más",torneado y mecanizado,0,0,2,0,100.0,100.0,190.8,1018257,7.993,1250.0,-0.39,752.82,31 - Eje - conducida.step
-32,TP3,Tapa del lado del motor - conducida,10.04.02.04 - Rueda y Accionamiento,F-24,torneado y mecanizado,0,0,2,0,222.0,222.0,14.6,383430,3.01,1250.0,-0.0,849.48,32 - Tapa del lado del motor - conducida.step
-33,TT23,Alma del lado del motor - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,1,0,2880.0,220.0,4.8,2656930,20.857,-0.0,30.54,833.4,33 - Alma del lado del motor - conducida.step
-34,TT26,Fondo - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,1,0,2300.0,6.35,180.0,2619322,20.562,-0.0,-85.17,750.0,34 - Fondo - conducida.step
-35,TT28,Diafragma de 612.5 - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,2,0,4.8,213.65,162.0,166134,1.304,-612.5,31.17,750.0,35 - Diafragma de 612.5 - conducida.step
-36,TT29,Platina del diafragma de 612.5 - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,2,0,40.0,6.35,60.0,15240,0.12,-612.5,-78.83,750.0,36 - Platina del diafragma de 612.5 - conducida.step
-37,BR1-UT3,Base del larguero - conducida,10.04.02.01 - Cajón,F-36,corte láser y roscado,0,0,2,0,220.0,220.0,22.23,1058724,8.311,612.5,27.9,846.95,37 - Base del larguero - conducida.step
+31,EJ2,Eje - conducida,10.04.02.04 - Rueda y Accionamiento,"SAE 4140 bonificado, 30 HRC o más",torneado y mecanizado,0,0,2,0,100.0,100.0,188.8,1005534,7.893,1250.0,-0.39,751.76,31 - Eje - conducida.step
+32,TT23,Alma del lado del motor - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,1,0,2880.0,220.0,4.8,2656930,20.857,-0.0,30.54,833.4,32 - Alma del lado del motor - conducida.step
+33,TT26,Fondo - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,1,0,2300.0,6.35,180.0,2619322,20.562,-0.0,-85.17,750.0,33 - Fondo - conducida.step
+34,TT28,Diafragma de 612.5 - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,2,0,4.8,213.65,162.0,166134,1.304,-612.5,31.17,750.0,34 - Diafragma de 612.5 - conducida.step
+35,TT29,Platina del diafragma de 612.5 - conducida,10.04.02.01 - Cajón,F-24,corte láser,0,0,2,0,40.0,6.35,60.0,15240,0.12,-612.5,-78.83,750.0,35 - Platina del diafragma de 612.5 - conducida.step
+36,BR1-UT3,Base del larguero - conducida,10.04.02.01 - Cajón,F-36,corte láser y roscado,0,0,2,0,220.0,220.0,22.23,1058724,8.311,612.5,27.9,846.95,36 - Base del larguero - conducida.step

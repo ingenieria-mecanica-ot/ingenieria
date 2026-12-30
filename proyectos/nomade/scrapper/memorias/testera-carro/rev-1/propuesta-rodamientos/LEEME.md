@@ -1,6 +1,6 @@
 # Propuesta: sujetar los dos rodamientos del eje motriz (S-CR66)
 
-Estado: a presentar al responsable. No aplicada en `testera.py`, `calculo.py` ni memorias.
+**Estado: aplicada sin láminas (D-CR52, 30 dic 2026).** Lo vigente está en `testera.py`, `calculo.py` y las memorias 1 a 3 en Rev. 1: los dos rodamientos sujetos, diferencia de armado de hasta 0.10 mm hacia cada lado (S-CR67). `juego_axial.py` y `juego_flotante.py` comparan un rodamiento suelto, juego libre y los dos sujetos; `juego.py` hace la figura, con números anteriores a la tolerancia de 0.10. Lo que sigue es el estudio con láminas, descartado por Fede el 29 dic: es historia.
 
 **Problema.** El KL2 va apretado al eje. Hoy solo el 22216 de la punta sujeta el eje a lo largo; mientras recorre su juego (hasta 0.42 mm a cada lado con C3), el empuje lateral de RISA (7.9 kN de servicio, caso II) va al soporte.
 

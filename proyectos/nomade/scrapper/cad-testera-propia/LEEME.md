@@ -5,7 +5,7 @@ Geometría cerrada por Fede (29 dic 2026, D-CR44). **No apta para fabricar** has
 ## Qué hay
 | Archivo | Para qué |
 |---|---|
-| `piezas.csv` | Las 37 piezas distintas: código propuesto, subensamble, material, cantidad por testera, caja, volumen, peso y centro de gravedad de la primera |
+| `piezas.csv` | Las 36 piezas distintas: código propuesto, subensamble, material, cantidad por testera, caja, volumen, peso y centro de gravedad de la primera |
 | `posiciones.csv` | Centro de gravedad de cada pieza repetida, en cada testera |
 | `testera-propia-step.zip` | Un STEP por pieza en su posición, las dos testeras armadas, el rodamiento 22216 y el Lentax KL2 |
 | `piezas.py` | Genera todo desde `memorias/testera-carro/rev-1/testera.py`, que es la fuente de las medidas |
@@ -59,6 +59,14 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 
 **SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje y de 1.0 a 1.1 en el fondo de los dos chaveteros del eje. El chavetero del cubo de la rueda lleva 0.4 a 0.6, el de la DIN 6885. Las chavetas llevan chaflán de 1.2 × 45° solo del lado del eje, en las dos aristas largas y siguiendo por las puntas redondas, para no tocar ese radio. Del lado del cubo llevan el comercial: 0.6 a 0.8 la de la rueda y 0.4 a 0.6 la del reductor. La de la rueda es 22 × 14 × 60 con las dos puntas redondas (forma A). La del reductor es 14 × 9 × 107, con la punta de adentro redonda y la de afuera recta (forma AB): 100 de tramo recto más 7 de radio. Como los dos lados tienen chaflán distinto, el lado del eje se marca: al revés no asienta. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
 
+## Rodamientos y tapas (D-CR52)
+- Los dos 22216 de cada rueda quedan sujetos entre el resalte de su alojamiento y su tapa. No hay láminas de ajuste.
+- La tapa ciega TP1 es la misma en los tres lugares donde va: 2 en la motriz y 4 en la conducida. TP2, con paso para el eje, va solo del lado del motor en la motriz.
+- Centrado de las tapas: 6.8 +0.05/0 de largo, contra un alojamiento de 39.6 0/−0.05 de profundidad. Aprieta el rodamiento, que mide 33 0/−0.15 de ancho, y deja una luz de 0.05 a 0.3 bajo la brida (0.2 en el modelo).
+- Las tapas son de acero F-36, no F-24. Los 6 M12 se aprietan a 20 N·m con fijador de rosca: más apriete dobla la tapa.
+- Los 4 alojamientos de cada testera se dibujan iguales, con la medida final. Uno por rueda, el del lado de la vía, se fabrica con 0.5 de más en la cara de apoyo de la brida y se tornea a medida en el armado.
+- Montaje: los 4 M16 del soporte del motor contra la pared se aprietan al final, con el carro rodado unos metros y apoyado en sus ruedas.
+
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |
 |---|---|---|
@@ -72,8 +80,8 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 
 ## Controles antes de darlo por terminado
 1. Volumen de cada pieza contra `piezas.csv`: diferencia de hasta 0.5 %. Más que eso se explica (radios de esquina, roscas, radios del eje).
-2. Peso sin bulones, rodamientos ni KL2, con 7850 kg/m³: 318.5 kg la motriz y 294.1 kg la conducida.
-3. Interferencias: ninguna, salvo las de rosca. Luz de 4 entre el soporte y la tapa Ø222.
+2. Peso sin bulones, rodamientos ni KL2, con 7850 kg/m³: 318.6 kg la motriz y 294.0 kg la conducida.
+3. Interferencias: ninguna, salvo las de rosca. Luz de 3.8 entre el soporte y la tapa Ø222.
 4. Posición de cada pieza contra `posiciones.csv`.
 5. Las esquinas libres llevan el radio de la regla BUL-6. No va radio donde hay cordón. Si un radio se acerca a un agujero, avisar al hilo de la testera.
 6. Si algo no cierra, no se cambia la medida: se avisa. Cualquier cambio de chapa, bulón o cordón necesita su cuenta.

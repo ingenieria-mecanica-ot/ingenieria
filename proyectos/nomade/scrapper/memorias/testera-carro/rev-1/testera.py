@@ -60,11 +60,13 @@ LCR, LCD = 60., 100.                                  # largo de la chaveta de l
 def chaveta_rueda(c=LCR / 2 - 11): return caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - c, Z0 + c)).union(cy(22, (33.5, 47.5), X0, Z0 - c)).union(cy(22, (33.5, 47.5), X0, Z0 + c))
 def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 10 - LCD, Z1 + LH - 10)).union(cy(14, (19.5, 28.5), X0, Z1 + LH - 10 - LCD))
 def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -39.6, 0))).cut(cil(140, zz(s, p, -27.6, 20))).cut(cil(128, zz(s, p, -29.6, 0))).cut(cil(110, zz(s, p, -42, 0))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
-def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado (5.6 fija el rodamiento)
+LUZ = .2                                             # bajo la brida de la tapa: el centrado de 6.8 aprieta el aro (cara a 5.4 de la pared) y la brida no apoya
+def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado, desde la cara de la pared más LUZ
+    p += s * LUZ
     t = cil(D_BR, zz(s, p, 12, 24)).union(cil(139.8, zz(s, p, h, 12))).cut(cil(128, zz(s, p, 0, 12 if paso else 18)))
     if paso: t = t.cut(cil(92, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 14, 25)))
     return corta(t, [cil(13.5, zz(s, p, 11, 25), *polo(a)) for a in ANG])
-def m12(s, p): return une([cil(12, zz(s, p, -13.5, 26.5), *polo(a)).union(cil(24, zz(s, p, 24, 26.5), *polo(a))).union(cil(19, zz(s, p, 26.5, 34), *polo(a))) for a in ANG])
+def m12(s, p): p += s * LUZ; return une([cil(12, zz(s, p, -13.5, 26.5), *polo(a)).union(cil(24, zz(s, p, 24, 26.5), *polo(a))).union(cil(19, zz(s, p, 26.5, 34), *polo(a))) for a in ANG])
 E_M8 = T_LAT / 2                                      # el M8 va centrado en el canto de la pared
 XE = XF + 27.                                          # comienzo de la parte baja de la pared; rincón de R25, tangente en XF + 2
 def lateral(z, rosca=False):                          # rosca: 4 M16 del soporte del reductor (pared de afuera de la motriz)
@@ -123,13 +125,13 @@ def testera(motriz, V8):
     N = {}; e, _ = eje(motriz)
     H = {'Rueda': rueda(), 'Eje': e, 'Chaveta de la rueda': chaveta_rueda(), 'Anillo Seeger interior': see(Z_SEE - 2.575), 'Casquillo de la rueda': anillo(90, 80, Z_RI, Z0 - 35),
          'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1]), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
-         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6), 'Tapa interior': tapa(-1, LI[0], 5.6, False), 'Tapa exterior': tapa(1, LE[1], 5.6, motriz),
+         'Retén interior': retn(LI[0] + 29.6), 'Retén exterior': retn(LE[1] - 39.6), 'Tapa interior': tapa(-1, LI[0], 5.2, False), 'Tapa exterior': tapa(1, LE[1], 5.2, motriz),
          'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
          'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE, motriz), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
          'Barras roscadas de la garra': barra_g(), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
     if motriz:
-        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 10)), cil(70, (Z1 + LH, Z1 + LH + 10)), cil(26, (Z1 + LH + 10, Z1 + LH + 20))]),
+        H |= {'Retén del reductor': retn(LE[1] + 14 + LUZ), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 10)), cil(70, (Z1 + LH, Z1 + LH + 10)), cil(26, (Z1 + LH + 10, Z1 + LH + 20))]),
               'Bulones M16 de las patas': m16p(), 'Soporte del reductor': soporte(), 'Suplementos del soporte': supl_s(), 'Bulones M16 del soporte': m16s()}
     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
