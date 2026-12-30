@@ -14,8 +14,8 @@
 | NS-8 | 0.93 (pared del larguero) | 0.71 | |
 | NS-10 superior | 0.78 | 0.75 | 1.04 |
 | NS-10 inferior | 0.87 (pared del cordón junto a G5) | 0.39 | 1.02 |
-| UA-1 | 0.50 | 0.79 | 1.97 |
-| UA-4 | 0.76 | 1.02 | 2.29 |
+| UA-1 | 0.76 | 0.63 (sección neta informada 0.79) | 1.97 |
+| UA-4 | 0.76 | 0.48 en sección completa, que rige por decisión del 23 dic (neta informada 1.02) | 2.29 |
 | UA-5 | 0.71 | 0.62 | 1.51 |
 
 Las que pasan de 1 en el control llevan «Propuestas» (D-151).
