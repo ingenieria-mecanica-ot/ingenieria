@@ -89,7 +89,7 @@
 - **Falta:**
   1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
   2. Definir el material del pasador Ø50 (S-CR24) y el diámetro del pasador del pistón (S-CR25).
-  3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora.
+  3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora. Propuesta sin decidir (30 dic): bomba de mano, sin central eléctrica, y retención más llave de descarga manual en cada cilindro en lugar de la válvula pilotada; ver `handoffs/2026-12-30_cilindros-distribuidor.md`.
   4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
   5. Planos del canasto del contrapeso y memoria de la testera del carro.
 - **Cilindros de regulación** (`regulacion-punta-cilindros/rev-0`): memoria hecha; falta la revisión independiente.
