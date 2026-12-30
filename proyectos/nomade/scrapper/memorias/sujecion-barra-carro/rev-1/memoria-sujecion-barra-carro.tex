@@ -243,12 +243,14 @@
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usepackage{shigley-tikz}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -274,7 +276,9 @@ Filete chapa--ala: aporte & 0.28 & \cumple\\
 Filete chapa--ala: metal base & 0.27 & \cumple\\
 Flexión local del ala del HEB & 0.43 & \cumple\\
 Fatiga del filete chapa--ala (AISC ap. 3, cat. F) & 0.54 & \cumple\\
-\textbf{Fatiga del ala del HEB (AISC ap. 3, cat. C)} & 0.79 & \cumple\\
+Fatiga del ala del HEB (AISC ap. 3, cat. C) & 0.79 & \cumple\\
+\textbf{Fatiga del bulón (AISC ap. 3, cat. G)} & 0.86 & \cumple\\
+Fatiga de la chapa (AISC ap. 3, cat. B) & 0.25 & \cumple\\
 Fatiga del filete chapa--ala (ISO §7, control) & 0.65 & \cumple\\
 Fatiga del ala del HEB (ISO §7, control) & 0.70 & \cumple\\
 Flexión lateral de la barra & 0.39 & \cumple\\
@@ -297,7 +301,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \section{Objeto, alcance y revisiones}
 Se verifica la sujeción de la barra de rodadura del carro del redler (□2¼″ SAE 1045) sobre el ala superior del HEB 120 de la viga del carro.
 La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 300 soldadas al ala, una a cada lado de la barra, y \textbf{tres bulones M12 clase 10.9 pretensados}, pasantes por las dos chapas y la barra, a 18\,mm del ala y separados 40\,mm.
-Va una sujeción cada 5.2\,m (Decisión interna D-TR26): 3 por media barra y 12 por carro. Cada una reemplaza un par de topes ⅝″.
+Va una sujeción cada 5.2\,m (Decisiones internas D-TR26 y D-TR48): 3 por media barra y 12 por carro. Cada una reemplaza un par de topes ⅝″.
 
 Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
 El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; las alternativas evaluadas, en la sección~\ref{sec:alt}.
@@ -308,7 +312,7 @@ El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plan
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V28 Pistón (7 posiciones del carro), ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); control de fatiga (§7, tablas 18 y 21).\\
-AISC 360-22 & Rige la fatiga: apéndice 3, §3.3 y tabla A-3.1, casos 5.8 y 8.2 (Decisiones internas D-122 y D-CR18). Resistencias (LRFD), lado a lado: J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
+AISC 360-22 & Rige la fatiga: apéndice 3, §3.3 y tabla A-3.1, casos 2.2, 5.8, 8.2 y 8.5 (Decisiones internas D-122 y D-CR18). Resistencias (LRFD), lado a lado: J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
 IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-94).\\
 Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20), rosca M12 (Tabla 8-1) y tuerca (Tabla A-31).\\\bottomrule
 \end{tabularx}\end{center}
@@ -364,6 +368,7 @@ $F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
 $F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Decisión interna D-TR55\\
 $F_u^{bu}$, $R_{p0.2}$ & Rotura (mínimo) y límite elástico del bulón 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
 $A_s$ & Sección resistente de la rosca M12 & 84.3\,mm$^2$ & Norma (ISO 5049-1 tabla 14)\\
+$\sigma_b$, $\sigma_p$ & Rango de tensión a fatiga del bulón y de la chapa & MPa & Cálculo\\
 $F$, $M_a$ & Fuerza de apriete y par ($\sigma_F=0.7R_{p0.2}$) & 53.3\,kN / 126\,N\,m & Norma (ISO 5049-1 tabla 14)\\
 $\mu$, $n$ & Rozamiento y planos de rozamiento & 0.3 / 2 & Norma (ISO 5049-1 tabla 12); C-7\\
 $\nu_T$ & Seguridad al deslizamiento (I / II / III) & 1.4 / 1.25 / 1.1 & Norma (ISO 5049-1 tabla 13)\\
@@ -396,12 +401,14 @@ Filete chapa--ala: aporte & Izquierda, 97 & $261\,\mathrm{N/mm}$ & $916\,\mathrm
 Filete chapa--ala: metal base & Izquierda, 97 & $261\,\mathrm{N/mm}$ & $972\,\mathrm{N/mm}$ & 0.27 & \cumple\\
 Flexión local del ala del HEB & Izquierda, 97 & $2\,771\,\mathrm{N\,mm/mm}$ & $6\,398\,\mathrm{N\,mm/mm}$ & 0.43 & \cumple\\
 Fatiga del filete chapa--ala (AISC ap. 3, cat. F) & Izquierda, 8 & $29.5\,\mathrm{MPa}$ & $55\,\mathrm{MPa}$ & 0.54 & \cumple\\
-\textbf{Fatiga del ala del HEB (AISC ap. 3, cat. C)} & Izquierda, 8 & $54.8\,\mathrm{MPa}$ & $69\,\mathrm{MPa}$ & 0.79 & \cumple\\
+Fatiga del ala del HEB (AISC ap. 3, cat. C) & Izquierda, 8 & $54.8\,\mathrm{MPa}$ & $69\,\mathrm{MPa}$ & 0.79 & \cumple\\
+\textbf{Fatiga del bulón (AISC ap. 3, cat. G)} & Izquierda, 8 & $41.4\,\mathrm{MPa}$ & $48\,\mathrm{MPa}$ & 0.86 & \cumple\\
+Fatiga de la chapa (AISC ap. 3, cat. B) & Izquierda, 8 & $27.2\,\mathrm{MPa}$ & $110\,\mathrm{MPa}$ & 0.25 & \cumple\\
 Fatiga del filete chapa--ala (ISO §7, control) & Izquierda, 8 & $29.5\,\mathrm{MPa}$ & $45.3\,\mathrm{MPa}$ & 0.65 & \cumple\\
 Fatiga del ala del HEB (ISO §7, control) & Izquierda, 8 & $54.8\,\mathrm{MPa}$ & $78.2\,\mathrm{MPa}$ & 0.70 & \cumple\\
 Flexión lateral de la barra & Izquierda, 97 & $109\,\mathrm{MPa}$ & $279\,\mathrm{MPa}$ & 0.39 & \cumple\\
 Largo del bulón, tuerca completa & -- & $l_{min}=103.0\,\mathrm{mm}$ & $l=110\,\mathrm{mm}$ & 0.94 & \cumple\\\bottomrule\end{tabularx}\end{center}
-Todas las verificaciones cumplen. El largo del bulón es un control de geometría y las filas ISO de fatiga son de control: no entran en la que gobierna. Gobierna la fila «Fatiga del ala del HEB (AISC ap. 3, cat. C)», con DCR 0.79. Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
+Todas las verificaciones cumplen. El largo del bulón es un control de geometría y las filas ISO de fatiga son de control: no entran en la que gobierna. Gobierna la fila «Fatiga del bulón (AISC ap. 3, cat. G)», con DCR 0.86. Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
 
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X ccccc@{}}\toprule Fila & Demanda $\times\nu$ & Sin $\nu$ & Factor & Uso sin factor & FS limpio\\\midrule
 Rozamiento ISO & $23.25\,\mathrm{kN}$ & $19.38\,\mathrm{kN}$ & $\nu_T=1.10$ & 0.60 & 1.66\\
@@ -429,13 +436,13 @@ H=\boxed{11.18\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: 
 \begin{tikzpicture}[x=0.03571cm,y=0.03571cm,font=\scriptsize]
 \draw[thick,black] (-28.57,0.00) -- (28.57,0.00) -- (28.57,57.15) -- (-28.57,57.15) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-58.58,53.15) -- (-28.57,53.15);
-\node[anchor=east,bad,inner sep=1.2pt] at (-60.58,53.15) {$H$ (pestaña)};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-60.58,53.15) {$H$ (pestaña)};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (58.58,30.00) -- (28.57,30.00);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (60.58,30.00) {$H$ (chapa, a $y_c$)};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (60.58,30.00) {$H$ (chapa, a $y_c$)};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,81.15) -- (0.00,57.15);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (0.00,83.15) {$V_b$ (bulones)};
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,83.15) {$V_b$ (bulones)};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (28.57,-24.00) -- (28.57,0.00);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (31.57,-14.00) {$V_b$ (arista apoyada)};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (31.57,-14.00) {$V_b$ (arista apoyada)};
 \end{tikzpicture}\end{center}{\footnotesize Cuerpo libre de la barra, en corte. Rojo: empuje de la pestaña de la rueda. Azul: lo que devuelven la chapa, los bulones y la arista apoyada.}
 
 \paso{Fuerza longitudinal máxima}{Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big|\\[2pt]
@@ -515,6 +522,12 @@ DCR=0.43\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, ec. F11-1 (franja de al
 \pasofig{Rango de tensión en la garganta, caso I sin $\nu$}{Rango de 0 al máximo en cada pasada. Se toma la resultante sobre la garganta como corte (lado seguro). El menor rango admisible de la categoría F es 55\,MPa, sin contar ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_f=\frac{f_w/\nu}{0.707\,w}=\frac{188/1.5}{0.707\cdot 6}=\boxed{29.5\,\mathrm{MPa}}\le55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap. 3 §3.3(b), ec. A-3-2M, y t.A-3.1 caso 8.2; C-6}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\fill[red](41.3,0)--(47.3,0)--(41.3,6)--cycle;\end{tikzpicture}}
 \chequeo{Fatiga del ala del HEB (AISC ap. 3, cat. C)}{combinación 8 ($\nu=1.50$), posición «Izquierda», riel $z = +750$}{$\sigma_f=54.8\,\mathrm{MPa}$}{$F_{TH}=69\,\mathrm{MPa}$}{0.79}{\okbox}
 \pasofig{Rango de tensión del ala al pie del filete, caso I sin $\nu$}{Metal base del ala al pie de un filete transversal. Por debajo del umbral la vida es indefinida. Los valores se desarrollan en el control por ISO, que sigue.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_f=\frac{6\,(M_B+V_b\,e_a)}{\nu\,L^p\,t_f^2}=\boxed{54.8\,\mathrm{MPa}}\le F_{TH}=69\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap. 3 §3.3(a) y t.A-3.1 caso 5.8, categoría C; C-6}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[draw=red,very thick](30,-6) rectangle (45,0);\end{tikzpicture}}
+\chequeo{Fatiga del bulón (AISC ap. 3, cat. G)}{combinación 8 ($\nu=1.50$), posición «Izquierda», riel $z = +750$}{$\sigma_b=41.4\,\mathrm{MPa}$}{$F_{TH}=48\,\mathrm{MPa}$}{0.86}{\okbox}
+\pasofig{Rango de tracción de un bulón, caso I sin $\nu$}{El apriete (53.3\,kN) es menor que el de la tabla J3.1M: la norma manda asignar al bulón toda la tracción variable, sin contar el alivio del apriete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{T}{\nu\,n_b\,A_s}=\frac{3.49\cdot10^3}{84.3}=\boxed{41.4\,\mathrm{MPa}}\\[2pt]
+\sigma_b\le F_{TH}=48\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap. 3 §3.4(b), ec. A-3-1M, y t.A-3.1 caso 8.5}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[draw=red,very thick](-44,18)--(44,18);\draw[fuerza fina,draw=red](44,18)--(62,18);\end{tikzpicture}}
+\chequeo{Fatiga de la chapa (AISC ap. 3, cat. B)}{combinación 8 ($\nu=1.50$), posición «Izquierda», riel $z = +750$}{$\sigma_p=27.2\,\mathrm{MPa}$}{$F_{TH}=110\,\mathrm{MPa}$}{0.25}{\okbox}
+\pasofig{Rango de flexión en la sección neta, caso I sin $\nu$}{Material conectado, en la línea de agujeros, con el momento máximo de la chapa (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_p=\frac{6\,M}{\nu\,(L^p-n_b d_h)\,(t^p)^2}=\boxed{27.2\,\mathrm{MPa}}\\[2pt]
+\sigma_p\le F_{TH}=110\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ap. 3 §3.4(a) y t.A-3.1 caso 2.2}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[draw=red,very thick](28.6,11) rectangle (41.3,25);\end{tikzpicture}}
 \chequeo{Fatiga del filete chapa--ala (ISO §7, control)}{combinación 8 ($\nu=1.50$), posición «Izquierda», riel $z = +750$}{$\sigma=29.5\,\mathrm{MPa}$}{$\sigma_D=45.3\,\mathrm{MPa}$}{0.65}{\okbox}
 \pasofig{Tensión en la garganta con las cargas del caso I sin $\nu$}{Se toma toda la fuerza como variable en cada pasada ($\kappa=0$) y la resultante sobre la garganta (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{f_w/\nu}{0.707\,w}=\frac{188/1.5}{0.707\cdot 6}=\boxed{29.5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7; C-6}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\fill[red](41.3,0)--(47.3,0)--(41.3,6)--cycle;\end{tikzpicture}}
 \paso{Tensión admisible}{Valor de la tabla para el detalle, la clase y la relación de tensiones del caso.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_D(K4,\ \text{clase C},\ \kappa=0)=\boxed{45.3\,\mathrm{MPa}}\\[2pt]
@@ -531,20 +544,26 @@ M_v=H\,l_v=1.12\,\mathrm{kN\,m}\end{aligned}$\par\vspace{2pt}}{C-4}
 DCR=\frac{\sigma}{0.90\,F_y^b}=0.39\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (límite elástico, lado seguro); Shigley Tabla A-20}
 \begin{center}
 % esq:diagramas
-\begin{tikzpicture}[x=5.07993cm,y=5.07993cm,font=\scriptsize]
-\fill[blue!75!black,opacity=0.12] (0.00,-0.26) -- (0.00,-0.09) -- (0.61,-0.09) -- (0.61,-0.42) -- (1.21,-0.42) -- (1.21,-0.26) -- cycle;
-\draw[thick,blue!75!black] (0.00,-0.09) -- (0.61,-0.09) -- (0.61,-0.42) -- (1.21,-0.42);
-\draw[thin,black] (0.00,-0.26) -- (1.21,-0.26);
-\node[anchor=east,black,inner sep=1.2pt] at (-0.02,-0.26) {$V$ (kN)};
-\node[anchor=south west,bad,inner sep=1.2pt] at (0.00,-0.08) {5.59};
-\node[anchor=north,bad,inner sep=1.2pt] at (0.61,-0.43) {-5.59};
-\fill[blue!75!black,opacity=0.12] (0.00,-0.75) -- (0.00,-0.75) -- (0.61,-0.58) -- (1.21,-0.75) -- (1.21,-0.75) -- cycle;
-\draw[thick,blue!75!black] (0.00,-0.75) -- (0.61,-0.58) -- (1.21,-0.75);
-\draw[thin,black] (0.00,-0.75) -- (1.21,-0.75);
-\node[anchor=east,black,inner sep=1.2pt] at (-0.02,-0.75) {$M$ (kN\,m)};
-\node[anchor=south,bad,inner sep=1.2pt] at (0.61,-0.57) {3.39};
-\draw[very thin,densely dotted] (0.61,0.00) -- (0.61,-0.82);
-\node[anchor=south,black,inner sep=1.2pt] at (0.61,0.01) {rueda};
+\begin{tikzpicture}[x=4.49379cm,y=4.49379cm,font=\scriptsize]
+\fill[blue!75!black,opacity=0.14] (0.00,-0.29) -- (0.00,-0.11) -- (0.61,-0.11) -- (0.61,-0.47) -- (1.21,-0.47) -- (1.21,-0.29) -- cycle;
+\draw[thick,blue!75!black] (0.00,-0.11) -- (0.61,-0.11) -- (0.61,-0.47) -- (1.21,-0.47);
+\draw[semithick,black] (0.00,-0.29) -- (1.21,-0.29);
+\draw[thin,blue!75!black] (0.00,-0.29) -- (0.00,-0.11);
+\draw[thin,blue!75!black] (1.21,-0.29) -- (1.21,-0.47);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.02,-0.29) {$$V$$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (1.22,-0.29) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.01,-0.10) {$5.59$};
+\node[anchor=north,bad,inner sep=1.2pt,rotulo] at (0.61,-0.48) {$-5.59$};
+\fill[blue!75!black,opacity=0.14] (0.00,-0.82) -- (0.00,-0.82) -- (0.61,-0.65) -- (1.21,-0.82) -- (1.21,-0.82) -- cycle;
+\draw[thick,blue!75!black] (0.00,-0.82) -- (0.61,-0.65) -- (1.21,-0.82);
+\draw[semithick,black] (0.00,-0.82) -- (1.21,-0.82);
+\draw[thin,blue!75!black] (0.00,-0.82) -- (0.00,-0.82);
+\draw[thin,blue!75!black] (1.21,-0.82) -- (1.21,-0.82);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.02,-0.73) {$$M$$ (kN\,m)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (1.22,-0.82) {0};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.61,-0.64) {$3.39$};
+\draw[very thin,densely dotted] (0.61,0.04) -- (0.61,-0.89);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.61,-0.90) {rueda};
 \end{tikzpicture}\end{center}
 \begin{center}
 % esq:tensiones
@@ -552,7 +571,7 @@ DCR=\frac{\sigma}{0.90\,F_y^b}=0.39\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F
 \draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1.10,0.00) -- (1.90,0.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.10,0.00) -- (-1.90,0.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (1.95,0.12) {109};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.95,0.12) {109};
 \end{tikzpicture}\end{center}{\footnotesize Corte y momento de la barra entre dos apoyos laterales, caso de apoyos simples, con el empuje $H$ en el centro.}
 
 \section{Fatiga}\label{sec:fat}
@@ -620,6 +639,6 @@ Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
 \item Sin supuestos abiertos de datos.
-\item Interpretación I-SB1, a confirmar: la tabla A-3.1 del AISC no trae una chapa de apriete soldada al ala con filete de un solo lado. Se asigna el caso 8.2 (corte en la garganta de un filete, categoría F) al filete y el caso 5.8 (metal base al pie de un filete transversal, categoría C) al ala del HEB.
+\item Interpretación I-SB1, a confirmar: la tabla A-3.1 del AISC no trae una chapa de apriete soldada al ala con filete de un solo lado. Se asigna el caso 8.2 (corte en la garganta de un filete, categoría F) al filete y el caso 5.8 (metal base al pie de un filete transversal, categoría C) al ala del HEB. El caso 5.7 (raíz) no se usa porque es para un par de filetes con la chapa traccionada; aquí el filete es uno solo y la raíz queda cubierta por el caso 8.2, con toda la fuerza en la garganta.
 \end{itemize}
 \end{document}

@@ -242,12 +242,14 @@
   \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -306,18 +308,18 @@ RISA-3D V28 Pistón & Vínculos de rueda M508 a M511, 7 posiciones del carro & M
 \draw[thick,black,fill=white] (-1.45,-0.83) -- (-1.05,-0.83) -- (-1.05,-0.67) -- (-1.45,-0.67) -- cycle;
 \draw[thick,black,fill=white] (1.05,-0.83) -- (1.45,-0.83) -- (1.45,-0.67) -- (1.05,-0.67) -- cycle;
 \draw[thick,black,fill=black!70] (1.05,0.67) -- (1.45,0.67) -- (1.45,0.83) -- (1.05,0.83) -- cycle;
-\node[anchor=north,black,inner sep=1.2pt] at (0.00,0.53) {riel $z=+750$: ruedas motrices};
-\node[anchor=south,black,inner sep=1.2pt] at (0.00,-0.53) {riel $z=-750$: ruedas libres};
-\node[anchor=south,black,inner sep=1.2pt] at (-1.25,0.89) {A (M508)};
-\node[anchor=south,black,inner sep=1.2pt] at (1.25,0.89) {D (M511)};
-\node[anchor=north,black,inner sep=1.2pt] at (-1.25,-0.89) {B (M509)};
-\node[anchor=north,black,inner sep=1.2pt] at (1.25,-0.89) {C (M510)};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,0.53) {riel $z=+750$: ruedas motrices};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-0.53) {riel $z=-750$: ruedas libres};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-1.25,0.89) {A (M508)};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (1.25,0.89) {D (M511)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (-1.30,-0.89) {B (M509)};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (1.30,-0.89) {C (M510)};
 \draw[very thin,black!65] (-1.25,-0.78) -- (-1.25,-1.39) (1.25,-0.78) -- (1.25,-1.39);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.25,-1.36) -- (1.25,-1.36);
-\node[anchor=north,black,inner sep=1.2pt] at (0.00,-1.37) {2500};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-1.34) {2500};
 \draw[very thin,black!65] (1.28,-0.75) -- (2.71,-0.75) (1.28,0.75) -- (2.71,0.75);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (2.69,-0.75) -- (2.69,0.75);
-\node[anchor=west,black,inner sep=1.2pt] at (2.70,0.00) {1500};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (2.70,0.00) {1500};
 \end{tikzpicture}\end{center}
 {\footnotesize Carro visto desde arriba. Medidas en mm. Negras: ruedas con motorreductor y freno (Decisión interna D-TR60).}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r l X@{}}\toprule Dato & Valor & Unidad & Origen\\\midrule
@@ -358,7 +360,7 @@ F=1.96+0.03\cdot103.0=\boxed{5.05\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1,
 \draw[thick,black,fill=white] (1.05,-0.83) -- (1.45,-0.83) -- (1.45,-0.67) -- (1.05,-0.67) -- cycle;
 \draw[thick,black,fill=black!70] (1.05,0.67) -- (1.45,0.67) -- (1.45,0.83) -- (1.05,0.83) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.60,0.10) -- (0.60,0.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,0.16) {$F=5.05$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,0.16) {$F=5.05$ kN};
 \end{tikzpicture}}
 \pasofig{Giro del carro}{Los motores empujan un solo riel. Lo que frena el otro hace girar el carro, y lo paran las pestañas. Es dato para la rueda y para la sujeción de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_g=\left(|F_x-F_{ob}|+\mu_t N_2\right)\frac{1.5}{2.5}\\[2pt]
 H_g=\left(1.37+0.03\cdot24.90\right)\cdot0.6=\boxed{1.27\kN}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-CR58; RISA-3D V28, combinación 14, posición «Izquierda»}{\begin{tikzpicture}[x=1.17391cm,y=1.17391cm,font=\scriptsize]
@@ -370,13 +372,13 @@ H_g=\left(1.37+0.03\cdot24.90\right)\cdot0.6=\boxed{1.27\kN}\end{aligned}$\par\v
 \draw[thick,black,fill=white] (1.05,-0.83) -- (1.45,-0.83) -- (1.45,-0.67) -- (1.05,-0.67) -- cycle;
 \draw[thick,black,fill=black!70] (1.05,0.67) -- (1.45,0.67) -- (1.45,0.83) -- (1.05,0.83) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.10,-0.30) -- (-0.90,-0.30);
-\node[anchor=west,bad,inner sep=1.2pt] at (0.00,-0.30) {$F_x$};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.00,-0.30) {$F_x$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.90,0.30) -- (-0.10,0.30);
-\node[anchor=west,bad,inner sep=1.2pt] at (0.00,0.30) {motores};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.00,0.30) {motores};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.65,-0.30) -- (-1.65,0.30);
-\node[anchor=east,blue!75!black,inner sep=1.2pt] at (-1.70,0.00) {$H_g$};
+\node[anchor=east,blue!75!black,inner sep=1.2pt,rotulo] at (-1.70,0.00) {$H_g$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1.65,0.30) -- (1.65,-0.30);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (1.70,0.00) {$H_g$};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (1.70,0.00) {$H_g$};
 \end{tikzpicture}}
 \subsection{Fuerza al excavar}
 \pasofig{Fuerza que retienen los frenos}{Con el redler excavando el carro está quieto y frenado. El riel sin frenos no retiene nada: su fuerza pasa entera al otro riel, y se suman en valor absoluto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=F^-=1.90\kN\\[2pt]
@@ -389,9 +391,9 @@ F_D=F^++E=6.15+1.90=\boxed{8.04\kN}\end{aligned}$\par\vspace{2pt}}{Decisión int
 \draw[thick,black,fill=white] (1.05,-0.83) -- (1.45,-0.83) -- (1.45,-0.67) -- (1.05,-0.67) -- cycle;
 \draw[thick,black,fill=black!70] (1.05,0.67) -- (1.45,0.67) -- (1.45,0.83) -- (1.05,0.83) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.15,0.30) -- (-0.65,0.30);
-\node[anchor=west,bad,inner sep=1.2pt] at (-0.60,0.30) {$F^+=6.15$ kN};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (-0.60,0.30) {$F^+=6.15$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.65,-0.30) -- (-1.15,-0.30);
-\node[anchor=west,bad,inner sep=1.2pt] at (-0.60,-0.30) {$F^-=1.90$ kN};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (-0.60,-0.30) {$F^-=1.90$ kN};
 \end{tikzpicture}}
 \section{Verificaciones}
 \chequeo{Adherencia en marcha}{ISO 5049-1, combinación 123, posición «Izquierda»}{0.066}{0.250}{0.27}{\okbox}
@@ -403,15 +405,15 @@ F_D=F^++E=6.15+1.90=\boxed{8.04\kN}\end{aligned}$\par\vspace{2pt}}{Decisión int
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,black] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,2.90) -- (0.00,2.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,2.95) {$P=37.9$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,2.95) {$P=37.9$ kN};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.00,-0.95) -- (0.00,-0.38);
-\node[anchor=north,blue!75!black,inner sep=1.2pt] at (-0.00,-1.00) {$N=37.9$ kN};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-0.00,-1.00) {$N=37.9$ kN};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.15,0.12) -- (1.50,0.12);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (1.55,0.12) {$F_m=2.52$ kN};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (1.55,0.12) {$F_m=2.52$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.20,1.00) -- (-0.10,1.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-1.25,1.00) {$F_m=2.52$ kN};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-1.25,1.00) {$F_m=2.52$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.28,1.48) arc (60:-60:0.55);
-\node[anchor=west,bad,inner sep=1.2pt] at (0.62,1.15) {$M=252$ N\,m};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.62,1.15) {$M=252$ N\,m};
 \end{tikzpicture}\end{center}
 {\footnotesize Cuerpo libre de la rueda motriz M511. Rojo: lo que entrega el eje. Azul: lo que devuelve la barra.}
 
@@ -424,9 +426,9 @@ M=F_m\,\frac{D}{2}=2515\cdot0.100=\boxed{252\,\mathrm{N\,m}}\end{aligned}$\par\v
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,black] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,2.80) -- (0.00,2.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,2.85) {$P$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,2.85) {$P$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.10,0.10) -- (1.30,0.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (1.30,0.20) {$F_m$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.30,0.20) {$F_m$};
 \end{tikzpicture}}
 \chequeo{Adherencia al excavar}{ISO 5049-1, combinación 101, posición «Izquierda»}{0.089}{0.250}{0.36}{\okbox}
 \pasofig{Adherencia necesaria}{Las dos ruedas frenadas sostienen todo. Con 0.20 (FEM 2.131, control), el DCR es 0.44.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{F_D}{\sum P^+}=\frac{8.04}{90.41}=\boxed{0.089}\le0.25\\[2pt]
@@ -436,47 +438,47 @@ M=F_m\,\frac{D}{2}=2515\cdot0.100=\boxed{252\,\mathrm{N\,m}}\end{aligned}$\par\v
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,black] (-1.70,-0.35) -- (1.70,-0.35) -- (1.70,0.00) -- (-1.70,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,2.80) -- (0.00,2.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,2.85) {$\sum P^+$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,2.85) {$\sum P^+$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.10,0.10) -- (1.30,0.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (1.30,0.20) {$F_D$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.30,0.20) {$F_D$};
 \end{tikzpicture}}
 \pasofig{Par de freno}{Lo que tiene que retener el freno, medido en el eje del motor. No se descuenta el rozamiento del reductor, que ayuda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=\frac{F_D}{2}\cdot\frac{D}{2}=\frac{8044}{2}\cdot0.100=402\,\mathrm{N\,m}\\[2pt]
 M_{fm}=\frac{M_f}{i}=\frac{402}{42.72}=\boxed{9.42\,\mathrm{N\,m}}\le9.5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Estática; freno: Decisión interna D-TR55 (S-TR02)}{\begin{tikzpicture}[x=0.78125cm,y=0.78125cm,font=\scriptsize]
 \draw[thick,bad] (0.00,0.50) -- (1.50,0.50) -- (1.50,1.50) -- (0.00,1.50) -- cycle;
-\node[anchor=center,bad,inner sep=1.2pt] at (0.75,1.00) {motor};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (0.75,1.00) {motor};
 \draw[thick,black] (1.50,1.00) -- (2.00,1.00);
 \draw[thick,black] (2.00,0.30) -- (3.60,0.30) -- (3.60,1.70) -- (2.00,1.70) -- cycle;
-\node[anchor=center,black,inner sep=1.2pt] at (2.80,1.00) {KL2};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (2.80,1.00) {KL2};
 \draw[thick,black] (3.60,1.00) -- (4.40,1.00);
 \draw[thick,black] (5.20,1.00) circle (0.80);
-\node[anchor=center,black,inner sep=1.2pt] at (5.20,1.00) {rueda};
-\node[anchor=south west,bad,inner sep=1.2pt] at (0.00,1.95) {$M_{fm}=9.4$ N\,m};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (5.20,1.00) {rueda};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.00,1.95) {$M_{fm}=9.4$ N\,m};
 \end{tikzpicture}}
 \chequeo{Potencia del motor}{combinación 14, posición «Izquierda»}{1.20\,kW}{1.50\,kW}{0.80}{\okbox}
 \paso{Potencia en las ruedas}{Fuerza por velocidad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v=5.05\cdot\frac{20}{60}=\boxed{1.68\,\mathrm{kW}}\end{aligned}$\par\vspace{2pt}}{Mecánica}
 \pasofig{Potencia de cada motor}{El reductor pierde una parte: el motor pone más de lo que llega a la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mot}=\frac{P_{ll}}{2\,\eta}=\frac{1.68}{2\cdot0.70}=\boxed{1.20\,\mathrm{kW}}\le1.50\,\mathrm{kW}\end{aligned}$\par\vspace{2pt}}{Lentax 723, pág. 20 (motor de 2 HP)}{\begin{tikzpicture}[x=0.78125cm,y=0.78125cm,font=\scriptsize]
 \draw[thick,bad] (0.00,0.50) -- (1.50,0.50) -- (1.50,1.50) -- (0.00,1.50) -- cycle;
-\node[anchor=center,bad,inner sep=1.2pt] at (0.75,1.00) {motor};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (0.75,1.00) {motor};
 \draw[thick,black] (1.50,1.00) -- (2.00,1.00);
 \draw[thick,black] (2.00,0.30) -- (3.60,0.30) -- (3.60,1.70) -- (2.00,1.70) -- cycle;
-\node[anchor=center,black,inner sep=1.2pt] at (2.80,1.00) {KL2};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (2.80,1.00) {KL2};
 \draw[thick,black] (3.60,1.00) -- (4.40,1.00);
 \draw[thick,black] (5.20,1.00) circle (0.80);
-\node[anchor=center,black,inner sep=1.2pt] at (5.20,1.00) {rueda};
-\node[anchor=south west,bad,inner sep=1.2pt] at (0.00,1.95) {$P_{mot}=1.20$ kW};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (5.20,1.00) {rueda};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.00,1.95) {$P_{mot}=1.20$ kW};
 \end{tikzpicture}}
 \chequeo{Reductor KL2}{Lentax 723, pág. 20}{253\,N\,m}{414\,N\,m}{0.61}{\okbox}
 \pasofig{Par en la rueda}{Con la mayor fuerza de traslación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\frac{F}{2}\cdot\frac{D}{2}=\frac{5051}{2}\cdot0.100=\boxed{253\,\mathrm{N\,m}}\\[2pt]
 M\le M_2=414\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Lentax 723, pág. 20}{\begin{tikzpicture}[x=0.78125cm,y=0.78125cm,font=\scriptsize]
 \draw[thick,black] (0.00,0.50) -- (1.50,0.50) -- (1.50,1.50) -- (0.00,1.50) -- cycle;
-\node[anchor=center,black,inner sep=1.2pt] at (0.75,1.00) {motor};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (0.75,1.00) {motor};
 \draw[thick,black] (1.50,1.00) -- (2.00,1.00);
 \draw[thick,black] (2.00,0.30) -- (3.60,0.30) -- (3.60,1.70) -- (2.00,1.70) -- cycle;
-\node[anchor=center,black,inner sep=1.2pt] at (2.80,1.00) {KL2};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (2.80,1.00) {KL2};
 \draw[thick,black] (3.60,1.00) -- (4.40,1.00);
 \draw[thick,bad] (5.20,1.00) circle (0.80);
-\node[anchor=center,bad,inner sep=1.2pt] at (5.20,1.00) {rueda};
-\node[anchor=south east,bad,inner sep=1.2pt] at (6.00,1.95) {$M=253$ N\,m};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (5.20,1.00) {rueda};
+\node[anchor=south east,bad,inner sep=1.2pt,rotulo] at (6.00,1.95) {$M=253$ N\,m};
 \end{tikzpicture}}
 \paso{Factor de servicio}{Cuánta reserva pide el fabricante para una grúa que trabaja las 24 horas, y cuánta trae este reductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_s=1.80\le f_z=4.00\\[2pt]
 \mathrm{DCR}=\frac{1.80}{4.00}=\boxed{0.45}\end{aligned}$\par\vspace{2pt}}{Lentax 723, factor de servicio: grúas, mecanismo de traslación}

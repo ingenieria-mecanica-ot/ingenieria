@@ -25,7 +25,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
 | Cinta–puente | Unión cinta–puente | **Rev. 8 (29 dic)** | V26 | `union-cinta-puente/rev-8/` | 2 fijos y 20 deslizantes con clip VA 105/36/13. AISC 360-22: resistencia 0.87, fatiga 0.71; ISO 5049-1 de control |
-| Traslación | Vía del puente | Rev. 3 (30 dic) | V28 | `via-puente/rev-9/` | Riel como viga sobre apoyo elástico (Roark 7.ª ed., §8.5 y tabla 8.6), sin modelo numérico. Durmiente cada 350 mm: tosca 0.92 (límite 80 %), riel A75 0.85 (límite 70 %). Cada 300: 0.82 y 0.83. Sin levantamiento. Abierto: S-008, S-009, S-V01 |
+| Traslación | Vía del puente | Rev. 3 (30 dic) | V28 | `via-puente/rev-9/` | Riel como viga sobre apoyo elástico (Roark 7.ª ed., §8.5 y tabla 8.6), sin modelo numérico. Durmiente cada 350 mm: tosca 0.92 (límite 80 %), riel A75 0.85 (límite 70 %). Cada 300: 0.82 y 0.83. En los primeros 2 m de cada punta, junto al tope, cada 300 mm: tosca 0.98. Abierto: S-008, S-009, S-V01 |
 | Testera y traslación | Rueda–riel del puente | Rev. 5 (9 dic) | V19 | `rueda-riel-puente/rev-5/` | Desgaste 97 % sin ν en T5 (con ν 145 %, no corresponde; servicio 96 %). Sección de factores. Reemplaza a la Rev. 4 |
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
@@ -37,12 +37,12 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | `motores-traslacion-puente/rev-4/` | 2026-12-30 | Potencia del puente con V28: F 15.98 kN; par 0.43 con η 0.7; adherencia 0.56; sin freno, variador + encoder (D-TR21). Reemplaza `rev-3` | Abierto: S-M03 (inercia del rotor) |
 | `potencia-traslacion-carro/rev-1/` | 2026-12-30 | Potencia del carro con V28 y la testera propia: F 5.05 kN; 2 motorreductores Lentax KL2 de 1.5 kW con freno en el riel z = +750 (D-TR60); potencia 0.80, par 0.61, adherencia 0.27 y 0.36 al excavar. Reemplaza `rev-0` | A verificar (revisión independiente) |
 | `rueda-riel-carro/rev-6/` | 2026-12-30 | Rueda propia Ø200 de 262 BHN sobre la barra □2¼″ con V28: CMAA 70 0.78; control FEM 0.45, 0.54 y 0.77; tensiones de contacto (informativo). Reemplaza `rev-5` | A verificar: S-041, S-CR30 |
-| `sujecion-barra-carro/rev-1/` | 2026-12-30 | Tope-grapa con V28 y el giro del carro (D-CR58): gobierna la fatiga del ala del HEB por AISC 0.79 (ISO de control 0.70); rozamiento 0.66. Reemplaza `rev-0` | A confirmar: interpretación I-SB1 |
+| `sujecion-barra-carro/rev-1/` | 2026-12-30 | Tope-grapa con V28 y el giro del carro (D-CR58): gobierna la fatiga del bulón a tracción por AISC 0.86; ala del HEB 0.79 (ISO de control 0.70); rozamiento 0.66. Reemplaza `rev-0` | A confirmar: interpretación I-SB1 |
 | `regulacion-punta-cilindros/rev-0/` | 2026-12-21 | Cilindros de regulación de la punta (opción pistón): 2 × Moro 70009 en paralelo, bomba 60133, bloqueo pilotado; gobierna un cilindro con las dos cargas 0,88; traba 0,24/0,58/0,70 | A verificar: revisión independiente, perno del 70009, colisos, diferencia entre lados |
 | `carro/salida/NC-01` a `NC-19`, `UC-01` a `UC-03`, `BARRAS` | 2026-12-24 | Carro del redler V8 (Pistones), RISA V15: 17 nudos, 3 bridas y barras, a resistencia y a fatiga. Rev. 0. Con D-CR19 y D-CR20 el uso máximo es 0,92 (pivote, NC-14) | Vigentes |
 | `puente/` (12 nudos NS, 7 uniones UA y barras) | 2026-12-24 | Puente, RISA V23, a resistencia y a fatiga. Las uniones UA-1 y UA-3 a UA-7 se reemitieron el 24 dic con la bulonería ISO 7412 | Vigentes |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
-| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 4 (30 dic) | V28 | `topes-barra-rodadura/rev-3/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie por AISC, 0.40 (ISO de control 0.61). A confirmar: interpretación I-TB1 |
+| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 4 (30 dic) | V28 | `topes-barra-rodadura/rev-3/` | Doble bisel, cada 1212.5 mm (D-TR48); gobierna la fatiga del ala en el pie por AISC, 0.40 (ISO de control 0.61). A confirmar: interpretación I-TB1 |
 | Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Descartada (D-TR68):** el puente no lleva garras. Queda como antecedente |
 | Carro | Garra antivuelco del carro | Retirada (30 dic) | V26 | `garra-carro/rev-0/` | **RETIRADA:** la garra de la testera propia se verifica en `testera-carro` (memoria de la garra antivuelco, D-CR41). No usar |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |
@@ -52,7 +52,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-| Traslación | Tope de fin de vía del puente | Rev. 2 (30 dic) | V28 | `topes-fin-via-puente/rev-4/` | F 46.9 kN; 0.98 (largo del bulón); cada verificación desarrollada paso a paso. Abierto: S-053 |
+| Traslación | Tope de fin de vía del puente | Rev. 2 (30 dic) | V28 | `topes-fin-via-puente/rev-4/` | F 46.9 kN; 0.98 (largo del bulón); cada verificación desarrollada paso a paso. Abierto: S-053 y S-V02 (paso de la fuerza del riel a los durmientes) |
 | Traslación | Riel ASCE 50/55/60 con clip soldable en el carro | Rev. 0 (22 dic) | V22 | `riel-asce-carro/rev-0/` | La rueda verifica; la fijación no: 1,56 a fatiga bajo el clip (D-TR64) |
 | Traslación | Tope de fin de carrera del carro (chapa ¾″, cartela central, taco de poliuretano) | Rev. 2 (30 dic) | V28 | `tope-fin-carro/rev-1/` | 0.79 (ala del HEB); control ISO 0.94; contra la tapa de cabecera de la testera propia (D-TR62, D-TR69) |
 

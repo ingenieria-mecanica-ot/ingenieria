@@ -51,7 +51,7 @@
 - **Definido:** testera comercial de 80 t; 4 ruedas SAE 1045 con banda Ø250; 4 motores TEM de 7,5 HP con caja 1:30, variador y encoder, sin freno mecánico (D-TR21). Todo comprado. El puente avanza mientras el redler excava (D-TR22).
 - **Rueda sobre el riel A75** (`rueda-riel-puente/rev-8`): carga máxima 0.75; desgaste 0.97 con Rm 570 MPa. Verifica los 5 años. Presión de Hertz 676 MPa (informativo).
 - **Motores** (`motores-traslacion-puente/rev-4`): par 0.43 y adherencia 0.56.
-- **Tope de fin de vía** (`topes-fin-via-puente/rev-4`): 46.9 kN, uso 0.98.
+- **Tope de fin de vía** (`topes-fin-via-puente/rev-4`): 46.9 kN, uso 0.98. Abierto: cómo pasan los 47 kN del riel a los durmientes (S-V02).
 - **Distancia entre ruedas:** 2594 mm, como el CAD (D-TR67). Ya está así en la V26.
 - **Garra antivuelco:** eliminada (D-TR68).
 - **Falta:** confirmar el modelo del reductor con la foto de la chapa (S-M05).
@@ -59,7 +59,7 @@
 ## 4. Vía del puente (piso)
 
 - **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
-- **Vía** (`via-puente/rev-9`): riel como viga sobre apoyo elástico con fórmulas cerradas (Roark, §8.5), sin modelo numérico. Con durmiente cada 350 mm, tosca 0.92 y riel 0.85; cada 300 mm, 0.82 y 0.83. El empuje lateral sobre el durmiente queda fuera de la memoria.
+- **Vía** (`via-puente/rev-9`): riel como viga sobre apoyo elástico con fórmulas cerradas (Roark, §8.5), sin modelo numérico. Con durmiente cada 350 mm, tosca 0.92 y riel 0.85; cada 300 mm, 0.82 y 0.83. En los primeros 2 m de cada punta, junto al tope, cada 300 mm: tosca 0.98. El empuje lateral sobre el durmiente queda fuera de la memoria.
 - **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
@@ -67,7 +67,7 @@
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
 - **Memorias rehechas el 30 dic** con la testera propia, el KL2 y RISA V28, en el formato con esquemas: rueda–riel, motores, sujeción de la barra, topes de ⅝″ y tope de fin de carrera. La garra se verifica en `testera-carro`; `garra-carro/rev-0` queda retirada.
 - **Rueda propia Ø200, 262 BHN** (`rueda-riel-carro/rev-6`): CMAA 70 0.78; control FEM 0.77. Presión de Hertz 593 MPa: la barra de SAE 1045 se marca antes que la rueda (informativo).
-- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.79 (fatiga del ala del HEB por AISC). Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.40. Asignación de casos de fatiga (I-SB1, I-TB1) a confirmar por el responsable.
+- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.86 (fatiga del bulón a tracción por AISC); ala del HEB 0.79. Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.40. Asignación de casos de fatiga (I-SB1, I-TB1) a confirmar por el responsable.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-1`): 0.79; la rueda queda 221 mm antes del final de la barra.
 - **Motores** (`potencia-traslacion-carro/rev-1`): 2 motorreductores Lentax KL2 de 1.5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Potencia 0.80, par 0.61 y adherencia 0.36 (al excavar).
 - **Falta:** fijación de la garra a la testera (S-042). Con la testera propia terminada hay que rehacer también la memoria rueda–riel (hoy con rueda Demag), la de motores (hoy con F2T3; Fede sigue con el KL2) y la posición de la rueda en el tope de fin de carrera. La barra la agujerea el taller (S-SB01, cerrado).

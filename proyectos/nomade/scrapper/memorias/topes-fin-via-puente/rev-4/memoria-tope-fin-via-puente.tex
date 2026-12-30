@@ -242,12 +242,14 @@
   \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -472,12 +474,12 @@ D=\frac{11.95\,\mathrm{kN\,m}}{2\cdot500/3}=35.9\,\mathrm{kN},\quad \Delta N_p=3
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
 \draw[ultra thick,bad] (0.00,12.00) -- (500.00,12.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Reducción por tracción}{Solo el bulón más cargado recibe la tracción del tope; los otros tres, $k_{sc}=1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc}=1-\frac{T_u}{D_u T_b n_b}\\[2pt]
@@ -498,11 +500,11 @@ k=0.500;\ \text{con } s=\pm2\,\mathrm{mm}:\ k_{min}=\boxed{0.467}\end{aligned}$\
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[very thick,bad] (60.00,-60.00) -- (60.00,75.00);
 \draw[very thick,bad] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Largo mínimo del bulón}{La punta del bulón pasa la cara de la tuerca, con dos hilos de margen: el bulón desarrolla su resistencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{min}=l_g+m+2p\\[2pt]
@@ -513,11 +515,11 @@ l_{min}=94.9+18+2\cdot2.5=\boxed{117.9\,\mathrm{mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[very thick,bad] (60.00,-60.00) -- (60.00,75.00);
 \draw[very thick,bad] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte de un bulón}{Toda la fuerza del tope en corte, como si deslizara: estado de aplastamiento de la unión de deslizamiento crítico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\frac{1.2\,F}{n}\\[2pt]
@@ -529,11 +531,11 @@ V_u=\boxed{14.1\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC J3.6, Tabla J3
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[very thick,bad] (60.00,-60.00) -- (60.00,75.00);
 \draw[very thick,bad] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Tracción con corte}{La tracción del bulón es la adicional del tope, $1.2\,\Delta N$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1.3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt}\\[2pt]
@@ -544,11 +546,11 @@ F'_{nt}=\boxed{750\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC J3.7 (ec. 
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Momento en la barra}{Ancho colaborante: 37 + 2t, menos el agujero de 22.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\nu\,F_p\,\frac{a\,c}{a+c}\\[2pt]
@@ -560,11 +562,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte en la barra}{La barra es una viga corta apoyada en la arista del ala y en el calce; el bulón la carga en el medio. El corte es la mayor de las dos reacciones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\nu\,\max(k,\,1-k)\,F_p=1.5\cdot0.50\cdot155=\boxed{116.2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática; criterio C-10}
@@ -575,11 +577,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Fuerza sobre un agujero}{Si la unión llegara a deslizar, se supone que un solo bulón toma toda la fuerza del tope (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_u=\nu\,F=1.2\cdot46.9=\boxed{56.2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-3}
@@ -591,11 +593,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Tensión en la línea de bulones}{Flexión local del bulón más el voladizo del poste, sumadas (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_u=1.5\,\frac{(1-k)F_p\,c}{b_n t^2/6}+1.2\,\frac{D\,(z_p-z_b)}{(L_p/2-d_h)\,t^2/6}\\[2pt]
@@ -606,11 +608,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Fuerza del pie del poste}{El vuelco del poste se reparte en su pie como un triángulo: una mitad aprieta la placa base y la otra la levanta. $D$ es la resultante de cada mitad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D=\frac{F\,y_C}{2L_p/3}=\frac{46.9\cdot255}{2\cdot500/3}=\boxed{35.9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
@@ -622,11 +624,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,bad] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Flexión del poste en su pie}{El poste es una chapa de canto, empotrada en la placa base, con la fuerza del taco a la altura $y_C$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_u=\nu\,\frac{F\,y_C}{t_p\,L_p^2/6}=1.2\cdot\frac{46\,863\cdot255}{31.75\cdot500^2/6}=\boxed{10.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC F11}
@@ -636,11 +638,11 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,bad] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte directo}{Máximo del corte en una sección rectangular.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_V=1.5\,\frac{F}{t_p\,L_p}=1.5\cdot\frac{46\,863}{31.75\cdot500}=\boxed{4.43\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley, tabla 3-2 (sección rectangular)}
@@ -653,12 +655,12 @@ b_n=91.2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
 \draw[ultra thick,bad] (0.00,50.00) -- (500.00,50.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Fuerza por mm de filete}{Dos filetes de 500, uno a cada lado del poste. $q_V$: corte y torsión. $q_M$: vuelco, máximo en el extremo. $a_g$: garganta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_V=\frac{F}{2L_p}+\tau_{wT}\,a_g=73\,\mathrm{N/mm}\\[2pt]
@@ -671,12 +673,12 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
 \draw[ultra thick,bad] (0.00,50.00) -- (500.00,50.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Resistencia del metal base}{Rotura por corte de la chapa en la cara del cateto $w$, con la misma fuerza por mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=\phi\,0.6\,F_u\,w=0.75\cdot0.6\cdot340\cdot8=\boxed{1\,224\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC J4.2 (ec. J4-4)}
@@ -686,12 +688,12 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
 \draw[ultra thick,bad] (500.00,225.00) -- (500.00,285.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Fuerza por mm de filete}{La fuerza pasa del taco al poste por contacto. Los 2 filetes verticales, separados el espesor del poste, toman como par la excentricidad $e_t$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_u=\nu\,\frac{F\,e_t}{t_p\,h_t}=1.2\cdot\frac{46\,863\cdot46.9}{31.75\cdot60}=\boxed{1\,386\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; criterio C-3}
@@ -702,12 +704,12 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
 \draw[ultra thick,bad] (576.00,225.00) -- (576.00,285.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Compresión del canto del poste}{El taco apoya contra el canto del poste en la altura $h_t$ del taco.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\nu\,F=\boxed{56.2\,\mathrm{kN}}\\[2pt]
@@ -718,11 +720,11 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,bad] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Compresión del alma de la testera}{Toda la fuerza entra por el canto de un alma de la testera, de espesor $t_w$ (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=\phi\,F_y\,t_w\,h_t=0.9\cdot235\cdot15.875\cdot60=\boxed{201.5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC J4.4 (ec. J4-6); decisión interna D-TR50}
@@ -732,11 +734,11 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,bad] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Flexión del taco}{El taco vuela desde la cara del poste hasta el centro del contacto con el alma: $l_t$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_u=\nu\,\frac{F\,l_t}{h_t\,t_t^2/6}=1.2\cdot\frac{46\,863\cdot31.1}{60\cdot76.2^2/6}=\boxed{30.1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC F11}
@@ -746,11 +748,11 @@ q_u=\nu\sqrt{q_V^2+q_M^2}=\boxed{193\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2p
 \draw[thick,black] (0.00,50.00) -- (500.00,50.00) -- (500.00,285.00) -- (380.00,285.00) -- cycle;
 \draw[thick,black] (500.00,225.00) -- (576.00,225.00) -- (576.00,285.00) -- (500.00,285.00) -- cycle;
 \draw[thick,black] (576.00,105.00) -- (664.00,105.00) -- (664.00,400.00) -- (576.00,400.00) -- cycle;
-\node[anchor=west,black,inner sep=1.2pt] at (672.00,330.00) {testera};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (672.00,330.00) {testera};
 \draw[thin,black] (60.00,-60.00) -- (60.00,75.00);
 \draw[thin,black] (440.00,-60.00) -- (440.00,75.00);
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (640.00,255.00) -- (578.00,255.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (647.41,255.00) {$F$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (660.00,255.00) -- (578.00,255.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (620.00,262.00) {$F$};
 \end{tikzpicture}\end{center}
 
 \paso{Fuerza por mm de filete}{La parte del rozamiento que actúa en la cara de arriba del patín llega a la placa base por la barra y el calce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_u=\nu\,\frac{F\,\mu'}{\mu+\mu'}\cdot\frac{1}{2L_b}=1.2\cdot\frac{46\,863\cdot0.289}{0.589}\cdot\frac{1}{2\cdot500}=\boxed{28\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
@@ -772,8 +774,8 @@ Bulón ISO 4014 M20 × 120 10.9 & ---  & 4\\
 Tuerca ISO 4775 M20 clase 10 & ---  & 4\\
 Arandela ISO 7416 M20 & ---  & 8\\\bottomrule
 \end{tabular}\end{center}
-Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más (Decisión interna).
+Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más, y 450\,mm o más sin durmiente en la zona de la placa (Decisión interna).
 
-\textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; ese camino de carga se verifica en la memoria de la vía del puente.
+\textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; con el tope cargado son 46.9\,kN a lo largo de cada riel. Ese camino de carga queda \textbf{abierto} hasta definir la fijación del riel al durmiente (pendiente S-V02).
 
 \end{document}

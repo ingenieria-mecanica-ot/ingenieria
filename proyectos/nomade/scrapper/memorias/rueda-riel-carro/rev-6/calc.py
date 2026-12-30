@@ -72,7 +72,7 @@ def barra(e):
     c = C_B; return e.ray([(-h, -c), (-h + c, 0), (h - c, 0), (h, -c), (h, -L_B + c), (h - c, -L_B), (-h + c, -L_B), (-h, -L_B + c)], -45)
 def f_datos():
     e = es.E(8.6, -130, 130, 'datos'); rueda(e); barra(e); e.rec(-60, -L_B - 11, 60, -L_B, f='fill=black!8').eje((0, 82), (0, -66))
-    e.cota((-h, -L_B), (h, -L_B), '57.15', -.62).cota((-g, 0), (g, 0), 'garganta 65', 2.75).cota((-w2, 0), (w2, 0), '105', 3.2)
+    e.cota((-h, -L_B), (h, -L_B), '57.15', -.95).cota((-g, 0), (g, 0), 'garganta 65', 2.75).cota((-w2, 0), (w2, 0), '105', 3.2)
     e.cota((h, -L_B), (h, 0), '57.15', -1.35).cota((-w2, -14), (-w2, 0), '14', .5, lado='b')
     e.ref((42, 40), (72, 48), r'rueda Ø200, 262 BHN').ref((-20, -45), (-72, -40), r'barra SAE 1045').ref((-50, -L_B - 5), (-72, -76), 'ala del HEB 120'); return e.out()
 def f_dcl():

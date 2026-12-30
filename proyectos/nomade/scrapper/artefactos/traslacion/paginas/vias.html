@@ -2008,7 +2008,7 @@ function resRender(){
     <tr><td>Apoyo</td><td>Durmiente corto de hormigón 1080×260×260 cada 350 mm, sin anclajes</td><td>Ala superior del HEB 120 del puente</td></tr>
     <tr><td>Fijación</td><td>Grampa W14 en cada durmiente</td><td>3 tope-grapas por media barra (3 M12 10.9 cada una) y topes □⅝″ × 200 cada 1212.5 mm</td></tr>
     <tr><td>Rueda</td><td>SAE 1045, banda Ø250 × 100: carga 0.75; desgaste 0.97 con Rm 570 MPa</td><td>Rueda propia Ø200, 262 BHN, garganta 65: 0.78 (CMAA 70)</td></tr>
-    <tr><td>Lo más cargado</td><td>Tosca 0.92 (0.80 del admisible de 2 kg/cm²) y riel 0.85</td><td>Ala del HEB a fatiga, en la tope-grapa: 0.79</td></tr>
+    <tr><td>Lo más cargado</td><td>Tosca 0.92 (0.80 del admisible de 2 kg/cm²) y riel 0.85; junto al tope, cada 300 mm, tosca 0.98</td><td>Bulón de la tope-grapa a fatiga: 0.86</td></tr>
     <tr><td>Topes</td><td>Al patín del riel, placa base y barras 1½″, M20 10.9: 0.98</td><td>Chapa ¾″ con cartela sobre el HEB: 0.79; con taco de poliuretano</td></tr>
     <tr><td>Garra</td><td>No lleva: ninguna rueda se levanta (D-TR68)</td><td>Va con la testera propia: artefacto «Testera del carro»</td></tr></table></div>
    <p class="note">Los números son usos (1 = límite), de las memorias del 28 dic 2026.</p></div>
@@ -2991,7 +2991,7 @@ $('#tReset').onclick=resetCam;
 
 /* ---------- pestañas con hash ---------- */
 const TABS=['resumen','puente','carro','apoyo','presion'];
-const EXT={sujecion:'sujecion.html?v=4bd9c4d9',garras:'garras.html?v=8a792c89',tope:'tope.html?v=3b5fde01',via:'via-apoyo.html?v=dabc3efa'};
+const EXT={sujecion:'sujecion.html?v=5c6b7602',garras:'garras.html?v=8a792c89',tope:'tope.html?v=3b5fde01',via:'via-apoyo.html?v=dabc3efa'};
 function extFit(){const f=document.getElementById('extFrame');try{const d=f.contentDocument;const t=document.documentElement.getAttribute('data-theme');if(t)d.documentElement.setAttribute('data-theme',t);else d.documentElement.removeAttribute('data-theme');f.style.height='300px';const h=d.documentElement.scrollHeight;f.style.height=(Math.max(h,300)+20)+'px';}catch(e){}}
 document.getElementById('extFrame').addEventListener('load',()=>{extFit();setTimeout(extFit,800);try{new ResizeObserver(extFit).observe(document.getElementById('extFrame').contentDocument.body);}catch(e){}});
 new MutationObserver(extFit).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

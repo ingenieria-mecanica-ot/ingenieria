@@ -242,12 +242,14 @@
   \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -405,12 +407,12 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,black,fill=black!55] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,black,fill=black!55] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.40,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.40,14.88) {$H$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1.50,-9.00) -- (1.50,0.00);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (14.38,0.00) -- (14.38,-9.00);
-\node[anchor=north,blue!75!black,inner sep=1.2pt] at (7.94,-13.00) {par $M=H\,e$ en los biseles};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (7.94,-13.00) {par $M=H\,e$ en los biseles};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (24.88,2.00) -- (15.88,2.00);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (25.88,2.00) {$H$};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (25.88,2.00) {$H$};
 \end{tikzpicture}\end{center}{\footnotesize Cuerpo libre del tope, en corte. Rojo: empuje de la barra. Azul: lo que devuelven los dos biseles.}
 
 \section{Verificaciones}
@@ -423,7 +425,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Tracción en la garganta del bisel}{Flexión de las dos gargantas por el par de vuelco: sección $b\times L$ sin el talón central $t\times L$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,M\,b}{L\,(b^3-t^3)}\\[2pt]
@@ -437,7 +439,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte en la garganta del bisel}{Corte directo repartido en la garganta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{H}{2\,w\,L}\\[2pt]
@@ -450,7 +452,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,black,fill=black!55] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad] (-6.00,-11.00) -- (21.88,-11.00) -- (21.88,0.00) -- (-6.00,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Flexión local del ala}{El par respecto del plano medio del ala, por unidad de largo, entra al ala como franja de ancho unitario.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{al}=\frac{6\,H\,(e+t_f/2)/L}{t_f^{\,2}}\\[2pt]
@@ -464,7 +466,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[very thick,bad] (0.00,0.00) -- (0.00,6.50);
 \draw[very thick,bad] (15.88,0.00) -- (15.88,6.50);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Metal base en la cara de fusión}{Se toma la tensión de la garganta, mayor que la de la cara de fusión (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma\le\min(0.90\,F_y;\ 0.75\,F_u)\\[2pt]
@@ -478,7 +480,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Tensión de comparación}{Esfuerzo con $\nu$ contra la admisible sin dividir por $\nu$; el corte se lleva a la escala de $\sigma_a$ como la tracción (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{wcp}=\sqrt{\left(\sigma\,\frac{\sigma_a}{\sigma_w}\right)^2+2\left(\tau\,\frac{\sigma_a}{\tau_w}\right)^2}\le\nu\,\sigma_a\\[2pt]
@@ -491,7 +493,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,black,fill=black!55] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad] (-6.00,-11.00) -- (21.88,-11.00) -- (21.88,0.00) -- (-6.00,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Rango de tensión del ala en el pie del bisel}{Flexión local del ala en el pie de la soldadura, de 0 al máximo en cada pasada. Por debajo del umbral la vida es indefinida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}\\[2pt]
@@ -505,7 +507,7 @@ M=11\,179\cdot15.88=\boxed{177.5\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Rango de tensión en la sección del tope}{La norma pide la tensión sobre la sección de la chapa que tira, sin descontar el talón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{f}=\frac{6\,H_f\,e}{L\,b^{2}}\\[2pt]
@@ -523,7 +525,7 @@ F_{SR}=6900\cdot0.591\left(\frac{4.4}{2.4\cdot10^{6}}\right)^{0.333}=\boxed{50.1
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Rango de corte en la garganta}{El menor rango admisible de la categoría F es 55\,MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_f=\frac{H_f}{2\,w\,L}\\[2pt]
@@ -537,7 +539,7 @@ F_{SR}=6900\cdot0.591\left(\frac{4.4}{2.4\cdot10^{6}}\right)^{0.333}=\boxed{50.1
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Fatiga del bisel en tracción}{De 0 al máximo en cada pasada (C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_f=\frac{6\,H_f\,e\,b}{L\,(b^3-t^3)}\\[2pt]
@@ -563,7 +565,7 @@ F_{SR}=6900\cdot0.591\left(\frac{4.4}{2.4\cdot10^{6}}\right)^{0.333}=\boxed{50.1
 \draw[thick,bad,fill=red!60] (0.00,0.00) -- (6.50,0.00) -- (0.00,6.50) -- cycle;
 \draw[thick,bad,fill=red!60] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Fatiga del bisel en corte}{Corte por separado (C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_f=\frac{H_f}{2\,w\,L}\\[2pt]
@@ -576,7 +578,7 @@ F_{SR}=6900\cdot0.591\left(\frac{4.4}{2.4\cdot10^{6}}\right)^{0.333}=\boxed{50.1
 \draw[thick,black,fill=black!55] (15.88,0.00) -- (9.38,0.00) -- (15.88,6.50) -- cycle;
 \draw[thick,bad] (-6.00,-11.00) -- (21.88,-11.00) -- (21.88,0.00) -- (-6.00,0.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,14.88) -- (0.00,14.88);
-\node[anchor=east,bad,inner sep=1.2pt] at (-14.72,14.88) {$H$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-14.72,14.88) {$H$};
 \end{tikzpicture}\end{center}
 
 \paso{Fatiga del ala en el pie del bisel}{Flexión local transversal del ala en el pie de la soldadura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}\\[2pt]

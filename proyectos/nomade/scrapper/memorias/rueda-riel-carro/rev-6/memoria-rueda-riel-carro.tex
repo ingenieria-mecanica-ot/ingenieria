@@ -242,12 +242,14 @@
   \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -304,27 +306,27 @@ RISA-3D V28 Pistón & Vínculos de rueda M508 a M511, 7 posiciones del carro & M
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black,fill=black!8] (-60.00,-68.15) -- (60.00,-68.15) -- (60.00,-57.15) -- (-60.00,-57.15) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,82.00) -- (0.00,-66.00);
-\draw[very thin,black!65] (-28.57,-58.66) -- (-28.57,-77.41) (28.57,-58.66) -- (28.57,-77.41);
-\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-28.57,-75.89) -- (28.57,-75.89);
-\node[anchor=north,black,inner sep=1.2pt] at (0.00,-76.80) {57.15};
+\draw[very thin,black!65] (-28.57,-58.66) -- (-28.57,-87.38) (28.57,-58.66) -- (28.57,-87.38);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-28.57,-85.87) -- (28.57,-85.87);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-84.96) {57.15};
 \draw[very thin,black!65] (-32.50,1.51) -- (-32.50,84.65) (32.50,1.51) -- (32.50,84.65);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-32.50,83.14) -- (32.50,83.14);
-\node[anchor=south,black,inner sep=1.2pt] at (0.00,84.05) {garganta 65};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,84.05) {garganta 65};
 \draw[very thin,black!65] (-52.50,1.51) -- (-52.50,98.26) (52.50,1.51) -- (52.50,98.26);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-52.50,96.74) -- (52.50,96.74);
-\node[anchor=south,black,inner sep=1.2pt] at (0.00,97.65) {105};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,97.65) {105};
 \draw[very thin,black!65] (30.09,-57.15) -- (70.90,-57.15) (30.09,0.00) -- (70.90,0.00);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (69.39,-57.15) -- (69.39,0.00);
-\node[anchor=west,black,inner sep=1.2pt] at (70.30,-28.57) {57.15};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (70.30,-28.57) {57.15};
 \draw[very thin,black!65] (-54.01,-14.00) -- (-69.13,-14.00) (-54.01,0.00) -- (-69.13,0.00);
 \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-67.62,-20.65) -- (-67.62,-14.00); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-67.62,6.65) -- (-67.62,0.00);
-\node[anchor=south,black,inner sep=1.2pt] at (-67.62,7.56) {14};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-67.62,7.56) {14};
 \draw[very thin,black] (42.00,40.00) -- (72.00,48.00); \fill[black] (42.00,40.00) circle (0.76);
-\node[anchor=west,black,inner sep=1.2pt] at (73.21,48.00) {rueda Ø200, 262 BHN};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (73.21,48.00) {rueda Ø200, 262 BHN};
 \draw[very thin,black] (-20.00,-45.00) -- (-72.00,-40.00); \fill[black] (-20.00,-45.00) circle (0.76);
-\node[anchor=east,black,inner sep=1.2pt] at (-73.21,-40.00) {barra SAE 1045};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-73.21,-40.00) {barra SAE 1045};
 \draw[very thin,black] (-50.00,-62.15) -- (-72.00,-76.00); \fill[black] (-50.00,-62.15) circle (0.76);
-\node[anchor=east,black,inner sep=1.2pt] at (-73.21,-76.00) {ala del HEB 120};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-73.21,-76.00) {ala del HEB 120};
 \end{tikzpicture}\end{center}
 {\footnotesize Corte por el eje de la rueda. Medidas en mm. Diámetro de pestañas: 228\,mm.}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r l X@{}}\toprule Dato & Valor & Unidad & Origen\\\midrule
@@ -378,7 +380,7 @@ D (x$+$, z=$+$750) & 37.7 & 46.8 & 43.8 & 37.6 & 49.2 & 45.3 & 8.0\\
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,78.00) -- (0.00,50.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,79.71) {$P=49.6$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,79.71) {$P=49.6$ kN};
 \end{tikzpicture}}
 \subsection{Cuerpo libre de la rueda}
 \begin{center}
@@ -387,15 +389,15 @@ D (x$+$, z=$+$750) & 37.7 & 46.8 & 43.8 & 37.6 & 49.2 & 45.3 & 8.0\\
 \draw[thick,black] (-52.50,78.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,78.00);
 \draw[thin] (-52.50,78.00) -- (-8.40,78.00) -- (-3.15,80.92) -- (3.15,75.08) -- (8.40,78.00) -- (52.50,78.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,122.00) -- (0.00,80.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,123.62) {$P=49.6$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,123.62) {$P=49.6$ kN};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-44.00) -- (0.00,-2.00);
-\node[anchor=north,blue!75!black,inner sep=1.2pt] at (0.00,-45.62) {$N=49.6$ kN};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,-45.62) {$N=49.6$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-98.00,58.00) -- (-56.00,58.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-99.62,58.00) {$H=3.3$ kN};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-99.62,58.00) {$H=3.3$ kN};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (78.00,-8.00) -- (33.50,-8.00);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (79.62,-8.00) {$H=3.3$ kN};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (79.62,-8.00) {$H=3.3$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-19.66,44.23) arc (215:325:24.00);
-\node[anchor=north,bad,inner sep=1.2pt] at (0.00,28.00) {$M=0.33$ kN\,m};
+\node[anchor=north,bad,inner sep=1.2pt,rotulo] at (0.00,28.00) {$M=0.33$ kN\,m};
 \end{tikzpicture}\end{center}
 {\footnotesize Rojo: lo que entrega el eje. Azul: lo que devuelve la barra. Combinación 118, sin $\nu$.}
 
@@ -412,19 +414,19 @@ H_{g,max}=\boxed{1.27\kN}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-CR5
 \draw[thick,black,fill=white] (1.09,0.69) -- (1.41,0.69) -- (1.41,0.81) -- (1.09,0.81) -- cycle;
 \draw[thick,black,fill=white] (1.09,-0.81) -- (1.41,-0.81) -- (1.41,-0.69) -- (1.09,-0.69) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.55,-0.91) -- (-0.35,-0.91);
-\node[anchor=west,bad,inner sep=1.2pt] at (0.59,-0.91) {$F_x$};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.59,-0.91) {$F_x$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.35,0.91) -- (0.55,0.91);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.39,0.91) {motores};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.39,0.91) {motores};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.25,-0.10) -- (-1.25,0.45);
-\node[anchor=north,blue!75!black,inner sep=1.2pt] at (-1.25,-0.14) {$H_g$};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-1.25,-0.14) {$H_g$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1.25,0.10) -- (1.25,-0.45);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (1.25,0.14) {$H_g$};
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (1.25,0.14) {$H_g$};
 \draw[very thin,black!65] (-1.25,-0.79) -- (-1.25,-1.33) (1.25,-0.79) -- (1.25,-1.33);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.25,-1.30) -- (1.25,-1.30);
-\node[anchor=north,black,inner sep=1.2pt] at (0.00,-1.32) {2.5 m};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-1.28) {2.5 m};
 \draw[very thin,black!65] (1.29,-0.75) -- (1.83,-0.75) (1.29,0.75) -- (1.83,0.75);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (1.80,-0.75) -- (1.80,0.75);
-\node[anchor=west,black,inner sep=1.2pt] at (1.82,0.00) {1.5 m};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (1.82,0.00) {1.5 m};
 \end{tikzpicture}}
 \paso{Empuje total}{$V_z$ es el empuje de la rueda o la suma de las dos del mismo eje, lo que sea mayor. Es dato para la sujeción de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=V_z+H_g=8.15+0.25=\boxed{8.41\kN}\end{aligned}$\par\vspace{2pt}}{RISA-3D V28, combinación 97, M508, posición «Izquierda»}
 \section{Verificaciones}
@@ -436,7 +438,7 @@ H_{g,max}=\boxed{1.27\kN}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-CR5
 \draw[thin] (-52.50,26.00) -- (-8.40,26.00) -- (-3.15,28.82) -- (3.15,23.18) -- (8.40,26.00) -- (52.50,26.00);
 \draw[very thin,bad!65] (-25.57,1.57) -- (-25.57,32.87) (25.57,1.57) -- (25.57,32.87);
 \draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-25.57,31.30) -- (25.57,31.30);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,32.24) {$W=51.15$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,32.24) {$W=51.15$};
 \end{tikzpicture}}
 \paso{Presión admisible}{Depende de la dureza de la rueda. La norma la da en psi.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K=1300\left(\frac{HB}{260}\right)^{0.33}=1300\left(\frac{262}{260}\right)^{0.33}=1\,303.3\ \mathrm{psi}\\[2pt]
 K=1\,303.3\cdot0.0068948=\boxed{8.986\MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3 (dureza mayor que 260 BHN)}
@@ -447,7 +449,7 @@ P_{adm}=\boxed{91.93\kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3}{\begin{
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$K$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,13.00) {$K$};
 \end{tikzpicture}}
 \paso{Factor de velocidad}{Más vueltas por minuto gastan más la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n=\frac{v}{\pi D}=\frac{20}{\pi\cdot0.200}=31.83\,\mathrm{rpm}\\[2pt]
 C_s=1+\frac{n-31.5}{328.5}=\boxed{1.001}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3.2 (más de 31.5 rpm)}
@@ -460,7 +462,7 @@ K_{wl}\ge0.95\ \text{(mínimo de la clase F)}\end{aligned}$\par\vspace{2pt}}{CMA
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,78.00) -- (0.00,50.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,79.71) {$P_e=72.0$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,79.71) {$P_e=72.0$ kN};
 \end{tikzpicture}}
 \chequeo{Control: carga máxima}{FEM 2.131, caso II, rueda A (x$-$, z=$+$750)}{4.47\,MPa}{9.94\,MPa}{0.45}{\okbox}
 \paso{Carga media}{Con la mínima y la máxima de la misma rueda en el caso II.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_m=\frac{P_{min}+2\,P_{max}}{3}=\frac{37.91+2\cdot49.62}{3}=\boxed{45.72\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, 4-2.4.1.1}
@@ -470,7 +472,7 @@ K_{wl}\ge0.95\ \text{(mínimo de la clase F)}\end{aligned}$\par\vspace{2pt}}{CMA
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$q=4.47$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,13.00) {$q=4.47$ MPa};
 \end{tikzpicture}}
 \paso{Límite}{La presión límite sale de la resistencia de la rueda, que se obtiene de su dureza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_m=3.4\,HB=3.4\cdot262=891\MPa\ \Rightarrow\ p_L=7.2\MPa\\[2pt]
 q_{lim}=1.38\,p_L=1.38\cdot7.2=\boxed{9.94\MPa}\\[2pt]
@@ -483,7 +485,7 @@ q=\frac{44\,195}{51.15\cdot200}=\boxed{4.32\MPa}\end{aligned}$\par\vspace{2pt}}{
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$q=4.32$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,13.00) {$q=4.32$ MPa};
 \end{tikzpicture}}
 \paso{Límite con el material de la rueda}{$C_1$ sale de Ø200 a 20\,m/min. $C_2$ sale de 2\,856\,h, clase T4.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=p_L\,C_1\,C_2=7.2\cdot1.00\cdot1.12=\boxed{8.06\MPa}\\[2pt]
 \mathrm{DCR}=0.54\end{aligned}$\par\vspace{2pt}}{FEM 2.131, tablas T.4-2.4.1.4 y T.4-2.4.1.5}
@@ -502,25 +504,25 @@ Las normas anteriores usan una presión media sobre el área proyectada. La pres
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.30) -- (0.00,0.03);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.30,1.24) -- (0.30,0.03);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.60,1.04) -- (0.60,0.03);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,1.36) {$p_{max}=593$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,1.36) {$p_{max}=593$ MPa};
 \draw[very thin,black!65] (-1.00,-0.04) -- (-1.00,-0.38) (1.00,-0.04) -- (1.00,-0.38);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.00,-0.34) -- (1.00,-0.34);
-\node[anchor=north,black,inner sep=1.2pt] at (0.00,-0.36) {$2b=2.08$ mm};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-0.32) {$2b=2.08$ mm};
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (6.30,-0.90);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (3.00,2.09);
-\node[anchor=north east,black,inner sep=1.2pt] at (6.30,-0.98) {$z/b$};
-\node[anchor=east,black,inner sep=1.2pt] at (2.94,2.01) {$\sigma/p_{max}$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (6.30,-0.98) {$z/b$};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (2.94,2.01) {$\sigma/p_{max}$};
 \draw[thick,black] (3.00,1.70) -- (3.05,1.70) -- (3.10,1.69) -- (3.15,1.67) -- (3.20,1.65) -- (3.25,1.62) -- (3.30,1.59) -- (3.35,1.55) -- (3.40,1.51) -- (3.45,1.47) -- (3.50,1.43) -- (3.55,1.38) -- (3.60,1.33) -- (3.65,1.28) -- (3.70,1.23) -- (3.75,1.18) -- (3.80,1.13) -- (3.85,1.08) -- (3.90,1.03) -- (3.95,0.98) -- (4.00,0.94) -- (4.05,0.89) -- (4.10,0.85) -- (4.15,0.81) -- (4.20,0.76) -- (4.25,0.72) -- (4.30,0.69) -- (4.35,0.65) -- (4.40,0.61) -- (4.45,0.58) -- (4.50,0.54) -- (4.55,0.51) -- (4.60,0.48) -- (4.65,0.45) -- (4.70,0.42) -- (4.75,0.39) -- (4.80,0.36) -- (4.85,0.34) -- (4.90,0.31) -- (4.95,0.29) -- (5.00,0.26) -- (5.05,0.24) -- (5.10,0.22) -- (5.15,0.20) -- (5.20,0.18) -- (5.25,0.16) -- (5.30,0.14) -- (5.35,0.12) -- (5.40,0.10) -- (5.45,0.08) -- (5.50,0.07) -- (5.55,0.05) -- (5.60,0.03) -- (5.65,0.02) -- (5.70,0.00) -- (5.75,-0.01) -- (5.80,-0.03) -- (5.85,-0.04) -- (5.90,-0.05) -- (5.95,-0.07) -- (6.00,-0.08);
 \draw[thin,black!55] (3.00,1.70) -- (3.05,1.45) -- (3.10,1.22) -- (3.15,1.01) -- (3.20,0.81) -- (3.25,0.64) -- (3.30,0.48) -- (3.35,0.34) -- (3.40,0.21) -- (3.45,0.09) -- (3.50,-0.01) -- (3.55,-0.10) -- (3.60,-0.19) -- (3.65,-0.26) -- (3.70,-0.32) -- (3.75,-0.38) -- (3.80,-0.43) -- (3.85,-0.48) -- (3.90,-0.52) -- (3.95,-0.55) -- (4.00,-0.58) -- (4.05,-0.61) -- (4.10,-0.64) -- (4.15,-0.66) -- (4.20,-0.68) -- (4.25,-0.70) -- (4.30,-0.72) -- (4.35,-0.73) -- (4.40,-0.74) -- (4.45,-0.76) -- (4.50,-0.77) -- (4.55,-0.78) -- (4.60,-0.79) -- (4.65,-0.79) -- (4.70,-0.80) -- (4.75,-0.81) -- (4.80,-0.82) -- (4.85,-0.82) -- (4.90,-0.83) -- (4.95,-0.83) -- (5.00,-0.84) -- (5.05,-0.84) -- (5.10,-0.84) -- (5.15,-0.85) -- (5.20,-0.85) -- (5.25,-0.85) -- (5.30,-0.86) -- (5.35,-0.86) -- (5.40,-0.86) -- (5.45,-0.86) -- (5.50,-0.86) -- (5.55,-0.87) -- (5.60,-0.87) -- (5.65,-0.87) -- (5.70,-0.87) -- (5.75,-0.87) -- (5.80,-0.87) -- (5.85,-0.88) -- (5.90,-0.88) -- (5.95,-0.88) -- (6.00,-0.88);
 \draw[thin,black!55] (3.00,0.66) -- (3.05,0.58) -- (3.10,0.51) -- (3.15,0.44) -- (3.20,0.38) -- (3.25,0.32) -- (3.30,0.26) -- (3.35,0.21) -- (3.40,0.16) -- (3.45,0.11) -- (3.50,0.06) -- (3.55,0.02) -- (3.60,-0.02) -- (3.65,-0.05) -- (3.70,-0.09) -- (3.75,-0.12) -- (3.80,-0.15) -- (3.85,-0.18) -- (3.90,-0.21) -- (3.95,-0.23) -- (4.00,-0.25) -- (4.05,-0.28) -- (4.10,-0.30) -- (4.15,-0.32) -- (4.20,-0.34) -- (4.25,-0.35) -- (4.30,-0.37) -- (4.35,-0.39) -- (4.40,-0.40) -- (4.45,-0.41) -- (4.50,-0.43) -- (4.55,-0.44) -- (4.60,-0.45) -- (4.65,-0.46) -- (4.70,-0.48) -- (4.75,-0.49) -- (4.80,-0.50) -- (4.85,-0.51) -- (4.90,-0.51) -- (4.95,-0.52) -- (5.00,-0.53) -- (5.05,-0.54) -- (5.10,-0.55) -- (5.15,-0.55) -- (5.20,-0.56) -- (5.25,-0.57) -- (5.30,-0.58) -- (5.35,-0.58) -- (5.40,-0.59) -- (5.45,-0.59) -- (5.50,-0.60) -- (5.55,-0.61) -- (5.60,-0.61) -- (5.65,-0.62) -- (5.70,-0.62) -- (5.75,-0.63) -- (5.80,-0.63) -- (5.85,-0.63) -- (5.90,-0.64) -- (5.95,-0.64) -- (6.00,-0.65);
 \draw[thick,bad] (3.00,-0.38) -- (3.05,-0.34) -- (3.10,-0.31) -- (3.15,-0.29) -- (3.20,-0.26) -- (3.25,-0.25) -- (3.30,-0.24) -- (3.35,-0.23) -- (3.40,-0.22) -- (3.45,-0.21) -- (3.50,-0.18) -- (3.55,-0.16) -- (3.60,-0.14) -- (3.65,-0.13) -- (3.70,-0.12) -- (3.75,-0.12) -- (3.80,-0.12) -- (3.85,-0.12) -- (3.90,-0.13) -- (3.95,-0.13) -- (4.00,-0.14) -- (4.05,-0.15) -- (4.10,-0.16) -- (4.15,-0.17) -- (4.20,-0.18) -- (4.25,-0.19) -- (4.30,-0.20) -- (4.35,-0.21) -- (4.40,-0.22) -- (4.45,-0.23) -- (4.50,-0.24) -- (4.55,-0.26) -- (4.60,-0.27) -- (4.65,-0.28) -- (4.70,-0.29) -- (4.75,-0.30) -- (4.80,-0.31) -- (4.85,-0.32) -- (4.90,-0.33) -- (4.95,-0.34) -- (5.00,-0.35) -- (5.05,-0.36) -- (5.10,-0.37) -- (5.15,-0.38) -- (5.20,-0.39) -- (5.25,-0.40) -- (5.30,-0.40) -- (5.35,-0.41) -- (5.40,-0.42) -- (5.45,-0.43) -- (5.50,-0.44) -- (5.55,-0.44) -- (5.60,-0.45) -- (5.65,-0.46) -- (5.70,-0.46) -- (5.75,-0.47) -- (5.80,-0.48) -- (5.85,-0.48) -- (5.90,-0.49) -- (5.95,-0.49) -- (6.00,-0.50);
-\node[anchor=south west,black,inner sep=1.2pt] at (4.00,1.02) {$|\sigma_z|$};
-\node[anchor=south west,black!55,inner sep=1.2pt] at (3.30,0.56) {$|\sigma_y|$};
-\node[anchor=south west,black!55,inner sep=1.2pt] at (5.50,-0.85) {$|\sigma_x|$};
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (4.00,1.02) {$|\sigma_z|$};
+\node[anchor=south west,black!55,inner sep=1.2pt,rotulo] at (3.30,0.56) {$|\sigma_y|$};
+\node[anchor=south west,black!55,inner sep=1.2pt,rotulo] at (5.50,-0.85) {$|\sigma_x|$};
 \draw[very thin,dashed,bad] (3.79,-0.90) -- (3.79,-0.12) -- (3.00,-0.12);
-\node[anchor=north,bad,inner sep=1.2pt] at (3.79,-0.98) {0.786};
-\node[anchor=east,bad,inner sep=1.2pt] at (2.94,-0.12) {0.30};
-\node[anchor=south west,bad,inner sep=1.2pt] at (5.10,-0.25) {$\tau_{max}$};
+\node[anchor=north,bad,inner sep=1.2pt,rotulo] at (3.79,-0.98) {0.786};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (2.94,-0.12) {0.30};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (5.10,-0.25) {$\tau_{max}$};
 \end{tikzpicture}\end{center}
 {\footnotesize Izquierda: presión en la franja de contacto. Derecha: tensiones hacia adentro del material, sobre el eje de la franja; $b$ en el dibujo es el medio ancho $a$.}
 
@@ -538,23 +540,23 @@ u=z/a=0.786\end{aligned}$\par\vspace{2pt}}{Shigley, ec. (3-75) a (3-77)}{% esq:t
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.90) -- (0.00,1.10);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.90,0.00) -- (-1.10,0.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.90) -- (0.00,-1.10);
-\node[anchor=south,bad,inner sep=1.2pt] at (1.95,0.12) {110};
-\node[anchor=west,bad,inner sep=1.2pt] at (0.12,1.95) {466};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.95,0.12) {110};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.12,1.95) {466};
 \end{tikzpicture}}
 \pasofig{Corte máximo}{Las tres tensiones son principales. El círculo de Mohr de $\sigma_y$ y $\sigma_z$ es el mayor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_{max}=\frac{\sigma_y-\sigma_z}{2}=\frac{-110-(-466)}{2}=\boxed{178\MPa}\end{aligned}$\par\vspace{2pt}}{Shigley, §3-19: máximo de 0.300 $p_{max}$}{% esq:mohr
-\begin{tikzpicture}[x=0.00799cm,y=0.00799cm,font=\scriptsize]
-\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-528.21,0.00) -- (97.87,0.00);
-\node[anchor=north east,black,inner sep=1.2pt] at (97.87,-8.90) {$\sigma$};
+\begin{tikzpicture}[x=0.00636cm,y=0.00636cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-617.18,0.00) -- (169.06,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (169.06,-8.90) {$\sigma$};
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-204.65) -- (0.00,231.34);
-\node[anchor=north west,black,inner sep=1.2pt] at (7.12,231.34) {$\tau$};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (7.12,231.34) {$\tau$};
 \draw[thick,black] (-287.97,0.00) circle (177.95);
 \draw[thin,black] (-110.02,0.00) -- (-465.92,0.00);
-\fill[bad] (-110.02,0.00) circle (5.63) (-465.92,0.00) circle (5.63);
-\fill (-110.02,0.00) circle (5.63) (-465.92,0.00) circle (5.63);
-\node[anchor=south west,black,inner sep=1.2pt] at (-102.90,5.34) {-110};
-\node[anchor=south west,black,inner sep=1.2pt] at (-457.02,5.34) {-466};
+\fill[bad] (-110.02,0.00) circle (7.08) (-465.92,0.00) circle (7.08);
+\fill (-110.02,0.00) circle (7.08) (-465.92,0.00) circle (7.08);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (-102.90,5.34) {$\sigma_1=-110$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-473.04,5.34) {$\sigma_2=-466$};
 \draw[very thin,black] (-287.97,0.00) -- (-287.97,-177.95);
-\node[anchor=north,black,inner sep=1.2pt] at (-287.97,-185.07) {$\tau_{max}=178$};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (-287.97,-185.07) {$\tau_{max}=178$};
 \end{tikzpicture}}
 \subsection{Comparación con la resistencia de cada pieza}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r X@{}}\toprule Comparación & Tensión & Referencia & Relación & Fuente de la referencia\\\midrule
@@ -573,11 +575,11 @@ E_{III}=0.25\cdot7.51-0.17=\boxed{1.71\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2.
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (68.00,-6.00) -- (33.50,-6.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (69.70,-6.00) {$H$};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (69.70,-6.00) {$H$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (29.77,-34.00) -- (29.77,-12.00);
-\node[anchor=north west,bad,inner sep=1.2pt] at (29.77,-35.70) {$\mu H$};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (29.77,-35.70) {$\mu H$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,66.00) -- (0.00,42.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (0.00,67.70) {$N$};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,67.70) {$N$};
 \end{tikzpicture}}
 \paso{Rueda menos cargada}{Si es negativo, la rueda tira hacia arriba. Ese tiro lo toma la garra antivuelco, no la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_{min,I,II}=6.14\kN\ge0\\[2pt]
 N_{min,III}=\boxed{-0.78\kN}\end{aligned}$\par\vspace{2pt}}{RISA-3D V28, combinaciones 118 (M509) y 66 (M509)}

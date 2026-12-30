@@ -315,7 +315,7 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
 Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15.4$, $f_3=11$\,mm; pendiente del ala """ + fm(TAN_ALA, 3) + r""" & DIN 536-1 tabla 1\\
 Testera & almas de 15.875\,mm con su cara exterior a 131 y 181\,mm del eje del riel; cara frontal a 219\,mm del eje de la rueda & Supuesto S-053; CAD (STEP 10.03, medido)\\
-Placa base, barras & 1½″ (38,1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
+Placa base, barras & 1½″ (38.1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
 Postes, tacos, calce & 1¼″ × 500 × 285; tacos 3″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
 Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1000$\,MPa & ISO tabla 14 y §6.3.1.3; Decisión interna D-TR50\\
 Rozamiento & $\mu=0.30$; cara superior $\mu'=""" + fm(MU_SUP, 3) + r"""$ & ISO tabla 12; criterio C-4\\
@@ -326,7 +326,7 @@ Filetes & poste--base 8, taco--poste 14, calce 6\,mm; E70 ($F_{EXX}=480$\,MPa) &
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Símbolo & Significado & Origen\\\midrule
 $P$ & Carga vertical de las 2 ruedas de un riel, sin $\nu$ & Modelo estructural\\
 $F$ & Fuerza del tope ($\mu P$, $\mu=0.25$) & ISO §3.3.4\\
-$\nu$, $\nu_t$ & Factor de amplificación de cargas (caso I 1.5; III 1,2) y de deslizamiento (caso III 1,1) & ISO §5.3, tabla 13\\
+$\nu$, $\nu_t$ & Factor de amplificación de cargas (caso I 1.5; III 1.2) y de deslizamiento (caso III 1.1) & ISO §5.3, tabla 13\\
 $\phi$ & Factor de resistencia & AISC 360-22\\
 $F_p$, $A_s$, $R_m$ & Apriete, sección resistente y resistencia del bulón M20 10.9 & ISO tabla 14, §6.3.1.3\\
 $N_a$, $\Delta N$ & Tracción adicional admisible y la que agrega el tope a un bulón & ISO tabla 16 (control ISO); cálculo\\
@@ -338,7 +338,7 @@ $z_a$, $z_b$, $z_e$, $z_p$ & Arista de la barra, bulón, borde exterior del calc
 $b_n$, $t$ & Ancho neto colaborante y espesor de la barra o placa & Cálculo; Decisión interna D-TR13\\
 $F_y$, $F_u$ & Fluencia y resistencia del F-24 para el espesor & IRAM-IAS U 500-503 t.1\\
 $q_u$ & Fuerza por unidad de largo del filete, con $\nu$ & Cálculo\\
-$l_{min}$, $l$, $m$, $p$ & Largo mínimo y largo del bulón; alto de la tuerca; paso de la rosca (2,5\,mm) & Cálculo; ISO 4775 (Decisión interna D-TR50)\\
+$l_{min}$, $l$, $m$, $p$ & Largo mínimo y largo del bulón; alto de la tuerca; paso de la rosca (2.5\,mm) & Cálculo; ISO 4775 (Decisión interna D-TR50)\\
 $l_g$ & Largo apretado: barra, hueco, placa base y 2 arandelas & CAD; Decisión interna D-TR13\\
 $R_u$ & Fuerza del tope con $\nu$ ($1.2F$) & Cálculo\\
 $D_u$, $T_b$, $h_f$, $n_s$ & Multiplicador de pretensión, pretensión, factor de rellenos y planos de deslizamiento & AISC J3.9; Decisión interna D-TR50\\
@@ -445,9 +445,9 @@ Bulón ISO 4014 M20 × """ + fm(L_BUL, 0) + r""" 10.9 & ---  & 4\\
 Tuerca ISO 4775 M20 clase 10 & ---  & 4\\
 Arandela ISO 7416 M20 & ---  & 8\\\bottomrule
 \end{tabular}\end{center}
-Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a """ + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más (Decisión interna).
+Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a """ + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más, y 450\,mm o más sin durmiente en la zona de la placa (Decisión interna).
 
-\textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; ese camino de carga se verifica en la memoria de la vía del puente.
+\textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; con el tope cargado son """ + fm(F / 1e3, 1) + r"""\,kN a lo largo de cada riel. Ese camino de carga queda \textbf{abierto} hasta definir la fijación del riel al durmiente (pendiente S-V02).
 
 """)
 porta = portada([(c[0], c[1]) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
@@ -463,7 +463,7 @@ def pt(rojo):
     if rojo == 'ft': e.linea((500, 225), (500, 285), c=es.R, e='ultra thick')
     if rojo == 'canto': e.linea((576, 225), (576, 285), c=es.R, e='ultra thick')
     if rojo == 'patin': e.linea((0, 12), (500, 12), c=es.R, e='ultra thick')
-    return e.fle((640, 255), (578, 255), '$F$').out()
+    return e.fle((660, 255), (578, 255)).tex(620, 262, '$F$', 'south', es.R).out()
 PIC = ['patin', 'bulon', 'bulon', 'bulon', 'barra', 'barra', 'barra', 'base', 'base', 'poste', 'poste', 'fp', 'fp', 'ft', 'canto', 'testera', 'taco', 'base']
 def completar(t):
     from control_memoria import args

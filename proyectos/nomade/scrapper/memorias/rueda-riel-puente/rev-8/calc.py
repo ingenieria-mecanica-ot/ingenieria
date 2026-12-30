@@ -163,7 +163,7 @@ $p_L$ & Presión límite según $R_m^R$ & MPa & FEM 2.131 T.4-2.4.1.3\\
 $v$, $n$ & Velocidad del puente y de giro de la rueda & m/min, rpm & Requisito R-06 (D-TR9)\\
 $T$ & Horas de traslación del puente en la vida & h & Requisitos R-01 a R-16 (D-TR9)\\
 $C_1$, $C_2$ & Coeficientes por velocidad y diámetro, y por clase de utilización & -- & FEM 2.131 T.4-2.4.1.4.b y T.4-2.4.1.5\\
-$\nu$ & Factor del caso de carga (I 1.5; II 1.33; III 1,2) & -- & ISO 5049-1 §5.3\\
+$\nu$ & Factor del caso de carga (I 1.5; II 1.33; III 1.2) & -- & ISO 5049-1 §5.3\\
 $P_{min}$, $P_{max}$ & Reacción mínima y máxima de una rueda en un caso, sin $\nu$ & kN & Modelo estructural\\
 $P_{mean}$ & Carga media, $(P_{min}+2P_{max})/3$ & kN & FEM 2.131 4-2.4.1.1\\
 DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
@@ -229,7 +229,7 @@ La FEM 2.131 compara una presión media sobre el área proyectada $b\,D$. La pre
    + paso('Presión máxima', al(r"p_{max}=\frac{2P}{\pi\,a\,b}=\frac{2\cdot" + fm(HF, 0) + r"}{\pi\cdot" + f"{HA:.3f}" + r"\cdot" + fm(b, 2) + r"}=\boxed{" + fm(HP, 0) + r"\MPa}"), 'Shigley, ec. (3-74)', 'En el centro de la franja.')
    + paso('Corte máximo bajo la superficie', al(r"z=0.786\,a=" + fm(.786 * HA, 2) + r"\,\mathrm{mm}", r"\tau_{max}=\frac{\sigma_y-\sigma_z}{2}=\frac{" + f"{HS[1]:.0f}-({HS[2]:.0f})" + r"}{2}=\boxed{" + fm(HS[3], 0) + r"\MPa}"), 'Shigley, ec. (3-75) a (3-77)', 'El corte mayor no está en la superficie: está apenas adentro. Ahí empiezan las picaduras.')
    + paso('Mismo valor con la fórmula de la norma', al(r"\sigma_{cg}=\sqrt{0.35\,E\,\frac{P}{b\,D}}=\sqrt{0.35\cdot210\,000\cdot\frac{" + fm(HF, 0) + "}{" + fm(b, 2) + r"\cdot250}}=\boxed{" + fm((0.35 * 210000 * HF / (b * D_BANDA)) ** .5, 0) + r"\MPa}"), 'FEM 2.131 4-2.4.2, nota 2', 'La norma trae la misma presión de Hertz en forma abreviada; sirve de control de la cuenta anterior.')
-   + paso('Comparación con la fatiga superficial de la rueda', al(r"HB=\frac{R_m^R}{3.4}=\frac{570}{3.4}=" + fm(HHB, 0), r"S_C=2.76\,HB-70=" + fm(HSC, 0) + r"\MPa", r"\frac{p_{max}}{S_C}=\boxed{" + fm(HP / HSC, 2) + r"}", r"N=60\,n\,T=" + fm(HN / 1e6, 1) + r"\cdot10^6\ \text{vueltas}"), 'Shigley, ec. (2-21) y (6-68)', 'La referencia de Shigley vale para $10^8$ ciclos; la rueda da menos vueltas en su vida. Es solo informativo: la norma que rige no pide esta comparación.')
+   + paso('Comparación con la fatiga superficial de la rueda', al(r"HB=\frac{R_m^R}{3.4}=\frac{570}{3.4}=" + fm(HHB, 0), r"S_C=2.76\,HB-70=" + fm(HSC, 0) + r"\MPa", r"\frac{p_{max}}{S_C}=\boxed{" + fm(HP / HSC, 2) + r"}", r"N=60\,n\,T=" + fm(HN / 1e6, 1) + r"\cdot10^6\ \text{vueltas}"), 'Shigley, ec. (2-21) y (6-68)', 'La presión supera la referencia de Shigley, que vale para $10^8$ ciclos; la rueda da menos vueltas en su vida. Puede aparecer picado en la banda de rodadura: conviene inspeccionarla. Es solo informativo, porque la norma que rige no pide esta comparación.')
    + r"""
 \section{Controles}
 """ + paso('Sensibilidad a los casos de mecanismo', al(r"\text{(1) con LC 54--68}=" + fm(S_U1, 2), r"\text{(2) con LC 42--53}=\boxed{" + fm(S_U2, 2) + "}"),

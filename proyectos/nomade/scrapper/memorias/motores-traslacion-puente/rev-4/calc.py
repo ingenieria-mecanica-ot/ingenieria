@@ -171,7 +171,7 @@ RISA-3D V28 Pistón & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas (7
 \item \textbf{C-2} (D-TR12): los casos I y II del mecanismo (FEM 2.131 T.2-5.1.3) son los casos I y II de RISA. El caso III (bloqueo de una rueda) no es demanda de los motores.
 \item \textbf{C-3} (D-TR12): el límite del motor es su par nominal $M_N$, sin el extra de arranque del variador.
 \item \textbf{C-4} (D-TR11): 4 motores iguales en un variador: cada rueda transmite $F/4$; manda la rueda menos cargada de la misma combinación. RISA restringe Z solo en N1 y N2: es una condición de borde del modelo, no del mecanismo.
-\item \textbf{C-6} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
+\item \textbf{C-5} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
 \end{itemize}
 """)
 tx.append(r"""
@@ -206,7 +206,7 @@ $i$ & Relación total: caja 1:30 y corona--piñón Z58/Z38 ($30\cdot58/38$) & --
 $\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & decisión interna D-TR22\\
 $D$, $r$ & Diámetro y radio de la banda de rodadura & mm, m & CAD (D-39)\\
 $v$ & Velocidad de trabajo & m/min & Decisión interna D-TR9 (requisito R-06)\\
-$\nu$ & Coeficiente del caso de carga (I: 1.5; II: 1,33); la ISO lo usa para dividir $R_{p0.2}$ y el modelo lo aplica a las cargas & -- & ISO 5049-1 §5.3; decisiones internas D-65, D-66\\
+$\nu$ & Coeficiente del caso de carga (I: 1.5; II: 1.33); la ISO lo usa para dividir $R_{p0.2}$ y el modelo lo aplica a las cargas & -- & ISO 5049-1 §5.3; decisiones internas D-65, D-66\\
 $F_Z$ & Reacción en Z del modelo, sin $\nu$ & kN & Modelo estructural\\
 $R_t$ & Resistencia a la traslación del caso I ($\mu_t\sum P$) & kN & ISO 5049-1 §3.2.5 b)\\
 $F_{II}$ & Fuerza de traslación del caso II del modelo, sin $\nu$ & kN & Modelo estructural\\
@@ -239,7 +239,7 @@ tx.append(r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}p{2.4cm} p{3.3cm} X p{2.1cm}@{}}\toprule
 Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
-Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
+Caso II & II (LC 18--53 y 97--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
 {\footnotesize Fuente: tabla de combinaciones de los reportes RISA V28 Pistón. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) es nula en estas corridas (Decisión interna D-CR7).}
 
@@ -247,7 +247,7 @@ Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inerc
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
            'Modelo estructural; C-1', 'Lo que las ruedas le pasan a la vía en la dirección de traslación: avance contra la pila e inercia.', picto('F'))
    + paso('Resistencia a la traslación del caso I', al(r"R_t=\mu_t\sum P", r"R_t=0.03\cdot" + fm(EI['Fy'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * EI['Fy'], 2) + r"\kN}"),
-          'ISO 5049-1 §3.2.5 b); C-6', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0.045$\\,\\sum P$, mayor que el 0.03 de la ISO (del lado seguro).')
+          'ISO 5049-1 §3.2.5 b); C-5', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0.045$\\,\\sum P$, mayor que el 0.03 de la ISO (del lado seguro).')
    + paso('Fuerza de traslación', al(r"F=\max\left(F_Z+R_t;\ F_{II}\right)", r"F=\max\left(" + fm(EI['F'], 2) + ";\\ " + fm(E['II']['F'], 2) + r"\right)", r"F=\boxed{" + fm(F_DIS, 2) + r"\kN}"),
           lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo.')
    + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
@@ -300,7 +300,7 @@ tx.append(r"""
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0.01\,kg\,m² & aceptado; a confirmar por el Fabricante\\
+S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0.01\,kg\,m² & aceptado (Decisión interna D-TR55)\\
 \bottomrule
 \end{tabularx}\end{center}
 \textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=""" + fm(F_DIS, 2) + r"""$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0.7$ (verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).
@@ -312,7 +312,7 @@ S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0.0
 """)
 porta = portada([(c[0], c[1]) for c in chk], gob,
                 [('Cargas', 'RISA-3D V28 Pistón (rozamiento cinta--puente), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
-                'memorias/motores-traslacion-puente/rev-4/calc.py', 'S-M03 (inercia del rotor, a confirmar por el Fabricante).')
+                'memorias/motores-traslacion-puente/rev-4/calc.py', 'Ninguno abierto. S-M03 (inercia del rotor), aceptado por decisión interna D-TR55.')
 vals = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Scrapper · testera comercial de 80\\,t, 4 motores TEM de 5.5\\,kW',
             titulo_corto='Potencia de traslación del puente', rev='2', fecha='30 de diciembre de 2026', clave='')
 def completar(t):

@@ -72,7 +72,7 @@ def planta(ancho=5.4, dr=MAS, x0=-2.3, x1=2.3):
     return e
 def f_datos():
     e = planta(10.5, x0=-2.9, x1=2.9); e.tex(0, Y - .22, 'riel $z=+750$: ruedas motrices', 'north').tex(0, -Y + .22, 'riel $z=-750$: ruedas libres', 'south')
-    for m, x, y, a in (('A (M508)', -X, Y, 'south'), ('D (M511)', X, Y, 'south'), ('B (M509)', -X, -Y, 'north'), ('C (M510)', X, -Y, 'north')): e.tex(x, y + (.14 if y > 0 else -.14), m, a)
+    for m, x, y, a in (('A (M508)', -X, Y, 'south'), ('D (M511)', X, Y, 'south'), ('B (M509)', -X - .05, -Y, 'north east'), ('C (M510)', X + .05, -Y, 'north west')): e.tex(x, y + (.14 if y > 0 else -.14), m, a)
     e.cota((-X, -Y), (X, -Y), '2500', -1.1).cota((X, -Y), (X, Y), '1500', -2.6); return e.out()
 def rueda(e, t='riel'):
     e.cir(0, 1, 1).raw(rf'\fill {es.pt((0, 1))} circle (.05);').rer(-1.7, -.35, 1.7, 0, e='thick'); return e

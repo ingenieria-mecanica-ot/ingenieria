@@ -242,12 +242,14 @@
   \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
 \usetikzlibrary{patterns.meta}
-\newsavebox{\cajaec}
-\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
-  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
-  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
-  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
   \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 \begin{document}
 \begin{titlepage}
@@ -449,27 +451,27 @@ l_c-r_p=\boxed{95.0\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{CAD; Fabricante
 \begin{tikzpicture}[x=0.04688cm,y=0.04688cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.07,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.07,117.00) {$F_u$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (99.05,3.00) -- (0.00,3.00);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (101.05,3.00) {$F_u$ (corte en el filete)};
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (101.05,3.00) {$F_u$ (corte en el filete)};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (4.00,-18.00) -- (4.00,0.00);
-\node[anchor=north east,blue!75!black,inner sep=1.2pt] at (2.00,-20.00) {$T_u$};
+\node[anchor=north east,blue!75!black,inner sep=1.2pt,rotulo] at (2.00,-20.00) {$T_u$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (71.05,0.00) -- (71.05,-18.00);
-\node[anchor=north west,blue!75!black,inner sep=1.2pt] at (73.05,-20.00) {$C_u$};
+\node[anchor=north west,blue!75!black,inner sep=1.2pt,rotulo] at (73.05,-20.00) {$C_u$};
 \end{tikzpicture}\end{center}{\footnotesize Cuerpo libre de la chapa con su cartela. Rojo: fuerza del taco. Azul: lo que devuelve el ala del HEB por los filetes: corte, tracción del lado del carro y compresión en la punta de la cartela.}
 \section{Verificaciones}
 \chequeo{Chapa y cartela: flexión (AISC F9)}{combinación 66, posición «Rueda izq - centro derecho»}{$3.85\,\mathrm{kN\,m}$}{$5.47\,\mathrm{kN\,m}$}{0.70}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,bad] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,bad] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Momento en la línea del ala}{La chapa y la cartela trabajan en voladizo desde la línea del ala superior.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=F_u\,e\\[2pt]
@@ -490,11 +492,11 @@ F_{cr}=F_y^{ch}\ \Rightarrow\ M_n=F_{cr}\,S_c=\boxed{6.08\,\mathrm{kN\,m}}\end{a
 \chequeo{Chapa junto a la cartela: flexión local (AISC F11)}{combinación 66, posición «Rueda izq - centro derecho»}{$0.329\,\mathrm{kN\,m}$}{$1.063\,\mathrm{kN\,m}$}{0.31}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,bad] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Momento en la chapa junto a la cartela}{Cada mitad de la chapa trabaja como un voladizo que sale de la cartela y lleva la mitad de la fuerza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{F_u}{2}\,a_s,\quad a_s=\frac{b}{4}-\frac{t_c}{2}=20.48\,\mathrm{mm}\\[2pt]
@@ -506,12 +508,12 @@ M_u=\boxed{0.329\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{I-TC3}
 \chequeo{Filete cartela–chapa (AISC J2.4)}{combinación 66, posición «Rueda izq - centro derecho»}{$310\,\mathrm{N/mm}$}{$1\,222\,\mathrm{N/mm}$}{0.25}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[ultra thick,bad] (19.05,4.00) -- (19.05,116.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Flujo de corte entre chapa y cartela}{Dos filetes: uno a cada lado de la cartela.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q=b\,t\,(\bar y-t/2)=\boxed{28\,696\,\mathrm{mm^3}}\\[2pt]
@@ -522,11 +524,11 @@ q_c=\frac{F_u\,Q}{2\,I_x}=\frac{32\,120\cdot28\,696}{2\cdot1\,484\,401}=\boxed{3
 \chequeo{Chapa: corte (AISC J4.2)}{combinación 66, posición «Rueda izq - centro derecho»}{$32.1\,\mathrm{kN}$}{$308.6\,\mathrm{kN}$}{0.10}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,bad] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte de la chapa}{Resistencia al corte de la sección de la chapa en su base, sobre el ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi V_n=\phi\,0.6\,F_y^{ch}\,b\,t\\[2pt]
@@ -535,12 +537,12 @@ q_c=\frac{F_u\,Q}{2\,I_x}=\frac{32\,120\cdot28\,696}{2\cdot1\,484\,401}=\boxed{3
 \chequeo{Filete sobre el ala del HEB (AISC J2.4)}{combinación 66, posición «Rueda izq - centro derecho»}{$896\,\mathrm{N/mm}$}{$1\,374\,\mathrm{N/mm}$}{0.65}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[ultra thick,bad] (0.00,0.00) -- (77.05,0.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Grupo de filetes sobre el ala}{Cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela; $x$ desde la cara de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w=b+(b-t_c)+t_c+2d_c=\boxed{356\,\mathrm{mm}},\quad \bar x=\boxed{25.2\,\mathrm{mm}}\\[2pt]
@@ -554,11 +556,11 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{Ala del HEB: flexión local (AISC J10.1)}{combinación 66, posición «Rueda izq - centro derecho»}{$63.2\,\mathrm{kN}$}{$80.0\,\mathrm{kN}$}{0.79}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,bad] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Par sobre el ala}{La tracción está en la cara de la chapa; la compresión, al pie de la cartela, sobre el alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=C_u=\textstyle\int_{q>0} q\,dl=\boxed{63.2\,\mathrm{kN}},\quad l_b=t+d_c-\bar x=\boxed{51.9\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico; C-4}
@@ -566,11 +568,11 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{Alma del HEB: fluencia local (AISC J10.2)}{combinación 66, posición «Rueda izq - centro derecho»}{$63.2\,\mathrm{kN}$}{$126.3\,\mathrm{kN}$}{0.50}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,bad] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,bad,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Fluencia local del alma}{J10.2 rige para las dos fuerzas del par, a menos del alto del perfil de la punta (compresión a 36 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1.0\,F_y^{H}\,t_w\,(2.5\,k+l_b)=235\cdot6.5\cdot(2.5\cdot23+51.9)=\boxed{167.1\,\mathrm{kN}}\\[2pt]
@@ -578,11 +580,11 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{Alma del HEB: aplastamiento (AISC J10.3)}{combinación 66, posición «Rueda izq - centro derecho»}{$63.2\,\mathrm{kN}$}{$191.5\,\mathrm{kN}$}{0.33}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,bad] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,bad,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Aplastamiento del alma}{Compresión a menos de d/2 de la punta. El pandeo lateral del alma (J10.4) es solo para fuerzas simples: no aplica a un par.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{l_b}{d}=0.43>0.2\\[2pt]
@@ -590,11 +592,11 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{Alma del HEB: corte del panel (AISC J10.6)}{combinación 66, posición «Rueda izq - centro derecho»}{$63.2\,\mathrm{kN}$}{$99.0\,\mathrm{kN}$}{0.64}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,bad] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,bad,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Corte del panel del alma}{El par sobre el ala corta el panel del alma del HEB.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\alpha P_r=F_u=32.1\,\mathrm{kN}\le0.4\,P_y=0.4\,F_y^{H}A=319.6\,\mathrm{kN}\\[2pt]
@@ -602,12 +604,12 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{HEB 120 en la punta: tracción y flexión (AISC H1.2)}{combinación 66, posición «Rueda izq - centro derecho»}{$5.78\,\mathrm{kN\,m}$}{$34.9\,\mathrm{kN\,m}$}{0.19}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,black] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[ultra thick,bad] (87.00,-60.00) -- (87.00,0.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Tracción y flexión del HEB}{La fuerza del tope tira del HEB a lo largo y, por actuar sobre el ala, también lo flexiona; se suman los dos efectos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_u}{\phi P_n}=\frac{32.1}{719}=0.045\\[2pt]
@@ -615,11 +617,11 @@ q_u=\sqrt{\left(\frac{M_u\,c_{max}}{I_w}\right)^2+\left(\frac{F_u}{L_w}\right)^2
 \chequeo{Chapa en los agujeros del taco (AISC F11, B4.3b)}{combinación 66, posición «Rueda izq - centro derecho»}{$0.120\,\mathrm{kN\,m}$}{$0.824\,\mathrm{kN\,m}$}{0.15}{\okbox}\begin{center}\begin{tikzpicture}[x=0.02750cm,y=0.02750cm,font=\scriptsize]
 \draw[thick,black] (-40.00,-11.00) -- (87.00,-11.00) -- (87.00,0.00) -- (-40.00,0.00) -- cycle;
 \draw[thin,black] (-40.00,-60.00) -- (87.00,-60.00) -- (87.00,-11.00);
-\node[anchor=center,black,inner sep=1.2pt] at (30.00,-38.00) {alma};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (30.00,-38.00) {alma};
 \draw[thick,bad] (0.00,0.00) -- (19.05,0.00) -- (19.05,120.00) -- (0.00,120.00) -- cycle;
 \draw[thick,black] (19.05,0.00) -- (77.05,0.00) -- (49.05,120.00) -- (19.05,120.00) -- cycle;
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-24.00,117.00) -- (0.00,117.00);
-\node[anchor=east,bad,inner sep=1.2pt] at (-25.82,117.00) {$F_u$};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-25.82,117.00) {$F_u$};
 \end{tikzpicture}\end{center}
 
 \paso{Flexión de la faja en la línea del bulón}{Dos agujeros de 11 mm para los bulones M10 del taco, a 30 mm del eje de la cartela.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{F_u}{b}\,\frac{(b/2-y_b)^2}{2}=\boxed{0.120\,\mathrm{kN\,m}}\\[2pt]
