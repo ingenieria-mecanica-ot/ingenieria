@@ -1,0 +1,169 @@
+﻿nombre_en_STEP;archivo_nuevo;material
+Chil - Ens tranporte - STEP;10.09 - Chilindrina.SLDASM;
+Bastidor sin reticulados;10.09.01 - Módulos de bastidor\10.09.01 - Módulos de bastidor.SLDASM;
+Simetría2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.01 - Larguero 3x6.35 - 6 m simétrico - 01.SLDPRT;Plain Carbon Steel
+Simetría2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.02 - Larguero 3x6.35 - 6 m simétrico - 02.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.03 - Larguero 3x6.35 - 6 m - 01.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.04 - Larguero 3x6.35 - 6 m - 02.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.05 - Larguero 3x6.35 - 6 m - 03.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.06 - Larguero 3x6.35 - 6 m - 04.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.07 - Larguero 3x6.35 - 6 m - 05.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.08 - Larguero 3x6.35 - 6 m - 06.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.09 - Larguero 3x6.35 - 6 m - 07.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.10 - Larguero 3x6.35 - 6 m - 08.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.11 - Larguero 3x6.35 - 6 m - 09.SLDPRT;Plain Carbon Steel
+2372 - larguero 3 x 6,35 x 6M_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.12 - Larguero 3x6.35 - 6 m - 10.SLDPRT;Plain Carbon Steel
+2372 - parantes_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.13 - Parante.SLDPRT;Plain Carbon Steel
+2372 - Plegado cabezal - travesaño;10.09.01 - Módulos de bastidor\10.09.01.14 - Travesaño - 01.SLDPRT;Plain Carbon Steel
+2372 - TRAVESAÑO_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.15 - Travesaño - 02.SLDPRT;Plain Carbon Steel
+2372 - DIAGONAL INFERIOR CORTA_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.16 - Diagonal inferior corta.SLDPRT;Plain Carbon Steel
+2372 - DIAGONAL INFERIOR LARGA_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.17 - Diagonal inferior larga.SLDPRT;Plain Carbon Steel
+2372 - diagonal lateral corta_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.18 - Diagonal lateral corta.SLDPRT;Plain Carbon Steel
+2372 - diagonal lateral larga_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.19 - Diagonal lateral larga.SLDPRT;Plain Carbon Steel
+2372 - PLACA NODAL SUPERIOR E INFERIOR;10.09.01 - Módulos de bastidor\10.09.01.20 - Placa nodal superior e inferior.SLDPRT;Plain Carbon Steel
+2372 - placa nodal;10.09.01 - Módulos de bastidor\10.09.01.21 - Placa nodal lateral.SLDPRT;Plain Carbon Steel
+2372 - brida cabezales_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.22 - Brida cabezales - 01.SLDPRT;Plain Carbon Steel
+2372 - brida cabezales_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.23 - Brida cabezales - 02.SLDPRT;Plain Carbon Steel
+2372 - brida con planch 12,7 2_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.24 - Brida con planchuela 12.7.SLDPRT;Plain Carbon Steel
+2372 - brida sin planch 12,7_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.25 - Brida sin planchuela 12.7.SLDPRT;Plain Carbon Steel
+CHIL - Apoyo fijo UPN 100_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.26 - Apoyo fijo UPN 100.SLDPRT;Plain Carbon Steel
+CHIL - Pata mod mando_Predeterminado<Como mecanizada>;10.09.01 - Módulos de bastidor\10.09.01.27 - Pata módulo motriz.SLDPRT;Plain Carbon Steel
+Placa empalme;10.09.01 - Módulos de bastidor\10.09.01.28 - Placa de empalme.SLDPRT;Plain Carbon Steel
+2372 - MODULO 6M - final_mando ;10.09.01 - Módulos de bastidor\10.09.01.29 - Módulo 6 m - motriz.SLDASM;
+2372 - MODULO 6M - medio;10.09.01 - Módulos de bastidor\10.09.01.30 - Módulo 6 m - medio.SLDASM;
+2372 - MODULO 6M - final;10.09.01 - Módulos de bastidor\10.09.01.31 - Módulo 6 m - final.SLDASM;
+2372 - estacion portante;10.09.02 - Estación portante\10.09.02 - Estación portante.SLDASM;
+2372 - Angulo bastidor est_Predeterminado<Como mecanizada>;10.09.02 - Estación portante\10.09.02.01 - Ángulo base.SLDPRT;Plain Carbon Steel
+2372 - Escuadra estacion;10.09.02 - Estación portante\10.09.02.02 - Escuadra.SLDPRT;Plain Carbon Steel
+2372 - Planchuela anclaje estacion;10.09.02 - Estación portante\10.09.02.03 - Planchuela de anclaje.SLDPRT;Plain Carbon Steel
+2372 - soporte central est;10.09.02 - Estación portante\10.09.02.04 - Soporte central.SLDPRT;Plain Carbon Steel
+2372 - soporte lateral rod 2;10.09.02 - Estación portante\10.09.02.05 - Soporte lateral.SLDPRT;Plain Carbon Steel
+2372 - eje rod portante corto;10.09.02 - Estación portante\10.09.02.06 - Rodillo de carga corto - Eje.SLDPRT;Plain Carbon Steel
+2372 - eje rod portante largo;10.09.02 - Estación portante\10.09.02.07 - Rodillo de carga largo - Eje.SLDPRT;Plain Carbon Steel
+2372 - rod corto portante;10.09.02 - Estación portante\10.09.02.08 - Rodillo de carga corto - Caño.SLDPRT;Plain Carbon Steel
+2372 - rod largo portante;10.09.02 - Estación portante\10.09.02.09 - Rodillo de carga largo - Caño.SLDPRT;Plain Carbon Steel
+2372 - tapa y maza rod portante;10.09.02 - Estación portante\10.09.02.10 - Rodillo de carga - Tapa y maza.SLDPRT;Plain Carbon Steel
+2372 - GUARDAPOLVO EJE Ø25 TAPA METALICA;10.09.02 - Estación portante\10.09.02.11 - Guardapolvo eje Ø25.SLDPRT;Plain Carbon Steel
+2372 - Rod portante corto Ø25x152;10.09.02 - Estación portante\10.09.02.12 - Rodillo de carga corto.SLDASM;
+2372 - Rod portante largo Ø25x732;10.09.02 - Estación portante\10.09.02.13 - Rodillo de carga largo.SLDASM;
+2372 - ROD RETORNO CTO;10.09.03 - Rodillo de retorno\10.09.03 - Rodillo de retorno.SLDASM;
+2372 - EJE ROD RETORNO;10.09.03 - Rodillo de retorno\10.09.03.01 - Rodillo de retorno - Eje.SLDPRT;Plain Carbon Steel
+2372 - MAZA ROD RETORNO;10.09.03 - Rodillo de retorno\10.09.03.02 - Rodillo de retorno - Maza.SLDPRT;Plain Carbon Steel
+2372 - gp Ø25 Ø57;10.09.03 - Rodillo de retorno\10.09.03.03 - Rodillo de retorno - Guardapolvo Ø25xØ57.SLDPRT;Plain Carbon Steel
+2372 - rod retorno;10.09.03 - Rodillo de retorno\10.09.03.04 - Rodillo de retorno - Caño.SLDPRT;Plain Carbon Steel
+2372 - cabezal mando;10.09.04 - Cabezal motriz\10.09.04 - Cabezal motriz.SLDASM;
+2372 - Angulo trav cab mando_Predeterminado<Como mecanizada>;10.09.04 - Cabezal motriz\10.09.04.01 - Ángulo travesaño.SLDPRT;Plain Carbon Steel
+2372 - CHIL Soporte Motorreductor_Predeterminado<Como mecanizada>;10.09.04 - Cabezal motriz\10.09.04.02 - Soporte motorreductor.SLDPRT;Plain Carbon Steel
+2372 - Copia de Tapa tensor ^cabezal mando;10.09.04 - Cabezal motriz\10.09.04.03 - Tapa de regulación.SLDPRT;Plain Carbon Steel
+2372 - Placa cierre cabezal;10.09.04 - Cabezal motriz\10.09.04.04 - Placa de cierre.SLDPRT;Plain Carbon Steel
+2372 - Plegado Tensor caja_mando;10.09.04 - Cabezal motriz\10.09.04.05 - Plegado tensor de caja.SLDPRT;Plain Carbon Steel
+2372 - Plegado cabezal - travesaño mando_plegado;10.09.04 - Cabezal motriz\10.09.04.06 - Travesaño plegado.SLDPRT;Plain Carbon Steel
+Simetría2372 - Plegado cabezal mando_plegado;10.09.04 - Cabezal motriz\10.09.04.07 - Lateral plegado simétrico.SLDPRT;Plain Carbon Steel
+2372 - Plegado cabezal mando_plegado;10.09.04 - Cabezal motriz\10.09.04.08 - Lateral plegado.SLDPRT;Plain Carbon Steel
+Simetría2372 - Plegado mando caja movil;10.09.04 - Cabezal motriz\10.09.04.09 - Plegado caja móvil simétrico.SLDPRT;Plain Carbon Steel
+2372 - Plegado mando caja movil;10.09.04 - Cabezal motriz\10.09.04.10 - Plegado caja móvil.SLDPRT;Plain Carbon Steel
+2372 - cartela placa mando;10.09.04 - Cabezal motriz\10.09.04.11 - Cartela.SLDPRT;Plain Carbon Steel
+2372 - mando - varilla;10.09.04 - Cabezal motriz\10.09.04.12 - Varilla de regulación.SLDPRT;Plain Carbon Steel
+CHIL - Cobertor mando 1_plegado;10.09.04 - Cabezal motriz\10.09.04.13 - Cobertor 1.SLDPRT;Plain Carbon Steel
+CHIL - Cobertor mando 2;10.09.04 - Cabezal motriz\10.09.04.14 - Cobertor 2.SLDPRT;Plain Carbon Steel
+CHIL - Cobertor mando 3;10.09.04 - Cabezal motriz\10.09.04.15 - Cobertor 3.SLDPRT;Plain Carbon Steel
+Cubre cadenas final;10.09.04 - Cabezal motriz\10.09.04.16 - Cubrecadena.SLDPRT;Plain Carbon Steel
+soporte cubre cadena;10.09.04 - Cabezal motriz\10.09.04.17 - Soporte cubrecadena.SLDPRT;Plain Carbon Steel
+Simetríarienda cabezal mando_Predeterminado<Como mecanizada>;10.09.04 - Cabezal motriz\10.09.04.18 - Rienda simétrica.SLDPRT;Plain Carbon Steel
+rienda cabezal mando_Predeterminado<Como mecanizada>;10.09.04 - Cabezal motriz\10.09.04.19 - Rienda.SLDPRT;Plain Carbon Steel
+Eje nuevo tambor mando;10.09.04 - Cabezal motriz\10.09.04.20 - Tambor motriz - Eje.SLDPRT;Plain Carbon Steel
+2372 - maza tek 130 - 70x110;10.09.04 - Cabezal motriz\10.09.04.21 - Tambor motriz - Maza.SLDPRT;Plain Carbon Steel
+2372 - platina tambor;10.09.04 - Cabezal motriz\10.09.04.22 - Tambor motriz - Platina.SLDPRT;Plain Carbon Steel
+2372 - recubrimiento tambor de mando;10.09.04 - Cabezal motriz\10.09.04.23 - Tambor motriz - Recubrimiento.SLDPRT;Rubber
+2372 - rolo tambor tensor;10.09.04 - Cabezal motriz\10.09.04.24 - Tambor motriz - Caño.SLDPRT;Plain Carbon Steel
+eje rueda tensora;10.09.04 - Cabezal motriz\10.09.04.25 - Rueda tensora - Eje.SLDPRT;Plain Carbon Steel
+Tapa rueda tensora;10.09.04 - Cabezal motriz\10.09.04.26 - Rueda tensora - Tapa.SLDPRT;Plain Carbon Steel
+cadena completa asa160;10.09.04 - Cabezal motriz\10.09.04.27 - Cadena de mando.SLDASM;
+2372 - tambor mando CTO;10.09.04 - Cabezal motriz\10.09.04.28 - Tambor motriz.SLDASM;
+rueda tensora_RB;10.09.04 - Cabezal motriz\10.09.04.29 - Rueda tensora.SLDASM;
+2372 - cabezal tensor;10.09.05 - Cabezal tensor\10.09.05 - Cabezal tensor.SLDASM;
+2372 - Planchuela fija caja;10.09.05 - Cabezal tensor\10.09.05.01 - Planchuela fija de caja.SLDPRT;Plain Carbon Steel
+2372 - Planchuela tapa zocavon;10.09.05 - Cabezal tensor\10.09.05.02 - Planchuela tapa socavón.SLDPRT;Plain Carbon Steel
+2372 - Plegado Tensor caja_tensor;10.09.05 - Cabezal tensor\10.09.05.03 - Plegado tensor de caja.SLDPRT;Plain Carbon Steel
+2372 - Tapa tensor;10.09.05 - Cabezal tensor\10.09.05.04 - Tapa de regulación.SLDPRT;Plain Carbon Steel
+2372 - angulo cab tensor_Predeterminado<Como mecanizada>;10.09.05 - Cabezal tensor\10.09.05.05 - Ángulo travesaño.SLDPRT;Plain Carbon Steel
+2372 - cartela placa tensor larga;10.09.05 - Cabezal tensor\10.09.05.06 - Cartela larga.SLDPRT;Plain Carbon Steel
+2372 - cartela placa tensor;10.09.05 - Cabezal tensor\10.09.05.07 - Cartela.SLDPRT;Plain Carbon Steel
+2372 - tensor - varilla;10.09.05 - Cabezal tensor\10.09.05.08 - Varilla tensora.SLDPRT;Plain Carbon Steel
+SimetríaPlegado tensor nuevo;10.09.05 - Cabezal tensor\10.09.05.09 - Lateral plegado simétrico.SLDPRT;Plain Carbon Steel
+Plegado tensor nuevo;10.09.05 - Cabezal tensor\10.09.05.10 - Lateral plegado.SLDPRT;Plain Carbon Steel
+Lateral cobertor tensor der;10.09.05 - Cabezal tensor\10.09.05.11 - Cobertor lateral derecho.SLDPRT;Plain Carbon Steel
+Lateral cobertor tensor;10.09.05 - Cabezal tensor\10.09.05.12 - Cobertor lateral izquierdo.SLDPRT;Plain Carbon Steel
+Superior cobertor tensor;10.09.05 - Cabezal tensor\10.09.05.13 - Cobertor superior.SLDPRT;Plain Carbon Steel
+2372 - eje tambor tensor;10.09.05 - Cabezal tensor\10.09.05.14 - Tambor tensor - Eje.SLDPRT;Plain Carbon Steel
+2372 - maza tek 130 - 70x110 tensor;10.09.05 - Cabezal tensor\10.09.05.15 - Tambor tensor - Maza.SLDPRT;Plain Carbon Steel
+2372 - Autolimpiante - Cono chi 12;10.09.05 - Cabezal tensor\10.09.05.16 - Tambor tensor - Cono.SLDPRT;Plain Carbon Steel
+2372 - Autolimpiante - Platina central chi 12;10.09.05 - Cabezal tensor\10.09.05.17 - Tambor tensor - Platina central.SLDPRT;Plain Carbon Steel
+2372 - Autolimpiante - Platina exterior chi 12;10.09.05 - Cabezal tensor\10.09.05.18 - Tambor tensor - Platina exterior.SLDPRT;Plain Carbon Steel
+2372 - Autolimpiante - caño central chi 12;10.09.05 - Cabezal tensor\10.09.05.19 - Tambor tensor - Caño central.SLDPRT;Plain Carbon Steel
+2372 - Tambor tensor - Planchuela plana autolimp;10.09.05 - Cabezal tensor\10.09.05.20 - Tambor tensor - Planchuela.SLDPRT;Plain Carbon Steel
+Cobertor cab tensor;10.09.05 - Cabezal tensor\10.09.05.21 - Cobertor.SLDASM;
+2372 - tambor tensor CTO;10.09.05 - Cabezal tensor\10.09.05.22 - Tambor tensor.SLDASM;
+2372 - Desvio de banda completo;10.09.06 - Desvío de banda\10.09.06 - Desvío de banda.SLDASM;
+2372 - Arado rueda desvio SIM;10.09.06 - Desvío de banda\10.09.06.01 - Arado simétrico.SLDPRT;Plain Carbon Steel
+2372 - Arado rueda desvio;10.09.06 - Desvío de banda\10.09.06.02 - Arado.SLDPRT;Plain Carbon Steel
+2372 - Placa cartela desvio;10.09.06 - Desvío de banda\10.09.06.03 - Cartela.SLDPRT;Plain Carbon Steel
+2372 - Planchuela enhganche rueda;10.09.06 - Desvío de banda\10.09.06.04 - Planchuela de enganche.SLDPRT;Plain Carbon Steel
+2372 - Planchuela fija babeta;10.09.06 - Desvío de banda\10.09.06.05 - Planchuela fija babeta.SLDPRT;Plain Carbon Steel
+2372 - Puente rueda desvio_Predeterminado<Como mecanizada>;10.09.06 - Desvío de banda\10.09.06.06 - Puente.SLDPRT;Plain Carbon Steel
+2372 - babeta quiebre;10.09.06 - Desvío de banda\10.09.06.07 - Babeta de quiebre.SLDPRT;Rubber
+2372 - placa regulacion arado;10.09.06 - Desvío de banda\10.09.06.08 - Placa de regulación del arado.SLDPRT;Plain Carbon Steel
+2372 - varilla roscada arado;10.09.06 - Desvío de banda\10.09.06.09 - Varilla roscada del arado.SLDPRT;Plain Carbon Steel
+Pieza13^2372 - Desvio de banda completo;10.09.06 - Desvío de banda\10.09.06.10 - Pieza 13 (función a confirmar).SLDPRT;
+2372 - Eje Rueda desvio nueva;10.09.06 - Desvío de banda\10.09.06.11 - Rueda - Eje.SLDPRT;Plain Carbon Steel
+2372 - cubo maza rueda desvio;10.09.06 - Desvío de banda\10.09.06.12 - Rueda - Cubo.SLDPRT;Plain Carbon Steel
+2372 - tapa maza rueda deswvio;10.09.06 - Desvío de banda\10.09.06.13 - Rueda - Tapa.SLDPRT;Plain Carbon Steel
+2372 - separador rodamiento nuevo;10.09.06 - Desvío de banda\10.09.06.14 - Rueda - Separador de rodamiento.SLDPRT;Plain Carbon Steel
+2372 - maza rueda completa;10.09.06 - Desvío de banda\10.09.06.15 - Rueda.SLDASM;
+CHIL - Tolva babeta 2m_Predeterminado<Como mecanizada>;10.09.07 - Tolvas\10.09.07.01 - Tolva babeta - 2 m.SLDPRT;Plain Carbon Steel
+CHIL - Tolva babeta_Predeterminado<Como mecanizada>;10.09.07 - Tolvas\10.09.07.02 - Tolva babeta.SLDPRT;Plain Carbon Steel
+64790132;Comerciales\64790132 (origen a confirmar).SLDPRT;
+flat washer narrow_am_B18.22M - Plain washer, 16 mm, narrow;Comerciales\Arandela B18.22M - 16 angosta.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 21;Comerciales\Arandela DIN 125 - A 21.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 25;Comerciales\Arandela DIN 125 - A 25.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 8.4;Comerciales\Arandela DIN 125 - A 8.4.SLDPRT;Plain Carbon Steel
+plain washer grade c_din_Washer DIN 126 - 11;Comerciales\Arandela DIN 126 - 11.SLDPRT;Plain Carbon Steel
+curved spring lock washer_din_Spring washer DIN 128 - A16;Comerciales\Arandela elástica DIN 128 - A16.SLDPRT;Plain Carbon Steel
+curved spring lock washer_din_Spring washer DIN 128 - A20;Comerciales\Arandela elástica DIN 128 - A20.SLDPRT;Plain Carbon Steel
+curved spring lock washer_din_Spring washer DIN 128 - A24;Comerciales\Arandela elástica DIN 128 - A24.SLDPRT;Plain Carbon Steel
+curved spring lock washer_din_Spring washer DIN 128 - A8;Comerciales\Arandela elástica DIN 128 - A8.SLDPRT;Plain Carbon Steel
+lock washer spring regular_ai_Regular LW 0.625;Comerciales\Arandela elástica regular 0.625 in.SLDPRT;Plain Carbon Steel
+hex cap screw_am_B18.2.3.1M - Hex cap screw, M12 x 1.75 x 30 --30N;Comerciales\Bulón B18.2.3.1M - M12x30.SLDPRT;Plain Carbon Steel
+hex cap screw_am_B18.2.3.1M - Hex cap screw, M14 x 2.0 x 50 --50N;Comerciales\Bulón B18.2.3.1M - M14x50.SLDPRT;Plain Carbon Steel
+hex bolt_am_B18.2.3.5M - Hex bolt M24 x 3.0 x 100 --54N;Comerciales\Bulón B18.2.3.5M - M24x100.SLDPRT;Plain Carbon Steel
+hex screw gradeab_din_DIN EN 24017 - M6 x 12-N;Comerciales\Bulón EN 24017 - M6x12.SLDPRT;Plain Carbon Steel
+hex screw gradeab_din_DIN EN 24017 - M8 x 20-N;Comerciales\Bulón EN 24017 - M8x20.SLDPRT;Plain Carbon Steel
+620160200_1;Comerciales\Cadena ASA 160 - 620160200 - 01.SLDPRT;Plain Carbon Steel
+620160200_2;Comerciales\Cadena ASA 160 - 620160200 - 02.SLDPRT;Plain Carbon Steel
+620160200;Comerciales\Cadena ASA 160 - eslabón.SLDASM;
+circlip for shafts normal_din_Circlip DIN 471 - 20 x 1.2;Comerciales\Circlip DIN 471 - 20x1.2.SLDPRT;Plain Carbon Steel
+circlip for shafts normal_din_Circlip DIN 471 - 25 x 1.2;Comerciales\Circlip DIN 471 - 25x1.2.SLDPRT;Plain Carbon Steel
+unidades_conica_de_fijacion_tlk_130_110x155;Comerciales\Fijación cónica TLK 130 110x155.SLDPRT;Plain Carbon Steel
+unidades_conica_de_fijacion_tlk_130_70x110;Comerciales\Fijación cónica TLK 130 70x110.SLDPRT;Plain Carbon Steel
+Simetria weg 30hp;Comerciales\Motorreductor WEG 30 HP M1 simétrico.SLDPRT;
+Piñon tensor flb ASA 160A2 - Z9_Chain wheel DIN 8192 - A 9Z 32A-2 --9SA40N;Comerciales\Piñón tensor ASA 160-2 Z9.SLDPRT;Plain Carbon Steel
+2372 - Reten Lx-20-47-7 DBH 5420;Comerciales\Retén DBH 5420 20x47x7.SLDPRT;Rubber
+2372 - Reten Lx-20-45-7 DBH 9105;Comerciales\Retén DBH 9105 20x45x7.SLDPRT;Rubber
+radial ball bearing_68_skf_SKF - 6204 - 10,SI,NC,10_68;Comerciales\Rodamiento SKF 6204.SLDPRT;Plain Carbon Steel
+radial ball bearing_68_skf_SKF - 6205 - 12,SI,NC,12_68;Comerciales\Rodamiento SKF 6205.SLDPRT;Plain Carbon Steel
+2372 - rueda APM Ø152 x 50;Comerciales\Rueda APM Ø152x50.SLDPRT;
+SNL 516-613_b;Comerciales\SKF SNL 516 - base.SLDPRT;Gray Cast Iron
+M12x70-12x70_001;Comerciales\SKF SNL 516 - bulón M12x70.SLDPRT;Plain Carbon Steel
+SNL 516-613_c;Comerciales\SKF SNL 516 - tapa.SLDPRT;Gray Cast Iron
+SKF_SNL 516-613;Comerciales\SKF SNL 516.SLDASM;
+SNL 524-620_b;Comerciales\SKF SNL 524 - base.SLDPRT;Gray Cast Iron
+M20x110-20x110_001;Comerciales\SKF SNL 524 - bulón M20x110.SLDPRT;Plain Carbon Steel
+M10_eyebolt;Comerciales\SKF SNL 524 - cáncamo M10.SLDPRT;Plain Carbon Steel
+SNL 524-620_c;Comerciales\SKF SNL 524 - tapa.SLDPRT;Gray Cast Iron
+SKF_SNL 524-620;Comerciales\SKF SNL 524.SLDASM;
+hex nut style 1_am_B18.2.4.1M - Hex nut, Style 1,  M16 x 2 --D-N;Comerciales\Tuerca B18.2.4.1M - M16.SLDPRT;Plain Carbon Steel
+hex nut style 2 gradeab_din_Hexagon Nut ISO 4033 - M10 - W - N;Comerciales\Tuerca ISO 4033 - M10.SLDPRT;Plain Carbon Steel
+hex nut style 2 gradeab_din_Hexagon Nut ISO 4033 - M16 - W - N;Comerciales\Tuerca ISO 4033 - M16.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M16 - N;Comerciales\Tuerca ISO 4034 - M16.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M20 - N;Comerciales\Tuerca ISO 4034 - M20.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M24 - N;Comerciales\Tuerca ISO 4034 - M24.SLDPRT;Plain Carbon Steel
