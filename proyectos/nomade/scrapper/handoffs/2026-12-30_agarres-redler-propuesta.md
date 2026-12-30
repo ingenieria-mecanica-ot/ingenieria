@@ -79,3 +79,5 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Abiertos: S-CR71 (módulo plástico neto), S-CR72 (fuerza de costado arriba), S-CR73 (placa del anclaje), S-CR24 (acero del perno), criterio del rango de fatiga entre posiciones del carro (0.83 en el filete de EN1).
 
 **Entregado:** `carro/CAMBIOS-CAD.md` §3 y §4, contornos en `/mnt/project-files/scrapper/carro/agarres-redler/dxf/` (`carro/agarres_dxf.py`) y artefacto del carro. Los largos M20×90 y M20×95, con ISO 7412 sin leer: confirmar en la Toolbox.
+
+**Largos de los bulones nuevos (30 dic).** La pieza de Toolbox de Fede (ISO 7412 M20) llega a 75 mm: faltan 90 y 95, y el hilo de SolidWorks le preguntó a Fede si los agrega. En una búsqueda web figura el M20×90 10.9 (DIN 6914 / ISO 7412 / EN 14399-4) en varios proveedores del exterior (Aspen Fasteners, Zoro, Peiner) y el M20×95 en uno solo, por el título de un repuesto Fabory, sin abrir la ficha. **Abierto:** disponibilidad en el país y largos de la norma (ISO 7412 sin leer en este hilo). Confirmar antes de comprar.
