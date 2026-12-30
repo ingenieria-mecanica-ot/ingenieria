@@ -255,7 +255,7 @@
 Verificación & DCR & Estado\\\midrule
 Fuerza a lo largo del eje hueco del KL2 & 0.58 & \cumple\\
 Fuerza sobre el eje hueco del KL2 & 0.50 & \cumple\\
-Bulones de las patas: fatiga & 0.49 & Pendiente\\
+Bulones de las patas: fatiga & 0.49 & \cumple\\
 Chapa horizontal con sus nervios: flexión & 0.53 & \cumple\\
 Donde termina el cordón del nervio: fatiga & 0.42 & \cumple\\
 \textbf{Chapa entre patas y nervios: flexión} & 0.76 & \cumple\\
@@ -276,7 +276,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR70, momento sobre el eje hueco del KL2; S-CR71, regla de fatiga de los bulones de las patas
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR70, momento sobre el eje hueco del KL2
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -315,7 +315,7 @@ Shigley, 11.ª ed. & Método: flexibilidad de barras por el teorema de Castiglia
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Interpretación & Criterio adoptado\\\midrule
 I-01 & El soporte es una chapa en L con un agujero grande. La norma no da un reparto para esa pieza & Se calcula como dos marcos en L de barras, uno por nervio, unidos por la carcasa rígida del reductor. Las barras se resuelven con las expresiones de viga\\
 I-02 & Dónde queda fija la cara vertical & En el borde de los suplementos, que los bulones pretensados aprietan contra la pared. Se verifica que la unión no desliza ni se separa\\
-I-03 & Bulones de las patas a fatiga, con carcasa de fundición & La carcasa es de fundición, y AISC 360-22 (apéndice 3.4) solo descuenta el pretensado si todo lo apretado es de acero. El bulón se calcula con la rigidez de la junta de Shigley (sección 8-11), que sí contempla la fundición. Con la regla de AISC al pie de la letra el uso es 1.02 (Supuesto S-CR71, a decidir)\\
+I-03 & Bulones de las patas a fatiga, con carcasa de fundición & La carcasa es de fundición, y AISC 360-22 (apéndice 3.4) solo descuenta el pretensado si todo lo apretado es de acero. El bulón se calcula con la rigidez de la junta de Shigley (sección 8-11), que sí contempla la fundición. Con la regla de AISC al pie de la letra el uso es 1.02 y se informa como dato. Rige la rigidez de la junta (Decisión interna D-CR62)\\
 I-04 & Reparto del par del motor entre las cuatro patas & Entero como cupla entre los dos lados, sin contar la torsión propia de cada media chapa\\
 I-05 & Fatiga donde termina el cordón del nervio, en el chaflán & Caso 3.3 de la tabla A-3.1, categoría E' (Decisión interna D-CR57)\\
 I-06 & Chapa horizontal entre los bulones de las patas y los nervios & La chapa se dobla en el borde del bulón y se apoya en los nervios. A los bulones se les suma la palanca que puede hacer el pie contra la chapa. Ancho por bulón: un brazo a cada lado, cortado en el borde de la chapa\\\bottomrule\end{tabularx}\end{center}
@@ -447,13 +447,13 @@ $S$, $F_{SR}$ & Rango de tensión en servicio y rango admisible & MPa & Norma: A
 $n_{SR}$ & Ciclos de fatiga: $1.2\cdot10^6$ & -- & Decisión interna D-CR18\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{longtable}\end{center}
 \section{Resumen de verificaciones}
-De las 30 verificaciones, 29 cumplen y una queda pendiente: la fatiga de los bulones de las patas. Con la rigidez de la junta (Shigley) el uso es 0.49 y cumple; con la regla de AISC al pie de la letra es 1.02 y no cumple. La regla que decide es el Supuesto S-CR71, y hasta definirla esta memoria no habilita a fabricar el soporte. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: chapa entre patas y nervios: flexión.
+Las 30 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: chapa entre patas y nervios: flexión.
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
 Fuerza a lo largo del eje hueco del KL2 & Mayor empuje de los casos I y II, sin $\nu$ & $4.37\,\mathrm{kN}$ & $7.52\,\mathrm{kN}$ & 0.58 & -- & \cumple\\
 Fuerza sobre el eje hueco del KL2 & Rueda patinando, sin $\nu$ & $9.37\,\mathrm{kN}$ & $18.80\,\mathrm{kN}$ & 0.50 & -- & \cumple\\
 Bulones de las patas: tracción & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $18.08\,\mathrm{kN}$ & $90.48\,\mathrm{kN}$ & 0.20 & 8.0 & \cumple\\
 Patas: que no se separen de la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $18.08\,\mathrm{kN}$ & $91.00\,\mathrm{kN}$ & 0.20 & -- & \cumple\\
-Bulones de las patas: fatiga & Rango de servicio, sin $\nu$ & $8.25\,\mathrm{MPa}$ & $16.84\,\mathrm{MPa}$ & 0.49 & -- & Pendiente\\
+Bulones de las patas: fatiga & Rango de servicio, sin $\nu$ & $8.25\,\mathrm{MPa}$ & $16.84\,\mathrm{MPa}$ & 0.49 & -- & \cumple\\
 Patas: deslizamiento sobre la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $6.37\,\mathrm{kN}$ & $23.26\,\mathrm{kN}$ & 0.27 & 5.2 & \cumple\\
 Chapa horizontal con sus nervios: flexión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $111.44\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.53 & 2.5 & \cumple\\
 Chapa horizontal con sus nervios: torsión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $3.92\,\mathrm{MPa}$ & $126.90\,\mathrm{MPa}$ & 0.03 & 43.1 & \cumple\\
@@ -911,7 +911,7 @@ T+Q=11.63\cdot 1.55=\boxed{18.08\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Ta
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (131.85,170.80) {165};
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (-35.00,-8.00) {cara vertical};
 \end{tikzpicture}}
-\chequeo{Bulones de las patas: fatiga}{Rango de servicio, sin $\nu$}{$8.25\,\mathrm{MPa}$}{$16.84\,\mathrm{MPa}$}{0.49}{{\scriptsize\bfseries PENDIENTE}}
+\chequeo{Bulones de las patas: fatiga}{Rango de servicio, sin $\nu$}{$8.25\,\mathrm{MPa}$}{$16.84\,\mathrm{MPa}$}{0.49}{\okbox}
 \pasoesq{Tracción que va y viene}{En cada ciclo el tiro va de cero a este valor. La parte del ciclo que comprime la pata pasa por contacto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\frac{F_y}{2}\pm\frac{M_z}{b_x}=\frac{2.84}{2}+\frac{0.345}{0.150}=3.72\,\mathrm{kN}\\[2pt]
 T=\frac{R}{2}+\frac{|M_x^{m}|}{b_z}=\frac{3.72}{2}+\frac{0.510}{0.165}=\boxed{4.95\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, en servicio, con el peso y la luz de armado}{\begin{tikzpicture}[x=0.01350cm,y=0.01350cm,font=\scriptsize]
 \draw[thick,black] (-170.00,12.70) -- (100.00,12.70) -- (100.00,280.80) -- (-170.00,280.80) -- cycle;
@@ -954,7 +954,7 @@ k_b=\frac{A_b\,E}{l}=\frac{201.1\cdot207}{40.7}=1\,023\,\mathrm{kN/mm}\,,\quad C
 \end{tikzpicture}}
 \paso{Amplitud y resistencia}{Con la palanca incluida. $S_e=129$\,MPa es la resistencia a fatiga de un M16 8.8 de rosca laminada. El factor 2 es el que usa el proyecto en los mecanismos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_a=\frac{C\,(T+Q)}{2\,A_t}=\frac{0.337\cdot 7\,694}{2\cdot157}=\boxed{8.2\,\mathrm{MPa}}\,,\quad\sigma_i=\frac{91\,000}{157}=580\,\mathrm{MPa}\\[2pt]
 S_a=\frac{S_e\,(S_{ut}-\sigma_i)}{S_{ut}+S_e}=\frac{129\,(830-580)}{830+129}=33.7\,\mathrm{MPa}\,,\quad\frac{S_a}{2}=\boxed{16.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-35 y 8-38, tabla 8-17}
-\pasoesq{Control con la regla literal de AISC}{Si lo apretado no es todo de acero, la norma manda contar toda la carga y la palanca en el bulón, como si no hubiera pretensado. Es una cota: mientras la junta no se separe, el bulón recibe solo la parte $C$. Que decida una regla o la otra queda como Supuesto S-CR71.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{T+Q}{A_t}=\frac{7\,694}{157}=\boxed{49.0\,\mathrm{MPa}}\,,\quad F_{TH}=48\,\mathrm{MPa}\,,\quad\frac{S}{F_{TH}}=1.02\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3.4 y tabla A-3.1, categoría G}{
+\pasoesq{Control con la regla literal de AISC}{Si lo apretado no es todo de acero, la norma manda contar toda la carga y la palanca en el bulón, como si no hubiera pretensado. Es una cota: mientras la junta no se separe, el bulón recibe solo la parte $C$. Se informa como dato: rige la rigidez de la junta (Decisión interna D-CR62).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{T+Q}{A_t}=\frac{7\,694}{157}=\boxed{49.0\,\mathrm{MPa}}\,,\quad F_{TH}=48\,\mathrm{MPa}\,,\quad\frac{S}{F_{TH}}=1.02\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3.4 y tabla A-3.1, categoría G}{
 % esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.30) -- (0.00,0.00) -- (2.75,0.00);
@@ -1671,8 +1671,7 @@ S=\left[\frac{6\,889}{3\,394}+\frac{3.02\cdot10^6\cdot116.5}{21.13\cdot10^6}+28.
 Origen: Decisión interna D-CR60. El pedido del KL2 informa la fuerza sobre el eje hueco: 6.7\,kN en servicio y 9.4\,kN con la rueda patinando, en cualquier dirección, y hasta 4.4\,kN a lo largo del eje, todo a la vez que un momento de 1.43\,kN·m en servicio y 1.66\,kN·m patinando.
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
-S-CR70 & El eje hueco del KL2 admite el momento $M_K$ junto con las dos fuerzas & Confirmación escrita de Lentax con el pedido, para los valores de la sección anterior\\
-S-CR71 & La fatiga de los bulones de las patas la decide la rigidez de la junta (Shigley) y no la regla de AISC para juntas sin pretensar & Con una Decisión interna. Con la regla de AISC el uso es 1.02 y hay que cambiar el soporte\\\bottomrule\end{tabularx}\end{center}
+S-CR70 & El eje hueco del KL2 admite el momento $M_K$ junto con las dos fuerzas & Confirmación escrita de Lentax con el pedido, para los valores de la sección anterior\\\bottomrule\end{tabularx}\end{center}
 \section{Referencias}
 \begin{enumerate}\itemsep1pt
 \item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F, H y J y apéndice 3.
