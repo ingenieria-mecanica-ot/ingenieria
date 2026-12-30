@@ -94,8 +94,8 @@ def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
     c, r, _ = principales(sx, txy, sy); x0, x1 = min(c - r, 0) - .85 * r, max(c + r, 0) + .95 * r; e = E(ancho, x0, x1, n); d = .045 / e.k
     e.fle((x0, 0), (x1, 0), c=N, e='thin').tex(x1, -.05 * r, r'$\sigma$', 'north east').fle((0, -1.15 * r), (0, 1.3 * r), c=N, e='thin').tex(.04 * r, 1.3 * r, r'$\tau$', 'north west')
     e.cir(c, 0, r).linea((sx, txy), (sy, -txy), e='thin').raw(rf'\fill[{R}] {pt((sx, txy))} circle ({d:.2f}) {pt((sy, -txy))} circle ({d:.2f});')
-    e.tex(sx + .05 * r, txy + .05 * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
-    e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, rf'$\sigma_1={c + r:.0f}$', 'south west').tex(c - r - .04 * r, .03 * r, rf'$\sigma_2={c - r:.0f}$', 'south east')
+    e.tex(sx + .05 * r, txy + (.05 if abs(txy) > .3 * r else .6) * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
+    e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, rf'$\sigma_1={c + r:.0f}$', 'south west').tex(c - r - .04 * r, .03 * r, rf'$\sigma_2={round(c - r) + 0:.0f}$', 'south east')
     e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
 def principales(sx, txy, sy=0.):
     """Centro, radio y ángulo (grados) de la dirección principal. Shigley 11.ª ed. SI, ec. 3-10, 3-13 y 3-14."""
@@ -162,13 +162,14 @@ def contacto(b, p, ancho=9., nu=.3, n='contacto'):
     return '% esq:contacto\n' + e.out()
 def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     """Curva S-N de AISC 360-22, apéndice 3, con el punto verificado. Escala log-log."""
-    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, F(10**7.35)) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
+    lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(max(S, FTH / 6), F(10**7.35)) * .6); Sd = max(S, 10**ymin * 1.05)      # un rango muy chico se dibuja al pie, con su valor
+    ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
     e.linea((0, top + .2), (0, 0), (2.75, 0), e='thin'); q = [10**(4.9 + i * .05) for i in range(50)]; q = [v for v in q if lx(v) <= 2.65]; e.linea(*[(lx(v), ly(F(v))) for v in q])
     for v, t in ((1e5, r'$10^5$'), (1e6, r'$10^6$'), (1e7, r'$10^7$')): e.linea((lx(v), 0), (lx(v), -.05), e='thin').tex(lx(v), -.07, t, 'north')
     e.tex(2.75, -.32, 'ciclos', 'north east').tex(.06, top + .2, r'$S$ (MPa)', 'north west')
     e.tex(2.75, top + .2, f'categoría {cat}', 'north east')
-    x = lx(n); e.raw(rf'\draw[very thin,dashed] {pt((x, 0))} -- {pt((x, ly(F(n))))} -- {pt((0, ly(F(n))))};').raw(rf'\draw[very thin,dashed,{R}] {pt((0, ly(S)))} -- {pt((x, ly(S)))}; \fill[{R}] {pt((x, ly(S)))} circle (.045);')
-    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(S), f'{S:.0f}', 'east', R); return '% esq:fatiga\n' + e.out()
+    x = lx(n); e.raw(rf'\draw[very thin,dashed] {pt((x, 0))} -- {pt((x, ly(F(n))))} -- {pt((0, ly(F(n))))};').raw(rf'\draw[very thin,dashed,{R}] {pt((0, ly(Sd)))} -- {pt((x, ly(Sd)))}; \fill[{R}] {pt((x, ly(Sd)))} circle (.045);')
+    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(Sd), f'{S:.0f}', 'east', R); return '% esq:fatiga\n' + e.out()
 def ciclo(s, t, ancho=4.6, inv=True):
     """Tensión en una vuelta: se invierte (inv) o va de 0 al máximo."""
     e = E(ancho, -1.6, 7.2, 'ciclo'); f = (lambda x: 1.3 * math.sin(x)) if inv else (lambda x: .9 * (1 - math.cos(x))); e.fle((0, 0), (7, 0), c=N, e='thin').fle((0, -1.7 if inv else -.3), (0, 2.3), c=N, e='thin').tex(6.9, -.12, 'giro' if inv else 'tiempo', 'north east').tex(.15, 2.3, r'$\sigma$', 'north west')

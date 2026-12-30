@@ -2,15 +2,10 @@
 u hacia el interior del puente, v hacia arriba [mm]. Solo dibuja: los valores entran ya calculados."""
 import math
 import numpy as np
-from esquemas import FIGS, E, R, Z, N, mohr, elemento, diagramas
+from esquemas import E, R, Z, N, mohr, elemento, diagramas
+from dibujos_u import kn, registrar, bulon, apriete, voladizo, espesor, grupo, filete
 
 U0, U1, V0, V1, BC, EV = -150, 150, -137.5, 187.5, 60, -12.5              # placa G, medio cordón y altura de su eje
-kn = lambda x, d=1: f'{x / 1e3:.{d}f}'
-
-
-def registrar(nombre, codigo):
-    """Suma al control por imagen una figura escrita a mano."""
-    FIGS.append((nombre, codigo)); return codigo
 
 
 def frente(P, ancho=4.6, nom='', tubo=True, m=60):
@@ -47,34 +42,12 @@ def giro(P, N_, Mu, dv, ancho=5.0, T=None):
     return e.out()
 
 
-def bulon(T=None, V=None, lg=False, area=None, ancho=4.4, rosca=False, nom='bulon'):
-    """Bulón M20 en corte: cabeza, arandela, placa G y base roscada."""
-    e = E(ancho, -62, 78, nom)
-    e.rer(-50, 0, -10, 12.7, paso=2.4).rer(10, 0, 50, 12.7, paso=2.4).rer(-50, -31.75, -10, 0, ang=-45, paso=2.4).rer(10, -31.75, 50, 0, ang=-45, paso=2.4)
-    e.rec(-18.5, 12.7, 18.5, 16.8, e='thin').rec(-16, 16.8, 16, 29.3).rec(-10, -28.2, 10, 16.8, f='fill=white')
-    for y in range(-27, 0, 3): e.linea((-10, y), (-8, y + 1.5), (-10, y + 3), e='very thin').linea((10, y), (8, y + 1.5), (10, y + 3), e='very thin')
-    e.eje((0, -40), (0, 38)).tex(52, 6, 'G', 'west').tex(52, -11, 'UT', 'west')
-    if T: e.fle((0, 30), (0, 56)).tex(4, 50, f'$T={kn(T)}$ kN', 'west', R)
-    if V: e.fle((-62, 6.3), (-51, 6.3)).tex(-64, 6.3, f'$V={kn(V)}$ kN', 'east', R).fle((62, -26), (51, -26))
-    if lg: e.cota((-18.5, 0), (-18.5, 16.8), '$l_g=16.8$', .75, c=R, lado='b')
-    if area: e.linea((-12, 0), (12, 0), e='very thick', c=R).ref((8, 0), (30, 40), area, c=R)
-    if rosca: e.linea((-10, -27.7), (-10, -4), e='very thick', c=R).linea((10, -27.7), (10, -4), e='very thick', c=R).cota((-50, -27.7), (-50, -4.4), rosca, .3, c=R)
-    return e.out()
-
-
 def corte(P, Vu, Vv, i, Vt, ancho=5.0):
     """Corte de cada bulón, a escala, sobre el patrón."""
     e = frente(P, ancho, 'corte', tubo=False, m=30); s = 45 / max(math.hypot(a, b) for a, b in zip(Vu, Vv))
     for k, (u, v) in enumerate(P): e.fle((u, v), (u + Vu[k] * s, v + Vv[k] * s), c=R if k == i else Z)
     u, v = P[i]; e.tex(u + (15 if u < 0 else -15), v + 6, f'$V_{{{i + 1}}}={kn(math.hypot(Vu[i], Vv[i]))}$', 'west' if u < 0 else 'east', R, f=True, libre=True).tex(0, 0, f'$V_u={kn(Vt[0])}$', 'south').tex(0, -4, f'$V_v={kn(Vt[1])}$', 'north')
     return e.out()
-
-
-def apriete(Tb, V, ancho=4.4):
-    """Rozamiento: el pretensado aprieta las dos chapas y la fuerza tira en el plano."""
-    e = E(ancho, -75, 75, 'apriete'); e.rer(-45, 0, 45, 12.7).rer(-45, -31.75, 45, 0, ang=-45)
-    e.fle((0, 40), (0, 14), f'$T_b={Tb:.0f}$ kN', Z).fle((0, -58), (0, -33), c=Z).fle((-70, 6.3), (-47, 6.3)).tex(-72, 6.3, f'$V={kn(V)}$ kN', 'east', R)
-    e.linea((-45, 0), (45, 0), e='very thick', c=R).ref((38, 0), (52, -14), r'$\mu$', c=R); return e.out()
 
 
 def borde(P, i, lc, d, ancho=4.0):
@@ -100,21 +73,6 @@ def linea_flex(P, lin, beff, bmax, ini, ancho=4.8):
     if h: e.cota((a, f), (b, f), f'$b_{{ef}}={beff:.0f}$', -.5 if s < 0 else .5, c=R)
     else: e.cota((f, a), (f, b), f'$b_{{ef}}={beff:.0f}$', .35 if s < 0 else -.35, c=R)
     return e.out()
-
-
-def voladizo(T, b, M, ancho=5.2, apoyo='cara del cordón', carga='bulones', pieza='franja'):
-    """Ménsula desde la cara del cordón: carga, corte y momento. Convención: dM/dx = V, con la carga hacia arriba en la punta."""
-    v = [(0, 0), (0, -T / 1e3), (b, -T / 1e3), (b, 0)]; m = [(0, 0), (0, M / 1e6), (b, 0)]
-    return diagramas([('V', 'kN', v), ('M', 'kN·m', m)], ancho, 'voladizo', [(0, apoyo), (b, carga)], dict(apoyo='izq', cargas=[(b, f'${kn(T)}$ kN', 1)], nombre=pieza))
-
-
-def espesor(sig, fy, ancho=5.0):
-    """Distribución de la tensión en el espesor: elástica (la que hay) y plástica (la que resiste)."""
-    e = E(ancho, -78, 132, 'espesor'); e.rer(-66, -20, -50, 20, paso=2.4).cota((-66, -20), (-66, 20), '12.7', .3)
-    e.macizo([(0, 0), (0, 20), (28, 20)], R, .2).macizo([(0, 0), (0, -20), (-28, -20)], Z, .2).linea((0, 20), (28, 20), (-28, -20), (0, -20), e='semithick').linea((0, -23), (0, 23), e='thin')
-    e.macizo([(92, 0), (92, 20), (120, 20), (120, 0)], R, .2).macizo([(92, 0), (92, -20), (64, -20), (64, 0)], Z, .2).linea((92, 20), (120, 20), (120, 0), (64, 0), (64, -20), (92, -20), e='semithick').linea((92, -23), (92, 23), e='thin')
-    e.tex(16, 24, f'${sig:.0f}$ MPa', 'south', R).tex(106, 24, f'$F_y={fy:.0f}$ MPa', 'south', R).tex(0, -27, 'elástica', 'north').tex(92, -27, 'plástica', 'north')
-    return '% esq:tensiones\n' + e.out()
 
 
 CONT = lambda H, L, c, f: [(c, 0), (H, 0), (H, f), (f, L), (0, L), (0, c)]
@@ -143,22 +101,6 @@ def pared(rk, ancho=4.4):
     e = E(ancho, -95, 95, 'pared'); e.rer(-60, -60, 60, 60, paso=2.6).rec(-54, -54, 54, 54, f='fill=white', e='thin').rer(-6.35, -95, 6.35, -60, paso=2.2)
     e.filete(6.35, -60, 7, 1, -1).filete(-6.35, -60, 7, -1, -1).raw(rf'\draw[thick,dashed,{R}] (-57,-57) .. controls (-25,-57) and (-15,-38) .. (0,-38) .. controls (15,-38) and (25,-57) .. (57,-57);')
     e.fle((0, -128), (0, -97), f'$R={kn(rk)}$ kN', a_='west').cota((-60, 60), (60, 60), '$B=120$', .3); return e.out()
-
-
-def grupo(segs, h, q, lados, ancho=4.4, nom='grupo', marca=None):
-    """Grupo de filetes: tramos (en el plano) y el punto más exigido."""
-    xs = [p[0] for s in segs for p in s]; ys = [p[1] for s in segs for p in s]; L = max(max(xs) - min(xs), max(ys) - min(ys)); xm, ym = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
-    e = E(ancho, xm - .8 * L, xm + .8 * L, nom)
-    for a, b in segs: e.linea(a, b, e='line width=2pt')
-    if marca: e.raw(rf'\fill[{R}] ({marca[0]:.1f},{marca[1]:.1f}) circle ({.07 / e.k:.1f});').ref(marca, (marca[0] + .12 * L, marca[1] + .16 * L), f'$q={q:.0f}$ N/mm', c=R)
-    a, b = segs[lados]; e.cota(a, b, f'{math.hypot(b[0] - a[0], b[1] - a[1]):.0f}', -.5 if a[1] == b[1] else .3)
-    e.tex(min(xs) - .1 * L, max(ys) + .1 * L, f'$\\triangle\\,z{h:.0f}$', 'south east'); return e.out()
-
-
-def filete(h, ancho=3.8):
-    """Garganta del filete."""
-    e = E(ancho, -30, 34, 'filete'); e.rer(-26, -12, 26, 0, paso=2.4).rer(-26, 0, -14 + 8, 26, ang=-45, paso=2.4)
-    e.pol([(-6, 0), (10, 0), (-6, 16)], f='fill=black!15').linea((-6, 0), (2, 8), e='very thick', c=R).ref((-1, 5), (10, 18), f'$a=0.707\\cdot{h:.0f}$', c=R).cota((-6, 0), (10, 0), f'$z={h:.0f}$', -1.05); return e.out()
 
 
 def seccion_nervio(s, t, ancho=4.8):

@@ -1,3 +1,4 @@
+%% contenido: union, pieza, fatiga
 % =====================================================================
 %  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
 %  Autor: Federico Allegri
@@ -141,8 +142,8 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{UA-6 · Brida BS} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{4}
-\newcommand{\FechaRev}{24 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{5}
+\newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -203,9 +204,9 @@
          piezanueva/.style={line width=4pt,nueva},
          libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
          soldadura/.style={fill=black!75},                               % sección de filete
-         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0.0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
                          \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
-         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0.0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
                           \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
                           \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
          empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
@@ -245,6 +246,16 @@
 % =====================================================================
 %  PORTADA
 % =====================================================================
+\usetikzlibrary{patterns.meta}
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
+  \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 
 \begin{titlepage}
 \centering
@@ -257,18 +268,18 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Separación y distancias a borde (J3.4--J3.6)} & 0{,}89 & \cumple\\
-Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & 0{,}78 & \cumple\\
-Barrido de rosca de BS-UT en servicio (J4.2) & 0{,}65 & \cumple\\
-Chapa G1 en la base (J4, F11) & 0{,}37 & \cumple\\
-Filete G1--BS-G (J2.4) & 0{,}33 & \cumple\\
-Flexión de BS-G por la tracción del bulón (F11) & 0{,}32 & \cumple\\
-Fatiga (AISC 360-22, ap.~3): Placa BS-G a flexión & 0{,}39 & \cumple\\
+\textbf{Separación y distancias a borde (J3.4--J3.6)} & 0.89 & \cumple\\
+Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & 0.78 & \cumple\\
+Barrido de rosca de BS-UT en servicio (J4.2) & 0.65 & \cumple\\
+Chapa G1 en la base (J4, F11) & 0.30 & \cumple\\
+Flexión de BS-G por la tracción del bulón (F11) & 0.29 & \cumple\\
+Filete G1--BS-G (J2.4) & 0.29 & \cumple\\
+Fatiga (AISC 360-22, ap.~3): Placa BS-G a flexión & 0.35 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
 Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
-Cargas & RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN\\
+Cargas & RISA-3D V28, siete posiciones del carro, contrapeso 35~kN\\
 Geometría & STEP del 24 dic 2026 (10.03 - Scrapper)\\
 Cálculo & \texttt{memorias/puente/uniones/UA6-brida-BS/calc.py}\\
 Elaboró & \Autor\\
@@ -283,12 +294,10 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica a resistencia la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 ISO 7412 con arandela ISO 7416 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
+\item \textbf{Piezas:} BS-G (F-24, 12.7~mm), BS-UT (F-36, 31.75~mm, agujeros roscados M20), G1 y G2 (F-24, 12.7~mm), N1 (F-24, 12.7~mm), 6 bulones M20$\times$45 10.9 ISO 7412 con arandela ISO 7416 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
 \item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera con su metal base.
 \item \textbf{Fuera del alcance:} los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
 \end{itemize}
-\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth]{vista.png}
-\caption{Brida BS sobre la testera y barras que llegan (STEP, radio de 450~mm alrededor de la brida).}\end{figure}
 Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$, $z = \pm750$).
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
@@ -297,6 +306,7 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
 3 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
 4 & 24 dic 2026 & Emisión con bulones ISO 7412, tuercas ISO 7414 y arandelas ISO 7416.\\
+5 & 30 dic 2026 & Emisión con las corridas V28, cuerpos libres, diagramas de esfuerzos y tensiones.\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
@@ -310,9 +320,9 @@ IRAM-IAS U 500-42 / U 500-503 & t.~1 & Chapas F-24 y pieza roscada F-36\\
 
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
-\item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$, con el uso sin $\phi$ y el factor de seguridad global limpio $n$. ISO: esfuerzo $\times\nu$ contra la resistencia sin dividir, salvo en los bulones pretensados, donde §6.3 trae su propio coeficiente $\nu_T$ y se compara la fuerza de servicio. \hfill\textit{Decisión interna D-65, D-66, D-97, D-98}
+\item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1.5; II 1.33; III 1.2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$, con el uso sin $\phi$ y el factor de seguridad global limpio $n$. ISO: esfuerzo $\times\nu$ contra la resistencia sin dividir, salvo en los bulones pretensados, donde §6.3 trae su propio coeficiente $\nu_T$ y se compara la fuerza de servicio. \hfill\textit{Decisión interna D-65, D-66, D-97, D-98}
 \item Esfuerzos de extremo del modelo estructural tal cual, sin modelos propios; en la cruz vertical, N y V con momentos nulos. Cada chequeo usa una sola combinación y posición. \hfill\textit{Decisión interna D-46, D-68, D-107}
-\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-129}
+\item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
 \item Pretensado de los M20 10.9: $T_b$ = 179~kN (AISC 360-22 t.J3.1M). El control ISO conserva su fuerza de cálculo $F_p$ = 155~kN (t.14). \hfill\textit{Decisión interna D-126}
 \item Electrodo E70 ($F_{EXX} = 480$~MPa); filetes de cartela de 6~mm. \hfill\textit{Decisión interna D-94, D-102}
 \item Las roscas de la base no pueden barrerse: el bulón tiene que romper antes que la rosca, con área nominal. \hfill\textit{Decisión interna D-19}
@@ -323,10 +333,10 @@ IRAM-IAS U 500-42 / U 500-503 & t.~1 & Chapas F-24 y pieza roscada F-36\\
 \begin{tabular}{@{}p{1.5cm}p{11.2cm}p{2.2cm}@{}}\toprule
 ID & Interpretación & Efecto\\\midrule
 I-UA6-1 & Bulón ISO 10.9 como «threaded part» de AISC t.J3.2 con $F_u = 1000$~MPa: $F_{nt} = 750$, $F_{nv} = 450$~MPa (rosca en el plano de corte). Criterio común con BLT y BSR. & B1--B3\\
-I-UA6-3 & Barrido de rosca por rotura a corte J4.2 sobre el cilindro de la rosca interior, con el área del perfil básico M20$\times$2,5 y $L_e$ = espesor $-$ 1 paso de entrada. & R1, R2\\
+I-UA6-3 & Barrido de rosca por rotura a corte J4.2 sobre el cilindro de la rosca interior, con el área del perfil básico M20$\times$2.5 y $L_e$ = espesor $-$ 1 paso de entrada. & R1, R2\\
 I-UA6-4 & Tracción en bulones con giro alrededor del borde comprimido de la placa y sin acción de palanca: la tracción aplicada máxima es una fracción chica del pretensado y la junta no se despega (J3.7). & B2, B3, P1\\
 I-UA6-5 & Los filetes G1--BS-G y G2--BS-G toman todo el esfuerzo de su barra (sin descontar G1/G2--columna); los N1 son constructivos, sin carga asignada. & W2, W3, P2, P3\\
-I-UA6-6 & Flexión de BS-G como voladizo desde el rigidizador más próximo ($b = 73{,}6$~mm) en una franja de 120~mm. & P1\\
+I-UA6-6 & Flexión de BS-G como voladizo desde el rigidizador más próximo ($b = 73.6$~mm) en una franja de 120~mm. & P1\\
 I-UA6-8 & Filete BS-UT--testera calculado solo en los tramos rectos (1026~mm), con la compresión incluida. & W1\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
@@ -359,85 +369,85 @@ La geometría se mide en el STEP del CAD (24 dic 2026): contornos de chapa, aguj
 \node[rotulo pieza,fill=white,inner sep=0.5pt] at (3.900,0.780) {G1};
 \node[rotulo pieza,fill=white,inner sep=0.5pt] at (3.120,2.860) {CT};
 \node[rotulo pieza,fill=white,inner sep=0.5pt] at (7.800,1.820) {N1};
-\sgcota{0,0}{0.780,0}{-0.55}{30}
-\sgcota{0.780,0}{5.460,0}{-0.55}{180}
-\sgcota{5.460,0}{10.140,0}{-0.55}{180}
-\sgcota{0,0}{10.920,0}{-1.15}{420}
+\sgcota{0,0}{0.780,0}{-0.85}{30}
+\sgcota{0.780,0}{5.460,0}{-0.85}{180}
+\sgcota{5.460,0}{10.140,0}{-0.85}{180}
+\sgcota{0,0}{10.920,0}{-1.4}{420}
 \sgcota{10.920,0}{10.920,0.780}{-0.6}{30}
 \sgcota{10.920,0.780}{10.920,4.940}{-0.6}{160}
 \sgcota{10.920,0}{10.920,5.720}{-1.25}{220}
-\draw[cota1] (11.178,5.978) -- (10.678,5.478) node[pos=0,above right,font=\footnotesize,inner sep=1pt] {R\,31,75};
+\draw[cota1] (11.178,5.978) -- (10.678,5.478) node[pos=0,above right,font=\footnotesize,inner sep=1pt] {R\,31.75};
 \sgcota{4.420,5.720}{10.868,5.720}{0.55}{248 (G2 sobre G)}
-\node[font=\scriptsize,align=left,anchor=north west] at (0,-1.45) {Agujeros $\varnothing$22 en BS-G; roscados M20 en BS-UT (bajo BS-G). Distancia mínima al borde: 29,3 (esquina R\,31,75).};
+\node[font=\scriptsize,align=left,anchor=north west] at (0,-1.75) {Agujeros $\varnothing$22 en BS-G; roscados M20 en BS-UT (bajo BS-G). Distancia mínima al borde: 29.3 (esquina R\,31.75).};
 \draw[-{Stealth[length=3pt]},line width=0.4pt] (-0.9,-1.0) -- (-0.3,-1.0) node[right,font=\scriptsize]{$x$}; \draw[-{Stealth[length=3pt]},line width=0.4pt] (-0.9,-1.0) -- (-0.9,-0.4) node[above,font=\scriptsize]{$z$};
 \end{tikzpicture}
 \caption{BS-G en planta: bulones, columna (CT), cartelas G1 y G2 y rigidizadores N1 en corte. Cotas en mm desde los bordes.}\end{figure}
 \begin{figure}[H]\centering
-\begin{tikzpicture}
-\draw[chapa corte inv] (0.000,0.000) rectangle (14.700,0.477);
-\draw[chapa corte] (0.900,0.477) rectangle (13.500,1.431);
-\draw[chapa corte inv] (0.900,1.431) rectangle (13.500,1.812);
-\draw[chapa vista] (5.700,1.812) -- (13.434,1.812) -- (13.434,3.879) -- (11.295,5.526) -- (5.700,5.526) -- cycle;
-\draw[perfil] (3.300,1.812) rectangle (5.700,6.327);
-\draw[sg/fina,decorate,decoration={zigzag,segment length=4pt,amplitude=1.2pt}] (3.150,6.327) -- (5.850,6.327);
-\draw[bulon v] (1.500,0.132) rectangle (2.100,1.932);
-\draw[arandela] (1.245,1.812) rectangle (2.355,1.932);
-\draw[hex] (1.350,1.932) rectangle (2.250,2.307);
-\draw[eje] (1.800,-0.183) -- (1.800,2.487);
-\draw[bulon v] (6.900,0.132) rectangle (7.500,1.932);
-\draw[arandela] (6.645,1.812) rectangle (7.755,1.932);
-\draw[hex] (6.750,1.932) rectangle (7.650,2.307);
-\draw[eje] (7.200,-0.183) -- (7.200,2.487);
-\draw[bulon v] (12.300,0.132) rectangle (12.900,1.932);
-\draw[arandela] (12.045,1.812) rectangle (13.155,1.932);
-\draw[hex] (12.150,1.932) rectangle (13.050,2.307);
-\draw[eje] (12.600,-0.183) -- (12.600,2.487);
-\sgfilete{0.900,0.477}{180}{90}{0.240}
-\sgfilete{13.500,0.477}{0}{90}{0.240}
-\node[rotulo pieza,fill=white,inner sep=0.5pt] at (9.900,0.957) {BS-UT 1¼″};
-\node[rotulo pieza] at (9.300,3.927) {G2};
-\node[rotulo pieza] at (4.500,4.527) {CT};
-\node[rotulo pieza,anchor=north] at (10.200,-0.003) {tapa de la testera};
-\node[rotulo pieza,anchor=south east] at (0.840,1.827) {BS-G ½″};
-\sgcota{0.000,0.000}{0.000,0.477}{0.5}{15,9}
-\sgcota{0.900,0.477}{0.900,1.431}{1.4}{31,75}
-\sgcota{0.900,1.431}{0.900,1.812}{0.75}{12,7}
-\sgcota[right]{7.500,0.132}{7.500,0.477}{-0.55}{11,5}
-\draw[line width=0.4pt,-{Stealth[length=4pt,width=2.4pt]}] (15.900,0.927) -- (13.560,0.537);
-\draw[line width=0.5pt] (15.900,0.927) -- (14.400,0.927);
-\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] (15.900,0.837) -- (14.400,0.837);
-\draw[line width=0.5pt,fill=white] (15.030,0.927) -- (15.270,0.927) -- (15.030,1.127) -- cycle;
-\node[font=\scriptsize,anchor=west] at (15.290,1.047) {z8};
-\draw[line width=0.5pt] (15.900,0.927) circle (0.09);
-\draw[line width=0.4pt,-{Stealth[length=4pt,width=2.4pt]}] (15.900,2.577) -- (13.454,1.862);
-\draw[line width=0.5pt] (15.900,2.577) -- (14.400,2.577);
-\draw[line width=0.5pt,fill=white] (15.030,2.577) -- (15.270,2.577) -- (15.030,2.777) -- cycle;
-\draw[line width=0.5pt,fill=white] (15.030,2.577) -- (15.270,2.577) -- (15.030,2.377) -- cycle;
-\node[font=\scriptsize,anchor=west] at (15.290,2.697) {z6};
+\begin{tikzpicture}[x=0.02097cm,y=0.02097cm,font=\scriptsize]
+\path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-250.00,-15.90) -- (250.00,-15.90) -- (250.00,0.00) -- (-250.00,0.00) -- cycle;
+\draw[thick,black] (-250.00,-15.90) -- (250.00,-15.90) -- (250.00,0.00) -- (-250.00,0.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-210.00,0.00) -- (210.00,0.00) -- (210.00,31.75) -- (-210.00,31.75) -- cycle;
+\draw[thick,black] (-210.00,0.00) -- (210.00,0.00) -- (210.00,31.75) -- (-210.00,31.75) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-210.00,31.75) -- (210.00,31.75) -- (210.00,44.45) -- (-210.00,44.45) -- cycle;
+\draw[thick,black] (-210.00,31.75) -- (210.00,31.75) -- (210.00,44.45) -- (-210.00,44.45) -- cycle;
+\draw[thin,black] (-130.00,44.45) -- (-50.00,44.45) -- (-50.00,170.00) -- (-130.00,170.00) -- cycle;
+\draw[thin,black] (-130.00,170.00) -- (-50.00,170.00);
+\draw[thin,black] (-40.00,44.45) -- (207.80,44.45) -- (207.80,113.40) -- (136.50,168.30) -- (-40.00,168.30) -- cycle;
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (-90.00,125.00) {CT};
+\node[anchor=center,black,inner sep=1.2pt,rotulo] at (70.00,125.00) {G2};
+\draw[thick,black,fill=white] (-190.00,3.45) -- (-170.00,3.45) -- (-170.00,48.45) -- (-190.00,48.45) -- cycle;
+\draw[thin,black,fill=white] (-198.50,44.45) -- (-161.50,44.45) -- (-161.50,48.45) -- (-198.50,48.45) -- cycle;
+\draw[thick,black,fill=white] (-195.00,48.45) -- (-165.00,48.45) -- (-165.00,60.95) -- (-195.00,60.95) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-180.00,-8.00) -- (-180.00,70.45);
+\draw[thick,black,fill=white] (-10.00,3.45) -- (10.00,3.45) -- (10.00,48.45) -- (-10.00,48.45) -- cycle;
+\draw[thin,black,fill=white] (-18.50,44.45) -- (18.50,44.45) -- (18.50,48.45) -- (-18.50,48.45) -- cycle;
+\draw[thick,black,fill=white] (-15.00,48.45) -- (15.00,48.45) -- (15.00,60.95) -- (-15.00,60.95) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-8.00) -- (0.00,70.45);
+\draw[thick,black,fill=white] (170.00,3.45) -- (190.00,3.45) -- (190.00,48.45) -- (170.00,48.45) -- cycle;
+\draw[thin,black,fill=white] (161.50,44.45) -- (198.50,44.45) -- (198.50,48.45) -- (161.50,48.45) -- cycle;
+\draw[thick,black,fill=white] (165.00,48.45) -- (195.00,48.45) -- (195.00,60.95) -- (165.00,60.95) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (180.00,-8.00) -- (180.00,70.45);
+\filldraw[thin,fill=black!75] (-210.00,0.00) -- (-218.00,0.00) -- (-210.00,8.00) -- cycle;
+\filldraw[thin,fill=black!75] (210.00,0.00) -- (218.00,0.00) -- (210.00,8.00) -- cycle;
+\draw[very thin,black!65] (-212.38,0.00) -- (-260.08,0.00) (-212.38,31.75) -- (-260.08,31.75);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-257.69,0.00) -- (-257.69,31.75);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-259.12,15.88) {31.75};
+\draw[very thin,black!65] (-212.38,31.75) -- (-260.08,31.75) (-212.38,44.45) -- (-260.08,44.45);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-257.69,21.26) -- (-257.69,31.75); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-257.69,54.94) -- (-257.69,44.45);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-257.69,56.37) {12.7};
+\draw[very thin,black!65] (252.38,-15.90) -- (276.23,-15.90) (252.38,0.00) -- (276.23,0.00);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (273.85,-26.39) -- (273.85,-15.90); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (273.85,10.49) -- (273.85,0.00);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (273.85,-27.82) {15.9};
+\draw[very thin,black] (60.00,38.00) -- (250.00,78.00); \fill[black] (60.00,38.00) circle (1.19);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (251.91,78.00) {BS-G};
+\draw[very thin,black] (95.00,14.00) -- (255.00,40.00); \fill[black] (95.00,14.00) circle (1.19);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (256.91,40.00) {BS-UT, z8 todo alrededor};
+\draw[very thin,black] (-60.00,-8.00) -- (-40.00,-42.00); \fill[black] (-60.00,-8.00) circle (1.19);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (-38.09,-42.00) {tapa de la testera};
 \end{tikzpicture}
 \caption{Corte por una fila de bulones; G2 y la columna, detrás del plano de corte. Filete BS-UT--testera z8 todo alrededor; filetes de G1 y G2 sobre BS-G z6 a ambos lados (ISO 2553). La punta del bulón queda dentro de BS-UT.}\end{figure}
 \begin{table}[H]\centering\small
 \caption{Datos por pieza (superíndice: pieza).}
 \begin{tabular}{@{}p{2.2cm}p{4.2cm}p{4.0cm}p{4.6cm}@{}}\toprule
 Pieza & Dato & Valor & Origen\\\midrule
-BS-G & $t^{G}$, $F_y^{G}$, $F_u^{G}$ & 12,7~mm; 235; 360~MPa & CAD; IRAM-IAS U 500-42 t.1 (D-94)\\
-BS-G & agujero $d_h$; borde mínimo $e_{\min}$ & 22~mm; 29{,}3~mm & CAD (esquina R\,31,75)\\
-BS-UT & $t^{UT}$, $F_y^{UT}$, $F_u^{UT}$ & 31,75~mm; 345; 490~MPa & CAD; IRAM-IAS U 500-503 t.1 ($16<e\le40$)\\
-Bulón & $d$, $P$, $A_b$, $A_s$ & 20; 2,5~mm; 314,2; 245~mm$^2$ & ISO 5049-1 t.14\\
-Bulón & $R_{p0,2}$; $R_m$ & 900; 1000--1200~MPa & ISO 5049-1 §6.3.1.3\\
-Bulón & $T_b$; $F_p$; $l_g$ & 179~kN; 155~kN (ISO); 16,7~mm (arandela 4 + BS-G) & AISC t.J3.1M (D-126); ISO t.14; CAD\\
-Unión & $\mu$; $n_s$; $h_f$ & 0,30; 1; 1 & ISO t.12 / AISC J3.9 (clase A)\\
-G1 & base sobre BS-G; alto & 60~mm; 222,9~mm & CAD\\
-G2 & base sobre BS-G; alto & 247,8~mm; 123,9~mm & CAD\\
+BS-G & $t^{G}$, $F_y^{G}$, $F_u^{G}$ & 12.7~mm; 235; 360~MPa & CAD; IRAM-IAS U 500-42 t.1 (D-94)\\
+BS-G & agujero $d_h$; borde mínimo $e_{\min}$ & 22~mm; 29.3~mm & CAD (esquina R\,31.75)\\
+BS-UT & $t^{UT}$, $F_y^{UT}$, $F_u^{UT}$ & 31.75~mm; 345; 490~MPa & CAD; IRAM-IAS U 500-503 t.1 ($16<e\le40$)\\
+Bulón & $d$, $P$, $A_b$, $A_s$ & 20; 2.5~mm; 314.2; 245~mm$^2$ & ISO 5049-1 t.14\\
+Bulón & $R_{p0.2}$; $R_m$ & 900; 1000--1200~MPa & ISO 5049-1 §6.3.1.3\\
+Bulón & $T_b$; $F_p$; $l_g$ & 179~kN; 155~kN (ISO); 16.7~mm (arandela 4 + BS-G) & AISC t.J3.1M (D-126); ISO t.14; CAD\\
+Unión & $\mu$; $n_s$; $h_f$ & 0.30; 1; 1 & ISO t.12 / AISC J3.9 (clase A)\\
+G1 & base sobre BS-G; alto & 60~mm; 222.9~mm & CAD\\
+G2 & base sobre BS-G; alto & 247.8~mm; 123.9~mm & CAD\\
 Filetes & $h^{UT}$; $h^{G1}$, $h^{G2}$ & 8~mm; 6~mm & Supuesto S-UT-1; D-94\\
-Tapa de la testera & $t$; $F_y$ & 15,9~mm; 235~MPa & CAD; Supuesto S-T07\\
+Tapa de la testera & $t$; $F_y$ & 15.9~mm; 235~MPa & CAD; Supuesto S-T07\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Requisitos de fabricación que esta memoria supone cumplidos}
 \begin{enumerate}[nosep]
-\item Caras de contacto BS-G/BS-UT sin pintura ni aceite, con laminación limpia (clase A, $\mu = 0{,}30$).
+\item Caras de contacto BS-G/BS-UT sin pintura ni aceite, con laminación limpia (clase A, $\mu = 0.30$).
 \item Apriete controlado a 179~kN con llave calibrada y marca de apriete; bulones nuevos en cada mudanza.
-\item Bulón con caña lisa de a lo sumo 16,7~mm bajo la cabeza (Supuesto S-UA6-01).
+\item Bulón con caña lisa de a lo sumo 16.7~mm bajo la cabeza (Supuesto S-UA6-01).
 \end{enumerate}
 \section{Nomenclatura}
 \begin{table}[H]\centering\small
@@ -448,7 +458,7 @@ $F$, $M$ & kN, kN\,m & Fuerza y momento de las barras sobre la brida & Modelo es
 $\nu$ & --- & Coeficiente de la ISO incluido en la combinación & ISO 5049-1 §5\\
 $v_i$, $t_i$ & kN & Corte y tracción del bulón $i$ ($\times\nu$) & Este cálculo\\
 $F_{nt}$, $F_{nv}$, $F^{\prime}_{nt}$ & MPa & Tensiones nominales del bulón & AISC t.J3.2, J3-3a\\
-$T_b$, $D_u$, $F_p$ & kN, ---, kN & Pretensado mínimo; relación medio/mínimo (1,13); fuerza del control ISO & AISC t.J3.1M, J3.9; ISO t.14\\
+$T_b$, $D_u$, $F_p$ & kN, ---, kN & Pretensado mínimo; relación medio/mínimo (1.13); fuerza del control ISO & AISC t.J3.1M, J3.9; ISO t.14\\
 $k_{sc}$ & --- & Reducción del roce por tracción & AISC J3-5a\\
 $T_a$, $N_a$ & kN & Corte y tracción admisibles del bulón pretensado & ISO §6.3.1, §6.3.2\\
 $\nu_T$, $\varphi$ & --- & Seguridad al deslizamiento; coeficiente de alargamiento & ISO t.13, t.15\\
@@ -464,155 +474,740 @@ $U$, $U_0$, $n$ & --- & DCR con $\phi$, sin $\phi$; factor de seguridad global l
 \caption{Resistencia estática (AISC 360-22 rige).}
 \begin{tabular}{@{}p{7cm}p{5.2cm}cc@{}}\toprule
 Verificación & Combinación & DCR & Estado\\\midrule
-\textbf{B8 Separación y distancias a borde (J3.4--J3.6)} & --- & \textbf{0{,}89} & \cumple\\
-R1 Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & --- & 0{,}78 & \cumple\\
-R2 Barrido de rosca de BS-UT en servicio (J4.2) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}65 & \cumple\\
-P2 Chapa G1 en la base (J4, F11) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}37 & \cumple\\
-W2 Filete G1--BS-G (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}33 & \cumple\\
-P1 Flexión de BS-G por la tracción del bulón (F11) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}32 & \cumple\\
-M2 Metal base: G1 junto a los filetes (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}29 & \cumple\\
-W3 Filete G2--BS-G (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}11 & \cumple\\
-W1 Filete BS-UT--testera (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}11 & \cumple\\
-B5 Bulón pretensado, ISO 5049-1 §6.3 (control) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}10 & \cumple\\
-M3 Metal base: G2 junto a los filetes (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}10 & \cumple\\
-P3 Chapa G2 en la base (J4, F11) & Izquierda (Tensores), LC~62 (III), N373 & 0{,}09 & \cumple\\
-B4 Deslizamiento (J3.9, J3.10) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}06 & \cumple\\
-M1 Metal base: tapa de la testera junto al filete (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}05 & \cumple\\
-B6 Aplastamiento y desgarro en BS-G (J3.11) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}05 & \cumple\\
-B1 Corte del bulón (J3.7) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}04 & \cumple\\
-B2 Tracción del bulón (J3.7) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}02 & \cumple\\
-B3 Tracción y corte del bulón (J3.8) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}02 & \cumple\\
-B7 Bloque de corte de BS-G (J4.3) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}02 & \cumple\\
+\textbf{B8 Separación y distancias a borde (J3.4--J3.6)} & --- & \textbf{0.89} & \cumple\\
+R1 Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & --- & 0.78 & \cumple\\
+R2 Barrido de rosca de BS-UT en servicio (J4.2) & Izquierda-Centro, LC~14 (I), N373 & 0.65 & \cumple\\
+P2 Chapa G1 en la base (J4, F11) & Izquierda, LC~17 (I), N373 & 0.30 & \cumple\\
+P1 Flexión de BS-G por la tracción del bulón (F11) & Izquierda-Centro, LC~14 (I), N373 & 0.29 & \cumple\\
+W2 Filete G1--BS-G (J2.4) & Izquierda, LC~17 (I), N373 & 0.29 & \cumple\\
+M2 Metal base: G1 junto a los filetes (J4.2) & Izquierda, LC~17 (I), N373 & 0.25 & \cumple\\
+W3 Filete G2--BS-G (J2.4) & Izquierda, LC~17 (I), N373 & 0.11 & \cumple\\
+W1 Filete BS-UT--testera (J2.4) & Izquierda, LC~17 (I), N373 & 0.10 & \cumple\\
+B5 Bulón pretensado, ISO 5049-1 §6.3 (control) & Izquierda, LC~17 (I), N373 & 0.10 & \cumple\\
+M3 Metal base: G2 junto a los filetes (J4.2) & Izquierda, LC~17 (I), N373 & 0.09 & \cumple\\
+P3 Chapa G2 en la base (J4, F11) & Izquierda, LC~62 (III), N373 & 0.08 & \cumple\\
+B4 Deslizamiento (J3.9, J3.10) & Izquierda, LC~17 (I), N373 & 0.06 & \cumple\\
+B6 Aplastamiento y desgarro en BS-G (J3.11) & Izquierda, LC~17 (I), N373 & 0.05 & \cumple\\
+M1 Metal base: tapa de la testera junto al filete (J4.2) & Izquierda, LC~17 (I), N373 & 0.05 & \cumple\\
+B1 Corte del bulón (J3.7) & Izquierda, LC~17 (I), N373 & 0.03 & \cumple\\
+B2 Tracción del bulón (J3.7) & Izquierda-Centro, LC~14 (I), N373 & 0.02 & \cumple\\
+B3 Tracción y corte del bulón (J3.8) & Izquierda-Centro, LC~14 (I), N373 & 0.02 & \cumple\\
+B7 Bloque de corte de BS-G (J4.3) & Izquierda, LC~17 (I), N373 & 0.01 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están soldadas a BS-G, G2 y G1; la brida es un cuerpo libre cargado por esas barras y apoyado en la testera. Su demanda es la suma de los esfuerzos de extremo de las tres barras en el nudo del modelo, trasladada por equilibrio al baricentro de cada grupo resistente.
 \paso{Fuerza de cada barra sobre la brida}{$s_g = -1$ en el extremo I y $+1$ en el J; $N>0$ es compresión. En la cruz vertical $T = M_y = M_z = 0$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_b &= s_g\,(N\,\hat x + V_y\,\hat y + V_z\,\hat z),\quad M_b = s_g\,(T\,\hat x + M_y\,\hat y + M_z\,\hat z)\end{aligned}$\par\vspace{2pt}}{Modelo estructural; Decisión interna D-107}
 \begin{table}[H]\centering\small
-\caption{Esfuerzos sobre la brida en la combinación de mayor tracción en un bulón: Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373 (kN, kN\,m; ejes del modelo).}
+\caption{Esfuerzos sobre la brida en la combinación de mayor tracción en un bulón: Izquierda-Centro, LC~14 (caso I, $\nu = 1.50$), nudo N373 (kN, kN\,m; ejes del modelo).}
 \begin{tabular}{@{}p{4.6cm}rrrrrr@{}}\toprule
 Barra & $F_x$ & $F_y$ & $F_z$ & $M_x$ & $M_y$ & $M_z$\\\midrule
-Columna 80$\times$80 (CT) & -0{,}3 & -43{,}6 & -0{,}6 & -0{,}57 & 0{,}00 & 0{,}32\\
-Cruz vertical 80$\times$80 (CVLT) & -0{,}2 & -14{,}5 & -11{,}8 & -0{,}00 & -0{,}00 & -0{,}00\\
-Saliente 50$\times$50 (S) & 1{,}1 & -5{,}8 & -0{,}1 & -0{,}08 & -0{,}01 & 0{,}08\\
-\textbf{Suma} & 0{,}6 & -63{,}9 & -12{,}5 & \multicolumn{3}{c}{(en el WP)}\\
+Columna 80$\times$80 (CT) & $-0.3$ & $-39.8$ & $-0.5$ & $-0.44$ & $0.00$ & $0.32$\\
+Cruz vertical 80$\times$80 (CVLT) & $-0.2$ & $-13.5$ & $-10.8$ & $0.00$ & $0.00$ & $0.00$\\
+Saliente 50$\times$50 (S) & $1.0$ & $-5.2$ & $-0.1$ & $-0.06$ & $-0.01$ & $0.07$\\
+\textbf{Suma} & $0.5$ & $-58.5$ & $-11.3$ & \multicolumn{3}{c}{(en el WP)}\\
 \bottomrule\end{tabular}\end{table}
 \paso{Traslado al baricentro de los bulones}{$\vec r_C$: del WP al baricentro de los bulones en el plano de corte BS-G/BS-UT, medido en el CAD (Supuesto S-048: corrimiento de 56~mm entre CAD y modelo en la dirección de la luz).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_C &= \sum M_b - \vec r_C \times \sum F_b\\[2pt]
-\vec r_C &= (0{,}0;\ 231{,}8;\ \pm 90{,}0)\mm \quad\Rightarrow\quad M_C = (-3{,}51;\ -0{,}07;\ 0{,}54)\kNm\end{aligned}$\par\vspace{2pt}}{Equilibrio del tramo de barra entre el nudo y la placa}
-\paso{Corte en cada bulón}{Corte directo repartido en partes iguales más el giro alrededor del baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec S_i &= -\frac{\vec F_h}{6} - \frac{M_{C,y}}{J}\,\hat y \times \vec r_i,\quad J = \sum |\vec r_i|^2 = 6\cdot80^2 + 4\cdot180^2 = 168\,000\mm^2\end{aligned}$\par\vspace{2pt}}{Método elástico}
-\paso{Tracción en cada bulón}{$d$: distancia del bulón al borde comprimido de la placa (giro alrededor del borde, lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t_i &= \frac{\max(F_y, 0)}{6} + \frac{|M_{C,x}|\,d_{x,i}}{\sum d_x^2} + \frac{|M_{C,z}|\,d_{z,i}}{\sum d_z^2}\end{aligned}$\par\vspace{2pt}}{Interpretación I-UA6-4}
+\vec r_C &= (0.0;\ 231.8;\ \pm 90.0)\mm \quad\Rightarrow\quad M_C = (-3.14;\ -0.05;\ 0.51)\kNm\end{aligned}$\par\vspace{2pt}}{Equilibrio del tramo de barra entre el nudo y la placa}
+\begin{figure}[H]\centering % esq:dcl
+\begin{tikzpicture}[x=0.01148cm,y=0.01148cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (-210.00,0.00) -- (210.00,0.00) -- (210.00,14.00) -- (-210.00,14.00) -- cycle;
+\draw[thick,black] (-210.00,0.00) -- (210.00,0.00) -- (210.00,14.00) -- (-210.00,14.00) -- cycle;
+\draw[thin,black] (-130.00,14.00) -- (-50.00,14.00) -- (-50.00,80.00) -- (-130.00,80.00) -- cycle;
+\draw[thin,black] (-40.00,14.00) -- (208.00,14.00) -- (208.00,60.00) -- (-40.00,60.00) -- cycle;
+\draw[thin] (-130.00,80.00) -- (-96.40,80.00) -- (-92.40,87.84) -- (-87.60,72.16) -- (-83.60,80.00) -- (-50.00,80.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-180.00,-12.00) -- (-180.00,28.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-180.00,0.00) -- (-180.00,-21.46);
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (-172.00,-17.46) {0.5};
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-12.00) -- (0.00,28.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (0.00,-42.23);
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (8.00,-38.23) {3.3};
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (180.00,-12.00) -- (180.00,28.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (180.00,0.00) -- (180.00,-63.00);
+\node[anchor=west,blue!75!black,inner sep=1.2pt,rotulo] at (188.00,-59.00) {6.2};
+\draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-90.00,-40.00) -- (-90.00,-3.00);
+\draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-30.00,-40.00) -- (-30.00,-3.00);
+\draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (90.00,-40.00) -- (90.00,-3.00);
+\draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (150.00,-40.00) -- (150.00,-3.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-210.00,-90.00) -- (-210.00,-3.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-210.00,-94.00) {$C=10.0$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,150.00) -- (0.00,66.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (8.00,145.00) {$F_y=58.5$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-155.36,90.00) arc (-30:210:40.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (-190.00,156.00) {$M_u=3.14$ kN·m};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (214.00,7.00) {BS-G};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (60.00,-94.00) {apoyo $F_y$ repartido};
+\end{tikzpicture}\hspace{4mm}\begin{tikzpicture}[x=0.01295cm,y=0.01295cm,font=\scriptsize]
+\draw[thick,rounded corners=0.411cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-96.30,-124.00) -- (-83.60,-124.00) -- (-83.60,-50.00) -- (-96.30,-50.00) -- cycle;
+\draw[thin,black] (-96.30,-124.00) -- (-83.60,-124.00) -- (-83.60,-50.00) -- (-96.30,-50.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-6.40) -- (207.80,-6.40) -- (207.80,6.40) -- (-40.00,6.40) -- cycle;
+\draw[thin,black] (-40.00,-6.40) -- (207.80,-6.40) -- (207.80,6.40) -- (-40.00,6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-96.30,40.00) -- (-83.60,40.00) -- (-83.60,105.00) -- (-96.30,105.00) -- cycle;
+\draw[thin,black] (-96.30,40.00) -- (-83.60,40.00) -- (-83.60,105.00) -- (-96.30,105.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-195.00,-6.40) -- (-130.00,-6.40) -- (-130.00,6.40) -- (-195.00,6.40) -- cycle;
+\draw[thin,black] (-195.00,-6.40) -- (-130.00,-6.40) -- (-130.00,6.40) -- (-195.00,6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (53.70,6.40) -- (66.40,6.40) -- (66.40,71.30) -- (53.70,71.30) -- cycle;
+\draw[thin,black] (53.70,6.40) -- (66.40,6.40) -- (66.40,71.30) -- (53.70,71.30) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (53.70,-71.40) -- (66.40,-71.40) -- (66.40,-6.40) -- (53.70,-6.40) -- cycle;
+\draw[thin,black] (53.70,-71.40) -- (66.40,-71.40) -- (66.40,-6.40) -- (53.70,-6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-130.00,-40.00) -- (-50.00,-40.00) -- (-50.00,40.00) -- (-130.00,40.00) -- cycle;
+\draw[thick,black] (-130.00,-40.00) -- (-50.00,-40.00) -- (-50.00,40.00) -- (-130.00,40.00) -- cycle;
+\draw[thin,black,fill=white] (-123.60,-33.60) -- (-56.40,-33.60) -- (-56.40,33.60) -- (-123.60,33.60) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=black!0] (-180.00,80.00) circle (11.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (-165.00,79.00) {1.1};
+\draw[thick,black,fill=black!0] (0.00,80.00) circle (11.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (15.00,80.00) {2.5};
+\draw[thick,bad,fill=bad!40] (180.00,80.00) circle (11.00);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (165.00,79.00) {4.0};
+\draw[thick,black,fill=black!0] (-180.00,-80.00) circle (11.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (-165.00,-81.00) {0.4};
+\draw[thick,black,fill=black!0] (0.00,-80.00) circle (11.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (15.00,-80.00) {1.8};
+\draw[thick,black,fill=black!0] (180.00,-80.00) circle (11.00);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (165.00,-81.00) {3.2};
+\end{tikzpicture}\caption{Cuerpo libre de BS-G. Izquierda, corte a lo largo de la placa: las barras la aprietan y la giran, los bulones tiran y la base empuja en el borde comprimido (kN). Derecha, planta: tracción de cada bulón, con los dos momentos (kN).}\end{figure}
+\pasoesq{Corte en cada bulón}{Corte directo repartido en partes iguales más el giro alrededor del baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec S_i &= -\frac{\vec F_h}{6} - \frac{M_{C,y}}{J}\,\hat y \times \vec r_i,\quad J = \sum |\vec r_i|^2 = 6\cdot80^2 + 4\cdot180^2 = 168\,000\mm^2\end{aligned}$\par\vspace{2pt}}{Método elástico}{\begin{tikzpicture}[x=0.01295cm,y=0.01295cm,font=\scriptsize]
+\draw[thick,rounded corners=0.411cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-180.00,80.00) -- (-143.10,77.20);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,80.00) -- (36.90,78.32);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (180.00,80.00) -- (216.90,79.44);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-180.00,-80.00) -- (-142.10,-82.80);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-80.00) -- (37.90,-81.68);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (180.00,-80.00) -- (217.90,-80.56);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,8.00) {$V_{4}=1.9$ kN};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,0.00) {$F_u=-11.3$, $F_w=0.5$};
+\end{tikzpicture}}
+\paso{Tracción en cada bulón}{$d$: distancia del bulón al borde comprimido de la placa (giro alrededor del borde, lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t_i &= \frac{\max(F_y, 0)}{6} + \frac{|M_{C,x}|\,d_{x,i}}{\sum d_x^2} + \frac{|M_{C,z}|\,d_{z,i}}{\sum d_z^2}\\[2pt]
+t_{3} &= 0.0 + \frac{3.143\cdot10^3\cdot390}{394\,200} \\ &\quad + \frac{0.510\cdot10^3\cdot190}{111\,000} = \boxed{3.98\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-UA6-4}
 \begin{table}[H]\centering\small
 \caption{Fuerzas por bulón ($\times\nu$) en la misma combinación.}
 \begin{tabular}{@{}ccccc@{}}\toprule
 Bulón & $x$ [mm] & $z$ [mm] & $v_i$ [kN] & $t_i$ [kN]\\\midrule
-1 & 80 & -180 & 2{,}1 & 1{,}2\\
-2 & 80 & 0 & 2{,}0 & 2{,}8\\
-3 & 80 & 180 & 2{,}0 & 4{,}4\\
-4 & -80 & -180 & 2{,}1 & 0{,}4\\
-5 & -80 & 0 & 2{,}1 & 2{,}0\\
-6 & -80 & 180 & 2{,}1 & 3{,}6\\
+1 & $80$ & $-180$ & 1.9 & 1.1\\
+2 & $80$ & $0$ & 1.9 & 2.5\\
+3 & $80$ & $180$ & 1.9 & 4.0\\
+4 & $-80$ & $-180$ & 1.9 & 0.4\\
+5 & $-80$ & $0$ & 1.9 & 1.8\\
+6 & $-80$ & $180$ & 1.9 & 3.2\\
 \bottomrule\end{tabular}\end{table}
-\paso{Control de equilibrio}{Los residuos son nulos: el reparto equilibra la demanda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\left|\sum \vec S_i + \vec F_h\right| &= 0{,}000\N,\quad \left|\sum (\vec r_i \times \vec S_i)_y + M_{C,y}\right| = 0{,}000\Nmm\end{aligned}$\par\vspace{2pt}}{Autocontrol de calc.py (todas las combinaciones que gobiernan)}
+\paso{Control de equilibrio}{Los residuos son nulos. La tracción de los bulones se equilibra con el empuje $C$ en los bordes comprimidos; la compresión $F_y$ pasa directa a la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\left|\sum \vec S_i + \vec F_h\right| &= 0.000\N,\quad \left|\sum (\vec r_i \times \vec S_i)_y + M_{C,y}\right| = 0.000\Nmm\\[2pt]
+C_x &= \sum t_{x,i} = 10.05\kN,\quad C_z = \sum t_{z,i} = 3.03\kN\\[2pt]
+\sum t_i - C_x - C_z &= 13.08 - 10.05 - 3.03 = 0.00\kN\end{aligned}$\par\vspace{2pt}}{Autocontrol de calc.py (todas las combinaciones que gobiernan)}
 \section{Verificaciones de resistencia}
-\chequeo{B1 · Corte del bulón}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{106{,}0 kN}{0{,}04}{\okbox}
-\paso{Resistencia a corte}{Rosca en el plano de corte (Supuesto S-UA6-01).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nv}\,A_b = 0{,}75\cdot450\cdot314{,}2/1000 = \boxed{106{,}0\kN}\\[2pt]
-U &= v/\phi R_n = 3{,}8/106{,}0 = \boxed{0{,}036}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}036\cdot0{,}75 = 0{,}027,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}027} = \boxed{55{,}6}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B2 · Tracción del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{4{,}4 kN}{176{,}7 kN}{0{,}02}{\okbox}
-\paso{Resistencia a tracción}{Tracción aplicada; la precarga no se suma (J3.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nt}\,A_b = 0{,}75\cdot750\cdot314{,}2/1000 = \boxed{176{,}7\kN}\\[2pt]
-U &= t/\phi R_n = 4{,}4/176{,}7 = \boxed{0{,}025}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1, I-UA6-4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}025\cdot0{,}75 = 0{,}019,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}019} = \boxed{80{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B3 · Tracción y corte del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{4{,}4 kN}{176{,}7 kN}{0{,}02}{\okbox}
-\paso{Tensión de tracción reducida por el corte}{Corte y tracción del mismo bulón en la misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{rv} &= v/A_b = 2\,043/314{,}2 = 6{,}5\MPa\\[2pt]
-F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt} \;\Rightarrow\; F'_{nt} = \boxed{750\MPa}\\[2pt]
-U &= \frac{t}{0{,}75\,F'_{nt}A_b} = \frac{4{,}4}{176{,}7} = \boxed{0{,}025}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-2, J3-3a}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}025\cdot0{,}75 = 0{,}019,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}019} = \boxed{80{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B4 · Deslizamiento}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{59{,}6 kN}{0{,}06}{\okbox}
-\paso{Resistencia al deslizamiento por bulón}{Agujeros estándar ($\phi = 1{,}0$), una superficie de roce, sin rellenos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{t}{D_u T_b n_b} = 1 - \frac{3{,}5}{1{,}13\cdot179} = 0{,}983\\[2pt]
-\phi R_n &= 1{,}0\cdot\mu\,D_uT_b\,h_f\,n_s\,k_{sc} = 0{,}30\cdot1{,}13\cdot179\cdot0{,}983 = \boxed{59{,}6\kN}\\[2pt]
-U &= v/\phi R_n = 3{,}8/59{,}6 = \boxed{0{,}064}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-4, J3-5a; Decisión interna D-126}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}064\cdot1{,}00 = 0{,}064,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}064} = \boxed{23{,}5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B5 · Bulón pretensado (ISO 5049-1, control)}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{2{,}5 kN}{24{,}4 kN}{0{,}10}{\okbox}
-\paso{Tracción adicional admisible}{Entre $l_g/d = 0{,}5$ (0,43) y 1 (0,42) se toma 0,43, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{l_g}{d} &= \frac{16{,}7}{20} = 0{,}84 \Rightarrow \varphi = 0{,}43\\[2pt]
-N_a &= \frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi} = \frac{0{,}12\cdot900\cdot245}{1{,}50\cdot0{,}43} = \boxed{41{,}0\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}
-\paso{Corte admisible}{Fuerza de servicio por bulón contra los admisibles de la norma, que ya incluyen $\nu_a$ y $\nu_T$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a &= \frac{(F_p - N_a)\,\mu\,n}{\nu_T} = \frac{(155{,}0 - 41{,}0)\cdot0{,}30}{1{,}40} = \boxed{24{,}4\kN}\\[2pt]
-U &= \max\left(\frac{v/\nu}{T_a};\ \frac{t/\nu}{N_a}\right) = \max(0{,}104;\ 0{,}007) = \boxed{0{,}104},\quad n = \nu/U = 14{,}4\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, t.12, t.13}
-\chequeo{B6 · Aplastamiento y desgarro en BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{75{,}2 kN}{0{,}05}{\okbox}
-\paso{Resistencia en el agujero}{Se toma la menor $l_c$ de la placa para todos los bulones y direcciones. BS-UT: $t\,F_u = 15\,558$~N/mm contra 4572~N/mm de BS-G: no gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= e_{\min} - d_h/2 = 29{,}3 - 11{,}0 = 18{,}3\mm\\[2pt]
-R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(219{,}5;\ 100{,}3) = 100{,}3\kN\\[2pt]
-U &= \frac{v}{0{,}75\,R_n} = \frac{3{,}8}{75{,}2} = \boxed{0{,}051}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}051\cdot0{,}75 = 0{,}038,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}038} = \boxed{39{,}4}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B7 · Bloque de corte de BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{interacción}{1,00}{0{,}02}{\okbox}
-\paso{Bloque en la dirección lateral}{Dos planos de corte por las filas de bulones hasta el borde y tracción entre filas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\cdot390\cdot12{,}7 = 9\,906\mm^2,\quad A_{nv} = 2\,(390 - 2{,}5\cdot22)\,12{,}7 = 8\,382\mm^2\\[2pt]
-A_{nt} &= (160-22)\,12{,}7 = 1\,727\mm^2\\[2pt]
-\phi R_n &= 0{,}75\min(0{,}6F_uA_{nv};\ 0{,}6F_yA_{gv}) + 0{,}75\,F_uA_{nt} = \boxed{1\,513{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5, $U_{bs} = 1$}
-\paso{Bloque en la dirección de la luz e interacción}{Suma lineal de las dos componentes del corte, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1\,580{,}2\kN \quad(A_{gv} = 4\,826,\ A_{nv} = 3\,912,\ A_{nt} = 3\,962\mm^2)\\[2pt]
-U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{22{,}5}{1\,513{,}9} + \frac{1{,}1}{1\,580{,}2} = \boxed{0{,}016}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
-\chequeo{B8 · Separación y distancias a borde}{Geometría (CAD)}{26{,}0 mm}{29{,}3 mm}{0{,}89}{\okbox}
-\paso{Separación mínima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s_{\min} &= 160\mm \ge 2\tfrac{2}{3}\,d = 53{,}3\mm;\quad s - d_h = 138\mm \ge d = 20\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4}
-\paso{Distancia mínima al borde}{El mínimo está en las esquinas redondeadas (R\,31,75): agujero a 2,5~mm del centro del radio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 29{,}3\mm \ge 26\mm \Rightarrow U = 26/29{,}3 = \boxed{0{,}888}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.5, t.J3.4M}
-\paso{Distancia máxima al borde}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e &= 30\mm \le \min(12\,t;\ 150) = 150\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.6}
-\chequeo{R1 · Barrido de rosca de BS-UT: jerarquía}{Geometría y materiales}{294{,}0 kN}{376{,}6 kN}{0{,}78}{\okbox}
-\paso{Área de barrido de la rosca interior}{Cilindro de diámetro $d$ por donde se cortan los filetes de la rosca de BS-UT.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D_2 &= d - 0{,}6495\,P = 20 - 0{,}6495\cdot2{,}5 = 18{,}376\mm\\[2pt]
-A_{SN} &= \frac{\pi\,d\,\left[P/2 + (d - D_2)\tan30^\circ\right]}{P} = \boxed{54{,}98\mm^2/\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Perfil básico M20$\times$2,5; I-UA6-3}
-\paso{Largo de engrane}{La punta del M20$\times$45 queda dentro de BS-UT; se descuenta un paso por el avellanado de entrada y uno por la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4{,}0 - 12{,}7 - 2\cdot2{,}5 = 23{,}30\mm\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-3}
-\paso{Rotura del bulón contra barrido de la rosca}{Valores nominales: el bulón más resistente posible rompe antes que la rosca de la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{b} &= A_s\,R_{m,\max} = 245\cdot1200 = 294{,}0\kN\\[2pt]
-R_{n,b} &= 0{,}6\,F_u^{UT}A_{SN}L_e = 0{,}6\cdot490\cdot54{,}98\cdot23{,}30 = 376{,}6\kN\\[2pt]
-U &= R_b/R_{n,b} = \boxed{0{,}781}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3; Decisión interna D-19}
-\chequeo{R2 · Barrido de rosca de BS-UT en servicio}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{183{,}4 kN}{282{,}5 kN}{0{,}65}{\okbox}
-\paso{Fuerza máxima en la rosca}{El pretensado se suma a la tracción aplicada (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{\max} &= T_b + t = 179{,}0 + 4{,}4 = 183{,}4\kN\\[2pt]
-\phi R_n &= 0{,}75\cdot376{,}6 = 282{,}5\kN,\quad U = \boxed{0{,}649}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; I-UA6-3}
-\paso{Factor de seguridad de la rosca}{Resistencia nominal sobre fuerza de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n &= \frac{R_{n,b}}{T_b + t/\nu} = \frac{376{,}6}{179{,}0 + 2{,}9} = \boxed{2{,}07}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-19, D-66}
-\chequeo{P1 · Flexión de BS-G por la tracción del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{0{,}324 kN m}{1{,}023 kN m}{0{,}32}{\okbox}
-\paso{Momento en la cara del rigidizador}{$b$: del eje del bulón a la cara de G2, N1 o columna (el menor de los seis bulones).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= t\,b = 4{,}4\cdot73{,}6/1000 = \boxed{0{,}324\kNm}\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-6}
-\paso{Resistencia de la franja}{$p$: 30~mm al borde más media separación de 180~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z &= p\,t^2/4 = 120\cdot12{,}7^2/4 = 4\,839\mm^3 \;(\le 1{,}5\,S)\\[2pt]
-\phi M_n &= 0{,}9\,F_y\,Z = 0{,}9\cdot235\cdot4\,839/10^6 = 1{,}023\kNm,\quad U = \boxed{0{,}317}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11-1}
-\paso{Control ISO}{Tensión elástica $\times\nu$ contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= M/S = 100{,}4\MPa,\quad U_{ISO} = \sigma/F_y = \boxed{0{,}427},\quad n = \nu/U_{ISO} = 3{,}51\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}317\cdot0{,}90 = 0{,}285,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}285} = \boxed{5{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{P2 · Chapa G1 en la base}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{79{,}1 MPa}{211{,}5 MPa}{0{,}37}{\okbox}
-\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G1 (L = 60{,}0 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 7{,}2\kN,\ V = 1{,}4\kN,\ M_{plano} = 0{,}17\kNm,\ M_{fuera} = 0{,}08\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
-\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{79{,}1\MPa},\quad \tau = \frac{V}{L t} = 1{,}8\MPa\\[2pt]
-U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}374},\quad U_{ISO} = \sigma/F_y = 0{,}337\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}374\cdot0{,}90 = 0{,}337,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}337} = \boxed{4{,}5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{P3 · Chapa G2 en la base}{Izquierda (Tensores), LC~62 (caso III, $\nu = 1{,}20$), nudo N373}{18{,}8 MPa}{211{,}5 MPa}{0{,}09}{\okbox}
-\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G2 (L = 247{,}8 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 19{,}3\kN,\ V = 15{,}5\kN,\ M_{plano} = 0{,}44\kNm,\ M_{fuera} = 0{,}06\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
-\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{18{,}8\MPa},\quad \tau = \frac{V}{L t} = 4{,}9\MPa\\[2pt]
-U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}089},\quad U_{ISO} = \sigma/F_y = 0{,}080\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}089\cdot0{,}90 = 0{,}080,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}080} = \boxed{15{,}0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W1 · Filete BS-UT--testera}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{131 N/mm}{1\,222 N/mm}{0{,}11}{\okbox}
-\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 1\,026{,}0\mm\\[2pt]
-q_{\max} &= \boxed{131\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-8}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
-\paso{Resistencia del filete}{Cateto 8 mm (tramos rectos del perímetro, 1026~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot8 = 5{,}66\mm\\[2pt]
-\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot5{,}66 = \boxed{1\,222\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 131/1\,222 = \boxed{0{,}107}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Metal base junto al filete}{$t_e$: espesor de la tapa de la testera (un solo filete).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot15{,}9 = \boxed{2\,576\ \mathrm{N/mm}},\quad U = \boxed{0{,}051}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 23{,}2\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}137},\quad n = 10{,}97\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}107\cdot0{,}75 = 0{,}080,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}080} = \boxed{18{,}6}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W2 · Filete G1--BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{300 N/mm}{916 N/mm}{0{,}33}{\okbox}
-\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 120{,}0\mm\\[2pt]
-q_{\max} &= \boxed{300\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
-\paso{Resistencia del filete}{Cateto 6 mm (dos filetes de 60~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
-\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 300/916 = \boxed{0{,}327}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot6{,}35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0{,}292}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 70{,}7\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}417},\quad n = 3{,}60\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}327\cdot0{,}75 = 0{,}246,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}246} = \boxed{6{,}1}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W3 · Filete G2--BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{103 N/mm}{916 N/mm}{0{,}11}{\okbox}
-\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 495{,}6\mm\\[2pt]
-q_{\max} &= \boxed{103\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
-\paso{Resistencia del filete}{Cateto 6 mm (dos filetes de 247,8~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
-\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 103/916 = \boxed{0{,}113}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot6{,}35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0{,}101}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 24{,}4\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}144},\quad n = 10{,}43\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}113\cdot0{,}75 = 0{,}085,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}085} = \boxed{17{,}7}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\section{Verificación a fatiga}\label{sec:fat}
+\chequeo{B1 · Corte del bulón}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{3.6 kN}{106.0 kN}{0.03}{\okbox}
+\pasoesq{Resistencia a corte}{Rosca en el plano de corte (Supuesto S-UA6-01).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\,F_{nv}\,A_b = 0.75\cdot450\cdot314.2/1000 = \boxed{106.0\kN}\\[2pt]
+U &= v/\phi R_n = 3.6/106.0 = \boxed{0.034}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1}{\begin{tikzpicture}[x=0.01295cm,y=0.01295cm,font=\scriptsize]
+\draw[thick,rounded corners=0.411cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-180.00,80.00) -- (-143.10,77.19);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,80.00) -- (36.90,78.30);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (180.00,80.00) -- (216.90,79.42);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-180.00,-80.00) -- (-142.10,-82.81);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-80.00) -- (37.90,-81.70);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (180.00,-80.00) -- (217.90,-80.58);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,8.00) {$V_{4}=3.6$ kN};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,0.00) {$F_u=-21.2$, $F_w=1.0$};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.034\cdot0.75 = 0.025,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.025} = \boxed{59.1}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B2 · Tracción del bulón}{Izquierda-Centro, LC~14 (caso I, $\nu = 1.50$), nudo N373}{4.0 kN}{176.7 kN}{0.02}{\okbox}
+\pasoesq{Resistencia a tracción}{Tracción aplicada; la precarga no se suma (J3.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\,F_{nt}\,A_b = 0.75\cdot750\cdot314.2/1000 = \boxed{176.7\kN}\\[2pt]
+U &= t/\phi R_n = 4.0/176.7 = \boxed{0.023}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1, I-UA6-4}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\draw[thick,black] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\draw[thick,black] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\draw[thick,black] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thick,black] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thin,black] (-18.50,12.70) -- (18.50,12.70) -- (18.50,16.80) -- (-18.50,16.80) -- cycle;
+\draw[thick,black] (-16.00,16.80) -- (16.00,16.80) -- (16.00,29.30) -- (-16.00,29.30) -- cycle;
+\draw[thick,black,fill=white] (-10.00,-28.20) -- (10.00,-28.20) -- (10.00,16.80) -- (-10.00,16.80) -- cycle;
+\draw[very thin,black] (-10.00,-27.00) -- (-8.00,-25.50) -- (-10.00,-24.00);
+\draw[very thin,black] (10.00,-27.00) -- (8.00,-25.50) -- (10.00,-24.00);
+\draw[very thin,black] (-10.00,-24.00) -- (-8.00,-22.50) -- (-10.00,-21.00);
+\draw[very thin,black] (10.00,-24.00) -- (8.00,-22.50) -- (10.00,-21.00);
+\draw[very thin,black] (-10.00,-21.00) -- (-8.00,-19.50) -- (-10.00,-18.00);
+\draw[very thin,black] (10.00,-21.00) -- (8.00,-19.50) -- (10.00,-18.00);
+\draw[very thin,black] (-10.00,-18.00) -- (-8.00,-16.50) -- (-10.00,-15.00);
+\draw[very thin,black] (10.00,-18.00) -- (8.00,-16.50) -- (10.00,-15.00);
+\draw[very thin,black] (-10.00,-15.00) -- (-8.00,-13.50) -- (-10.00,-12.00);
+\draw[very thin,black] (10.00,-15.00) -- (8.00,-13.50) -- (10.00,-12.00);
+\draw[very thin,black] (-10.00,-12.00) -- (-8.00,-10.50) -- (-10.00,-9.00);
+\draw[very thin,black] (10.00,-12.00) -- (8.00,-10.50) -- (10.00,-9.00);
+\draw[very thin,black] (-10.00,-9.00) -- (-8.00,-7.50) -- (-10.00,-6.00);
+\draw[very thin,black] (10.00,-9.00) -- (8.00,-7.50) -- (10.00,-6.00);
+\draw[very thin,black] (-10.00,-6.00) -- (-8.00,-4.50) -- (-10.00,-3.00);
+\draw[very thin,black] (10.00,-6.00) -- (8.00,-4.50) -- (10.00,-3.00);
+\draw[very thin,black] (-10.00,-3.00) -- (-8.00,-1.50) -- (-10.00,0.00);
+\draw[very thin,black] (10.00,-3.00) -- (8.00,-1.50) -- (10.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,30.00) -- (0.00,56.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (4.00,50.00) {$T=4.0$ kN};
+\draw[very thick,bad] (-12.00,0.00) -- (12.00,0.00);
+\draw[very thin,bad] (8.00,0.00) -- (30.00,40.00); \fill[bad] (8.00,0.00) circle (0.80);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (31.27,40.00) {$A_b=314.2$};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.023\cdot0.75 = 0.017,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.017} = \boxed{88.8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B3 · Tracción y corte del bulón}{Izquierda-Centro, LC~14 (caso I, $\nu = 1.50$), nudo N373}{4.0 kN}{176.7 kN}{0.02}{\okbox}
+\pasoesq{Tensión de tracción reducida por el corte}{Corte y tracción del mismo bulón en la misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{rv} &= v/A_b = 1\,861/314.2 = 5.9\MPa\\[2pt]
+F'_{nt} &= 1.3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt} \;\Rightarrow\; F'_{nt} = \boxed{750\MPa}\\[2pt]
+U &= \frac{t}{0.75\,F'_{nt}A_b} = \frac{4.0}{176.7} = \boxed{0.023}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-2, J3-3a}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\draw[thick,black] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\draw[thick,black] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\draw[thick,black] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thick,black] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thin,black] (-18.50,12.70) -- (18.50,12.70) -- (18.50,16.80) -- (-18.50,16.80) -- cycle;
+\draw[thick,black] (-16.00,16.80) -- (16.00,16.80) -- (16.00,29.30) -- (-16.00,29.30) -- cycle;
+\draw[thick,black,fill=white] (-10.00,-28.20) -- (10.00,-28.20) -- (10.00,16.80) -- (-10.00,16.80) -- cycle;
+\draw[very thin,black] (-10.00,-27.00) -- (-8.00,-25.50) -- (-10.00,-24.00);
+\draw[very thin,black] (10.00,-27.00) -- (8.00,-25.50) -- (10.00,-24.00);
+\draw[very thin,black] (-10.00,-24.00) -- (-8.00,-22.50) -- (-10.00,-21.00);
+\draw[very thin,black] (10.00,-24.00) -- (8.00,-22.50) -- (10.00,-21.00);
+\draw[very thin,black] (-10.00,-21.00) -- (-8.00,-19.50) -- (-10.00,-18.00);
+\draw[very thin,black] (10.00,-21.00) -- (8.00,-19.50) -- (10.00,-18.00);
+\draw[very thin,black] (-10.00,-18.00) -- (-8.00,-16.50) -- (-10.00,-15.00);
+\draw[very thin,black] (10.00,-18.00) -- (8.00,-16.50) -- (10.00,-15.00);
+\draw[very thin,black] (-10.00,-15.00) -- (-8.00,-13.50) -- (-10.00,-12.00);
+\draw[very thin,black] (10.00,-15.00) -- (8.00,-13.50) -- (10.00,-12.00);
+\draw[very thin,black] (-10.00,-12.00) -- (-8.00,-10.50) -- (-10.00,-9.00);
+\draw[very thin,black] (10.00,-12.00) -- (8.00,-10.50) -- (10.00,-9.00);
+\draw[very thin,black] (-10.00,-9.00) -- (-8.00,-7.50) -- (-10.00,-6.00);
+\draw[very thin,black] (10.00,-9.00) -- (8.00,-7.50) -- (10.00,-6.00);
+\draw[very thin,black] (-10.00,-6.00) -- (-8.00,-4.50) -- (-10.00,-3.00);
+\draw[very thin,black] (10.00,-6.00) -- (8.00,-4.50) -- (10.00,-3.00);
+\draw[very thin,black] (-10.00,-3.00) -- (-8.00,-1.50) -- (-10.00,0.00);
+\draw[very thin,black] (10.00,-3.00) -- (8.00,-1.50) -- (10.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,30.00) -- (0.00,56.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (4.00,50.00) {$T=4.0$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-62.00,6.30) -- (-51.00,6.30);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-64.00,6.30) {$V=1.9$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (62.00,-26.00) -- (51.00,-26.00);
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.023\cdot0.75 = 0.017,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.017} = \boxed{88.8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B4 · Deslizamiento}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{3.6 kN}{59.8 kN}{0.06}{\okbox}
+\pasoesq{Resistencia al deslizamiento por bulón}{Agujeros estándar ($\phi = 1.0$), una superficie de roce, sin rellenos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{t}{D_u T_b n_b} = 1 - \frac{3.1}{1.13\cdot179} = 0.985\\[2pt]
+\phi R_n &= 1.0\cdot\mu\,D_uT_b\,h_f\,n_s\,k_{sc} = 0.30\cdot1.13\cdot179\cdot0.985 = \boxed{59.8\kN}\\[2pt]
+U &= v/\phi R_n = 3.6/59.8 = \boxed{0.060}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-4, J3-5a; Decisión interna D-126}{\begin{tikzpicture}[x=0.02933cm,y=0.02933cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-45.00,0.00) -- (45.00,0.00) -- (45.00,12.70) -- (-45.00,12.70) -- cycle;
+\draw[thick,black] (-45.00,0.00) -- (45.00,0.00) -- (45.00,12.70) -- (-45.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-45.00,-31.75) -- (45.00,-31.75) -- (45.00,0.00) -- (-45.00,0.00) -- cycle;
+\draw[thick,black] (-45.00,-31.75) -- (45.00,-31.75) -- (45.00,0.00) -- (-45.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,40.00) -- (0.00,14.00);
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,41.70) {$T_b=179$ kN};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-58.00) -- (0.00,-33.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-70.00,6.30) -- (-47.00,6.30);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-72.00,6.30) {$V=3.6$ kN};
+\draw[very thick,bad] (-45.00,0.00) -- (45.00,0.00);
+\draw[very thin,bad] (38.00,0.00) -- (52.00,-14.00); \fill[bad] (38.00,0.00) circle (0.85);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (53.36,-14.00) {$\mu$};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.060\cdot1.00 = 0.060,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.060} = \boxed{25.0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B5 · Bulón pretensado (ISO 5049-1, control)}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{2.4 kN}{24.4 kN}{0.10}{\okbox}
+\pasoesq{Tracción adicional admisible}{Entre $l_g/d = 0.5$ (0.43) y 1 (0.42) se toma 0,43, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{l_g}{d} &= \frac{16.7}{20} = 0.84 \Rightarrow \varphi = 0.43\\[2pt]
+N_a &= \frac{0.12\,R_{p0.2}\,A_s}{\nu_a\,\varphi} = \frac{0.12\cdot900\cdot245}{1.50\cdot0.43} = \boxed{41.0\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\draw[thick,black] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\draw[thick,black] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\draw[thick,black] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thick,black] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thin,black] (-18.50,12.70) -- (18.50,12.70) -- (18.50,16.80) -- (-18.50,16.80) -- cycle;
+\draw[thick,black] (-16.00,16.80) -- (16.00,16.80) -- (16.00,29.30) -- (-16.00,29.30) -- cycle;
+\draw[thick,black,fill=white] (-10.00,-28.20) -- (10.00,-28.20) -- (10.00,16.80) -- (-10.00,16.80) -- cycle;
+\draw[very thin,black] (-10.00,-27.00) -- (-8.00,-25.50) -- (-10.00,-24.00);
+\draw[very thin,black] (10.00,-27.00) -- (8.00,-25.50) -- (10.00,-24.00);
+\draw[very thin,black] (-10.00,-24.00) -- (-8.00,-22.50) -- (-10.00,-21.00);
+\draw[very thin,black] (10.00,-24.00) -- (8.00,-22.50) -- (10.00,-21.00);
+\draw[very thin,black] (-10.00,-21.00) -- (-8.00,-19.50) -- (-10.00,-18.00);
+\draw[very thin,black] (10.00,-21.00) -- (8.00,-19.50) -- (10.00,-18.00);
+\draw[very thin,black] (-10.00,-18.00) -- (-8.00,-16.50) -- (-10.00,-15.00);
+\draw[very thin,black] (10.00,-18.00) -- (8.00,-16.50) -- (10.00,-15.00);
+\draw[very thin,black] (-10.00,-15.00) -- (-8.00,-13.50) -- (-10.00,-12.00);
+\draw[very thin,black] (10.00,-15.00) -- (8.00,-13.50) -- (10.00,-12.00);
+\draw[very thin,black] (-10.00,-12.00) -- (-8.00,-10.50) -- (-10.00,-9.00);
+\draw[very thin,black] (10.00,-12.00) -- (8.00,-10.50) -- (10.00,-9.00);
+\draw[very thin,black] (-10.00,-9.00) -- (-8.00,-7.50) -- (-10.00,-6.00);
+\draw[very thin,black] (10.00,-9.00) -- (8.00,-7.50) -- (10.00,-6.00);
+\draw[very thin,black] (-10.00,-6.00) -- (-8.00,-4.50) -- (-10.00,-3.00);
+\draw[very thin,black] (10.00,-6.00) -- (8.00,-4.50) -- (10.00,-3.00);
+\draw[very thin,black] (-10.00,-3.00) -- (-8.00,-1.50) -- (-10.00,0.00);
+\draw[very thin,black] (10.00,-3.00) -- (8.00,-1.50) -- (10.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,30.00) -- (0.00,56.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (4.00,50.00) {$T=0.2$ kN};
+\draw[very thin,bad!65] (-20.09,0.00) -- (-43.95,0.00) (-20.09,16.80) -- (-43.95,16.80);
+\draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (-42.36,-7.00) -- (-42.36,0.00); \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (-42.36,23.80) -- (-42.36,16.80);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (-42.36,24.75) {$l_g=16.8$};
+\end{tikzpicture}}
+\paso{Corte admisible}{Fuerza de servicio por bulón contra los admisibles de la norma, que ya incluyen $\nu_a$ y $\nu_T$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a &= \frac{(F_p - N_a)\,\mu\,n}{\nu_T} = \frac{(155.0 - 41.0)\cdot0.30}{1.40} = \boxed{24.4\kN}\\[2pt]
+U &= \max\left(\frac{v/\nu}{T_a};\ \frac{t/\nu}{N_a}\right) = \max(0.098;\ 0.006) = \boxed{0.098},\quad n = \nu/U = 15.3\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, t.12, t.13}
+\chequeo{B6 · Aplastamiento y desgarro en BS-G}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{3.6 kN}{75.2 kN}{0.05}{\okbox}
+\pasoesq{Resistencia en el agujero}{Se toma la menor $l_c$ de la placa para todos los bulones y direcciones. BS-UT: $t\,F_u = 15\,558$~N/mm contra 4572~N/mm de BS-G: no gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= e_{\min} - d_h/2 = 29.3 - 11.0 = 18.3\mm\\[2pt]
+R_n &= \min(2.4\,d\,t\,F_u;\ 1.2\,l_c\,t\,F_u) = \min(219.5;\ 100.3) = 100.3\kN\\[2pt]
+U &= \frac{v}{0.75\,R_n} = \frac{3.6}{75.2} = \boxed{0.048}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}{\begin{tikzpicture}[x=0.03226cm,y=0.03226cm,font=\scriptsize]
+\draw[thick,black] (-30.00,45.00) -- (-30.00,1.75) -- (-30.00,1.75) -- (-29.83,-1.57) -- (-29.31,-4.85) -- (-28.45,-8.06) -- (-27.26,-11.16) -- (-25.75,-14.13) -- (-23.94,-16.91) -- (-21.84,-19.49) -- (-19.49,-21.84) -- (-16.91,-23.94) -- (-14.13,-25.75) -- (-11.16,-27.26) -- (-8.06,-28.45) -- (-4.85,-29.31) -- (-1.57,-29.83) -- (1.75,-30.00) -- (45.00,-30.00);
+\draw[thin] (-30.00,45.00) -- (1.50,45.00) -- (5.25,47.79) -- (9.75,42.21) -- (13.50,45.00) -- (45.00,45.00);
+\draw[thin] (45.00,-30.00) -- (45.00,1.50) -- (42.21,5.25) -- (47.79,9.75) -- (45.00,13.50) -- (45.00,45.00);
+\draw[thick,black] (0.00,0.00) circle (11.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-16.00,0.00) -- (16.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-16.00) -- (0.00,16.00);
+\draw[very thick,bad] (-7.78,-7.78) -- (-20.70,-20.70);
+\draw[very thin,bad] (-14.14,-14.14) -- (-38.00,-44.00); \fill[bad] (-14.14,-14.14) circle (0.78);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-39.24,-44.00) {$l_c=18.3$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (24.04,24.04) -- (0.00,0.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (26.04,26.04) {$3.6$ kN};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.048\cdot0.75 = 0.036,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.036} = \boxed{41.9}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B7 · Bloque de corte de BS-G}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{interacción}{1.00}{0.01}{\okbox}
+\pasoesq{Bloque en la dirección lateral}{Dos planos de corte por las filas de bulones hasta el borde y tracción entre filas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\cdot390\cdot12.7 = 9\,906\mm^2,\quad A_{nv} = 2\,(390 - 2.5\cdot22)\,12.7 = 8\,382\mm^2\\[2pt]
+A_{nt} &= (160-22)\,12.7 = 1\,727\mm^2\\[2pt]
+\phi R_n &= 0.75\min(0.6F_uA_{nv};\ 0.6F_yA_{gv}) + 0.75\,F_uA_{nt} = \boxed{1\,513.9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5, $U_{bs} = 1$}{\begin{tikzpicture}[x=0.01205cm,y=0.01205cm,font=\scriptsize]
+\draw[thick,rounded corners=0.383cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[very thick,bad] (-180.00,80.00) -- (210.00,80.00);
+\draw[very thick,bad] (-180.00,-80.00) -- (210.00,-80.00);
+\draw[very thick,blue!75!black] (-180.00,-80.00) -- (-180.00,80.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (40.00,0.00) -- (110.00,0.00);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (34.00,0.00) {$F_u$};
+\fill[bad,opacity=0.08] (-180.00,-80.00) -- (210.00,-80.00) -- (210.00,80.00) -- (-180.00,80.00) -- cycle;
+\end{tikzpicture}}
+\pasoesq{Bloque en la dirección de la luz e interacción}{Suma lineal de las dos componentes del corte, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1\,580.2\kN \quad(A_{gv} = 4\,826,\ A_{nv} = 3\,912,\ A_{nt} = 3\,962\mm^2)\\[2pt]
+U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{21.2}{1\,513.9} + \frac{1.0}{1\,580.2} = \boxed{0.015}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}{\begin{tikzpicture}[x=0.01205cm,y=0.01205cm,font=\scriptsize]
+\draw[thick,rounded corners=0.383cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[very thick,bad] (-180.00,-80.00) -- (-180.00,110.00);
+\draw[very thick,bad] (180.00,-80.00) -- (180.00,110.00);
+\draw[very thick,blue!75!black] (-180.00,-80.00) -- (180.00,-80.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (60.00,-30.00) -- (60.00,30.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (66.00,0.00) {$F_w$};
+\fill[bad,opacity=0.08] (-180.00,-80.00) -- (180.00,-80.00) -- (180.00,110.00) -- (-180.00,110.00) -- cycle;
+\end{tikzpicture}}
+\chequeo{B8 · Separación y distancias a borde}{Geometría (CAD)}{26.0 mm}{29.3 mm}{0.89}{\okbox}
+\pasoesq{Separación mínima}{Distancia entre centros de agujeros vecinos y material libre entre ellos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s_{\min} &= 160\mm \ge 2\tfrac{2}{3}\,d = 53.3\mm;\quad s - d_h = 138\mm \ge d = 20\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4}{\begin{tikzpicture}[x=0.01040cm,y=0.01040cm,font=\scriptsize]
+\draw[thick,rounded corners=0.330cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[very thin,black!65] (-180.00,-114.81) -- (-180.00,-158.08) (0.00,-114.81) -- (0.00,-158.08);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-180.00,-153.27) -- (0.00,-153.27);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-90.00,-150.38) {180};
+\draw[very thin,black!65] (184.81,-80.00) -- (256.92,-80.00) (184.81,80.00) -- (256.92,80.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (252.12,-80.00) -- (252.12,80.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (255.00,0.00) {160};
+\draw[very thin,black!65] (180.00,-114.81) -- (180.00,-158.08) (210.00,-114.81) -- (210.00,-158.08);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (158.85,-153.27) -- (180.00,-153.27); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (231.15,-153.27) -- (210.00,-153.27);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (234.04,-153.27) {30};
+\end{tikzpicture}}
+\pasoesq{Distancia mínima al borde}{El mínimo está en las esquinas redondeadas (R\,31,75): agujero a 2.5~mm del centro del radio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 29.3\mm \ge 26\mm \Rightarrow U = 26/29.3 = \boxed{0.888}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.5, t.J3.4M}{\begin{tikzpicture}[x=0.03226cm,y=0.03226cm,font=\scriptsize]
+\draw[thick,black] (-30.00,45.00) -- (-30.00,1.75) -- (-30.00,1.75) -- (-29.83,-1.57) -- (-29.31,-4.85) -- (-28.45,-8.06) -- (-27.26,-11.16) -- (-25.75,-14.13) -- (-23.94,-16.91) -- (-21.84,-19.49) -- (-19.49,-21.84) -- (-16.91,-23.94) -- (-14.13,-25.75) -- (-11.16,-27.26) -- (-8.06,-28.45) -- (-4.85,-29.31) -- (-1.57,-29.83) -- (1.75,-30.00) -- (45.00,-30.00);
+\draw[thin] (-30.00,45.00) -- (1.50,45.00) -- (5.25,47.79) -- (9.75,42.21) -- (13.50,45.00) -- (45.00,45.00);
+\draw[thin] (45.00,-30.00) -- (45.00,1.50) -- (42.21,5.25) -- (47.79,9.75) -- (45.00,13.50) -- (45.00,45.00);
+\draw[thick,black] (0.00,0.00) circle (11.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-16.00,0.00) -- (16.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-16.00) -- (0.00,16.00);
+\draw[very thick,bad] (-7.78,-7.78) -- (-20.70,-20.70);
+\draw[very thin,bad] (-14.14,-14.14) -- (-38.00,-44.00); \fill[bad] (-14.14,-14.14) circle (0.78);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-39.24,-44.00) {$l_c=18.3$};
+\end{tikzpicture}}
+\paso{Distancia máxima al borde}{Límite para que las chapas queden en contacto y no entre humedad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e &= 30\mm \le \min(12\,t;\ 150) = 150\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.6}
+\chequeo{R1 · Barrido de rosca de BS-UT: jerarquía}{Geometría y materiales}{294.0 kN}{376.6 kN}{0.78}{\okbox}
+\pasoesq{Área de barrido de la rosca interior}{Cilindro de diámetro $d$ por donde se cortan los filetes de la rosca de BS-UT.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D_2 &= d - 0.6495\,P = 20 - 0.6495\cdot2.5 = 18.376\mm\\[2pt]
+A_{SN} &= \frac{\pi\,d\,\left[P/2 + (d - D_2)\tan30^\circ\right]}{P} = \boxed{54.98\mm^2/\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Perfil básico M20$\times$2.5; I-UA6-3}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\draw[thick,black] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\draw[thick,black] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\draw[thick,black] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thick,black] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thin,black] (-18.50,12.70) -- (18.50,12.70) -- (18.50,16.80) -- (-18.50,16.80) -- cycle;
+\draw[thick,black] (-16.00,16.80) -- (16.00,16.80) -- (16.00,29.30) -- (-16.00,29.30) -- cycle;
+\draw[thick,black,fill=white] (-10.00,-28.20) -- (10.00,-28.20) -- (10.00,16.80) -- (-10.00,16.80) -- cycle;
+\draw[very thin,black] (-10.00,-27.00) -- (-8.00,-25.50) -- (-10.00,-24.00);
+\draw[very thin,black] (10.00,-27.00) -- (8.00,-25.50) -- (10.00,-24.00);
+\draw[very thin,black] (-10.00,-24.00) -- (-8.00,-22.50) -- (-10.00,-21.00);
+\draw[very thin,black] (10.00,-24.00) -- (8.00,-22.50) -- (10.00,-21.00);
+\draw[very thin,black] (-10.00,-21.00) -- (-8.00,-19.50) -- (-10.00,-18.00);
+\draw[very thin,black] (10.00,-21.00) -- (8.00,-19.50) -- (10.00,-18.00);
+\draw[very thin,black] (-10.00,-18.00) -- (-8.00,-16.50) -- (-10.00,-15.00);
+\draw[very thin,black] (10.00,-18.00) -- (8.00,-16.50) -- (10.00,-15.00);
+\draw[very thin,black] (-10.00,-15.00) -- (-8.00,-13.50) -- (-10.00,-12.00);
+\draw[very thin,black] (10.00,-15.00) -- (8.00,-13.50) -- (10.00,-12.00);
+\draw[very thin,black] (-10.00,-12.00) -- (-8.00,-10.50) -- (-10.00,-9.00);
+\draw[very thin,black] (10.00,-12.00) -- (8.00,-10.50) -- (10.00,-9.00);
+\draw[very thin,black] (-10.00,-9.00) -- (-8.00,-7.50) -- (-10.00,-6.00);
+\draw[very thin,black] (10.00,-9.00) -- (8.00,-7.50) -- (10.00,-6.00);
+\draw[very thin,black] (-10.00,-6.00) -- (-8.00,-4.50) -- (-10.00,-3.00);
+\draw[very thin,black] (10.00,-6.00) -- (8.00,-4.50) -- (10.00,-3.00);
+\draw[very thin,black] (-10.00,-3.00) -- (-8.00,-1.50) -- (-10.00,0.00);
+\draw[very thin,black] (10.00,-3.00) -- (8.00,-1.50) -- (10.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
+\draw[very thick,bad] (-10.00,-27.70) -- (-10.00,-4.00);
+\draw[very thick,bad] (10.00,-27.70) -- (10.00,-4.00);
+\draw[very thin,bad!65] (-51.59,-27.70) -- (-61.14,-27.70) (-51.59,-4.40) -- (-61.14,-4.40);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-59.55,-27.70) -- (-59.55,-4.40);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-60.50,-16.05) {$L_e$};
+\end{tikzpicture}}
+\paso{Largo de engrane}{La punta del M20$\times$45 queda dentro de BS-UT; se descuenta un paso por el avellanado de entrada y uno por la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4.0 - 12.7 - 2\cdot2.5 = 23.30\mm\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-3}
+\paso{Rotura del bulón contra barrido de la rosca}{Valores nominales: el bulón más resistente posible rompe antes que la rosca de la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{b} &= A_s\,R_{m,\max} = 245\cdot1200 = 294.0\kN\\[2pt]
+R_{n,b} &= 0.6\,F_u^{UT}A_{SN}L_e = 0.6\cdot490\cdot54.98\cdot23.30 = 376.6\kN\\[2pt]
+U &= R_b/R_{n,b} = \boxed{0.781}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3; Decisión interna D-19}
+\chequeo{R2 · Barrido de rosca de BS-UT en servicio}{Izquierda-Centro, LC~14 (caso I, $\nu = 1.50$), nudo N373}{183.0 kN}{282.5 kN}{0.65}{\okbox}
+\pasoesq{Fuerza máxima en la rosca}{El pretensado se suma a la tracción aplicada (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{\max} &= T_b + t = 179.0 + 4.0 = 183.0\kN\\[2pt]
+\phi R_n &= 0.75\cdot376.6 = 282.5\kN,\quad U = \boxed{0.648}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; I-UA6-3}{\begin{tikzpicture}[x=0.03143cm,y=0.03143cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\draw[thick,black] (-50.00,0.00) -- (-10.00,0.00) -- (-10.00,12.70) -- (-50.00,12.70) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\draw[thick,black] (10.00,0.00) -- (50.00,0.00) -- (50.00,12.70) -- (10.00,12.70) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\draw[thick,black] (-50.00,-31.75) -- (-10.00,-31.75) -- (-10.00,0.00) -- (-50.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thick,black] (10.00,-31.75) -- (50.00,-31.75) -- (50.00,0.00) -- (10.00,0.00) -- cycle;
+\draw[thin,black] (-18.50,12.70) -- (18.50,12.70) -- (18.50,16.80) -- (-18.50,16.80) -- cycle;
+\draw[thick,black] (-16.00,16.80) -- (16.00,16.80) -- (16.00,29.30) -- (-16.00,29.30) -- cycle;
+\draw[thick,black,fill=white] (-10.00,-28.20) -- (10.00,-28.20) -- (10.00,16.80) -- (-10.00,16.80) -- cycle;
+\draw[very thin,black] (-10.00,-27.00) -- (-8.00,-25.50) -- (-10.00,-24.00);
+\draw[very thin,black] (10.00,-27.00) -- (8.00,-25.50) -- (10.00,-24.00);
+\draw[very thin,black] (-10.00,-24.00) -- (-8.00,-22.50) -- (-10.00,-21.00);
+\draw[very thin,black] (10.00,-24.00) -- (8.00,-22.50) -- (10.00,-21.00);
+\draw[very thin,black] (-10.00,-21.00) -- (-8.00,-19.50) -- (-10.00,-18.00);
+\draw[very thin,black] (10.00,-21.00) -- (8.00,-19.50) -- (10.00,-18.00);
+\draw[very thin,black] (-10.00,-18.00) -- (-8.00,-16.50) -- (-10.00,-15.00);
+\draw[very thin,black] (10.00,-18.00) -- (8.00,-16.50) -- (10.00,-15.00);
+\draw[very thin,black] (-10.00,-15.00) -- (-8.00,-13.50) -- (-10.00,-12.00);
+\draw[very thin,black] (10.00,-15.00) -- (8.00,-13.50) -- (10.00,-12.00);
+\draw[very thin,black] (-10.00,-12.00) -- (-8.00,-10.50) -- (-10.00,-9.00);
+\draw[very thin,black] (10.00,-12.00) -- (8.00,-10.50) -- (10.00,-9.00);
+\draw[very thin,black] (-10.00,-9.00) -- (-8.00,-7.50) -- (-10.00,-6.00);
+\draw[very thin,black] (10.00,-9.00) -- (8.00,-7.50) -- (10.00,-6.00);
+\draw[very thin,black] (-10.00,-6.00) -- (-8.00,-4.50) -- (-10.00,-3.00);
+\draw[very thin,black] (10.00,-6.00) -- (8.00,-4.50) -- (10.00,-3.00);
+\draw[very thin,black] (-10.00,-3.00) -- (-8.00,-1.50) -- (-10.00,0.00);
+\draw[very thin,black] (10.00,-3.00) -- (8.00,-1.50) -- (10.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,30.00) -- (0.00,56.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (4.00,50.00) {$T=183.0$ kN};
+\draw[very thick,bad] (-10.00,-27.70) -- (-10.00,-4.00);
+\draw[very thick,bad] (10.00,-27.70) -- (10.00,-4.00);
+\draw[very thin,bad!65] (-51.59,-27.70) -- (-61.14,-27.70) (-51.59,-4.40) -- (-61.14,-4.40);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-59.55,-27.70) -- (-59.55,-4.40);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-60.50,-16.05) {$L_e$};
+\end{tikzpicture}}
+\paso{Factor de seguridad de la rosca}{Resistencia nominal sobre fuerza de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n &= \frac{R_{n,b}}{T_b + t/\nu} = \frac{376.6}{179.0 + 2.7} = \boxed{2.07}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-19, D-66}
+\chequeo{P1 · Flexión de BS-G por la tracción del bulón}{Izquierda-Centro, LC~14 (caso I, $\nu = 1.50$), nudo N373}{0.293 kN m}{1.023 kN m}{0.29}{\okbox}
+\pasoesq{Momento en la cara del rigidizador}{$b$: del eje del bulón a la cara de G2, N1 o columna (el menor de los seis bulones).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= t\,b = 4.0\cdot73.6/1000 = \boxed{0.293\kNm}\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-6}{% esq:diagramas
+% esq:diagramas
+\begin{tikzpicture}[x=0.04529cm,y=0.04529cm,font=\scriptsize]
+\draw[thick,black] (0.00,-1.77) -- (73.60,-1.77) -- (73.60,1.77) -- (0.00,1.77) -- cycle;
+\draw[thick,black] (0.00,-9.94) -- (0.00,9.94);
+\path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-9.94) rectangle (-3.53,9.94);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (73.60,-15.46) -- (73.60,-2.43);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (74.70,-15.46) {$4.0$ kN};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-4.42,0.00) {franja};
+\fill[blue!75!black,opacity=0.14] (0.00,-27.60) -- (0.00,-27.60) -- (0.00,-45.26) -- (73.60,-45.26) -- (73.60,-27.60) -- (73.60,-27.60) -- cycle;
+\draw[thick,blue!75!black] (0.00,-27.60) -- (0.00,-45.26) -- (73.60,-45.26) -- (73.60,-27.60);
+\draw[semithick,black] (0.00,-27.60) -- (73.60,-27.60);
+\draw[thin,blue!75!black] (0.00,-27.60) -- (0.00,-27.60);
+\draw[thin,blue!75!black] (73.60,-27.60) -- (73.60,-27.60);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-2.21,-36.43) {$V$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (74.70,-27.60) {0};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (0.88,-46.15) {$-3.98$};
+\fill[blue!75!black,opacity=0.14] (0.00,-80.59) -- (0.00,-80.59) -- (0.00,-62.93) -- (73.60,-80.59) -- (73.60,-80.59) -- cycle;
+\draw[thick,blue!75!black] (0.00,-80.59) -- (0.00,-62.93) -- (73.60,-80.59);
+\draw[semithick,black] (0.00,-80.59) -- (73.60,-80.59);
+\draw[thin,blue!75!black] (0.00,-80.59) -- (0.00,-80.59);
+\draw[thin,blue!75!black] (73.60,-80.59) -- (73.60,-80.59);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-2.21,-71.76) {$M$ (kN·m)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (74.70,-80.59) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.88,-62.04) {$0.29$};
+\draw[very thin,densely dotted] (0.00,-12.14) -- (0.00,-87.22);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-87.88) {cara de G2};
+\draw[very thin,densely dotted] (73.60,-12.14) -- (73.60,-87.22);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (73.60,-87.88) {bulón};
+\end{tikzpicture}}
+\pasoesq{Resistencia de la franja}{$p$: 30~mm al borde más media separación de 180~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z &= p\,t^2/4 = 120\cdot12.7^2/4 = 4\,839\mm^3 \;(\le 1.5\,S)\\[2pt]
+\phi M_n &= 0.9\,F_y\,Z = 0.9\cdot235\cdot4\,839/10^6 = 1.023\kNm,\quad U = \boxed{0.286}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11-1}{\begin{tikzpicture}[x=0.01066cm,y=0.01066cm,font=\scriptsize]
+\draw[thick,rounded corners=0.338cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-96.30,-124.00) -- (-83.60,-124.00) -- (-83.60,-50.00) -- (-96.30,-50.00) -- cycle;
+\draw[thin,black] (-96.30,-124.00) -- (-83.60,-124.00) -- (-83.60,-50.00) -- (-96.30,-50.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-6.40) -- (207.80,-6.40) -- (207.80,6.40) -- (-40.00,6.40) -- cycle;
+\draw[thin,black] (-40.00,-6.40) -- (207.80,-6.40) -- (207.80,6.40) -- (-40.00,6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-96.30,40.00) -- (-83.60,40.00) -- (-83.60,105.00) -- (-96.30,105.00) -- cycle;
+\draw[thin,black] (-96.30,40.00) -- (-83.60,40.00) -- (-83.60,105.00) -- (-96.30,105.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-195.00,-6.40) -- (-130.00,-6.40) -- (-130.00,6.40) -- (-195.00,6.40) -- cycle;
+\draw[thin,black] (-195.00,-6.40) -- (-130.00,-6.40) -- (-130.00,6.40) -- (-195.00,6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (53.70,6.40) -- (66.40,6.40) -- (66.40,71.30) -- (53.70,71.30) -- cycle;
+\draw[thin,black] (53.70,6.40) -- (66.40,6.40) -- (66.40,71.30) -- (53.70,71.30) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (53.70,-71.40) -- (66.40,-71.40) -- (66.40,-6.40) -- (53.70,-6.40) -- cycle;
+\draw[thin,black] (53.70,-71.40) -- (66.40,-71.40) -- (66.40,-6.40) -- (53.70,-6.40) -- cycle;
+\path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-130.00,-40.00) -- (-50.00,-40.00) -- (-50.00,40.00) -- (-130.00,40.00) -- cycle;
+\draw[thick,black] (-130.00,-40.00) -- (-50.00,-40.00) -- (-50.00,40.00) -- (-130.00,40.00) -- cycle;
+\draw[thin,black,fill=white] (-123.60,-33.60) -- (-56.40,-33.60) -- (-56.40,33.60) -- (-123.60,33.60) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\fill[bad,opacity=0.22] (90.00,6.40) -- (210.00,6.40) -- (210.00,80.00) -- (90.00,80.00) -- cycle;
+\draw[very thick,bad] (90.00,6.40) -- (210.00,6.40);
+\draw[very thin,bad!65] (214.69,6.40) -- (252.23,6.40) (214.69,80.00) -- (252.23,80.00);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (247.54,6.40) -- (247.54,80.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (250.35,43.20) {$b=73.6$};
+\draw[very thin,bad!65] (90.00,114.69) -- (90.00,152.23) (210.00,114.69) -- (210.00,152.23);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (90.00,147.54) -- (210.00,147.54);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (150.00,150.35) {$p=120$};
+\end{tikzpicture}}
+\pasoesq{Control ISO}{Tensión elástica $\times\nu$ contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= M/S = 90.9\MPa,\quad U_{ISO} = \sigma/F_y = \boxed{0.387},\quad n = \nu/U_{ISO} = 3.88\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}{% esq:tensiones
+\begin{tikzpicture}[x=0.02381cm,y=0.02381cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-66.00,-20.00) -- (-50.00,-20.00) -- (-50.00,20.00) -- (-66.00,20.00) -- cycle;
+\draw[thick,black] (-66.00,-20.00) -- (-50.00,-20.00) -- (-50.00,20.00) -- (-66.00,20.00) -- cycle;
+\draw[very thin,black!65] (-68.10,-20.00) -- (-80.70,-20.00) (-68.10,20.00) -- (-80.70,20.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-78.60,-20.00) -- (-78.60,20.00);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-79.86,0.00) {12.7};
+\fill[bad,opacity=0.2] (0.00,0.00) -- (0.00,20.00) -- (28.00,20.00) -- cycle;
+\fill[blue!75!black,opacity=0.2] (0.00,0.00) -- (0.00,-20.00) -- (-28.00,-20.00) -- cycle;
+\draw[semithick,black] (0.00,20.00) -- (28.00,20.00) -- (-28.00,-20.00) -- (0.00,-20.00);
+\draw[thin,black] (0.00,-23.00) -- (0.00,23.00);
+\fill[bad,opacity=0.2] (92.00,0.00) -- (92.00,20.00) -- (120.00,20.00) -- (120.00,0.00) -- cycle;
+\fill[blue!75!black,opacity=0.2] (92.00,0.00) -- (92.00,-20.00) -- (64.00,-20.00) -- (64.00,0.00) -- cycle;
+\draw[semithick,black] (92.00,20.00) -- (120.00,20.00) -- (120.00,0.00) -- (64.00,0.00) -- (64.00,-20.00) -- (92.00,-20.00);
+\draw[thin,black] (92.00,-23.00) -- (92.00,23.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (16.00,24.00) {$91$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (106.00,24.00) {$F_y=235$ MPa};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-27.00) {elástica};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (92.00,-27.00) {plástica};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.286\cdot0.90 = 0.258,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.258} = \boxed{5.8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{P2 · Chapa G1 en la base}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{64.5 MPa}{211.5 MPa}{0.30}{\okbox}
+\pasoesq{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G1 (L = 60.0 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 6.8\kN,\ V = 1.3\kN,\ M_{plano} = 0.16\kNm,\ M_{fuera} = 0.06\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}{% esq:tensiones
+\begin{tikzpicture}[x=0.04706cm,y=0.04706cm,font=\scriptsize]
+\draw[thick,black] (-30.00,0.00) -- (-30.00,48.00);
+\draw[thick,black] (30.00,0.00) -- (30.00,48.00);
+\draw[thin] (-30.00,48.00) -- (-4.80,48.00) -- (-1.80,49.91) -- (1.80,46.09) -- (4.80,48.00) -- (30.00,48.00);
+\draw[very thick,bad] (-30.00,0.00) -- (30.00,0.00);
+\fill[blue!75!black,opacity=0.18] (-30.00,0.00) -- (-30.00,-19.20) -- (30.00,7.89) -- (30.00,0.00) -- cycle;
+\draw[thin,blue!75!black] (-30.00,0.00) -- (-30.00,-19.20) -- (30.00,7.89) -- (30.00,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,73.20) -- (0.00,51.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (3.00,66.00) {$N=6.8$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-15.00,24.00) -- (12.00,24.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,25.92) {$V=1.3$ kN};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-28.80,-22.20) {$30.2$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,4.80) {$M=0.16$ kN·m};
+\end{tikzpicture}}
+\pasoesq{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{64.5\MPa},\quad \tau = \frac{V}{L t} = 1.7\MPa\\[2pt]
+U &= \max\left(\frac{\sigma}{0.9F_y};\ \frac{\tau}{1.0\cdot0.6F_y}\right) = \boxed{0.305},\quad U_{ISO} = \sigma/F_y = 0.274\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}{% esq:mohr
+% esq:mohr
+\begin{tikzpicture}[x=0.03912cm,y=0.03912cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-27.49,0.00) -- (95.21,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (95.21,-1.61) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-37.13) -- (0.00,41.98);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (1.29,41.98) {$\tau$};
+\draw[thick,black] (32.25,0.00) circle (32.29);
+\draw[thin,black] (64.49,1.72) -- (0.00,-1.72);
+\fill[bad] (64.49,1.72) circle (1.15) (0.00,-1.72) circle (1.15);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (66.10,21.09) {(64, 2)};
+\fill (64.54,0.00) circle (1.15) (-0.05,0.00) circle (1.15);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (65.83,0.97) {$\sigma_1=65$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-1.34,0.97) {$\sigma_2=0$};
+\draw[very thin,black] (32.25,0.00) -- (32.25,-32.29);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (32.25,-33.58) {$\tau_{max}=32$};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.305\cdot0.90 = 0.274,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.274} = \boxed{5.5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{P3 · Chapa G2 en la base}{Izquierda, LC~62 (caso III, $\nu = 1.20$), nudo N373}{17.9 MPa}{211.5 MPa}{0.08}{\okbox}
+\pasoesq{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G2 (L = 247.8 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 18.3\kN,\ V = 14.5\kN,\ M_{plano} = 0.37\kNm,\ M_{fuera} = 0.06\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}{% esq:tensiones
+\begin{tikzpicture}[x=0.01139cm,y=0.01139cm,font=\scriptsize]
+\draw[thick,black] (-123.90,0.00) -- (-123.90,198.24);
+\draw[thick,black] (123.90,0.00) -- (123.90,198.24);
+\draw[thin] (-123.90,198.24) -- (-19.82,198.24) -- (-7.43,206.14) -- (7.43,190.34) -- (19.82,198.24) -- (123.90,198.24);
+\draw[very thick,bad] (-123.90,0.00) -- (123.90,0.00);
+\fill[blue!75!black,opacity=0.18] (-123.90,0.00) -- (-123.90,-79.30) -- (123.90,-26.78) -- (123.90,0.00) -- cycle;
+\draw[thin,blue!75!black] (-123.90,0.00) -- (-123.90,-79.30) -- (123.90,-26.78) -- (123.90,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,302.32) -- (0.00,210.63);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (12.39,272.58) {$N=18.3$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-61.95,99.12) -- (49.56,99.12);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,107.05) {$V=14.5$ kN};
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (-118.94,-91.69) {$8.7$ MPa};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,19.82) {$M=0.37$ kN·m};
+\end{tikzpicture}}
+\pasoesq{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{17.9\MPa},\quad \tau = \frac{V}{L t} = 4.6\MPa\\[2pt]
+U &= \max\left(\frac{\sigma}{0.9F_y};\ \frac{\tau}{1.0\cdot0.6F_y}\right) = \boxed{0.085},\quad U_{ISO} = \sigma/F_y = 0.076\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}{% esq:mohr
+% esq:mohr
+\begin{tikzpicture}[x=0.12552cm,y=0.12552cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-9.67,0.00) -- (28.57,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (28.57,-0.50) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-11.57) -- (0.00,13.08);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.40,13.08) {$\tau$};
+\draw[thick,black] (8.94,0.00) circle (10.06);
+\draw[thin,black] (17.89,4.61) -- (0.00,-4.61);
+\fill[bad] (17.89,4.61) circle (0.36) (0.00,-4.61) circle (0.36);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (18.39,5.12) {(18, 5)};
+\fill (19.01,0.00) circle (0.36) (-1.12,0.00) circle (0.36);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (19.41,0.30) {$\sigma_1=19$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-1.52,0.30) {$\sigma_2=-1$};
+\draw[very thin,black] (8.94,0.00) -- (8.94,-10.06);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (8.94,-10.47) {$\tau_{max}=10$};
+\end{tikzpicture}}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.085\cdot0.90 = 0.076,\quad n = \frac{\nu}{U_0} = \frac{1.20}{0.076} = \boxed{15.8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W1 · Filete BS-UT--testera}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{120 N/mm}{1\,222 N/mm}{0.10}{\okbox}
+\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 1\,026.0\mm\\[2pt]
+q_{\max} &= \boxed{120\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-8}{\begin{tikzpicture}[x=0.01000cm,y=0.01000cm,font=\scriptsize]
+\draw[thick,rounded corners=0.318cm,black] (-210.00,-110.00) -- (210.00,-110.00) -- (210.00,110.00) -- (-210.00,110.00) -- cycle;
+\draw[thick,black,fill=white] (-180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,80.00) circle (11.00);
+\draw[thick,black,fill=white] (-180.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (0.00,-80.00) circle (11.00);
+\draw[thick,black,fill=white] (180.00,-80.00) circle (11.00);
+\draw[line width=2pt,bad] (-178.25,110.00) -- (178.25,110.00);
+\draw[line width=2pt,bad] (-178.25,-110.00) -- (178.25,-110.00);
+\draw[line width=2pt,bad] (-210.00,-78.25) -- (-210.00,78.25);
+\draw[line width=2pt,bad] (210.00,-78.25) -- (210.00,78.25);
+\node[anchor=center,bad,inner sep=1.2pt,rotulo] at (0.00,0.00) {$q=120$ N/mm};
+\draw[very thin,black!65] (-178.25,-115.00) -- (-178.25,-160.00) (178.25,-115.00) -- (178.25,-160.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-178.25,-155.00) -- (178.25,-155.00);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-152.00) {356.5};
+\draw[very thin,black!65] (215.00,-78.25) -- (260.00,-78.25) (215.00,78.25) -- (260.00,78.25);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (255.00,-78.25) -- (255.00,78.25);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (258.00,0.00) {156.5};
+\end{tikzpicture}}
+\pasoesq{Resistencia del filete}{Cateto 8 mm (tramos rectos del perímetro, 1026~mm); mínimo de t.J2.4: 6 mm (testera 15.9) y 5 mm (12.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0.707\,h = 0.707\cdot8 = 5.66\mm\\[2pt]
+\phi R_n &= 0.75\cdot0.60\,F_{EXX}\,a = 0.75\cdot0.60\cdot480\cdot5.66 = \boxed{1\,222\ \mathrm{N/mm}}\\[2pt]
+U &= q/\phi R_n = 120/1\,222 = \boxed{0.098}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}{\begin{tikzpicture}[x=0.05937cm,y=0.05937cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\draw[thick,black] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black,fill=black!15] (-6.00,0.00) -- (10.00,0.00) -- (-6.00,16.00) -- cycle;
+\draw[very thick,bad] (-6.00,0.00) -- (2.00,8.00);
+\draw[very thin,bad] (-1.00,5.00) -- (10.00,18.00); \fill[bad] (-1.00,5.00) circle (0.42);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (10.67,18.00) {$a=0.707\cdot8$};
+\draw[very thin,black!65] (-6.00,-0.84) -- (-6.00,-18.53) (10.00,-0.84) -- (10.00,-18.53);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=8$};
+\end{tikzpicture}}
+\paso{Metal base junto al filete}{$t_e$: espesor de la tapa de la testera (un solo filete).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_e = 0.75\cdot0.60\cdot360\cdot15.9 = \boxed{2\,576\ \mathrm{N/mm}},\quad U = \boxed{0.047}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 21.3\MPa,\quad \tau_{w,adm}\,\nu = 169.5\MPa,\quad U_{ISO} = \boxed{0.125},\quad n = 11.95\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.098\cdot0.75 = 0.074,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.074} = \boxed{20.3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W2 · Filete G1--BS-G}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{261 N/mm}{916 N/mm}{0.29}{\okbox}
+\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 120.0\mm\\[2pt]
+q_{\max} &= \boxed{261\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[x=0.04583cm,y=0.04583cm,font=\scriptsize]
+\draw[line width=2pt,black] (0.00,0.00) -- (0.00,60.00);
+\draw[line width=2pt,black] (12.70,0.00) -- (12.70,60.00);
+\fill[bad] (12.7,60.0) circle (1.5);
+\draw[very thin,bad] (12.70,60.00) -- (19.90,69.60); \fill[bad] (12.70,60.00) circle (0.55);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (20.77,69.60) {$q=261$ N/mm};
+\draw[very thin,black!65] (-1.09,0.00) -- (-7.64,0.00) (-1.09,60.00) -- (-7.64,60.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.55,0.00) -- (-6.55,60.00);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-7.20,30.00) {60};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-6.00,66.00) {$\triangle\,z6$};
+\end{tikzpicture}}
+\pasoesq{Resistencia del filete}{Cateto 6 mm (dos filetes de 60~mm); mínimo de t.J2.4: 6 mm (testera 15.9) y 5 mm (12.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0.707\,h = 0.707\cdot6 = 4.24\mm\\[2pt]
+\phi R_n &= 0.75\cdot0.60\,F_{EXX}\,a = 0.75\cdot0.60\cdot480\cdot4.24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
+U &= q/\phi R_n = 261/916 = \boxed{0.285}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}{\begin{tikzpicture}[x=0.05937cm,y=0.05937cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\draw[thick,black] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black,fill=black!15] (-6.00,0.00) -- (10.00,0.00) -- (-6.00,16.00) -- cycle;
+\draw[very thick,bad] (-6.00,0.00) -- (2.00,8.00);
+\draw[very thin,bad] (-1.00,5.00) -- (10.00,18.00); \fill[bad] (-1.00,5.00) circle (0.42);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (10.67,18.00) {$a=0.707\cdot6$};
+\draw[very thin,black!65] (-6.00,-0.84) -- (-6.00,-18.53) (10.00,-0.84) -- (10.00,-18.53);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
+\end{tikzpicture}}
+\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_e = 0.75\cdot0.60\cdot360\cdot6.35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0.254}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 61.6\MPa,\quad \tau_{w,adm}\,\nu = 169.5\MPa,\quad U_{ISO} = \boxed{0.363},\quad n = 4.13\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.285\cdot0.75 = 0.214,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.214} = \boxed{7.0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W3 · Filete G2--BS-G}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{97 N/mm}{916 N/mm}{0.11}{\okbox}
+\pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 495.6\mm\\[2pt]
+q_{\max} &= \boxed{97\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[x=0.01110cm,y=0.01110cm,font=\scriptsize]
+\draw[line width=2pt,black] (0.00,0.00) -- (247.80,0.00);
+\draw[line width=2pt,black] (0.00,12.70) -- (247.80,12.70);
+\fill[bad] (247.8,12.7) circle (6.3);
+\draw[very thin,bad] (247.80,12.70) -- (277.54,52.35); \fill[bad] (247.80,12.70) circle (2.25);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (281.14,52.35) {$q=97$ N/mm};
+\draw[very thin,black!65] (0.00,-4.51) -- (0.00,-49.56) (247.80,-4.51) -- (247.80,-49.56);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (0.00,-45.05) -- (247.80,-45.05);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (123.90,-42.35) {248};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-24.78,37.48) {$\triangle\,z6$};
+\end{tikzpicture}}
+\pasoesq{Resistencia del filete}{Cateto 6 mm (dos filetes de 247.8~mm); mínimo de t.J2.4: 6 mm (testera 15.9) y 5 mm (12.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0.707\,h = 0.707\cdot6 = 4.24\mm\\[2pt]
+\phi R_n &= 0.75\cdot0.60\,F_{EXX}\,a = 0.75\cdot0.60\cdot480\cdot4.24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
+U &= q/\phi R_n = 97/916 = \boxed{0.106}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}{\begin{tikzpicture}[x=0.05937cm,y=0.05937cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\draw[thick,black] (-26.00,-12.00) -- (26.00,-12.00) -- (26.00,0.00) -- (-26.00,0.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black] (-26.00,0.00) -- (-6.00,0.00) -- (-6.00,26.00) -- (-26.00,26.00) -- cycle;
+\draw[thick,black,fill=black!15] (-6.00,0.00) -- (10.00,0.00) -- (-6.00,16.00) -- cycle;
+\draw[very thick,bad] (-6.00,0.00) -- (2.00,8.00);
+\draw[very thin,bad] (-1.00,5.00) -- (10.00,18.00); \fill[bad] (-1.00,5.00) circle (0.42);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (10.67,18.00) {$a=0.707\cdot6$};
+\draw[very thin,black!65] (-6.00,-0.84) -- (-6.00,-18.53) (10.00,-0.84) -- (10.00,-18.53);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
+\end{tikzpicture}}
+\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_e = 0.75\cdot0.60\cdot360\cdot6.35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0.094}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 22.9\MPa,\quad \tau_{w,adm}\,\nu = 169.5\MPa,\quad U_{ISO} = \boxed{0.135},\quad n = 11.12\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0.106\cdot0.75 = 0.079,\quad n = \frac{\nu}{U_0} = \frac{1.50}{0.079} = \boxed{18.9}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
 \item Rige AISC 360-22, apéndice 3; ISO 5049-1 §7 va como control. \hfill\textit{Decisión interna D-122}
 \item Cada punto (barra, chapa, filete o bulón) lleva su propia categoría y su propia tensión. \hfill\textit{Decisión interna D-123}
-\item Cargas de servicio: combinaciones LC~8 a 17 del modelo (caso I) divididas por $\nu = 1{,}5$. \hfill\textit{Decisión interna D-125}
+\item Cargas de servicio: combinaciones LC~8 a 17 del modelo (caso I) divididas por $\nu = 1.5$. \hfill\textit{Decisión interna D-125}
 \item El rango es el máximo menos el mínimo de la tensión en un mismo punto, entre las 7 posiciones del carro, sus simétricas y las diez combinaciones. \hfill\textit{Decisiones internas D-125 y D-127}
-\item Ciclos en la vida útil: $1{,}05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1{,}2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
+\item Ciclos en la vida útil: $1.05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1.2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
 \item En las diagonales se toman los esfuerzos normales y de corte del extremo, sin momentos, para las uniones; la tensión de la barra sí incluye los momentos. \hfill\textit{Decisión interna D-107}
 \item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
 \end{enumerate}
@@ -629,70 +1224,104 @@ $R_{FIL}$ & --- & Reducción por la raíz del filete (categoría C$''$) & Ec. A-
 $w$, $t_p$ & mm & Cateto del filete y espesor de la chapa & Norma, CAD\\
 $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \bottomrule\end{tabular}\end{table}
-\begin{figure}[H]\centering\begin{tikzpicture}[font=\scriptsize]
-\draw[black!40] (-0.01,0) rectangle (11.96,6.24);
-\draw[black!15] (1.56,0)--(1.56,6.24); \node[below] at (1.56,0) {$10^5$};
-\draw[black!15] (6.76,0)--(6.76,6.24); \node[below] at (6.76,0) {$10^6$};
-\draw[black!15] (11.96,0)--(11.96,6.24); \node[below] at (11.96,0) {$10^7$};
-\draw[black!15] (-0.01,0.00)--(11.96,0.00); \node[left] at (-0.01,0.00) {5};
-\draw[black!15] (-0.01,0.90)--(11.96,0.90); \node[left] at (-0.01,0.90) {10};
-\draw[black!15] (-0.01,1.81)--(11.96,1.81); \node[left] at (-0.01,1.81) {20};
-\draw[black!15] (-0.01,3.00)--(11.96,3.00); \node[left] at (-0.01,3.00) {50};
-\draw[black!15] (-0.01,3.90)--(11.96,3.90); \node[left] at (-0.01,3.90) {100};
-\draw[black!15] (-0.01,4.81)--(11.96,4.81); \node[left] at (-0.01,4.81) {200};
-\draw[black!15] (-0.01,6.00)--(11.96,6.00); \node[left] at (-0.01,6.00) {500};
-\draw[thick,black!75] plot coordinates {(0.000,5.367) (0.260,5.317) (0.520,5.267) (0.780,5.217) (1.040,5.167) (1.300,5.117) (1.560,5.067) (1.820,5.017) (2.080,4.968) (2.340,4.918) (2.600,4.868) (2.860,4.818) (3.120,4.768) (3.380,4.718) (3.640,4.668) (3.900,4.618) (4.160,4.568) (4.420,4.518) (4.680,4.468) (4.940,4.418) (5.200,4.368) (5.460,4.318) (5.720,4.268) (5.980,4.218) (6.240,4.168) (6.500,4.118) (6.760,4.068) (7.020,4.018) (7.280,3.969) (7.540,3.919) (7.800,3.869) (8.060,3.819) (8.320,3.769) (8.580,3.719) (8.840,3.669) (9.100,3.619) (9.360,3.569) (9.620,3.519) (9.880,3.469) (10.140,3.420) (10.400,3.420) (10.660,3.420) (10.920,3.420) (11.180,3.420) (11.440,3.420) (11.700,3.420) (11.960,3.420)};
-\node[right] at (11.96,3.42) {C};
-\draw[thick,black!75] plot coordinates {(0.000,4.153) (0.260,4.128) (0.520,4.103) (0.780,4.078) (1.040,4.053) (1.300,4.028) (1.560,4.003) (1.820,3.978) (2.080,3.953) (2.340,3.928) (2.600,3.903) (2.860,3.878) (3.120,3.853) (3.380,3.828) (3.640,3.802) (3.900,3.777) (4.160,3.752) (4.420,3.727) (4.680,3.702) (4.940,3.677) (5.200,3.652) (5.460,3.627) (5.720,3.602) (5.980,3.577) (6.240,3.552) (6.500,3.527) (6.760,3.502) (7.020,3.477) (7.280,3.452) (7.540,3.427) (7.800,3.402) (8.060,3.377) (8.320,3.352) (8.580,3.327) (8.840,3.301) (9.100,3.276) (9.360,3.251) (9.620,3.226) (9.880,3.201) (10.140,3.176) (10.400,3.151) (10.660,3.126) (10.920,3.124) (11.180,3.124) (11.440,3.124) (11.700,3.124) (11.960,3.124)};
-\node[right] at (11.96,3.12) {F};
-\draw[thick,black!75] plot coordinates {(0.000,4.316) (0.260,4.266) (0.520,4.216) (0.780,4.166) (1.040,4.116) (1.300,4.066) (1.560,4.016) (1.820,3.966) (2.080,3.916) (2.340,3.866) (2.600,3.816) (2.860,3.766) (3.120,3.716) (3.380,3.666) (3.640,3.617) (3.900,3.567) (4.160,3.517) (4.420,3.467) (4.680,3.417) (4.940,3.367) (5.200,3.317) (5.460,3.267) (5.720,3.217) (5.980,3.167) (6.240,3.117) (6.500,3.067) (6.760,3.017) (7.020,2.967) (7.280,2.947) (7.540,2.947) (7.800,2.947) (8.060,2.947) (8.320,2.947) (8.580,2.947) (8.840,2.947) (9.100,2.947) (9.360,2.947) (9.620,2.947) (9.880,2.947) (10.140,2.947) (10.400,2.947) (10.660,2.947) (10.920,2.947) (11.180,2.947) (11.440,2.947) (11.700,2.947) (11.960,2.947)};
-\node[right] at (11.96,3.23) {G};
-\fill[red!75!black] (7.17,0.00) circle (1.3pt);
-\fill[red!75!black] (7.17,0.96) circle (1.3pt);
-\fill[red!75!black] (7.17,2.75) circle (1.3pt);
-\node[below=9pt] at (5.95,0) {Ciclos $n_{SR}$}; \node[rotate=90] at (-0.96,3.12) {Rango de tensión [MPa]};
-\end{tikzpicture}
-\caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación.}\end{figure}
+\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[width=0.74\linewidth,height=7.2cm,xmode=log,ymode=log,xmin=5e4,xmax=1e7,ymin=5,ymax=600,ytick={5,10,20,50,100,200,500},yticklabels={5,10,20,50,100,200,500},grid=major,grid style={black!12},tick label style={font=\small},label style={font=\small},xlabel={Ciclos $n_{SR}$},ylabel={Rango de tensión (MPa)},legend style={at={(1.03,1)},anchor=north west,draw=none,font=\small,cells={anchor=west}}]
+\addplot[thick,densely dashed] coordinates {(50119,307.62) (56234,296.05) (63096,284.92) (70795,274.20) (79433,263.89) (89125,253.96) (100000,244.41) (112202,235.22) (125893,226.37) (141254,217.86) (158489,209.66) (177828,201.78) (199526,194.19) (223872,186.88) (251189,179.85) (281838,173.09) (316228,166.58) (354813,160.31) (398107,154.28) (446684,148.48) (501187,142.90) (562341,137.52) (630957,132.35) (707946,127.37) (794328,122.58) (891251,117.97) (1000000,113.53) (1122018,109.26) (1258925,105.15) (1412538,101.20) (1584893,97.39) (1778279,93.73) (1995262,90.20) (2238721,86.81) (2511886,83.54) (2818383,80.40) (3162278,77.38) (3548134,74.47) (3981072,71.67) (4466836,69.00) (5011872,69.00) (5623413,69.00) (6309573,69.00) (7079458,69.00) (7943282,69.00) (8912509,69.00) (10000000,69.00)}; \addlegendentry{Categoría C}
+\addplot[thick,densely dotted] coordinates {(50119,121.16) (56234,118.85) (63096,116.59) (70795,114.37) (79433,112.19) (89125,110.05) (100000,107.96) (112202,105.90) (125893,103.89) (141254,101.91) (158489,99.97) (177828,98.06) (199526,96.20) (223872,94.36) (251189,92.57) (281838,90.80) (316228,89.08) (354813,87.38) (398107,85.71) (446684,84.08) (501187,82.48) (562341,80.91) (630957,79.37) (707946,77.86) (794328,76.38) (891251,74.92) (1000000,73.49) (1122018,72.10) (1258925,70.72) (1412538,69.38) (1584893,68.05) (1778279,66.76) (1995262,65.49) (2238721,64.24) (2511886,63.02) (2818383,61.82) (3162278,60.64) (3548134,59.48) (3981072,58.35) (4466836,57.24) (5011872,56.15) (5623413,55.08) (6309573,55.00) (7079458,55.00) (7943282,55.00) (8912509,55.00) (10000000,55.00)}; \addlegendentry{Categoría F}
+\addplot[thick,loosely dashed] coordinates {(50119,137.27) (56234,132.11) (63096,127.14) (70795,122.36) (79433,117.75) (89125,113.32) (100000,109.06) (112202,104.96) (125893,101.01) (141254,97.21) (158489,93.56) (177828,90.04) (199526,86.65) (223872,83.39) (251189,80.26) (281838,77.24) (316228,74.33) (354813,71.54) (398107,68.85) (446684,66.26) (501187,63.76) (562341,61.37) (630957,59.06) (707946,56.84) (794328,54.70) (891251,52.64) (1000000,50.66) (1122018,48.76) (1258925,48.00) (1412538,48.00) (1584893,48.00) (1778279,48.00) (1995262,48.00) (2238721,48.00) (2511886,48.00) (2818383,48.00) (3162278,48.00) (3548134,48.00) (3981072,48.00) (4466836,48.00) (5011872,48.00) (5623413,48.00) (6309573,48.00) (7079458,48.00) (7943282,48.00) (8912509,48.00) (10000000,48.00)}; \addlegendentry{Categoría G}
+\addplot[only marks,mark=*,mark size=1.6pt,bad] coordinates {(1200000,5.00) (1200000,9.54) (1200000,37.38)}; \addlegendentry{Puntos verificados}
+\end{axis}\end{tikzpicture}
+\caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
 \caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Placa BS-G a flexión} & 5.7 & C & 41 & 11 & $1{,}2\cdot10^6$ & 107 & 0{,}39 & 0{,}95\\
-Filete base–testera, garganta & 8.2 & F & 10 & 3 & $1{,}2\cdot10^6$ & 71 & 0{,}15 & 0{,}14\\
-Bulón a tracción & 8.5 & G & 2 & 0 & $1{,}2\cdot10^6$ & 48 & 0{,}05 & ---\\
+\textbf{Placa BS-G a flexión} & 5.7 & C & 37 & 11 & $1.2\cdot10^6$ & 107 & 0.35 & 0.86\\
+Filete base–testera, garganta & 8.2 & F & 10 & 3 & $1.2\cdot10^6$ & 71 & 0.13 & 0.13\\
+Bulón a tracción & 8.5 & G & 2 & 0 & $1.2\cdot10^6$ & 48 & 0.05 & ---\\
 \bottomrule\end{tabular}\end{table}
-\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0{,}66\,F_y} &= 0{,}432 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
-\chequeo{Placa BS-G a flexión}{instancia N383, variante tensores}{$41{,}2\MPa$}{$106{,}8\MPa$}{0{,}39}{\okbox}
-\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 66{,}9\MPa,\quad f_{mín} = 25{,}7\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Izquierda-Centro (posición simétrica), LC~14; Izquierda, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 41{,}2\MPa,\quad f_{SR,quieto} = 10{,}6\MPa = 0{,}26\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\paso{Rango admisible, categoría C (caso 5.7)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{4{,}40}{1{,}2\cdot10^6}\right)^{0{,}333} = \boxed{106{,}8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}
-\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{41{,}2}{106{,}8} = \boxed{0{,}39}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}38,\quad \sigma_D = 70{,}8\MPa,\quad U_{ISO} = \frac{66{,}9}{70{,}8} = 0{,}95\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
-\chequeo{Filete base–testera, garganta}{instancia N383, variante tensores}{$10{,}5\MPa$}{$71{,}3\MPa$}{0{,}15}{\okbox}
-\paso{Tensión en los dos estados}{Tensión en la garganta en el mismo punto del filete: vector con sus tres componentes, del mismo método elástico que en la verificación a resistencia. El rango es el módulo de la diferencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec f &= \frac{\vec q}{\nu\,0{,}707\,w}\\[2pt]
-\vec f_1 &= (-0{,}0;\ -4{,}9;\ -0{,}6)\MPa,\quad \vec f_2 = (-0{,}2;\ -15{,}2;\ -2{,}6)\MPa\\[2pt]
-f_{SR} &= |\vec f_1 - \vec f_2| = 10{,}5\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2 y 3.3(b)}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~11; Izquierda (posición simétrica), LC~17.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 10{,}5\MPa,\quad f_{SR,quieto} = 2{,}9\MPa = 0{,}27\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\paso{Rango admisible, categoría F (caso 8.2)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1{,}5}{n_{SR}}\right)^{0{,}167} = 690\left(\frac{1{,}5}{1{,}2\cdot10^6}\right)^{0{,}167} = \boxed{71{,}3\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}
-\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{10{,}5}{71{,}3} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}32,\quad \sigma_D = 113{,}0\MPa,\quad U_{ISO} = \frac{15{,}4}{113{,}0} = 0{,}14\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
-\chequeo{Bulón a tracción}{instancia N383, variante tensores}{$2{,}4\MPa$}{$48{,}0\MPa$}{0{,}05}{\okbox}
-\paso{Tensión en los dos estados}{Tracción de cada bulón por la fuerza cíclica, tomada al 20\,\% por ser una junta pretensada; se usa la tracción total, con la carga permanente incluida, como rango; $A_t$ es el área neta de la rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_t &= \frac{\pi}{4}(20 - 0{,}9382\cdot2{,}5)^2 = 245\,\mathrm{mm^2}\\[2pt]
-f &= 0{,}20\,\frac{T}{\nu A_t}\\[2pt]
-f_{máx} &= 2{,}4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4(b) y ec. A-3-7M}
-\paso{Rango y ciclos}{Se toma la mayor cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= f_{máx} = 2{,}4\MPa,\quad n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4}
-\paso{Rango admisible, categoría G (caso 8.5)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{0{,}39}{1{,}2\cdot10^6}\right)^{0{,}333} = \boxed{48{,}0\MPa} \ge F_{TH} = 48\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}
-\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{2{,}4}{48{,}0} = \boxed{0{,}05}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.391 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\chequeo{Placa BS-G a flexión}{instancia N383}{$37.4\MPa$}{$106.8\MPa$}{0.35}{\okbox}
+\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 60.6\MPa,\quad f_{mín} = 23.2\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
+\paso{Rango y ciclos}{Estados: Izquierda-Centro (posición simétrica), LC~14; Izquierda, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 37.4\MPa,\quad f_{SR,quieto} = 11.0\MPa = 0.29\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\pasoesq{Rango admisible, categoría C (caso 5.7)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{0.333} = \boxed{106.8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.01) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,1.66) -- (0.25,1.63) -- (0.30,1.61) -- (0.35,1.58) -- (0.40,1.56) -- (0.45,1.53) -- (0.50,1.50) -- (0.55,1.48) -- (0.60,1.45) -- (0.65,1.43) -- (0.70,1.40) -- (0.75,1.38) -- (0.80,1.35) -- (0.85,1.32) -- (0.90,1.30) -- (0.95,1.27) -- (1.00,1.25) -- (1.05,1.22) -- (1.10,1.19) -- (1.15,1.17) -- (1.20,1.14) -- (1.25,1.12) -- (1.30,1.09) -- (1.35,1.07) -- (1.40,1.04) -- (1.45,1.01) -- (1.50,0.99) -- (1.55,0.96) -- (1.60,0.94) -- (1.65,0.91) -- (1.70,0.89) -- (1.75,0.86) -- (1.80,0.83) -- (1.85,0.81) -- (1.90,0.78) -- (1.95,0.76) -- (2.00,0.76) -- (2.05,0.76) -- (2.10,0.76) -- (2.15,0.76) -- (2.20,0.76) -- (2.25,0.76) -- (2.30,0.76) -- (2.35,0.76) -- (2.40,0.76) -- (2.45,0.76) -- (2.50,0.76) -- (2.55,0.76) -- (2.60,0.76);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.01) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.01) {categoría C};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.05) -- (0.00,1.05);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.05) {107};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {37};
+\end{tikzpicture}}
+\paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{37.4}{106.8} = \boxed{0.35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.38,\quad \sigma_D = 70.7\MPa,\quad U_{ISO} = \frac{60.6}{70.7} = 0.86\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\chequeo{Filete base–testera, garganta}{instancia N383}{$9.5\MPa$}{$71.3\MPa$}{0.13}{\okbox}
+\paso{Tensión en los dos estados}{Tensión en la garganta en el mismo punto del filete: vector con sus tres componentes, del mismo método elástico que en la verificación a resistencia. El rango es el módulo de la diferencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec f &= \frac{\vec q}{\nu\,0.707\,w}\\[2pt]
+\vec f_1 &= (0.0;\ -4.6;\ -0.6)\MPa,\quad \vec f_2 = (-0.2;\ -14.0;\ -2.5)\MPa\\[2pt]
+f_{SR} &= |\vec f_1 - \vec f_2| = 9.5\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2 y 3.3(b)}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~11; Izquierda (posición simétrica), LC~17.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 9.5\MPa,\quad f_{SR,quieto} = 2.9\MPa = 0.31\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\pasoesq{Rango admisible, categoría F (caso 8.2)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} = 690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167} = \boxed{71.3\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.35) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,2.00) -- (0.25,1.99) -- (0.30,1.98) -- (0.35,1.96) -- (0.40,1.95) -- (0.45,1.94) -- (0.50,1.93) -- (0.55,1.91) -- (0.60,1.90) -- (0.65,1.89) -- (0.70,1.87) -- (0.75,1.86) -- (0.80,1.85) -- (0.85,1.83) -- (0.90,1.82) -- (0.95,1.81) -- (1.00,1.80) -- (1.05,1.78) -- (1.10,1.77) -- (1.15,1.76) -- (1.20,1.74) -- (1.25,1.73) -- (1.30,1.72) -- (1.35,1.71) -- (1.40,1.69) -- (1.45,1.68) -- (1.50,1.67) -- (1.55,1.65) -- (1.60,1.64) -- (1.65,1.63) -- (1.70,1.61) -- (1.75,1.60) -- (1.80,1.59) -- (1.85,1.58) -- (1.90,1.56) -- (1.95,1.55) -- (2.00,1.54) -- (2.05,1.52) -- (2.10,1.52) -- (2.15,1.52) -- (2.20,1.52) -- (2.25,1.52) -- (2.30,1.52) -- (2.35,1.52) -- (2.40,1.52) -- (2.45,1.52) -- (2.50,1.52) -- (2.55,1.52) -- (2.60,1.52);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.35) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.35) {categoría F};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.70) -- (0.00,1.70);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.70) {71};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {10};
+\end{tikzpicture}}
+\paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{9.5}{71.3} = \boxed{0.13}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.33,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{14.2}{113.0} = 0.13\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\chequeo{Bulón a tracción}{instancia N383}{$2.2\MPa$}{$48.0\MPa$}{0.05}{\okbox}
+\paso{Tensión en los dos estados}{Tracción de cada bulón por la fuerza cíclica, tomada al 20\,\% por ser una junta pretensada; se usa la tracción total, con la carga permanente incluida, como rango; $A_t$ es el área neta de la rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_t &= \frac{\pi}{4}(20 - 0.9382\cdot2.5)^2 = 245\,\mathrm{mm^2}\\[2pt]
+f &= 0.20\,\frac{T}{\nu A_t}\\[2pt]
+f_{máx} &= 2.2\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4(b) y ec. A-3-7M}
+\paso{Rango y ciclos}{Se toma la mayor cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= f_{máx} = 2.2\MPa,\quad n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4}
+\pasoesq{Rango admisible, categoría G (caso 8.5)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{0.333} = \boxed{48.0\MPa} \ge F_{TH} = 48\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.50) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,2.15) -- (0.25,2.13) -- (0.30,2.10) -- (0.35,2.08) -- (0.40,2.05) -- (0.45,2.03) -- (0.50,2.00) -- (0.55,1.97) -- (0.60,1.95) -- (0.65,1.92) -- (0.70,1.90) -- (0.75,1.87) -- (0.80,1.84) -- (0.85,1.82) -- (0.90,1.79) -- (0.95,1.77) -- (1.00,1.74) -- (1.05,1.72) -- (1.10,1.69) -- (1.15,1.66) -- (1.20,1.64) -- (1.25,1.61) -- (1.30,1.59) -- (1.35,1.56) -- (1.40,1.55) -- (1.45,1.55) -- (1.50,1.55) -- (1.55,1.55) -- (1.60,1.55) -- (1.65,1.55) -- (1.70,1.55) -- (1.75,1.55) -- (1.80,1.55) -- (1.85,1.55) -- (1.90,1.55) -- (1.95,1.55) -- (2.00,1.55) -- (2.05,1.55) -- (2.10,1.55) -- (2.15,1.55) -- (2.20,1.55) -- (2.25,1.55) -- (2.30,1.55) -- (2.35,1.55) -- (2.40,1.55) -- (2.45,1.55) -- (2.50,1.55) -- (2.55,1.55) -- (2.60,1.55);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.50) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.50) {categoría G};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.55) -- (0.00,1.55);
+\draw[very thin,dashed,bad] (0.00,0.03) -- (1.38,0.03); \fill[bad] (1.38,0.03) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.55) {48};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.03) {2};
+\end{tikzpicture}}
+\paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{2.2}{48.0} = \boxed{0.05}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\small
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}p{1.6cm}p{2.6cm}p{5.0cm}p{4.0cm}p{1.4cm}@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir\\
-S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & ISO 7412:1984 t.~1: M20 con 36~mm de rosca, caña de 9~mm o menos en el M20$\times$45; a confirmar con el certificado del lote & a verificar\\
+S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16.7~mm bajo la cabeza; plano de corte por la rosca & ISO 7412:1984 t.~1: M20 con 36~mm de rosca, caña de 9~mm o menos en el M20$\times$45; a confirmar con el certificado del lote & a verificar\\
 S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar\\
 S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar\\
-S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0,8) & Modelo estructural & a verificar\\
+S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0.8) & Modelo estructural & a verificar\\
 \bottomrule\end{tabular}\end{table}
 \section*{Referencias}
 \begin{enumerate}[nosep]
