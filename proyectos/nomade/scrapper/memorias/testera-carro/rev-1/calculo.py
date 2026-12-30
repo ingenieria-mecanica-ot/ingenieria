@@ -101,7 +101,7 @@ v('Cajón', 'Almas: corte con la torsión del empuje lateral', ZC['N'] * 1e3 / (
 RJ = .75 * .8 * 4.8**2 * (1 + 3 * 220 / 232.7 * (4.8 / 6.35)**1.5) * sqrt(200e3 * F24 * 6.35 / 4.8) / 220      # J10-4 repartida en los 220 de la brida
 v('Cajón', 'Alma bajo la brida de la diagonal: fluencia local', QB, 1. * F24 * 4.8, 'N/mm'); v('Cajón', 'Alma bajo la brida de la diagonal: abolladura local', QB, RJ, 'N/mm')
 v('Cordones', 'Pared–alma, extremo de adentro: apoyo del empuje lateral, un filete de 4', Hm * ra * 1e3 / 220, W4, 'N/mm')
-dN = max(max(x['N'] for x in L) - min(x['N'] for x in L) for L in CJ.values()); Nw = [f['N'] / f['nu'] for f in n.C12]
+dN = max(max(x['N'] for x in L) - min(x['N'] for x in L) for L in CJ.values()); Nw = [f['N'] / f['nu'] for f in n.C12 if f['mot']]      # kN de servicio: carga de las ruedas motrices, que son las que llevan soporte, en todas las posiciones y combinaciones de los casos I y II
 # rango que ve el cajón: el de una misma rueda en las siete posiciones (un punto del acero solo ve su rueda), caso I como en el resto de la fatiga (D-CR18). Nw junta las dos testeras y los casos I y II: queda solo para el soporte y el rodamiento, del lado seguro
 RN, RH = {}, {}
 for f in n.C12:
@@ -217,22 +217,28 @@ DB = max(rod(max(Nw) * p * 1e3, c_) - rod(min(Nw) * p * 1e3, c_) for p in (.5, .
 DW = .006                                                           # mm: pared entre los bulones del soporte (cota; la cuenta da 0.0023 de flexión más 0.0037 de corte)
 TH_ = rg(Nw) * 1e3 * (3 * n.L**2 - 70.**2) / (48 * E_ * pi * 85**4 / 64); DT = DB + DW + TH_ * (ZP - ZR)      # giro del eje en el rodamiento de afuera (viga apoyada, carga repartida en los 70 del cubo); movimiento total en el plano del soporte
 def _X(r): return np.array([[0., -r[2], r[1]], [r[2], 0., -r[0]], [-r[1], r[0], 0.]])
-def tramo(p0, p1, S, N=40):                                         # flexibilidad 6x6 en RK de una barra de p0 a p1; S(p): flexibilidad de la sección por unidad de largo
+def tramo(p0, p1, S):                                               # flexibilidad 6x6 en RK de una barra recta de sección constante, de p0 a p1 (Shigley, 4-8, Castigliano). S: flexibilidad de la sección por unidad de largo
     C = np.zeros((6, 6)); p0, p1 = map(np.array, (p0, p1)); L = np.linalg.norm(p1 - p0)
-    for i in range(N): p = p0 + (p1 - p0) * (i + .5) / N; T = np.block([[np.eye(3), np.zeros((3, 3))], [_X(RK - p), np.eye(3)]]); C += T.T @ S(p) @ T * L / N
+    for g_ in (.5 - .5 / sqrt(3), .5 + .5 / sqrt(3)): p = p0 + (p1 - p0) * g_; T = np.block([[np.eye(3), np.zeros((3, 3))], [_X(RK - p), np.eye(3)]]); C += T.T @ S(p) @ T * L / 2      # los esfuerzos varían linealmente: dos puntos de Gauss dan la integral exacta
     return C
 LIB = [0, 1, 3, 4]; WL = 2 * t.S_W
 _a, _n = bh * t.S_T, 2 * tn * hn; yb_ = _n * (t.S_T + hn) / 2 / (_a + _n); IT = bh * t.S_T**3 / 12 + _a * yb_**2 + 2 * tn * hn**3 / 12 + _n * ((t.S_T + hn) / 2 - yb_)**2; WT = IT / max(yb_ + t.S_T / 2, t.S_T / 2 + hn - yb_)      # chapa horizontal con sus dos nervios: sección T doble
 _nr = 2 * tn * (hn - t.S_CH); _yr = _nr * (t.S_T + hn + t.S_CH) / 2 / (_a + _nr); ITR = bh * t.S_T**3 / 12 + _a * _yr**2 + 2 * tn * (hn - t.S_CH)**3 / 12 + _nr * ((t.S_T + hn + t.S_CH) / 2 - _yr)**2; WTR = ITR / max(_yr + t.S_T / 2, t.S_T / 2 + hn - _yr)      # la misma sección en la raíz, con el chaflán de los nervios descontado
-_h = t.S_T + hn; _A = tn * (_h - t.S_CH); _c = (tn * _h**2 / 2 - tn * t.S_CH * (t.S_T + t.S_CH / 2)) / _A; WBT = (tn * _h**3 / 12 + tn * _h * (_h / 2 - _c)**2 - tn * t.S_CH**3 / 12 - tn * t.S_CH * (t.S_T + t.S_CH / 2 - _c)**2) / max(_c, _h - _c)      # borde de la chapa con su nervio, en la raíz
-import placa
-PL = np.load(__import__('pathlib').Path(__file__).with_name('placa.npz')); assert np.allclose(PL['firma'], placa.FIRMA), 'cambió el soporte: correr placa.py'      # flexibilidad 6x6 del soporte y tensión por cada fuerza unitaria, del modelo de placa
-def soporte(zf): return PL['C'], zf - t.ZGE                         # zf: hasta dónde la chapa horizontal está libre (agujero de la primera fila de patas o borde del pie)
-CARA = ~PL['pie']; CARF = CARA & (np.hypot(np.maximum(abs(abs(PL['ce'][:, 0]) - t.S_B[0]) - 25.5, 0.), np.maximum(abs(PL['ce'][:, 1]) - t.S_SY, 0.)) > 5.)      # a fatiga no se lee el primer elemento (5 mm) contra el borde de los suplementos: el modelo los empotra y ahí la tensión crece sin límite al afinar la malla
-def barras(zf):                                                     # el mismo soporte como dos barras: control de orden de magnitud de la placa
-    Lf = zf - t.ZGE; D_ = t.S_T**3 / 12 / .91; Av = WL * t.S_T; Ah = bh * t.S_T; An = 2 * tn * hn; J = (bh * t.S_T**3 + 2 * hn * tn**3) / 3
-    sv = np.diag([1.2 / G_ / Av, 1 / E_ / Av, 1.2 / G_ / Av, 12 / E_ / (WL * t.S_T**3), 3 / G_ / (WL * t.S_T**3), 12 / E_ / (t.S_T * WL**3)]); sh = np.diag([1.2 / G_ / Ah, 1.2 / G_ / An, 1 / E_ / (Ah + An), 1 / E_ / IT, 12 / E_ / (t.S_T * bh**3), 1 / G_ / J])
-    return tramo((t.X0, -t.S_B[1], ZP), (t.X0, ys, ZP), lambda p: sv) + tramo((xm, ys, ZP), (xm, ys, zf), lambda p: sh), Lf
+# El soporte se calcula como dos marcos en L en paralelo, uno por nervio. Cada marco son tres barras: la franja de la cara vertical al costado del agujero, desde el borde inferior de los suplementos; la misma franja debajo del agujero,
+# con la mitad del ancho de la chapa; y media chapa horizontal con su nervio, hasta la primera fila de patas. Flexibilidad por carga unitaria (Shigley, 4-8, Castigliano): normal, corte, flexión y torsión de cada barra
+YF = -t.S_SY; YA = -t.S_D / 2; XH = sqrt((t.S_D / 2)**2 - YF**2); BF = t.S_W - XH; EF = (t.S_W + XH) / 2      # franja en el borde de los suplementos: ancho y distancia al eje
+XA = sqrt((t.S_D / 2)**2 - ((YF + YA) / 2)**2); BA, EA = t.S_W - XA, (t.S_W + XA) / 2; BB = bh / 2             # franja al costado del agujero, a mitad de altura; debajo del agujero, media chapa horizontal
+def secT(h, y0, b=0.):                                              # media chapa horizontal, menos el agujero b, con su nervio de alto h desde y0: áreas, baricentro bajo el plano medio e inercia
+    a1, a2 = (bh / 2 - b) * t.S_T, tn * h; c = a2 * (y0 + h / 2) / (a1 + a2); return a1, a2, c, (bh / 2 - b) * t.S_T**3 / 12 + a1 * c**2 + tn * h**3 / 12 + a2 * (y0 + h / 2 - c)**2
+S1 = secT(hn, t.S_T / 2); SR = secT(hn - t.S_CH, t.S_T / 2 + t.S_CH); SA = secT(hn, t.S_T / 2, 18.)      # entera; en la raíz, con el chaflán del nervio descontado; en la primera fila, con el agujero de 18
+def _franja(b): return np.diag([1.2 / G_ / (b * t.S_T), 1 / E_ / (b * t.S_T), 1.2 / G_ / (b * t.S_T), 12 / E_ / (b * t.S_T**3), 3 / G_ / (b * t.S_T**3), 12 / E_ / (t.S_T * b**3)])
+_hz = np.diag([1.2 / G_ / S1[0], 1.2 / G_ / S1[1], 1 / E_ / (S1[0] + S1[1]), 1 / E_ / S1[3], 12 / E_ / (t.S_T * BB**3), 3 / G_ / (BB * t.S_T**3 + hn * tn**3)])
+@functools.lru_cache(None)
+def marcos(zf):                                                     # rigidez de cada marco, referida a RK
+    o = {}
+    for s_ in (-1, 1): xr = xm + s_ * bv / 2; xa = t.X0 + s_ * EA; o[s_] = np.linalg.inv(tramo((xa, YF, ZP), (xa, YA, ZP), lambda p: _franja(BA)) + tramo((xr, YA, ZP), (xr, ys, ZP), lambda p: _franja(BB)) + tramo((xr, ys, ZP), (xr, ys, zf), lambda p: _hz))
+    return o
+def soporte(zf): return np.linalg.inv(sum(marcos(zf).values())), zf - t.ZGE      # zf: hasta dónde la chapa horizontal está libre (agujero de la primera fila de patas o borde del pie): se calculan los dos
 def eje_():
     I = lambda d: pi * d**4 / 64; S = lambda d: (lambda p: np.diag([1.11 / G_ / (pi * d * d / 4)] * 2 + [0.] + [1 / E_ / I(d)] * 2 + [0.])); z1 = t.Z_RE + 32.4
     T = np.block([[np.eye(3), np.zeros((3, 3))], [_X(np.array([0., 0., t.ZK - ZR])), np.eye(3)]]); q = n.L / (3 * E_ * I(85.))
@@ -261,7 +267,7 @@ F_AP, F_LAT = 8e3, 1e3                                               # N: carga 
 U_AR = max(abs(reparto(F_AP, F_AP, cl, er, F_LAT, 1.)[0] * 1e3) for cl in (.06, .12) for er in (-E_ARM, 0., E_ARM)); print('eje corrido al apretar el soporte, mm', round(U_AR, 3))
 def KSz(k, zf): C = soporte(zf)[0]; A_ = C[np.ix_(LIB, LIB)] + k * CE; return 1 / (C[2, 2] - C[2, LIB] @ np.linalg.solve(A_, C[LIB, 2]))      # N/mm: rigidez del soporte a lo largo del eje
 KK = (1., 3., 10.); KS = {k: max(KSz(k, z) for z in (t.PZ[0], t.PZ[0] - 17.5)) for k in KK}; print('soporte: rigidez a lo largo del eje, kN/mm', {k: round(x / 1e3, 1) for k, x in KS.items()})
-FSV = 9.2                                                           # kN: fuerza del reductor sobre el eje en servicio (control abajo)
+FSV = 6.8                                                           # kN: fuerza del reductor sobre el eje en servicio (control abajo)
 _P = lambda R, h: R + 3.1 * h if h <= .22 * R else .67 * R + 4.6 * h
 def _bq(q): b = t.ZK - (ZR - n.L); f2 = (b * q[1] - q[2]) / n.L; return np.array([f2, q[1] - f2, abs(b * q[0] + q[3]) / n.L, abs(q[0] - (b * q[0] + q[3]) / n.L)])      # N: carga que las fuerzas del reductor suman a cada rodamiento: vertical motor, vertical punta (hacia arriba +), horizontal motor y punta
 def _reductor(k):                                                       # servicio, sin empuje: los dos extremos de la carga sobre el rodamiento del motor (el reductor lo carga o lo descarga), y lo que cambia por cada N de empuje sobre el soporte
@@ -316,16 +322,25 @@ ICx = sum(hypot(p[0] - q[0], p[1] - q[1]) * (((p[1] + q[1]) / 2 - yc_)**2 + (p[1
 def cordon(a):                                                      # N/mm en el punto más cargado del grupo de cordones, como líneas; a: fuerzas en el plano medio de la horizontal
     mx, tz = a[3] - a[2] * yc_, a[5] + a[0] * yc_
     return max(hypot(abs(a[2]) / LC + abs(mx * (y - yc_)) / ICx + abs(a[4] * x) / ICy, abs(a[0]) / LC + abs(tz * (y - yc_)) / (ICx + ICy), abs(a[1]) / LC + abs(tz * x) / (ICx + ICy)) for L_ in CD for x, y in L_)
+def franja(p):                                                      # MPa, tensión normal y de corte en la cara vertical. Solo estática
+    q = abs(en(p, (t.X0, YF, ZP)))                                  # junto a los suplementos: dos franjas, una a cada lado del agujero. Cada una lleva la mitad de las fuerzas y la cupla de los momentos que las cruzan
+    o = [((q[3] / 2 + q[4] / (2 * EF) * (YF - t.YP)) / (BF * t.S_T**2 / 6) + (q[1] / 2 + q[5] / (2 * EF)) / (BF * t.S_T) + q[0] / 2 * (YF - YA) / (t.S_T * BF**2 / 6), q[0] / 2 / (BF * t.S_T))]
+    q = abs(en(p, (xm, t.YP + WS, ZP)))                             # pie de los cordones: sección entera, 270 x 12.7
+    return o + [(q[3] / (bh * t.S_T**2 / 6) + q[1] / (bh * t.S_T) + q[5] / (t.S_T * bh**2 / 6), q[0] / (bh * t.S_T) + 3 * q[4] / (bh * t.S_T**2))]
+_eq = lambda s_, t_, E: sqrt(s_**2 + 3 * t_**2) if E else s_ / 2 + hypot(s_ / 2, t_)      # Von Mises en resistencia; tensión principal en fatiga
 def toma(p, k, Lf):
-    a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); Zv = bh * t.S_T**2 / 6; mt = abs(a[5]) / bv * Lf / 2 / WBT      # par: lo toman los dos bordes con su nervio, como dos vigas empotradas en las dos puntas (sin contar la torsión propia, lado seguro)
-    m0 = abs(a[3]); a[3] = (abs(a[3]) + abs(b[3]) / 3) * (1 if a[3] > 0 else -1)      # el momento cambia de signo cerca de la cara vertical y la cuenta de barras da casi cero en la raíz: se suma un tercio del de la primera fila de patas, que cubre lo que da el control por elementos finitos de la revisión
-    SN.update(a=a, b=b, f=f_, w=w, e=e, mt=mt, Lf=Lf, pr=p, m0=m0)
-    up(k + 'chapa', abs(a[3]) / WTR + mt + abs(a[4]) / (t.S_T * bh**2 / 6) + abs(a[2]) / (_a + _nr)); up(k + 'fila', abs(b[3]) / WT * bh / (bh - 36) + mt + abs(b[4]) / (t.S_T * (bh**2 / 6 - 36 * 75.**2 * 2 / bh)) + abs(b[2]) / (_a + _n - 36 * t.S_T))
-    up(k + 'cord', cordon(a)); up(k + 'ras', (abs(a[1]) + 2 * abs(a[5]) / bv) * _a * yb_ / IT / 4 * Lf / (Lf - t.S_CH))      # el chaflán acorta el cordón del nervio en el tramo libre
-    for S_ in (PL['sup'] @ p, PL['inf'] @ p):                       # cara vertical: E, tensión equivalente de Von Mises; las demás, rango de la tensión principal
-        x_ = np.sqrt(S_[:, 0]**2 + S_[:, 1]**2 - S_[:, 0] * S_[:, 1] + 3 * S_[:, 2]**2) if k == 'E' else abs(S_[:, 0] + S_[:, 1]) / 2 + np.hypot((S_[:, 0] - S_[:, 1]) / 2, S_[:, 2])
-        up(k + 'plegado', x_[PL['pie']].max()); up(k + 'cara', x_[CARA if k == 'E' else CARF].max())
-    up(k + 'pata', (abs(f_[1]) / 4 + abs(f_[3]) / (2 * bz) + abs(f_[5]) / bx * (1 + Lf / 2 / bz)) / 1e3)      # el par lo toma entero la fila de adelante, más la cupla que la empotra
+    a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); C_ = soporte(t.ZGE + Lf)[0]; SN.update(a=a, b=b, f=f_, w=w, e=e, Lf=Lf, pr=p); qs = {}
+    for s_, K_ in marcos(t.ZGE + Lf).items():                      # chapa horizontal: cada mitad con su nervio, con lo que le toca a su marco por rigidez
+        pm = K_ @ (C_ @ p); xr = xm + s_ * bv / 2; mr = {}
+        for nm, z_, S_ in (('raiz', t.ZGE, SR), ('cordon', t.ZGE + t.S_CH, S1), ('fila', t.ZGE + Lf, SA)):
+            q = en(pm, (xr, ys, z_)); mr[nm] = q; A_ = S_[0] + S_[1]; sn_ = abs(q[2]) / A_ + abs(q[4]) / (t.S_T * BB**2 / 6 if nm != 'fila' else t.S_T * (BB**3 - 18.**3) / 6 / BB); m_ = abs(q[3]) / S_[3]
+            ch, ne = m_ * (t.S_T / 2 + S_[2]) + sn_, m_ * (t.S_T / 2 + hn - S_[2]) + sn_; qs[s_, nm] = q, ch, ne, sn_
+            SN.update(marco=s_, qm=q, sm=(ch, ne, sn_, m_), sec=nm, pm=pm); up(k + nm, ch); up(k + 'nervio', ne); up(k + 'tors', abs(q[5]) * t.S_T / ((BB * t.S_T**3 + hn * tn**3) / 3))
+        SN.update(qc=mr['cordon']); up(k + 'ras', abs(mr['cordon'][1]) * S1[0] * S1[2] / S1[3] / 2 * Lf / (Lf - t.S_CH))      # el chaflán acorta el cordón del nervio en el tramo libre
+    SN.update(qs=qs); up(k + 'cord', cordon(a))
+    for nm, (s_, t_) in zip(('cara', 'pie'), franja(p)): SN.update(st=(s_, t_)); up(k + nm, _eq(s_, t_, k == 'E'))
+    for s_, K_ in marcos(t.ZGE + Lf).items():                      # patas: cada lado lleva la mitad de la fuerza y la cupla del par; dentro del lado, la fila de adelante y la de atrás equilibran el momento de su marco
+        m_ = en(K_ @ (C_ @ p), (xm + s_ * bv / 2, t.YP, t.ZK))[3]; r_ = f_[1] / 2 + s_ * f_[5] / bx; SN.update(pt=(s_, r_, m_)); up(k + 'pata', max(r_ / 2 + abs(m_) / bz, 0.) / 1e3)      # fuerza hacia arriba, positiva: tracciona el bulón
     up(k + 'M', hypot(w[3], w[4]))
     up(k + 'desl', hypot(f_[0] / 4, abs(f_[4]) / (2 * hypot(bx, bz)), f_[2] / 4) / 1e3)
     up(k + 'T', (abs(w[2]) / 4 + abs(w[3]) / (4 * t.S_B[1]) + abs(w[4]) / (4 * t.S_B[0])) / 1e3); up(k + 'V', (hypot(w[0], w[1]) / 4 + abs(w[5]) / (4 * LB4)) / 1e3)
@@ -359,16 +374,17 @@ v('Rueda y eje', 'Eje: fatiga en el escalón de la punta', fpunta('cambio', O['M
 v(SO, 'M16 8.8 de las patas: tracción', O['Epata'], .75 * FNT * AB / 1e3, 'kN'); v(SO, 'Patas: tracción contra el pretensado de 91 kN (no se separan)', O['Epata'], 91., 'kN')
 v(SO, 'M16 de las patas: fatiga (cat. G), con toda la tracción en el bulón', O['Hpata'] * 1e3 / 157., max(6900 * (.39 / NC)**(1 / 3), 48.), 'MPa')      # AISC 360-22, ap. 3, al pie de la letra: la carcasa es de fundición, así que no se descuenta nada por el pretensado. La parte del ciclo que comprime la pata pasa por contacto
 v(SO, 'Patas: deslizamiento sobre la chapa, por bulón', O['Edesl'], .85 * .30 * 1.13 * 91. * (1 - O['Epata'] / (1.13 * 91.)), 'kN')
-v(SO, 'Chapa horizontal con sus nervios, contra la cara vertical: flexión', max(O['Echapa'], O['Efila']), .9 * F24, 'MPa')
+v(SO, 'Chapa horizontal con sus nervios: flexión', max(O[x] for x in ('Enervio', 'Efila', 'Eraiz')), .9 * F24, 'MPa'); v(SO, 'Chapa horizontal con sus nervios: corte de torsión', O['Etors'], .9 * .6 * F24, 'MPa')
 _rf = min((.103 + 1.24 * WS / t.S_T) / t.S_T**.167, 1.)            # AISC 360-22, ec. A-3-6M: raíz de dos filetes transversales
-v(SO, "Chapa horizontal, raíz de sus dos filetes de 6: fatiga (cat. C'')", O['Rchapa'], _rf * 6900 * (4.4 / NC)**(1 / 3), 'MPa'); v(SO, "Chapa horizontal donde termina el cordón del nervio: fatiga (cat. E')", O['Rchapa'], fsr("E'"), 'MPa'); v(SO, 'Chapa horizontal en la primera fila de patas: fatiga (cat. D)', O['Rfila'], fsr('D'), 'MPa')
+v(SO, "Chapa horizontal, raíz de sus dos filetes de 6: fatiga (cat. C'')", O['Rraiz'], _rf * 6900 * (4.4 / NC)**(1 / 3), 'MPa'); v(SO, "Chapa horizontal donde termina el cordón del nervio: fatiga (cat. E')", max(O['Rcordon'], O['Rfila']), fsr("E'"), 'MPa')      # con la mayor tensión de todo el tramo libre
+v(SO, 'Chapa horizontal en la primera fila de patas: fatiga (cat. D)', O['Rfila'], fsr('D'), 'MPa'); v(SO, 'Nervio, borde de abajo: fatiga (cat. B)', O['Rnervio'], fsr('B'), 'MPa')
 WE = min(WS, (hn - t.S_CH) / 4)            # AISC 360-22, J2.2b(c): los cordones de 20 de los nervios valen como de un cuarto de su largo; se usa en todo el grupo
 v(SO, 'Cordones de 6 contra la cara vertical', O['Ecord'], min(.75 * .6 * FEXX * .707 * WE, .75 * .6 * FU * tn / 2), 'N/mm'); v(SO, 'Cordones de 6 contra la cara vertical: fatiga de la garganta (cat. F)', O['Rcord'] / (.707 * WE), fsr('F'), 'MPa')
 v(SO, 'Cordones de 6 entre nervio y chapa horizontal: rasante', O['Eras'], min(.75 * .6 * FEXX * .707 * WS, .75 * .6 * FU * tn / 2), 'N/mm')
 v(SO, 'Cordones de 6 entre nervio y chapa horizontal: fatiga de la garganta (cat. F)', O['Rras'] / (.707 * WS), fsr('F'), 'MPa')
-v(SO, 'Cara vertical en el pie de los cordones: flexión', O['Eplegado'], .9 * F24, 'MPa'); v(SO, 'Cara vertical en el pie de los cordones: fatiga (cat. C)', O['Rplegado'], fsr('C'), 'MPa')
+v(SO, 'Cara vertical en el pie de los cordones: flexión', O['Epie'], .9 * F24, 'MPa'); v(SO, 'Cara vertical en el pie de los cordones: fatiga (cat. C)', O['Rpie'], fsr('C'), 'MPa')
 v(SO, 'Cara vertical junto a los bulones a la pared: flexión', O['Ecara'], .9 * F24, 'MPa'); v(SO, 'Cara vertical junto a los bulones a la pared: fatiga (cat. B)', O['Rcara'], fsr('B'), 'MPa')      # AISC 360-22, tabla A-3.1, caso 2.1: sección bruta de una junta de deslizamiento crítico (bulones pretensados; abajo se verifica el deslizamiento)
-v(SO, 'Cara vertical, control con oblicuidad invertida en cada movimiento: pie (cat. C)', O['Splegado'], 6900 * (4.4 / .575e6)**(1 / 3), 'MPa'); v(SO, 'Cara vertical, control con oblicuidad invertida en cada movimiento: junto a los bulones (cat. B)', O['Scara'], 6900 * (12. / .575e6)**(1 / 3), 'MPa')
+v(SO, 'Cara vertical, control con oblicuidad invertida en cada movimiento: pie (cat. C)', O['Spie'], 6900 * (4.4 / .575e6)**(1 / 3), 'MPa'); v(SO, 'Cara vertical, control con oblicuidad invertida en cada movimiento: junto a los bulones (cat. B)', O['Scara'], 6900 * (12. / .575e6)**(1 / 3), 'MPa')
 v(SO, 'M16 a la pared: corte', O['EV'], .945 * .75 * FNV * AB / 1e3, 'kN'); v(SO, 'M16 a la pared: tracción con corte', O['ET'], .75 * min(FNT, 1.3 * FNT - FNT / (.75 * FNV) * O['EV'] * 1e3 / AB) * AB / 1e3, 'kN')
 v(SO, 'M16: barrido de rosca en la pared de 19.05, con el pretensado', 91. + O['ET'], .75 * .6 * FU36 * .875 * pi * 16 * 16 / 1e3, 'kN')
 v(SO, 'M16 a la pared: aplastamiento de la chapa de 12.7', O['EV'], .75 * min(2.4 * 16 * 12.7 * FU, 1.2 * (30 - 9) * 12.7 * FU) / 1e3, 'kN')

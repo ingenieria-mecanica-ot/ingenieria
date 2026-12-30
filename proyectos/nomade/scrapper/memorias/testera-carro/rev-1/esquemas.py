@@ -1,4 +1,4 @@
-"""Esquemas de las memorias de la testera (TikZ). Dibujo de línea: contornos negros, lo cortado rayado, cortes en zigzag, ejes de trazo y punto.
+"""Esquemas comunes de las memorias de cálculo (TikZ). Dibujo de línea: contornos negros, lo cortado rayado, cortes en zigzag, ejes de trazo y punto.
 Rojo: la magnitud del paso o la fuerza de afuera. Azul: reacción o esfuerzo interno, siempre en una cara cortada.
 Cada rótulo guarda su caja: avisos() lista los que pisan otro rótulo, una flecha o una cota."""
 import math, re
@@ -87,14 +87,62 @@ class E:
                     if a[0] + .05 < x < a[2] - .05 and a[1] + .05 < y < a[3] - .05: AVISOS.append((s.n, a[4], 'sobre', {'l': 'contorno', 'f': 'flecha', 'c': 'cota'}[tp])); break
         return rf'\begin{{tikzpicture}}[x={s.k:.5f}cm,y={s.k:.5f}cm,font=\scriptsize]' + '\n' + '\n'.join(s.c) + '\n' + r'\end{tikzpicture}'
 # ---- dibujos que se repiten
-def mohr(sx, txy, ancho=5.0, n='mohr', adm=None):
-    """Elemento y círculo de Mohr para tensión sx con corte txy."""
-    c, r = sx / 2, math.hypot(sx / 2, txy); x0, x1 = min(c - r, 0) - .35 * r, c + r + .55 * r; e = E(ancho, x0, x1, n)
-    e.fle((x0, 0), (x1, 0), c=N, e='thin').tex(x1, -.05 * r, r'$\sigma$', 'north east').fle((0, -1.15 * r), (0, 1.25 * r), c=N, e='thin').tex(.04 * r, 1.25 * r, r'$\tau$', 'north west')
-    e.cir(c, 0, r).linea((sx, txy), (0, -txy), e='thin').raw(rf'\fill[{R}] {pt((sx, txy))} circle ({.045 / e.k:.2f}) {pt((0, -txy))} circle ({.045 / e.k:.2f});')
-    e.raw(rf'\draw[very thin,dashed] {pt((sx, txy))} -- {pt((sx, 0))};')
+def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
+    """Círculo de Mohr del punto con tensiones sx, sy, txy (MPa), con las dos principales y el corte máximo en el plano."""
+    c, r, _ = principales(sx, txy, sy); x0, x1 = min(c - r, 0) - .35 * r, max(c + r, 0) + .55 * r; e = E(ancho, x0, x1, n); d = .045 / e.k
+    e.fle((x0, 0), (x1, 0), c=N, e='thin').tex(x1, -.05 * r, r'$\sigma$', 'north east').fle((0, -1.15 * r), (0, 1.3 * r), c=N, e='thin').tex(.04 * r, 1.3 * r, r'$\tau$', 'north west')
+    e.cir(c, 0, r).linea((sx, txy), (sy, -txy), e='thin').raw(rf'\fill[{R}] {pt((sx, txy))} circle ({d:.2f}) {pt((sy, -txy))} circle ({d:.2f});')
     e.tex(sx + .05 * r, txy + .05 * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
-    e.raw(rf'\fill {pt((c + r, 0))} circle ({.04 / e.k:.2f}) {pt((c - r, 0))} circle ({.04 / e.k:.2f});').tex(c + r + .04 * r, .03 * r, f'{c + r:.0f}', 'south west').tex(c - r + .05 * r, .03 * r, f'{c - r:.0f}', 'south west'); return e.out()
+    e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, f'{c + r:.0f}', 'south west').tex(c - r + .05 * r, .03 * r, f'{c - r:.0f}', 'south west')
+    e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
+def principales(sx, txy, sy=0.):
+    """Centro, radio y ángulo (grados) de la dirección principal. Shigley 10.ª ed., ec. 3-10, 3-13 y 3-14."""
+    return (sx + sy) / 2, math.hypot((sx - sy) / 2, txy), math.degrees(math.atan2(2 * txy, sx - sy)) / 2
+def elemento(sx, txy, sy=0., ancho=3.2, n='elemento'):
+    """Cubito del punto con sus tensiones. Rojo: tensiones en las caras."""
+    e = E(ancho, -2.6, 2.6, n); e.rec(-1, -1, 1, 1)
+    for g in (1, -1):
+        if sx: a, b = ((g * 1.1, 0), (g * 1.9, 0)); e.fle(*((a, b) if sx > 0 else (b, a)))
+        if sy: a, b = ((0, g * 1.1), (0, g * 1.9)); e.fle(*((a, b) if sy > 0 else (b, a)))
+        if txy: q = g * (1 if txy > 0 else -1); e.fle((g * 1.12, -.8 * q), (g * 1.12, .8 * q), c=Z).fle((-.8 * q, g * 1.12), (.8 * q, g * 1.12), c=Z)
+    if sx: e.tex(1.95, .12, f'{abs(sx):.0f}', 'south', R)
+    if sy: e.tex(.12, 1.95, f'{abs(sy):.0f}', 'west', R)
+    if txy: e.tex(-1.2, 1.2, rf'$\tau={abs(txy):.0f}$', 'south east', Z)
+    return '% esq:tensiones\n' + e.out()
+def diagramas(curvas, ancho=11., n='diagramas', marcas=()):
+    """Diagramas apilados de esfuerzos internos. curvas: [(nombre, unidad, [(x, valor), ...])], x en la misma unidad; un salto son dos puntos con igual x.
+    marcas: [(x, rótulo)] secciones que se verifican. Los valores salen del cuerpo libre o del modelo estructural; acá no se calcula nada."""
+    xs = [x for _, _, P in curvas for x, _ in P]; a, b = min(xs), max(xs); L = b - a; e = E(ancho, a - .28 * L, b + .1 * L, n); H = .85 / e.k; y = 0; y0 = y
+    for nom, un, P in curvas:
+        m = max(abs(v) for _, v in P) or 1; up = max(max(v for _, v in P), 0) / m * H; dn = min(min(v for _, v in P), 0) / m * H
+        y -= up + .45 / e.k; q = [(x, y + v / m * H) for x, v in P]
+        e.macizo([(P[0][0], y)] + q + [(P[-1][0], y)], Z, .12).linea(*q, c=Z).linea((a, y), (b, y), e='thin').tex(a - .02 * L, y, f'{nom} ({un})', 'east')
+        vis = []
+        for x, v in sorted(P, key=lambda p: -abs(p[1])):
+            if abs(v) > .02 * m and all(abs(v - u) > .02 * m and (abs(x - w) * e.k > .9 or v * u < 0) for w, u in vis):
+                vis.append((x, v)); d = 2 if abs(v) < 100 else 0
+                e.tex(x, y + v / m * H + (.03 if v > 0 else -.03) / e.k, f'{v:.{d}f}', ('south' if v > 0 else 'north') + (' west' if x == a else ' east' if x == b else ''), R if abs(v) == m else N)
+        y += dn - .35 / e.k
+    for x, t in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0))} -- {pt((x, y))};').tex(x, y0 + .03 / e.k, t, 'south')
+    return '% esq:diagramas\n' + e.out()
+def hertz(F, l, d1, d2=math.inf, E1=207e3, E2=207e3, nu=.3):
+    """Contacto de dos cilindros paralelos (N, mm, MPa): semiancho b y presión máxima. d2 infinito: plano; negativo: cara interior. Shigley 10.ª ed., ec. 3-73 y 3-74."""
+    b = math.sqrt(2 * F / (math.pi * l) * (1 - nu**2) * (1 / E1 + 1 / E2) / (1 / d1 + 1 / d2)); return b, 2 * F / (math.pi * b * l)
+def hertz_z(u, nu=.3):
+    """sx, sy, sz y tmax a la profundidad u = z/b, sobre la presión máxima. Shigley 10.ª ed., ec. 3-75 a 3-77."""
+    w = math.sqrt(1 + u * u); s = (-2 * nu * (w - u), -((1 + 2 * u * u) / w - 2 * u), -1 / w); return *s, (max(s) - min(s)) / 2
+def contacto(b, p, ancho=9., nu=.3, n='contacto'):
+    """Presión en la franja de contacto (izquierda) y tensiones hacia adentro sobre el eje (derecha). b en mm, p en MPa."""
+    e = E(ancho, -1.9, 6.4, n); e.linea((-1.7, 0), (1.7, 0)); q = [(math.cos(math.radians(a)), 1.3 * math.sin(math.radians(a))) for a in range(0, 181, 6)]; e.macizo(q, R, .15).linea(*q, c=R)
+    for i in (-.6, -.3, 0, .3, .6): e.fle((i, 1.3 * math.sqrt(1 - i * i)), (i, .03), e='thin')
+    e.tex(0, 1.36, rf'$p_{{max}}={p:.0f}$ MPa', 'south', R).cota((-1, 0), (1, 0), rf'$2b={2 * b:.2f}$ mm', -.35 if ancho < 7 else -.45)
+    X = 3.0; Y = -.9; g = lambda u, v: (X + u, Y + 2.6 * v); e.fle(g(0, 0), g(3.3, 0), c=N, e='thin').fle(g(0, 0), g(0, 1.15), c=N, e='thin').tex(X + 3.3, Y - .08, '$z/b$', 'north east').tex(X - .06, Y + 2.6 * 1.12, r'$\sigma/p_{max}$', 'east')
+    U = [i * .05 for i in range(61)]
+    for k, c, t, yy in ((2, N, r'$|\sigma_z|$', .0), (1, 'black!55', r'$|\sigma_y|$', 0), (0, 'black!55', r'$|\sigma_x|$', 0), (3, R, r'$\tau_{max}$', 0)):
+        e.linea(*[g(u, abs(hertz_z(u, nu)[k])) for u in U], c=c, e='thick' if k in (2, 3) else 'thin')
+    e.tex(*g(1.0, .74), r'$|\sigma_z|$', 'south west').tex(*g(.3, .56), r'$|\sigma_y|$', 'south west', 'black!55', libre=True).tex(*g(2.5, .02), r'$|\sigma_x|$', 'south west', 'black!55', libre=True)
+    e.raw(rf'\draw[very thin,dashed,{R}] {pt(g(.786, 0))} -- {pt(g(.786, .3))} -- {pt(g(0, .3))};').tex(*g(.786, -.03), '0.786', 'north', R).tex(X - .06, g(0, .3)[1], '0.30', 'east', R).tex(*g(2.1, .25), r'$\tau_{max}$', 'south west', R)
+    return '% esq:contacto\n' + e.out()
 def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     """Curva S-N de AISC 360-22, apéndice 3, con el punto verificado. Escala log-log."""
     lx = lambda v: math.log10(v) - 4.7; F = lambda q: max(k * (C / q)**exp, FTH); ymin = math.log10(min(S, FTH) * .6); ly = lambda v: (math.log10(v) - ymin) * 1.55; top = ly(F(10**4.9) * 1.25); e = E(ancho, -.75, 2.9, 'sn-' + cat)
@@ -103,7 +151,7 @@ def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     e.tex(2.75, -.32, 'ciclos', 'north east').tex(.06, top + .2, r'$S$ (MPa)', 'north west')
     e.tex(lx(1e5) - .1, .12, f'categoría {cat}', 'south west')
     x = lx(n); e.raw(rf'\draw[very thin,dashed] {pt((x, 0))} -- {pt((x, ly(F(n))))} -- {pt((0, ly(F(n))))};').raw(rf'\draw[very thin,dashed,{R}] {pt((0, ly(S)))} -- {pt((x, ly(S)))}; \fill[{R}] {pt((x, ly(S)))} circle (.045);')
-    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(S), f'{S:.0f}', 'east', R); return e.out()
+    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(S), f'{S:.0f}', 'east', R); return '% esq:fatiga\n' + e.out()
 def ciclo(s, t, ancho=4.6, inv=True):
     """Tensión en una vuelta: se invierte (inv) o va de 0 al máximo."""
     e = E(ancho, -1.6, 7.2, 'ciclo'); f = (lambda x: 1.3 * math.sin(x)) if inv else (lambda x: .9 * (1 - math.cos(x))); e.fle((0, 0), (7, 0), c=N, e='thin').fle((0, -1.7 if inv else -.3), (0, 2.3), c=N, e='thin').tex(6.9, -.12, 'giro' if inv else 'tiempo', 'north east').tex(.15, 2.3, r'$\sigma$', 'north west')
@@ -132,3 +180,9 @@ class Figuras(dict):
         if fig: return rf'\pasoesq{{{tit}}}{{{exp}}}{{{eq}}}{{{ref}}}{{{fig}}}' + '\n'
         s.sin.append((chequeo, tit)); return rf'\paso{{{tit}}}{{{exp}}}{{{eq}}}{{{ref}}}' + '\n'
     def control(s): assert set(s) == s.usadas, set(s) - s.usadas; print('pasos sin esquema:', s.sin); print('rótulos a revisar:', AVISOS)
+
+if __name__ == '__main__':                                                   # control contra valores de Shigley
+    u = max((i / 1000 for i in range(3000)), key=lambda z: hertz_z(z)[3]); assert abs(u - .786) < .003 and abs(hertz_z(u)[3] - .300) < .001
+    c, r, _ = principales(80, -50); assert abs(c + r - 104.03) < .01 and abs(c - r + 24.03) < .01 and abs(r - 64.03) < .01   # ejemplo 3-4
+    b, p = hertz(1e4, 50, 200); assert abs(p * math.pi * b * 50 / 2 - 1e4) < 1e-6                                            # la presión suma la fuerza
+    print('esquemas.py: bien')

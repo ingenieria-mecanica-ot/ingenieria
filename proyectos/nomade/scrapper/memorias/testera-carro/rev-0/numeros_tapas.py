@@ -5,7 +5,7 @@ import types
 from math import pi, sqrt
 from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
-M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 1013 - 819.9, 906.4 - 846.95; W = M * g; RS, RA, MR, MB, MP = 11.0, 1.0, .55, 1.03, .92      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado, kN; MR y MB: momento del reductor sobre el eje, en el rodamiento de afuera y en la boca del eje hueco, con el empuje a lo largo que toma el soporte, kN·m (ver «Soporte del reductor» en rev-1/calculo.py)
+M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 1013 - 819.9, 906.4 - 846.95; W = M * g; RS, RA, MR, MB, MP = 8.4, 1.0, .69, .94, .92      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado, kN; MR y MB: momento del reductor sobre el eje, en el rodamiento de afuera y en la boca del eje hueco, con el empuje a lo largo que toma el soporte, kN·m (ver «Soporte del reductor» en rev-1/calculo.py)
 # ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 27.05. Los dos momentos son de signo contrario: vale el mayor
 def hombro(D, d, r=1.5):
     """Kt a flexión y Kts a torsión de un escalón de eje: Peterson 3.ª ed., gráficos 3.10 y 3.12 (la torsión, para t/r de 0.25 a 4)."""
