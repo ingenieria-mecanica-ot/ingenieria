@@ -29,7 +29,7 @@ Estado al 29 dic 2026, 19:05 ART. **Nada del puente ni de las chavetas pasó a G
 ## Medido en el puente de la copia
 - 0 errores después de regenerar todo; 20 clips, 20 asientos AHM, 20 postes CUCM, 8 nervios.
 - Nervios: sin choques. Del nervio a la cabeza del bulón M20, 21.8 como mínimo; a la arandela, 19.9; al eje del bulón, 39.9.
-- Tuerca M16 del clip: 17.6 en diagonal a la UPN de la cinta en los 20 clips (corregido; antes decía 15.6, ver `2026-12-29_puente-ns7-en-copia.md`). En −4219, 94.7 a la diagonal del conjunto de retorno; en +4219 no hay diagonal a menos de 90.
+- Tuerca M16 del clip: 17.6 en diagonal a la UPN de la cinta en los 20 clips (corregido; antes decía 15.6, ver `2026-12-29_puente-ns7-en-G.md`). En −4219, 94.7 a la diagonal del conjunto de retorno; en +4219 no hay diagonal a menos de 90.
 
 ## Choque abierto
 **Los 4 clips de +6269 y +8319 (los dos lados) pisan el soporte del rodillo de retorno de la cinta:** 183.7 mm³ cada uno, en una franja de 2.0 × 2.7 × 60 mm sobre la tapa del clip. Ahí la tuerca M16 queda a 11.4 del soporte. El paquete ya prevé correr esos soportes (+6269, 145 hacia el motriz; +8319, 129 hacia el tensor), pero falta el OK de Fede. No se tocaron.
