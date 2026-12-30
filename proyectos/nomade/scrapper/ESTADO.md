@@ -17,11 +17,11 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V27** (29 dic, D-156): V26 con el carro igual a la V18 (travesaño, 50×50 de 4.75 mm, G5 y G6 articuladas de costado). El puente no cambia: usos dentro de ±0.02. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v27/RESULTADOS.md` |
+| Puente completo | **V28 Pistón** (29 dic, D-CR46): V27 con la testera propia del carro. Las 20 memorias del puente están emitidas con esta corrida | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v28/RESULTADOS.md` |
 | Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V26** (D-TR70). Con V27 la reacción máxima en rueda pasa de 149.2 a 149.3 kN | V26 en `RISA\_Archivo\V26` |
-| Carro del redler solo | **V18 Articulada**, variante pistones (29 dic, D-156); la rígida es control. La variante con tensores quedó descartada por ahora (D-CR35); su última corrida propia es la V16. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
+| Carro del redler solo | **V20 Articulada**, variante pistones (29 dic, D-CR46). La variante con tensores quedó descartada (D-CR35). Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
-   Pendiente: reemitir las memorias del puente con V27 y las del carro con V18. Largueros del carro (M490): 0.85 con pistones.
+   Pendiente: reemitir las memorias del carro con V20. Largueros del carro (M490): 0.85 con pistones.
    Uniones de las diagonales del carro con momentos, RISA V18: `memorias/carro/DIAGONALES-CON-MOMENTO.md`. G6 de 9.53 mm da 0.84 articulada de costado (S-CR43, aceptado) y con tapa en la punta delantera de los dos largueros. G15 da 0.94, o 0.47 con tapa. Pivote, travesaño y placas nuevas: hilo del carro, PR 72.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
@@ -31,11 +31,11 @@
 
 ## 1. Puente: barras, nudos y uniones
 
-- **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V23, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
+- **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V28, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
 - **Gobierna:** fatiga de la chapa G1 del nudo NS-10 (junto a la unión central), 0,97. Le siguen la G5 de NS-7, 0,88, y la G5 de NS-1, 0,82.
 - **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12.7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`. Forma corregida el 29 dic (D-158); controlada contra el cálculo y CAR-14 en el STEP de la copia local (`cad-chaflan-10x10/`, rama yvcnnf) y pasada a G: el 29 dic. Abierto: llave de los M20 de la BLT (S-UA5-06).
 - **Falta:**
-  1. Chapa G1 (D-134): con la cruz de obra (50×50) la memoria da 0.17 a fatiga con RISA V26 (D-154); el 0.97 anterior venía de V23. FEA hechos con V26, criterio de lectura aprobado: `simulacion/ns2-inferior/RESULTADOS.md` y `simulacion/ns10-superior/RESULTADOS.md`. Los dos nudos verifican a resistencia (mayor uso 0.62 y 0.54). **Abierto a fatiga:** en NS-10 superior la chapa de la cruz horizontal da 0.74 en la memoria y 1.03 en el control ISO; la flexión de las paredes no está verificada. La memoria de NS-2 no verifica el corte en la base de la columna (uso 0.57 en la pared: verifica); revisar lo mismo en los demás nudos con diagonales a los dos lados. Qué uniones van a FEA: D-152 y `simulacion/UNIONES-FEA.md`.
+  1. Chapa G1 (D-134): con la cruz de obra (50×50) la memoria da 0.17 a fatiga con RISA V28. FEA hechos con V26, criterio de lectura aprobado: `simulacion/ns2-inferior/RESULTADOS.md` y `simulacion/ns10-superior/RESULTADOS.md`. Los dos nudos verifican a resistencia (mayor uso 0.62 y 0.54). **Abierto a fatiga:** en NS-10 superior la chapa de la cruz horizontal da 0.74 en la memoria y 1.03 en el control ISO; la flexión de las paredes no está verificada. La memoria de NS-2 no verifica el corte en la base de la columna (uso 0.57 en la pared: verifica); revisar lo mismo en los demás nudos con diagonales a los dos lados. Qué uniones van a FEA: D-152 y `simulacion/UNIONES-FEA.md`.
   2. Pasar los nervios BLT-G3 al CAD. Si cambian sus medidas, se recalcula UA-5.
   3. Confirmar los 44 kN de diseño de las llaves de la unión central (I-UA-LLAVES).
 - **Control con IDEA StatiCa (28 dic):** los modelos del 25 dic tenían el cateto cargado como garganta y no valen en soldadura. Rehechos con cordones según D-146: 14 del puente con V24, todos verifican; 22 del carro con V15, 21 verifican (falta el pivote del redler, D-CR19 sin pasar al CAD). **En curso:** el puente con V26; el carro con V16 está pendiente. Tablas: `idea/RESULTADOS-modelos.md`; cordones para los planos: `idea/CORDONES-PUENTE.md`. Faltan los 20 apoyos deslizantes de la cinta, sin detalle definido (D-UC2).
