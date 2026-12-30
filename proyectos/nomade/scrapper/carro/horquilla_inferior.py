@@ -8,7 +8,7 @@ sys.argv = [sys.argv[0], 'V28']
 A = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(A.parent / 'memorias/carro/lib'), str(A.parent / 'memorias/carro/pivote-v18')]
 import pivote as V, pivotes as P, horquilla as Q
 D, TR, XI, XL, XO, XE = 40., 15.88, 595.23, 614.05, 633.34, 625.4       # perno, espesor de rama, planos medios (rama interior, EN1, EN2), cara de contacto de EN2
-B = np.array([(-76, 132), (-16, 132), (-76, 192), (-16, 192)], float); PRE, FNV = 179., 469.
+B = np.array([(-76, 210), (-16, 210), (-76, 330), (-16, 330)], float); PRE, FNV = 179., 469.
 AR = math.pi * D ** 2 / 4; FY, FU = 235., 360.
 V.fijar(12.7, 15.88, 'F-36', D); L = XO - XI; a, b = XL - XI, XO - XL
 top = {}
