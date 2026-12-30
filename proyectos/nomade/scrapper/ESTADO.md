@@ -33,7 +33,7 @@
 
 - **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V23, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
 - **Gobierna:** fatiga de la chapa G1 del nudo NS-10 (junto a la unión central), 0,97. Le siguen la G5 de NS-7, 0,88, y la G5 de NS-1, 0,82.
-- **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12,7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`.
+- **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12,7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`. Los dos ya están en el CAD del puente (`V_Actual`, 29 dic) y controlados contra el cálculo en el STEP; del NS-7 se midió el extremo E, y el H se toma como espejo. Abierto: llave de los M20 de la BLT (S-UA5-06).
 - **Falta:**
   1. Chapa G1 (D-134): con la cruz de obra (50×50) la memoria da 0.17 a fatiga con RISA V26 (D-154); el 0.97 anterior venía de V23. FEA hechos con V26, criterio de lectura aprobado: `simulacion/ns2-inferior/RESULTADOS.md` y `simulacion/ns10-superior/RESULTADOS.md`. Los dos nudos verifican a resistencia (mayor uso 0.62 y 0.54). **Abierto a fatiga:** en NS-10 superior la chapa de la cruz horizontal da 0.74 en la memoria y 1.03 en el control ISO; la flexión de las paredes no está verificada. La memoria de NS-2 no verifica el corte en la base de la columna (uso 0.57 en la pared: verifica); revisar lo mismo en los demás nudos con diagonales a los dos lados. Qué uniones van a FEA: D-152 y `simulacion/UNIONES-FEA.md`.
   2. Pasar los nervios BLT-G3 al CAD. Si cambian sus medidas, se recalcula UA-5.
