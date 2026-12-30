@@ -39,7 +39,7 @@ El cálculo se escribe como un ejemplo resuelto de Shigley: con la memoria sola,
 | `barra`: perfiles de la estructura | Diagramas de esfuerzos y tensiones en los puntos de la sección |
 | `eje` | Cuerpo libre, diagramas, tensiones y círculo de Mohr en cada sección crítica |
 | `pieza`: chapa a flexión, nervio, soporte, cajón | Cuerpo libre, diagramas, tensiones y círculo de Mohr del peor punto |
-| `contacto`: rueda y riel, rodillo, pasador apoyado | Lo que pide la norma y, al lado, la tensión de Hertz: franja de contacto, presión máxima y tensiones hacia adentro (Shigley, 10.ª ed., 3-19) |
+| `contacto`: rueda y riel, rodillo, pasador apoyado | Lo que pide la norma y, al lado, la tensión de Hertz: franja de contacto, presión máxima y tensiones hacia adentro (Shigley, 11.ª ed. SI, 3-19) |
 | `fatiga` | Ciclo de tensión y curva con el punto |
 
 - El círculo de Mohr no se dibuja donde no dice nada: un bulón a corte puro o un cordón verificado por la fuerza resultante.
