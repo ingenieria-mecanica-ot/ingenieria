@@ -67,7 +67,7 @@
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
 - **Memorias rehechas el 30 dic** con la testera propia, el KL2 y RISA V28, en el formato con esquemas: rueda–riel, motores, sujeción de la barra, topes de ⅝″ y tope de fin de carrera. La garra se verifica en `testera-carro`; `garra-carro/rev-0` queda retirada.
 - **Rueda propia Ø200, 262 BHN** (`rueda-riel-carro/rev-6`): CMAA 70 0.78; control FEM 0.77. Presión de Hertz 593 MPa: la barra de SAE 1045 se marca antes que la rueda (informativo).
-- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.75. Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.61.
+- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.79 (fatiga del ala del HEB por AISC). Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.40. Asignación de casos de fatiga (I-SB1, I-TB1) a confirmar por el responsable.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-1`): 0.79; la rueda queda 221 mm antes del final de la barra.
 - **Motores** (`potencia-traslacion-carro/rev-1`): 2 motorreductores Lentax KL2 de 1.5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Potencia 0.80, par 0.61 y adherencia 0.36 (al excavar).
 - **Falta:** fijación de la garra a la testera (S-042). Con la testera propia terminada hay que rehacer también la memoria rueda–riel (hoy con rueda Demag), la de motores (hoy con F2T3; Fede sigue con el KL2) y la posición de la rueda en el tope de fin de carrera. La barra la agujerea el taller (S-SB01, cerrado).

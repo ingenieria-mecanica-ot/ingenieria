@@ -20,7 +20,7 @@ def NU(lc):
 CASO = lambda lc: 'servicio' if 94 <= lc <= 96 else 'I' if lc < 18 else 'II' if lc < 54 else 'III' if lc < 69 else 'II'
 RIEL = {'z = +750': ('M508', 'M511'), 'z = -750': ('M509', 'M510')}
 FILAS = [dict(P=(C[pos]['E'][a][lcs]['I'][0] + C[pos]['E'][b][lcs]['I'][0]) / NU(int(lcs)), pos=pos, lc=int(lcs), caso=CASO(int(lcs)), riel=riel)
-         for pos in C for lcs in C[pos]['E']['M508'] for riel, (a, b) in RIEL.items()]
+         for pos in C for lcs in C[pos]['E']['M508'] if int(lcs) <= 68 or 97 <= int(lcs) <= 132 for riel, (a, b) in RIEL.items()]
 PR = max(FILAS, key=lambda d: d['P'])
 PR2 = max((d for d in FILAS if d['lc'] not in (54, 55)), key=lambda d: d['P'])     # sin la punta del redler apoyada (BLC 25)
 MU_BLOQ = 0.25                    # ISO 5049-1 §3.3.4
@@ -227,7 +227,7 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \end{itemize}
 \begin{itemize}\itemsep0pt
 \item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0.25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0.5\,m/s (paso «Velocidad del carro»), por lo que la ISO 5049-1 §3.3.7 no pide considerar paragolpes. El taco de poliuretano solo ablanda el contacto (Decisión interna D-TR69): no se le atribuye energía ni reducción de la fuerza, y el tope verifica con $F$ aunque el taco falte o se aplaste.
-\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V28 Pistón dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR70, D-TR33).
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V28 Pistón dividida por $\nu$, en todas las combinaciones (Decisión interna D-CR46, D-TR33).
 \item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del taco con la tapa de cabecera va de """ + fm(YC, 0) + r""" a """ + fm(E, 0) + r"""\,mm sobre el ala): mayor brazo.
 \item C-4. Filete sobre el ala: I-TC4. El grupo de líneas (cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela) toma el momento y el corte, sin contar el apoyo de la chapa sobre el ala y sin aumento direccional de J2.4. La compresión entra al ala justo sobre el alma del HEB.
 \item C-5. Golpe ocasional: sin verificación de fatiga.
@@ -256,8 +256,8 @@ $w$ & Filete de la chapa y la cartela sobre el ala & """ + fm(W, 0) + r"""\,mm &
 $h_b$ & Barra □2¼″ sobre el ala & """ + fm(HB, 2) + r"""\,mm & CAD\\
 $l_l$ & HEB sin barra en la punta & """ + fm(L_LIBRE, 0) + r"""\,mm & CAD (Decisión interna D-TR48)\\
 $e_t$; $y_b$; $d_h$ & Taco: espesor; bulón al eje de la cartela; agujero en la chapa & """ + fm(E_TP, 0) + "; " + fm(Y_B, 0) + "; " + fm(D_H, 0) + r"""\,mm & Decisión interna D-TR69\\
-$s_c$ & Luz tapa de cabecera–cabeza de la barra & """ + fm(Z_CARC, 1) + r"""\,mm & CAD (testera del carro)\\
-$l_c$, $r_p$ & Eje de la rueda a la cara de la tapa de cabecera; radio de la pestaña & """ + fm(L_CARC, 0) + ", " + fm(R_PEST, 1) + r"""\,mm & CAD (testera del carro)\\
+$s_c$ & Luz tapa de cabecera–cabeza de la barra & """ + fm(Z_CARC, 1) + r"""\,mm & Supuesto S-TR03\\
+$l_c$, $r_p$ & Eje de la rueda a la cara de la tapa de cabecera; radio de la pestaña & """ + fm(L_CARC, 0) + ", " + fm(R_PEST, 1) + r"""\,mm & Supuesto S-TR03\\
 $h$, $b_f$, $t_f$, $t_w$ & HEB 120 & 120, 120, """ + fm(TF, 0) + ", " + fm(TW, 1) + r"""\,mm & CAD\\
 $r$, $A$, $Z_x$, $S_x$ & HEB 120 & 12\,mm; 34.0\,cm²; 165.2 y 144.1\,cm³ & Fabricante (catálogo HEB)\\
 $F_y^{ch}$, $F_u^{m}$; $F_y^{H}$ & F-24: chapa y cartela ($16<e\le40$), fluencia y rotura; HEB ($e\le16$), fluencia & """ + fm(FY, 0) + ", " + fm(FU, 0) + "; " + fm(FY16, 0) + r"""\,MPa & Norma (U 500-503 t.1)\\
@@ -282,7 +282,7 @@ $a_s$ & Brazo de media fuerza a la cara de la cartela, $b/4-t_c/2$ & mm & I-TC3\
 $w$, $w_c$ & Filete sobre el ala y filete cartela–chapa & mm & Decisión interna D-TR53, D-TR62\\
 $e$, $l_g$, $x_p$ & Alto de la chapa; luz barra–chapa; cara de la chapa a la punta del HEB & mm & Decisión interna D-TR53, D-TR62\\
 $h_b$, $l_l$ & Alto de la barra y largo del HEB sin barra en la punta & mm & CAD\\
-$s_c$, $l_c$, $r_p$ & Luz tapa de cabecera–barra; eje de la rueda a la tapa; radio de la pestaña & mm & CAD (testera del carro)\\
+$s_c$, $l_c$, $r_p$ & Luz tapa de cabecera–barra; eje de la rueda a la tapa; radio de la pestaña & mm & Supuesto S-TR03\\
 $h$, $b_f$, $t_f$, $t_w$, $r$ & HEB 120: alto, ancho, alas, alma, radio de acuerdo & mm & CAD; Fabricante\\
 $A$, $Z_x$, $S_x$ & HEB 120: área, módulos plástico y elástico & mm², mm³ & Fabricante\\
 $F_y^{ch}$, $F_y^{H}$, $F_u^{m}$ & Fluencia de la chapa y la cartela, fluencia del HEB, rotura del F-24 & MPa & Norma (U 500-503 t.1)\\
@@ -397,11 +397,12 @@ tx.append(r"""\section{Condiciones para la testera del carro}
 \end{itemize}
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item Tope dibujado en el CAD del puente y verificado contra la testera del carro cuando tenga CAD.
+\item Supuesto S-TR03, a verificar: medidas de la testera propia del carro que tocan el tope. Cara de la tapa de cabecera a """ + fm(L_CARC, 0) + r"""\,mm del eje de la rueda, luz de """ + fm(Z_CARC, 0) + r"""\,mm con la cabeza de la barra y pestaña de radio """ + fm(R_PEST, 0) + r"""\,mm. Salen de la geometría de cálculo de la testera (memoria de la testera del carro, Decisión interna D-CR37), que todavía no se cotejó con el CAD terminado.
+\item Tope dibujado en el CAD del puente.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994'), ('Rige', 'AISC 360-22 (LRFD)')],
-                'memorias/tope-fin-carro/rev-1/calc.py', '')
+                'memorias/tope-fin-carro/rev-1/calc.py', 'S-TR03 (medidas de la testera propia que tocan el tope).')
 vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con taco de poliuretano, contra la tapa de cabecera de la testera del carro',
             titulo_corto='Tope del carro', rev='2', fecha='30 de diciembre de 2026')
 json.dump(dict(F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, E_TP=E_TP, Y_B=Y_B, Z_B=Z_B, D_H=D_H, D_REC=D_REC, H_REC=H_REC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))

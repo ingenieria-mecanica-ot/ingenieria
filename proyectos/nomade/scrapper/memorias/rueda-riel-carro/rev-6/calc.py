@@ -128,7 +128,7 @@ Chaflán de la barra $c$ & 3 & mm & Supuesto S-041\\
 Resistencia y fluencia de la barra & 570 / 310 & MPa & Supuesto S-040, aceptado (D-TR55)\\
 Velocidad $v$ & 20 & m/min & Decisión interna D-43\\
 Clase de servicio & F & -- & Decisión interna D-CR38\\
-Horas de traslación $T$ & """ + fm(T, 0) + r""" & h & Decisión interna D-TR9\\\bottomrule\end{tabularx}\end{center}
+Horas de traslación $T$ & """ + fm(T, 0) + r""" & h & Decisión interna D-TR70\\\bottomrule\end{tabularx}\end{center}
 \subsection{Nomenclatura}
 {\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Unidad & Origen\\\midrule
 $P$ & Carga vertical máxima de una rueda, sin mayorar & kN & Modelo estructural\\
@@ -209,6 +209,7 @@ La rueda gira """ + fm(NC / 1e6, 1) + r""" millones de vueltas en la vida pedida
 tx += r"""\section{Supuestos y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule ID & Dato & Valor adoptado & Estado\\\midrule
 S-041 & Chaflán de la barra & 3\,mm; se mide al recibirla & a verificar\\
+S-TR01 & Resistencia del acero de la rueda propia & $R_m=3.4\,HB=3.4\cdot262=891$\,MPa, con el grado del acero sin fijar; entra solo en el control por FEM 2.131 & a verificar\\
 S-CR30 & Juego total entre pestañas y barra & 7.85\,mm. La CMAA 70, 4.13.4, da 19 a 25\,mm, para ruedas de puente & a verificar\\\bottomrule\end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
@@ -217,7 +218,7 @@ S-CR30 & Juego total entre pestañas y barra & 7.85\,mm. La CMAA 70, 4.13.4, da 
 \end{itemize}
 """
 if __name__ == '__main__':
-    porta = portada(filas, 0, [('Cargas', 'RISA-3D V28 Pistón, sin $\\nu$'), ('Norma', 'CMAA 70-2015, 4.13; control FEM 2.131')], 'memorias/rueda-riel-carro/rev-6/calc.py', 'S-041 (chaflán de la barra) y S-CR30 (juego de las pestañas).')
+    porta = portada(filas, 0, [('Cargas', 'RISA-3D V28 Pistón, sin $\\nu$'), ('Norma', 'CMAA 70-2015, 4.13; control FEM 2.131')], 'memorias/rueda-riel-carro/rev-6/calc.py', 'S-041 (chaflán de la barra), S-TR01 (acero de la rueda) y S-CR30 (juego de las pestañas).')
     vals = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Scrapper · rueda propia Ø200 sobre barra □2¼″ SAE 1045', titulo_corto='Rueda--riel del carro', rev='2', fecha='30 de diciembre de 2026', clave='')
     fc.CAB += es.MACRO
     print('pdflatex', *documento(HERE, 'memoria-rueda-riel-carro', vals, porta, tx)); print('AVISOS', es.AVISOS)

@@ -99,9 +99,9 @@ def f_cadena(t, k):
 box = lambda x: r'\boxed{' + x + '}'; kn = r'\kN'; nm = r'\,\mathrm{N\,m}'; kw = r'\,\mathrm{kW}'
 pos = lambda s: s['p'].split(' · ')[0].capitalize().replace('Rueda der - centro izquierdo', 'Rueda der.–centro izq.')
 lcn = lambda s: f"combinación {s['lc']}, posición «{pos(s)}»"
-filas = [('Adherencia de las ruedas motrices, en marcha', UA), ('Adherencia de las ruedas frenadas, al excavar', UE), ('Potencia de cada motor', UP), ('Par del reductor', UM), ('Factor de servicio del reductor', UZ)]
-gob = max(range(5), key=lambda i: filas[i][1])
-dem = [(fm(A['mu'], 3), '0.250'), (fm(FB['mu'], 3), '0.250'), (fm(P_MOT, 2) + r'\,kW', '1.50\\,kW'), (fm(M_R, 0) + r'\,N\,m', '414\\,N\\,m'), ('1.80', '4.00')]
+filas = [('Adherencia de las ruedas motrices, en marcha', UA), ('Adherencia de las ruedas frenadas, al excavar', UE), ('Potencia de cada motor', UP), ('Par del reductor', UM), ('Factor de servicio del reductor', UZ), ('Freno del motor, al excavar', M_FM / M_B)]
+gob = max(range(5), key=lambda i: filas[i][1])   # el freno se pide a medida: no gobierna, es el dato de compra
+dem = [(fm(A['mu'], 3), '0.250'), (fm(FB['mu'], 3), '0.250'), (fm(P_MOT, 2) + r'\,kW', '1.50\\,kW'), (fm(M_R, 0) + r'\,N\,m', '414\\,N\\,m'), ('1.80', '4.00'), (fm(M_FM, 2) + r'\,N\,m', fm(M_B, 1) + r'\,N\,m')]
 rs = lambda s, L: sum(s['P'][m] for m in L)
 tx = r"""%% contenido: union
 \section{Objeto y alcance}
@@ -151,7 +151,7 @@ tx += r"\section{Verificaciones}" + '\n' + chequeo('Adherencia en marcha', 'ISO 
 """ + paso('Equilibrio de la rueda', al(rf"F_m=\frac{{F}}{{2}}=\frac{{{A['F']:.2f}}}{{2}}={A['f']:.2f}" + kn, rf"M=F_m\,\frac{{D}}{{2}}={A['f'] * 1e3:.0f}\cdot0.100=" + box(fm(A['f'] * r * 1e3, 0) + nm)), 'Estática', 'Los dos motores son iguales y van con un solo variador: cada rueda empuja la mitad.') \
  + paso('Adherencia necesaria', al(rf"\mu_{{nec}}=\frac{{F_m}}{{P}}=\frac{{{A['f']:.2f}}}{{{A['P'][A['m']]:.2f}}}=" + box(fm(A['mu'], 3)) + r"\le0.25", rf"\mathrm{{DCR}}=\frac{{{A['mu']:.3f}}}{{0.25}}={UA:.2f}"), 'ISO 5049-1, 3.3.4', f"Manda la rueda motriz menos cargada. Con el 0.20 de la FEM 2.131 (control), el DCR es {A['mu'] / MU_F:.2f}.", f_mu('$P$', '$F_m$'))
 tx += chequeo('Adherencia al excavar', 'ISO 5049-1, ' + lcn(FB), fm(FB['mu'], 3), '0.250', UE) + paso('Adherencia necesaria', al(rf"\mu_{{nec}}=\frac{{F_D}}{{\sum P^+}}=\frac{{{FB['dem']:.2f}}}{{{rs(FB, MAS):.2f}}}=" + box(fm(FB['mu'], 3)) + r"\le0.25", rf"\mathrm{{DCR}}=\frac{{{FB['mu']:.3f}}}{{0.25}}={UE:.2f}"), 'ISO 5049-1, 3.3.4', f"Las dos ruedas frenadas sostienen todo. Con 0.20 (FEM 2.131, control), el DCR es {FB['mu'] / MU_F:.2f}.", f_mu(r'$\sum P^+$', '$F_D$')) \
- + paso('Par de freno', al(rf"M_f=\frac{{F_D}}{{2}}\cdot\frac{{D}}{{2}}=\frac{{{FF['dem'] * 1e3:.0f}}}{{2}}\cdot0.100={M_F:.0f}" + nm, rf"M_{{fm}}=\frac{{M_f}}{{i}}=\frac{{{M_F:.0f}}}{{42.72}}=" + box(fm(M_FM, 2) + nm) + r"\le9.5" + nm), 'Estática; freno: Decisión interna D-TR55 (S-C07)', 'Lo que tiene que retener el freno, medido en el eje del motor. No se descuenta el rozamiento del reductor, que ayuda.', f_cadena(f'$M_{{fm}}={M_FM:.1f}$ N\\,m', 0))
+ + paso('Par de freno', al(rf"M_f=\frac{{F_D}}{{2}}\cdot\frac{{D}}{{2}}=\frac{{{FF['dem'] * 1e3:.0f}}}{{2}}\cdot0.100={M_F:.0f}" + nm, rf"M_{{fm}}=\frac{{M_f}}{{i}}=\frac{{{M_F:.0f}}}{{42.72}}=" + box(fm(M_FM, 2) + nm) + r"\le9.5" + nm), 'Estática; freno: Decisión interna D-TR55 (S-TR02)', 'Lo que tiene que retener el freno, medido en el eje del motor. No se descuenta el rozamiento del reductor, que ayuda.', f_cadena(f'$M_{{fm}}={M_FM:.1f}$ N\\,m', 0))
 tx += chequeo('Potencia del motor', lcn(GT), fm(P_MOT, 2) + r'\,kW', '1.50\\,kW', UP) + paso('Potencia en las ruedas', al(rf"P_{{ll}}=F\,v={F:.2f}\cdot\frac{{20}}{{60}}=" + box(fm(P_LL, 2) + kw)), 'Mecánica', 'Fuerza por velocidad.') \
  + paso('Potencia de cada motor', al(rf"P_{{mot}}=\frac{{P_{{ll}}}}{{2\,\eta}}=\frac{{{P_LL:.2f}}}{{2\cdot0.70}}=" + box(fm(P_MOT, 2) + kw) + r"\le1.50" + kw), 'Lentax 723, pág. 20 (motor de 2 HP)', 'El reductor pierde una parte: el motor pone más de lo que llega a la rueda.', f_cadena(f'$P_{{mot}}={P_MOT:.2f}$ kW', 0))
 tx += chequeo('Reductor KL2', 'Lentax 723, pág. 20', fm(M_R, 0) + r'\,N\,m', '414\\,N\\,m', max(UM, UZ)) + paso('Par en la rueda', al(rf"M=\frac{{F}}{{2}}\cdot\frac{{D}}{{2}}=\frac{{{F * 1e3:.0f}}}{{2}}\cdot0.100=" + box(fm(M_R, 0) + nm), r"M\le M_2=414" + nm), 'Lentax 723, pág. 20', 'Con la mayor fuerza de traslación.', f_cadena(f'$M={M_R:.0f}$ N\\,m', 2)) \
@@ -168,10 +168,10 @@ El arreglo adoptado es el que menos adherencia pide con dos motores, porque el r
 
 """ + paso('Con un motor fuera de servicio', al(rf"v_1=20\cdot\frac{{1.50}}{{2\cdot{P_MOT:.2f}}}=" + box(fm(V1, 1) + r'\,\mathrm{m/min}'), rf"\mu_{{nec}}={MU1:.3f}\le0.25"), 'Cálculo, con las fórmulas de la sección 6', 'El otro motor alcanza para mover el carro, más despacio y sin patinar. No es una condición de trabajo: sirve para llevarlo a un lugar de reparación.') + r"""
 \section{Supuestos y pendientes}\label{sec:sup}
-No quedan supuestos abiertos. Al pedir los motorreductores, el fabricante confirma por escrito el freno de """ + fm(M_B, 1) + r"""\,N\,m o más, que el catálogo no da.
+Supuesto S-TR02, a verificar: par del freno del motor. Al pedir los motorreductores, el fabricante confirma por escrito """ + fm(M_B, 1) + r"""\,N\,m o más, que el catálogo no da.
 """
 if __name__ == '__main__':
-    porta = portada(filas, gob, [('Cargas', 'RISA-3D V28 Pistón, sin $\\nu$'), ('Norma', 'ISO 5049-1:1994; control FEM 2.131')], 'memorias/potencia-traslacion-carro/rev-1/calc.py', '')
+    porta = portada(filas, gob, [('Cargas', 'RISA-3D V28 Pistón, sin $\\nu$'), ('Norma', 'ISO 5049-1:1994; control FEM 2.131')], 'memorias/potencia-traslacion-carro/rev-1/calc.py', 'S-TR02 (par del freno del motor).')
     vals = dict(titulo='Potencia de traslación del carro del redler', subtitulo='Scrapper · dos motorreductores Lentax KL2 con freno', titulo_corto='Potencia de traslación del carro', rev='2', fecha='30 de diciembre de 2026', clave='')
     fc.CAB += es.MACRO
     print('pdflatex', *documento(HERE, 'memoria-potencia-traslacion-carro', vals, porta, tx)); print('AVISOS', es.AVISOS)

@@ -266,6 +266,7 @@ Adherencia de las ruedas frenadas, al excavar & 0.36 & \cumple\\
 \textbf{Potencia de cada motor} & 0.80 & \cumple\\
 Par del reductor & 0.61 & \cumple\\
 Factor de servicio del reductor & 0.45 & \cumple\\
+Freno del motor, al excavar & 0.99 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -276,7 +277,9 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-TR02 (par del freno del motor).
+\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -338,6 +341,7 @@ Adherencia de las ruedas frenadas, al excavar & 0.089 & 0.250 & 0.36 & \okbox\\
 \textbf{Potencia de cada motor} & 1.20\,kW & 1.50\,kW & 0.80 & \okbox\\
 Par del reductor & 253\,N\,m & 414\,N\,m & 0.61 & \okbox\\
 Factor de servicio del reductor & 1.80 & 4.00 & 0.45 & \okbox\\
+Freno del motor, al excavar & 9.42\,N\,m & 9.5\,N\,m & 0.99 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 \textbf{Para la compra:} dos Lentax KL2, $i=42.72$, motor de 1.5\,kW y 4 polos, con freno de 9.5\,N\,m o más en el eje del motor.
 \section{Demanda}
@@ -437,7 +441,7 @@ M=F_m\,\frac{D}{2}=2515\cdot0.100=\boxed{252\,\mathrm{N\,m}}\end{aligned}$\par\v
 \node[anchor=south,bad,inner sep=1.2pt] at (1.30,0.20) {$F_D$};
 \end{tikzpicture}}
 \pasofig{Par de freno}{Lo que tiene que retener el freno, medido en el eje del motor. No se descuenta el rozamiento del reductor, que ayuda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=\frac{F_D}{2}\cdot\frac{D}{2}=\frac{8044}{2}\cdot0.100=402\,\mathrm{N\,m}\\[2pt]
-M_{fm}=\frac{M_f}{i}=\frac{402}{42.72}=\boxed{9.42\,\mathrm{N\,m}}\le9.5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Estática; freno: Decisión interna D-TR55 (S-C07)}{\begin{tikzpicture}[x=0.78125cm,y=0.78125cm,font=\scriptsize]
+M_{fm}=\frac{M_f}{i}=\frac{402}{42.72}=\boxed{9.42\,\mathrm{N\,m}}\le9.5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Estática; freno: Decisión interna D-TR55 (S-TR02)}{\begin{tikzpicture}[x=0.78125cm,y=0.78125cm,font=\scriptsize]
 \draw[thick,bad] (0.00,0.50) -- (1.50,0.50) -- (1.50,1.50) -- (0.00,1.50) -- cycle;
 \node[anchor=center,bad,inner sep=1.2pt] at (0.75,1.00) {motor};
 \draw[thick,black] (1.50,1.00) -- (2.00,1.00);
@@ -500,5 +504,5 @@ El arreglo adoptado es el que menos adherencia pide con dos motores, porque el r
 \mu_{nec}=0.133\le0.25\end{aligned}$\par\vspace{2pt}}{Cálculo, con las fórmulas de la sección 6}
 
 \section{Supuestos y pendientes}\label{sec:sup}
-No quedan supuestos abiertos. Al pedir los motorreductores, el fabricante confirma por escrito el freno de 9.5\,N\,m o más, que el catálogo no da.
+Supuesto S-TR02, a verificar: par del freno del motor. Al pedir los motorreductores, el fabricante confirma por escrito 9.5\,N\,m o más, que el catálogo no da.
 \end{document}

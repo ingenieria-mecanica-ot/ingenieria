@@ -2,7 +2,7 @@
 doble bisel (K) de 6,5 mm por lado, enrasado del lado de la barra, y filete en las puntas (D-TR39). Formato C (D-89,
 D-95, D-96). Empuje lateral H = |V_Z| de RISA V28 Pistón + giro del carro (D-CR58), repartido a lo largo
 del tope y aplicado en su borde superior (D-TR35). Estática AISC 360-22 J2.5 y J4.1 (rige, D-98) e ISO 5049-1 §6.1 y tablas
-6 y 10 (control); fatiga ISO 5049-1 §7, caso I, tablas 18 (caso 351, K3), 21 y 24. Unidades: N, mm, MPa. Uso: python3 calc.py"""
+6 y 10 (control); fatiga AISC 360-22 apéndice 3 (rige, D-122 y D-CR18), casos 5.6 y 8.2; ISO 5049-1 §7 de control, tablas 18 (caso 351, K3), 21 y 24. Unidades: N, mm, MPa. Uso: python3 calc.py"""
 import re, sys, json, math
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -58,11 +58,20 @@ U_FAL = SAL_F / SIG_D           # fatiga del ala en el pie de la soldadura, K4 (
 SIGP = SIG_S * SA[c] / SWT[c]; TAUP = TAU_S * SA[c] / SWS[c]
 SWCP = math.sqrt(SIGP**2 + 2 * TAUP**2); U_ISO = SWCP / (NU[c] * SA[c])
 U_FS, U_FT = SIG_F / SIG_D3, TAU_F / TAU_D
+# fatiga AISC 360-22, apéndice 3 (rige): pie del bisel, categoría C con umbral; raíz del bisel, C' sin umbral (A-3-3M); corte en la garganta, F
+N_SR = 2 * 1.2e6                # 1,2e6 pasadas de la vida (operacion/REQUISITOS.md, D-125); en cada una pasan 2 ruedas por el tope
+F_TH_C, F_TH_F = 69.0, 55.0     # t.A-3.1, categoría C; (A-3-2M), categoría F
+R_PJP = min(1.0, (1.12 - 1.01 * RAIZ / B) / B**0.167)      # (A-3-4M), sin filete de refuerzo (w = 0)
+FSR_R = 6900 * R_PJP * (4.4 / N_SR)**0.333                 # (A-3-3M)
+SIG_PL = SIG_F * (B**3 - RAIZ**3) / B**3                   # tensión en la sección entera del tope (la norma la pide sobre la chapa)
+U_A_AL, U_A_R, U_A_T = SAL_F / F_TH_C, SIG_PL / FSR_R, TAU_F / F_TH_F
 CH = [('Bisel, tracción por vuelco (AISC J2.5)', U_AS), ('Bisel, corte (AISC J2.5)', U_AV),
       ('Ala del HEB, flexión local (AISC F11)', U_ALA), ('Metal base junto al bisel (AISC J4.1)', U_MB), ('Bisel, comparación (ISO §6.1, control)', U_ISO),
-      ('Fatiga del bisel, tracción (ISO t.21, K3)', U_FS), ('Fatiga del bisel, corte (ISO t.24)', U_FT),
-      ('Fatiga del ala en el pie (ISO t.21, K4)', U_FAL)]
-GOB = max(range(len(CH)), key=lambda i: CH[i][1])
+      ('Fatiga del ala en el pie del bisel (AISC ap. 3, cat. C)', U_A_AL), ('Fatiga de la raíz del bisel (AISC ap. 3, cat. C′)', U_A_R),
+      ('Fatiga del bisel, corte (AISC ap. 3, cat. F)', U_A_T),
+      ('Fatiga del bisel, tracción (ISO t.21, K3, control)', U_FS), ('Fatiga del bisel, corte (ISO t.24, control)', U_FT),
+      ('Fatiga del ala en el pie (ISO t.21, K4, control)', U_FAL)]
+GOB = max((i for i in range(len(CH)) if 'control' not in CH[i][0]), key=lambda i: CH[i][1])   # gobierna la norma que rige; la ISO va de control
 assert all(x[1] < 1 for x in CH) and LUZ > 0
 MPa = lambda x, d=1: fm(x, d) + r"\,\mathrm{MPa}"
 MPt = lambda x, d=1: "$" + MPa(x, d) + "$"
@@ -103,12 +112,12 @@ GRAF = r"""\begin{tikzpicture}[x=40mm,y=0.4mm,font=\footnotesize]
 \fill[blue] (0,""" + f"{SIG_F:.2f}" + r""") circle (1.2pt) node[right] {$\sigma_f=""" + fm(SIG_F, 1) + r"""$};
 \end{tikzpicture}"""
 _n = ST['nu']
-FSL = [0.60 * FEXX * _n / SIG_S, 0.60 * FEXX * _n / TAU_S, FY * _n / SAL_S, FY * _n / SIG_S, NU[c] / U_ISO, 1 / U_FS, 1 / U_FT, 1 / U_FAL]   # FS limpio: AISC y fatiga 1/DCR; ISO ν/DCR
+FSL = [0.60 * FEXX * _n / SIG_S, 0.60 * FEXX * _n / TAU_S, FY * _n / SAL_S, FY * _n / SIG_S, NU[c] / U_ISO, 1 / U_A_AL, 1 / U_A_R, 1 / U_A_T, 1 / U_FS, 1 / U_FT, 1 / U_FAL]   # FS limpio: AISC y fatiga 1/DCR; ISO ν/DCR
 fil = "".join(("\\textbf{" + n + "}" if i == GOB else n) + " & " + comb + " & " + d + " & " + cp + " & " + (("\\textbf{" + fm(u, 2) + "}") if i == GOB else fm(u, 2)) + " & " + fm(FSL[i], 1) + " & \\okbox\\\\\n"
               for i, ((n, u), comb, d, cp) in enumerate(zip(CH,   # 8 chequeos
-              [f"{ST['p']}, LC {ST['lc']}"] * 5 + [f"{FA['p']}, LC {FA['lc']}"] * 3,
-              [MPt(SIG_S), MPt(TAU_S), MPt(SAL_S), MPt(SIG_S), MPt(SWCP), MPt(SIG_F), MPt(TAU_F), MPt(SAL_F)],
-              [MPt(RN_S, 0), MPt(RN_V, 0), MPt(RN_AL, 0), MPt(RN_MB, 0), MPt(NU[c] * SA[c], 0), MPt(SIG_D3), MPt(TAU_D, 0), MPt(SIG_D)])))
+              [f"{ST['p']}, LC {ST['lc']}"] * 5 + [f"{FA['p']}, LC {FA['lc']}"] * 6,
+              [MPt(SIG_S), MPt(TAU_S), MPt(SAL_S), MPt(SIG_S), MPt(SWCP), MPt(SAL_F), MPt(SIG_PL), MPt(TAU_F), MPt(SIG_F), MPt(TAU_F), MPt(SAL_F)],
+              [MPt(RN_S, 0), MPt(RN_V, 0), MPt(RN_AL, 0), MPt(RN_MB, 0), MPt(NU[c] * SA[c], 0), MPt(F_TH_C, 0), MPt(FSR_R), MPt(F_TH_F, 0), MPt(SIG_D3), MPt(TAU_D, 0), MPt(SIG_D)])))
 tx = [r"""%% contenido: union, fatiga
 \section{Objeto, alcance y revisiones}
 Se verifican los topes laterales que guían la barra maciza □2¼″ del carro del redler sobre el ala superior del HEB 120 del puente: la unión soldada de cada tope al ala, el tope y el ala bajo el empuje lateral de las ruedas, en estática y fatiga.
@@ -118,20 +127,21 @@ Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 504
 0 & 2 dic 2026 & Emisión\\
 1 & 8 dic 2026 & Emisión\\
 2 & 22 dic 2026 & Emisión con cargas RISA V22\\
-3 & 28 dic 2026 & Emisión con cargas RISA V28 Pistón\\
-4 & 30 dic 2026 & Giro del carro según D-CR58 y cargas RISA V28\\\bottomrule\end{tabular}\end{center}
+3 & 28 dic 2026 & Emisión con cargas RISA V26\\
+4 & 30 dic 2026 & Cargas RISA V28, giro del carro según D-CR58 y fatiga por AISC\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V28 Pistón, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR70); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
-AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V28 Pistón, ya multiplicadas por $\nu$ (Decisión interna D-65, D-CR46); control de la soldadura (§6.1, tablas 6 y 10) y de la fatiga (§7, tablas 18, 21 y 24)\\
+AISC 360-22 & Rige la resistencia y la fatiga (Decisiones internas D-98, D-122 y D-CR18). Fatiga: apéndice 3, §3.3, tabla A-3.1 casos 5.6 y 8.2, ecuaciones A-3-1M a A-3-4M. Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. Empuje lateral $H$ = mayor $|V_Z|$ de las dos ruedas de un riel o de las dos ruedas de su eje, más el giro del carro, por combinación (Decisión interna D-CR58).
 \item C-2. Un solo tope toma todo $H$, repartido a lo largo del tope (la barra es recta y mucho más rígida que el tope) y aplicado en su borde superior, $e=b$; sin reparto con las tope-grapas (Decisión interna D-TR36).
 \item C-3. Sección resistente: dos gargantas, una por bisel, de $w=6.5$\,mm cada una por $L$ (profundidad mínima; el plano pide 7\,mm nominal); el talón central máximo $t=b-2w=2.9$\,mm no se cuenta como fundido; se verifica como penetración parcial (AISC t.J2.5); los filetes de las puntas no se cuentan. Soldadura MIG/MAG (GMAW) con mezcla argón--CO$_2$ en posición plana u horizontal: para un bisel a 45° la garganta efectiva es la profundidad del bisel, sin descuento (AISC t.J2.1); mínimo de la t.J2.3 para el ala de 11\,mm: 5\,mm (Decisiones internas D-TR38 y D-TR39).
 \item C-4. ISO §6.1 con la fila «K-weld, current quality» de la tabla 10: el talón de 2.9\,mm queda por debajo de los 3\,mm y de $0.2\,b$ que la tabla 9 admite sin soldar en la raíz; F-24 entra por la columna Fe 360 (mismo $R_{p0.2}$; $R_m$ mínimo 340 contra 360) (Decisiones internas D-78 y D-TR39).
-\item C-5. Fatiga con las fuerzas del caso I sin $\nu$ (ISO §7); clase C, la más severa del §7.2.1 (lado seguro); cada tope recibe empuje solo hacia afuera: $\kappa=0$. Doble bisel: casos 351 y 352 de la tabla 18 («Double bevel continuous welds perpendicular to the stress direction between parts which cross» y «Double bevel continuous weld connecting parts submitted to bending and shearing stresses»), los dos K3, con solo inspección visual (Decisión interna D-TR41); tracción contra la tabla 21 y corte contra la tabla 24, por separado. Ala del HEB en el pie del bisel: flexión local transversal contra K4 de la tabla 21 (lado seguro) (Decisión interna D-TR36).
+\item C-7. Fatiga por AISC, apéndice 3, con las fuerzas del caso I sin $\nu$ y el rango de 0 al máximo. Pie del bisel sobre el ala y sobre el tope: categoría C del caso 5.6, con el umbral de vida indefinida. Raíz del bisel: categoría C′ del mismo caso, que no tiene umbral; se cuentan 2 ruedas por pasada y 1.2 millones de pasadas en la vida (Decisión interna D-125). Corte en la garganta: categoría F, caso 8.2, con su umbral. La asignación de casos es la Interpretación I-TB1.
+\item C-5. Control de fatiga por ISO §7 con las mismas fuerzas; clase C, la más severa del §7.2.1 (lado seguro); cada tope recibe empuje solo hacia afuera: $\kappa=0$. Doble bisel: casos 351 y 352 de la tabla 18 («Double bevel continuous welds perpendicular to the stress direction between parts which cross» y «Double bevel continuous weld connecting parts submitted to bending and shearing stresses»), los dos K3, con solo inspección visual (Decisión interna D-TR41); tracción contra la tabla 21 y corte contra la tabla 24, por separado. Ala del HEB en el pie del bisel: flexión local transversal contra K4 de la tabla 21 (lado seguro) (Decisión interna D-TR36).
 \item C-6. La soldadura del lado de la barra queda enrasada con la cara interior del tope, para que la barra no apoye sobre ella; los topes se sueldan sin la barra puesta, ubicados con plantilla (Decisión interna D-TR39).
 \end{itemize}
 
@@ -196,11 +206,11 @@ def tope(rojo='', ancho=3.6, fz=False):
     return e
 def f_dcl():
     e = tope(ancho=6.5, fz=True); b = B
-    e.fle((1.5, -9), (1.5, 0), c=es.Z).fle((b - 1.5, 0), (b - 1.5, -9), c=es.Z).tex(b / 2, -10, 'par $M=H\\,e$ en los biseles', 'north', es.Z).fle((b + 9, 2), (b, 2), c=es.Z).tex(b + 10, 2, '$H$', 'west', es.Z)
+    e.fle((1.5, -9), (1.5, 0), c=es.Z).fle((b - 1.5, 0), (b - 1.5, -9), c=es.Z).tex(b / 2, -13, 'par $M=H\\,e$ en los biseles', 'north', es.Z).fle((b + 9, 2), (b, 2), c=es.Z).tex(b + 10, 2, '$H$', 'west', es.Z)
     return '% esq:dcl\n' + e.out()
 tx.append(r"\begin{center}" + '\n' + f_dcl() + r"\end{center}{\footnotesize Cuerpo libre del tope, en corte. Rojo: empuje de la barra. Azul: lo que devuelven los dos biseles.}" + '\n\n')
 tx.append(r"\section{Verificaciones}" + "\n")
-PIC = ['bisel', 'bisel', 'ala', 'base', 'bisel', 'bisel', 'bisel', 'ala']
+PIC = ['bisel', 'bisel', 'ala', 'base', 'bisel', 'ala', 'bisel', 'bisel', 'bisel', 'bisel', 'ala']
 def completar(t):
     """Cada verificación lleva su dibujo, con la parte que se verifica en rojo."""
     from control_memoria import args
@@ -224,14 +234,27 @@ tx.append(chequeo(CH[4][0], f"{ST['p']}, LC {ST['lc']}", MPt(SWCP), MPt(NU[c] * 
 tx.append(paso('Tensión de comparación', al(r"\sigma_{wcp}=\sqrt{\left(\sigma\,\frac{\sigma_a}{\sigma_w}\right)^2+2\left(\tau\,\frac{\sigma_a}{\tau_w}\right)^2}\le\nu\,\sigma_a",
                r"\sigma_{wcp}=\sqrt{\left(" + fm(SIG_S, 2) + r"\cdot\frac{" + fm(SA[c], 0) + "}{" + fm(SWT[c], 0) + r"}\right)^2+2\left(" + fm(TAU_S, 2) + r"\cdot\frac{" + fm(SA[c], 0) + "}{" + fm(SWS[c], 0) + r"}\right)^2}=\boxed{" + MPa(SWCP, 1) + r"}\le" + MPa(NU[c] * SA[c], 0)),
                f'ISO 5049-1 §6.1, t.6 y t.10 (Fe 360, caso {c}); C-4', 'Esfuerzo con $\\nu$ contra la admisible sin dividir por $\\nu$; el corte se lleva a la escala de $\\sigma_a$ como la tracción (lado seguro).'))
-tx.append(chequeo(CH[5][0], f"{FA['p']}, LC {FA['lc']}", MPt(SIG_F), MPt(SIG_D3), U_FS))
+tx.append(chequeo(CH[5][0], f"{FA['p']}, LC {FA['lc']}", MPt(SAL_F), MPt(F_TH_C, 0), U_A_AL))
+tx.append(paso('Rango de tensión del ala en el pie del bisel', al(r"\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}", r"\sigma_{al,f}=\frac{6\cdot" + fm(FA["H"] / FA["nu"] * (E + T_F / 2) / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_F, 1) + r"}\le F_{TH}=" + MPa(F_TH_C, 0)),
+               'AISC 360-22 ap. 3 §3.3(a) y t.A-3.1 caso 5.6, categoría C; C-7', 'Flexión local del ala en el pie de la soldadura, de 0 al máximo en cada pasada. Por debajo del umbral la vida es indefinida.'))
+tx.append(chequeo(CH[6][0], f"{FA['p']}, LC {FA['lc']}", MPt(SIG_PL), MPt(FSR_R), U_A_R))
+tx.append(paso('Rango de tensión en la sección del tope', al(r"\sigma_{f}=\frac{6\,H_f\,e}{L\,b^{2}}", r"\sigma_{f}=\frac{6\cdot" + fm(FA['H'] / FA['nu'], 0) + r"\cdot" + fm(E, 2) + "}{" + fm(L, 0) + r"\cdot" + fm(B, 2) + r"^2}=\boxed{" + MPa(SIG_PL, 1) + "}"),
+               'AISC 360-22 ap. 3 §3.3(c)(2)', 'La norma pide la tensión sobre la sección de la chapa que tira, sin descontar el talón.'))
+tx.append(paso('Reducción por la raíz sin soldar', al(r"R_{PJP}=\frac{1.12-1.01\,(2a/t_p)+1.24\,(w/t_p)}{t_p^{\,0.167}}\le1", r"R_{PJP}=\frac{1.12-1.01\cdot" + fm(RAIZ, 2) + "/" + fm(B, 2) + r"+0}{" + fm(B, 2) + r"^{0.167}}=\boxed{" + fm(R_PJP, 3) + "}"),
+               'AISC 360-22 ap. 3, ec. A-3-4M', '$2a$ es el talón central sin soldar y $t_p$ el espesor del tope; no hay filete de refuerzo ($w=0$).'))
+tx.append(paso('Rango admisible en la raíz', al(r"F_{SR}=6900\,R_{PJP}\left(\frac{4.4}{n_{SR}}\right)^{0.333}", r"F_{SR}=6900\cdot" + fm(R_PJP, 3) + r"\left(\frac{4.4}{" + fm(N_SR / 1e6, 1) + r"\cdot10^{6}}\right)^{0.333}=\boxed{" + MPa(FSR_R, 1) + r"}\ge\sigma_f"),
+               'AISC 360-22 ap. 3, ec. A-3-3M, categoría C′; C-7', 'Sin umbral: depende de los ciclos. $n_{SR}=2\\cdot1.2\\cdot10^{6}$.'))
+tx.append(chequeo(CH[7][0], f"{FA['p']}, LC {FA['lc']}", MPt(TAU_F), MPt(F_TH_F, 0), U_A_T))
+tx.append(paso('Rango de corte en la garganta', al(r"\tau_f=\frac{H_f}{2\,w\,L}", r"\tau_f=\frac{" + fm(FA['H'] / FA['nu'], 0) + r"}{2\cdot" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_F, 2) + r"}\le" + MPa(F_TH_F, 0)),
+               'AISC 360-22 ap. 3 §3.3(b), ec. A-3-2M, y t.A-3.1 caso 8.2, categoría F; C-7', 'El menor rango admisible de la categoría F es 55\\,MPa.'))
+tx.append(chequeo(CH[8][0], f"{FA['p']}, LC {FA['lc']}", MPt(SIG_F), MPt(SIG_D3), U_FS))
 tx.append(paso('Fatiga del bisel en tracción', al(r"\sigma_f=\frac{6\,H_f\,e\,b}{L\,(b^3-t^3)}", r"\sigma_f=\frac{6\cdot" + fm(FA['H'] / FA['nu'], 0) + r"\cdot" + fm(E, 2) + r"\cdot" + fm(B, 2) + "}{" + fm(L, 0) + r"\cdot(" + fm(B, 2) + "^3-" + fm(RAIZ, 2) + r"^3)}=\boxed{" + MPa(SIG_F, 1) + r"}\le\sigma_D=" + MPa(SIG_D3)),
                'ISO 5049-1 §7, t.18 caso 351 (K3), t.21 clase C, $\\kappa=0$; Decisión interna D-TR41', 'De 0 al máximo en cada pasada (C-5).'))
 tx.append(r"\begin{center}" + "\n% esq:fatiga\n" + GRAF + r"\\[2pt]{\footnotesize ISO 5049-1 t.21, clase C, Fe 360: K3 (trazo) con el punto del bisel (azul) y K4 (línea llena) con el punto del ala (naranja).}\end{center}" + "\n")
-tx.append(chequeo(CH[6][0], f"{FA['p']}, LC {FA['lc']}", MPt(TAU_F), MPt(TAU_D, 0), U_FT))
+tx.append(chequeo(CH[9][0], f"{FA['p']}, LC {FA['lc']}", MPt(TAU_F), MPt(TAU_D, 0), U_FT))
 tx.append(paso('Fatiga del bisel en corte', al(r"\tau_f=\frac{H_f}{2\,w\,L}", r"\tau_f=\frac{" + fm(FA['H'] / FA['nu'], 0) + r"}{2\cdot" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_F, 2) + r"}\le\tau_D=" + MPa(TAU_D, 0)),
                'ISO 5049-1 §7, t.24 clase C, $\\kappa=0$', 'Corte por separado (C-5).'))
-tx.append(chequeo(CH[7][0], f"{FA['p']}, LC {FA['lc']}", MPt(SAL_F), MPt(SIG_D), U_FAL))
+tx.append(chequeo(CH[10][0], f"{FA['p']}, LC {FA['lc']}", MPt(SAL_F), MPt(SIG_D), U_FAL))
 tx.append(paso('Fatiga del ala en el pie del bisel', al(r"\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}", r"\sigma_{al,f}=\frac{6\cdot" + fm(FA["H"] / FA["nu"] * (E + T_F / 2) / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_F, 1) + r"}\le\sigma_D=" + MPa(SIG_D)),
                'ISO 5049-1 §7, t.21 clase C, K4, $\\kappa=0$ (lado seguro; C-5)', 'Flexión local transversal del ala en el pie de la soldadura.'))
 tx.append(r"""\section{Detalle y piezas}
@@ -244,12 +267,13 @@ Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1212.5\,mm de riel\\\bottomrule\
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item Sin supuestos abiertos. Los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld» (Decisión interna D-TR41).
+\item Interpretación I-TB1, a confirmar: la tabla A-3.1 del AISC no trae un tope lateral soldado al ala. Se asigna el caso 5.6 (junta de penetración parcial transversal a la tensión: pie en categoría C y raíz en C′) al doble bisel, el mismo caso al ala en el pie de la soldadura y el caso 8.2 (categoría F) al corte en la garganta.
+\item Sin supuestos abiertos de datos. En el control por ISO, los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld» (Decisión interna D-TR41).
 \item Efectos locales en el alma del HEB 120 (flexión transversal bajo el empuje lateral de la rueda): fuera del alcance de esta memoria. El empuje está aplicado sobre el HEB en el Modelo estructural y el HEB lleva rigidizadores; los efectos locales quedan fuera del alcance de esta memoria (Decisión interna D-TR40).
 \item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente.
 \end{itemize}
 """)
-porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas y fatiga'), ('Resistencias', 'AISC 360-22 (LRFD)')],
+porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994, RISA V28 Pistón'), ('Resistencia y fatiga', 'AISC 360-22 (LRFD y apéndice 3); ISO de control')],
                 'memorias/topes-barra-rodadura/rev-3/calc.py', '')
 vals = dict(titulo='Topes laterales de la barra del carro', subtitulo='Scrapper · cuadrado ⅝″ soldado al ala del HEB 120 con doble bisel',
             titulo_corto='Topes de la barra del carro', rev='4', fecha='30 de diciembre de 2026')
