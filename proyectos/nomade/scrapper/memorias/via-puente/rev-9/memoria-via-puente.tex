@@ -1,0 +1,561 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Vía del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · riel A75 sobre durmientes cortos de hormigón}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Vía del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{3}
+\newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+%% contenido: barra
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\Needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\usetikzlibrary{patterns.meta}
+\newsavebox{\cajaec}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
+  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Tosca bajo el durmiente, cada 350 mm (D1)} & 0.92 & \cumple\\
+Riel A75, flexión, cada 350 mm (D1) & 0.85 & \cumple\\
+Tosca bajo el durmiente, cada 300 mm (D2) & 0.82 & \cumple\\
+Riel A75, flexión, cada 300 mm (D2) & 0.83 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & ISO 5049-1:1994, RISA V28 Pistón\\
+Riel & DIN 536-1\\
+Viga sobre apoyo elástico & Roark 7.ª ed., §8.5\\
+Cálculo & \texttt{memorias/via-puente/rev-9/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-008 (hormigón), S-009 (rigidez de la tosca), S-V01 (reparto transversal).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la vía del puente recuperador: el riel A75 de 24\,m y la presión sobre la tosca bajo durmientes cortos de hormigón, con dos separaciones posibles (350 y 300\,mm).
+
+Fuera del alcance: el empuje lateral de las ruedas sobre el riel, armado y flexión del durmiente (Proveedor), fijación del riel al durmiente, fatiga del riel, costos.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas del modelo anterior\\ 2 & 30 dic 2026 & Cargas RISA V28\\ 3 & 30 dic 2026 & Riel como viga sobre apoyo elástico\\\bottomrule\end{tabular}\end{center}
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma o fuente & Uso\\\midrule
+ISO 5049-1:1994 & Casos de carga y coeficiente $\nu$ de las reacciones del Modelo estructural\\
+DIN 536-1 & Riel A75: $W_x$, $I_x$ y masa (tabla de propiedades); resistencia, tabla 3 y §4.2; fluencia, §4.5\\
+Roark's Formulas for Stress and Strain, 7.ª ed. & Viga sobre apoyo elástico: §8.5 y tabla 8.6, casos 1 y 10\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep0pt
+\item C-1. Las cargas son los pares de ruedas de un mismo riel, de la misma corrida y combinación. No se mezclan combinaciones.
+\item C-2. El riel se calcula como viga sobre apoyo elástico continuo. La fuente admite esta solución para apoyos discretos, como los durmientes de un riel, si hay tres o más por semionda de la flecha. Se evalúan dos posiciones del par: lejos de las puntas del riel y con una rueda a 1\,m de la punta, que es su posición extrema.
+\item C-3. La tosca se verifica con las combinaciones de los casos I a III divididas por su $\nu$ y con las de vuelco, que no llevan $\nu$ y entran sin dividir (lado seguro), contra el 80\,\% de su presión admisible (Decisión interna D-41). El riel, con $\nu$, contra el 70\,\% de la fluencia (Decisión interna).
+\item C-4. La norma da la fluencia como el 60\,\% de la resistencia a tracción. Se parte de 880\,MPa y se descuentan los 20\,MPa que la norma admite de menos.
+\item C-5. La rigidez de la tosca se recorre entre la mitad y el doble del valor de cálculo, porque no hay ensayo de placa. Cada verificación usa el valor que más la exige.
+\end{itemize}
+\section{Datos de entrada}
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.00221cm,y=0.00221cm,font=\scriptsize]
+\draw[thick,black] (-600.00,0.00) -- (3800.00,0.00) -- (3800.00,85.00) -- (-600.00,85.00) -- cycle;
+\draw[thick,black,fill=black!12] (-480.00,-260.00) -- (-220.00,-260.00) -- (-220.00,0.00) -- (-480.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-350.00,-520.00) -- (-350.00,-275.00);
+\draw[thick,black,fill=black!12] (-130.00,-260.00) -- (130.00,-260.00) -- (130.00,0.00) -- (-130.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-520.00) -- (0.00,-275.00);
+\draw[thick,black,fill=black!12] (220.00,-260.00) -- (480.00,-260.00) -- (480.00,0.00) -- (220.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (350.00,-520.00) -- (350.00,-275.00);
+\draw[thick,black,fill=black!12] (570.00,-260.00) -- (830.00,-260.00) -- (830.00,0.00) -- (570.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (700.00,-520.00) -- (700.00,-275.00);
+\draw[thick,black,fill=black!12] (920.00,-260.00) -- (1180.00,-260.00) -- (1180.00,0.00) -- (920.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1050.00,-520.00) -- (1050.00,-275.00);
+\draw[thick,black,fill=black!12] (1270.00,-260.00) -- (1530.00,-260.00) -- (1530.00,0.00) -- (1270.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1400.00,-520.00) -- (1400.00,-275.00);
+\draw[thick,black,fill=black!12] (1620.00,-260.00) -- (1880.00,-260.00) -- (1880.00,0.00) -- (1620.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1750.00,-520.00) -- (1750.00,-275.00);
+\draw[thick,black,fill=black!12] (1970.00,-260.00) -- (2230.00,-260.00) -- (2230.00,0.00) -- (1970.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (2100.00,-520.00) -- (2100.00,-275.00);
+\draw[thick,black,fill=black!12] (2320.00,-260.00) -- (2580.00,-260.00) -- (2580.00,0.00) -- (2320.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (2450.00,-520.00) -- (2450.00,-275.00);
+\draw[thick,black,fill=black!12] (2670.00,-260.00) -- (2930.00,-260.00) -- (2930.00,0.00) -- (2670.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (2800.00,-520.00) -- (2800.00,-275.00);
+\draw[thick,black,fill=black!12] (3020.00,-260.00) -- (3280.00,-260.00) -- (3280.00,0.00) -- (3020.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (3150.00,-520.00) -- (3150.00,-275.00);
+\draw[thick,black,fill=black!12] (3370.00,-260.00) -- (3630.00,-260.00) -- (3630.00,0.00) -- (3370.00,0.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (3500.00,-520.00) -- (3500.00,-275.00);
+\draw[thick,black] (700.00,235.00) circle (150.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (700.00,760.00) -- (700.00,395.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (700.00,782.59) {$P_1$};
+\draw[thick,black] (3294.00,235.00) circle (150.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (3294.00,760.00) -- (3294.00,395.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (3294.00,782.59) {$P_2$};
+\draw[very thin,black!65] (700.00,107.59) -- (700.00,717.59) (3294.00,107.59) -- (3294.00,717.59);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (700.00,695.00) -- (3294.00,695.00);
+\node[anchor=south,black,inner sep=1.2pt] at (1997.00,708.56) {2594 entre ruedas};
+\draw[very thin,black!65] (1400.00,-282.59) -- (1400.00,-531.11) (1750.00,-282.59) -- (1750.00,-531.11);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (1400.00,-508.52) -- (1750.00,-508.52);
+\node[anchor=north,black,inner sep=1.2pt] at (1575.00,-522.07) {$s$};
+\node[anchor=west,black,inner sep=1.2pt] at (3850.00,42.00) {riel A75};
+\node[anchor=west,black,inner sep=1.2pt] at (3850.00,-130.00) {durmiente};
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (3850.00,-420.00) {reacción de la tosca, $R_d$};
+\end{tikzpicture}\\[2pt]{\footnotesize Cuerpo libre del riel con las dos ruedas de una testera (mm). Separación dibujada: 350.}\end{center}
+\begin{center}\footnotesize\begin{tabular}{@{}llrrl@{}}\toprule Uso & Criterio & $P_1$ (kN) & $P_2$ (kN) & Corrida y combinación\\\midrule
+Casos I a III sin $\nu$ y vuelco (tosca) & mayor suma & 96.8 & 90.7 & combinación 57, posición «Izquierda»\\
+Casos I a III sin $\nu$ y vuelco (tosca) & rueda máxima & 105.8 & 68.9 & combinación 83, posición «Izquierda»\\
+Servicio (tosca) & mayor suma & 97.0 & 83.7 & combinación 94, posición «Izquierda»\\
+Servicio (tosca) & rueda máxima & 100.0 & 80.7 & combinación 96, posición «Izquierda»\\
+Con $\nu$ (riel) & mayor suma & 149.8 & 121.5 & combinación 11, posición «Izquierda»\\
+Con $\nu$ (riel) & rueda máxima & 150.0 & 120.9 & combinación 8, posición «Izquierda»\\
+\bottomrule\end{tabular}\\[2pt]{\footnotesize Modelo estructural RISA V28 Pistón, 7 corridas (7 posiciones del carro).}\end{center}
+\subsection{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$P_1$, $P_2$ & Cargas de las dos ruedas de una testera & kN & Modelo estructural\\
+$L\times B$ & Apoyo del durmiente & 1080 × 260\,mm & Decisión interna\\
+$H$ & Alto del durmiente: D1 / D2 & 260 / 220\,mm & Decisión interna\\
+$s$ & Separación entre durmientes: D1 / D2 & 350 / 300\,mm & Decisión interna D-41\\
+$W_d$ & Peso del durmiente: D1 / D2 & 1.72 / 1.45\,kN & Supuesto S-008\\
+$k$ & Módulo de balasto de la tosca & 44.8\,MN/m³ & Supuesto S-009\\
+$k_l$ & Rigidez del apoyo por metro de riel & MN/m² & Cálculo\\
+$E$ & Módulo elástico del acero & 210\,000\,MPa & Norma\\
+$I_x$ & Momento de inercia del A75 & 531\,cm$^4$ & Norma (DIN 536-1)\\
+$W_x$ & Módulo resistente del A75 & 88.41\,cm³ & Norma (DIN 536-1)\\
+$q_r$ & Peso del riel & 0.551\,kN/m & Norma (DIN 536-1)\\
+$\beta$ & Constante de la viga sobre apoyo elástico & m$^{-1}$ & Cálculo\\
+$y$ & Flecha del riel, positiva hacia abajo & mm & Cálculo\\
+$c_t$ & Reparto transversal bajo el durmiente & 1.008 & Supuesto S-V01\\
+$R_d$ & Fuerza del durmiente más cargado & kN & Cálculo\\
+$q_{adm}$ & Presión admisible de la tosca (2\,kg/cm²) & 196.2\,kPa & Decisión interna\\
+$M$ & Momento del riel bajo la rueda & kN·m & Cálculo\\
+$R_e$ & Fluencia del riel, $0.6\,(880-20)$ & 516\,MPa & Norma (DIN 536-1 §4.2, §4.5)\\
+\bottomrule\end{tabularx}\end{center}
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r c@{}}\toprule Verificación & Demanda & Capacidad & DCR & \\\midrule
+\textbf{Tosca bajo el durmiente, cada 350 mm (D1)} & $145.0\,\mathrm{kPa}$ & $157.0\,\mathrm{kPa}$ & 0.92 & \okbox\\
+Riel A75, flexión, cada 350 mm (D1) & $307.8\,\mathrm{MPa}$ & $361.2\,\mathrm{MPa}$ & 0.85 & \okbox\\
+Tosca bajo el durmiente, cada 300 mm (D2) & $128.7\,\mathrm{kPa}$ & $157.0\,\mathrm{kPa}$ & 0.82 & \okbox\\
+Riel A75, flexión, cada 300 mm (D2) & $298.4\,\mathrm{MPa}$ & $361.2\,\mathrm{MPa}$ & 0.83 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+Las dos separaciones verifican. La mayor (350\,mm) usa menos durmientes. Ninguna rueda del puente se levanta: la menor reacción es 25.0\,kN hacia abajo (combinación 90, posición «Izquierda»), así que no hay tiro sobre la vía.
+\section{Demanda}
+Cada rueda produce en el riel la flecha y el momento de una carga concentrada sobre una viga con apoyo elástico. Lejos de las puntas vale el caso 10 de la tabla; con la rueda a la distancia $a$ de la punta libre, el caso 1. Los efectos de las dos ruedas se suman.
+\paso{Carga lejos de las puntas del riel}{Flecha y momento a la distancia $x$ de una carga $W$ en una viga infinita. Bajo la carga son máximos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y=\frac{W}{8\,E\,I_x\,\beta^{3}}\,e^{-\beta x}(\cos\beta x+\sin\beta x)\\[2pt]
+M=\frac{W}{4\,\beta}\,e^{-\beta x}(\cos\beta x-\sin\beta x)\quad\Rightarrow\quad x=0:\; M=\frac{W}{4\,\beta}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6, caso 10}
+\paso{Carga cerca de la punta libre del riel}{Carga a la distancia $a$ de la punta; $x$ se mide desde la punta. $A_1$, $A_2$ y $F_1$ a $F_4$ son las funciones de $\beta a$ y $\beta x$ de la tabla; pasada la carga se suman sus términos de carga.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y=y_A\,F_1+\frac{\theta_A}{2\,\beta}\,F_2\qquad M=2\,E\,I_x\,\beta^{2}\,y_A\,F_3+E\,I_x\,\beta\,\theta_A\,F_4\\[2pt]
+y_A=\frac{W}{E\,I_x\,\beta^{3}}\,A_1\qquad \theta_A=\frac{W}{E\,I_x\,\beta^{2}}\,A_2\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6, caso 1}
+\paso{Durmientes por semionda de la flecha}{Condición de la fuente para usar la solución continua con apoyos discretos. Valores con la tosca más rígida ($2\,k$), que da la semionda más corta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n=\frac{\pi}{\beta\,s}\ge 3\\[2pt]
+n_{D1}=4.5\qquad n_{D2}=\boxed{5.0}\ge 3\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., §8.5}
+\section{Verificaciones con durmientes cada 350 mm (D1)}
+\chequeo{Tosca bajo el durmiente, cada 350 mm (D1)}{combinación 83, posición «Izquierda»}{$145.0\,\mathrm{kPa}$}{$157.0\,\mathrm{kPa}$}{0.92}{\okbox}
+\begin{center}\begin{tikzpicture}[x=0.00333cm,y=0.00333cm,font=\scriptsize]
+\draw[thick,black,fill=black!12] (-540.00,0.00) -- (540.00,0.00) -- (540.00,260.00) -- (-540.00,260.00) -- cycle;
+\draw[thick,black] (-100.00,260.00) -- (100.00,260.00) -- (100.00,345.00) -- (-100.00,345.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-450.00,-230.00) -- (-450.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-300.00,-230.00) -- (-300.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-150.00,-230.00) -- (-150.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-230.00) -- (0.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (150.00,-230.00) -- (150.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (300.00,-230.00) -- (300.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (450.00,-230.00) -- (450.00,-15.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,590.00) -- (0.00,360.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,605.00) {$R_d$};
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (580.00,-120.00) {$q$};
+\draw[very thin,black!65] (-540.00,-15.00) -- (-540.00,-315.00) (540.00,-15.00) -- (540.00,-315.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-540.00,-300.00) -- (540.00,-300.00);
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-309.00) {$L=1080$};
+\end{tikzpicture}\end{center}
+\paso{Rigidez del apoyo por metro de riel}{Cada durmiente es un resorte de rigidez $k\,B\,L$; repartido en su separación da la rigidez continua. Gobierna la tosca rígida ($2.0\,k$, C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_l=\frac{k\,B\,L}{s}\\[2pt]
+k_l=\frac{89.6\cdot0.26\cdot1.08}{0.35}=\boxed{71.88\,\mathrm{MN/m^2}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., §8.5}
+\paso{Constante de la viga sobre apoyo elástico}{Relaciona la rigidez del apoyo con la del riel, $E\,I_x=1.115$\,MN\,m².}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\left(\frac{k_l}{4\,E\,I_x}\right)^{1/4}\\[2pt]
+\beta=\left(\frac{71.88\cdot10^{6}}{4\cdot1.115\cdot10^{6}}\right)^{1/4}=\boxed{2.004\,\mathrm{m^{-1}}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.5 (notación)}
+\paso{Flecha del riel bajo la rueda}{Suma de las flechas que producen las dos ruedas en la sección de la rueda 1, con la rueda a 1\,m de la punta del riel (tabla 8.6, caso 1). $P_1=105.8$\,kN y $P_2=68.9$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y=y(P_1)+y(P_2)\\[2pt]
+y=1.53-0.00=\boxed{1.53\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6}
+\paso{Fuerza del durmiente más cargado}{El durmiente bajo la rueda toma la reacción del apoyo continuo en su separación, más el peso del riel y el propio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_d=k_l\,s\,y+q_r\,s+W_d\\[2pt]
+R_d=71.88\cdot0.35\cdot1.53+0.19+1.72=\boxed{40.39\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Presión bajo el durmiente}{Con las combinaciones de servicio da 137.3\,kPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=c_t\,\frac{R_d}{B\,L}\\[2pt]
+q=1.008\cdot\frac{40.39}{0.26\cdot1.08}=\boxed{145.0\,\mathrm{kPa}}\le0.80\cdot196.2=157.0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-41}
+\chequeo{Riel A75, flexión, cada 350 mm (D1)}{combinación 8, posición «Izquierda»}{$307.8\,\mathrm{MPa}$}{$361.2\,\mathrm{MPa}$}{0.85}{\okbox}
+\begin{center}
+% esq:diagramas
+\begin{tikzpicture}[x=0.00121cm,y=0.00121cm,font=\scriptsize]
+\fill[blue!75!black,opacity=0.12] (-1000.00,-1076.40) -- (-1000.00,-1076.40) -- (-950.00,-1075.80) -- (-900.00,-1073.75) -- (-850.00,-1069.86) -- (-800.00,-1063.75) -- (-750.00,-1055.05) -- (-700.00,-1043.37) -- (-650.00,-1028.34) -- (-600.00,-1009.58) -- (-550.00,-986.73) -- (-500.00,-959.42) -- (-450.00,-927.31) -- (-400.00,-890.04) -- (-350.00,-847.30) -- (-300.00,-798.77) -- (-250.00,-744.18) -- (-200.00,-683.27) -- (-150.00,-615.81) -- (-100.00,-541.63) -- (-50.00,-460.59) -- (0.00,-372.60) -- (50.00,-471.58) -- (100.00,-563.64) -- (150.00,-648.89) -- (200.00,-727.49) -- (250.00,-799.65) -- (300.00,-865.59) -- (350.00,-925.59) -- (400.00,-979.93) -- (450.00,-1028.92) -- (500.00,-1072.86) -- (550.00,-1112.08) -- (600.00,-1146.89) -- (650.00,-1177.61) -- (700.00,-1204.54) -- (750.00,-1227.97) -- (800.00,-1248.20) -- (850.00,-1265.50) -- (900.00,-1280.10) -- (950.00,-1292.25) -- (1000.00,-1302.15) -- (1050.00,-1310.01) -- (1100.00,-1315.98) -- (1150.00,-1320.20) -- (1200.00,-1322.81) -- (1250.00,-1323.89) -- (1300.00,-1323.51) -- (1350.00,-1321.73) -- (1400.00,-1318.56) -- (1450.00,-1313.99) -- (1500.00,-1308.00) -- (1550.00,-1300.54) -- (1600.00,-1291.53) -- (1650.00,-1280.87) -- (1700.00,-1268.45) -- (1750.00,-1254.12) -- (1800.00,-1237.73) -- (1850.00,-1219.09) -- (1900.00,-1198.02) -- (1950.00,-1174.29) -- (2000.00,-1147.71) -- (2050.00,-1118.03) -- (2100.00,-1085.02) -- (2150.00,-1048.43) -- (2200.00,-1008.03) -- (2250.00,-963.57) -- (2300.00,-914.83) -- (2350.00,-861.58) -- (2400.00,-803.62) -- (2450.00,-740.76) -- (2500.00,-672.85) -- (2550.00,-599.77) -- (2600.00,-540.20) -- (2650.00,-612.87) -- (2700.00,-680.27) -- (2750.00,-742.47) -- (2800.00,-799.58) -- (2850.00,-851.74) -- (2900.00,-899.10) -- (2950.00,-941.87) -- (3000.00,-980.24) -- (3050.00,-1014.44) -- (3100.00,-1044.71) -- (3150.00,-1071.27) -- (3200.00,-1094.37) -- (3250.00,-1114.26) -- (3300.00,-1131.16) -- (3350.00,-1145.32) -- (3400.00,-1156.96) -- (3450.00,-1166.31) -- (3500.00,-1173.59) -- (3550.00,-1178.99) -- (3600.00,-1182.72) -- (3650.00,-1184.97) -- (3700.00,-1185.90) -- (3750.00,-1185.69) -- (3800.00,-1184.48) -- (3850.00,-1182.42) -- (3900.00,-1179.65) -- (3950.00,-1176.27) -- (4000.00,-1172.41) -- (4050.00,-1168.15) -- (4100.00,-1163.61) -- (4150.00,-1158.85) -- (4200.00,-1153.94) -- (4250.00,-1148.96) -- (4300.00,-1143.96) -- (4350.00,-1138.99) -- (4400.00,-1134.09) -- (4450.00,-1129.29) -- (4500.00,-1124.64) -- (4550.00,-1120.15) -- (4600.00,-1115.84) -- (4650.00,-1111.74) -- (4700.00,-1107.84) -- (4750.00,-1104.17) -- (4800.00,-1100.72) -- (4850.00,-1097.50) -- (4900.00,-1094.51) -- (4950.00,-1091.74) -- (5000.00,-1089.20) -- (5050.00,-1086.87) -- (5100.00,-1084.75) -- (5150.00,-1082.84) -- (5200.00,-1081.11) -- (5250.00,-1079.57) -- (5300.00,-1078.21) -- (5350.00,-1077.00) -- (5400.00,-1075.95) -- (5450.00,-1075.05) -- (5500.00,-1074.27) -- (5550.00,-1073.62) -- (5600.00,-1073.08) -- (5600.00,-1076.40) -- cycle;
+\draw[thick,blue!75!black] (-1000.00,-1076.40) -- (-950.00,-1075.80) -- (-900.00,-1073.75) -- (-850.00,-1069.86) -- (-800.00,-1063.75) -- (-750.00,-1055.05) -- (-700.00,-1043.37) -- (-650.00,-1028.34) -- (-600.00,-1009.58) -- (-550.00,-986.73) -- (-500.00,-959.42) -- (-450.00,-927.31) -- (-400.00,-890.04) -- (-350.00,-847.30) -- (-300.00,-798.77) -- (-250.00,-744.18) -- (-200.00,-683.27) -- (-150.00,-615.81) -- (-100.00,-541.63) -- (-50.00,-460.59) -- (0.00,-372.60) -- (50.00,-471.58) -- (100.00,-563.64) -- (150.00,-648.89) -- (200.00,-727.49) -- (250.00,-799.65) -- (300.00,-865.59) -- (350.00,-925.59) -- (400.00,-979.93) -- (450.00,-1028.92) -- (500.00,-1072.86) -- (550.00,-1112.08) -- (600.00,-1146.89) -- (650.00,-1177.61) -- (700.00,-1204.54) -- (750.00,-1227.97) -- (800.00,-1248.20) -- (850.00,-1265.50) -- (900.00,-1280.10) -- (950.00,-1292.25) -- (1000.00,-1302.15) -- (1050.00,-1310.01) -- (1100.00,-1315.98) -- (1150.00,-1320.20) -- (1200.00,-1322.81) -- (1250.00,-1323.89) -- (1300.00,-1323.51) -- (1350.00,-1321.73) -- (1400.00,-1318.56) -- (1450.00,-1313.99) -- (1500.00,-1308.00) -- (1550.00,-1300.54) -- (1600.00,-1291.53) -- (1650.00,-1280.87) -- (1700.00,-1268.45) -- (1750.00,-1254.12) -- (1800.00,-1237.73) -- (1850.00,-1219.09) -- (1900.00,-1198.02) -- (1950.00,-1174.29) -- (2000.00,-1147.71) -- (2050.00,-1118.03) -- (2100.00,-1085.02) -- (2150.00,-1048.43) -- (2200.00,-1008.03) -- (2250.00,-963.57) -- (2300.00,-914.83) -- (2350.00,-861.58) -- (2400.00,-803.62) -- (2450.00,-740.76) -- (2500.00,-672.85) -- (2550.00,-599.77) -- (2600.00,-540.20) -- (2650.00,-612.87) -- (2700.00,-680.27) -- (2750.00,-742.47) -- (2800.00,-799.58) -- (2850.00,-851.74) -- (2900.00,-899.10) -- (2950.00,-941.87) -- (3000.00,-980.24) -- (3050.00,-1014.44) -- (3100.00,-1044.71) -- (3150.00,-1071.27) -- (3200.00,-1094.37) -- (3250.00,-1114.26) -- (3300.00,-1131.16) -- (3350.00,-1145.32) -- (3400.00,-1156.96) -- (3450.00,-1166.31) -- (3500.00,-1173.59) -- (3550.00,-1178.99) -- (3600.00,-1182.72) -- (3650.00,-1184.97) -- (3700.00,-1185.90) -- (3750.00,-1185.69) -- (3800.00,-1184.48) -- (3850.00,-1182.42) -- (3900.00,-1179.65) -- (3950.00,-1176.27) -- (4000.00,-1172.41) -- (4050.00,-1168.15) -- (4100.00,-1163.61) -- (4150.00,-1158.85) -- (4200.00,-1153.94) -- (4250.00,-1148.96) -- (4300.00,-1143.96) -- (4350.00,-1138.99) -- (4400.00,-1134.09) -- (4450.00,-1129.29) -- (4500.00,-1124.64) -- (4550.00,-1120.15) -- (4600.00,-1115.84) -- (4650.00,-1111.74) -- (4700.00,-1107.84) -- (4750.00,-1104.17) -- (4800.00,-1100.72) -- (4850.00,-1097.50) -- (4900.00,-1094.51) -- (4950.00,-1091.74) -- (5000.00,-1089.20) -- (5050.00,-1086.87) -- (5100.00,-1084.75) -- (5150.00,-1082.84) -- (5200.00,-1081.11) -- (5250.00,-1079.57) -- (5300.00,-1078.21) -- (5350.00,-1077.00) -- (5400.00,-1075.95) -- (5450.00,-1075.05) -- (5500.00,-1074.27) -- (5550.00,-1073.62) -- (5600.00,-1073.08);
+\draw[thin,black] (-1000.00,-1076.40) -- (5600.00,-1076.40);
+\node[anchor=east,black,inner sep=1.2pt] at (-1132.00,-1076.40) {$M$ (kN·m)};
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,-347.76) {27.21};
+\node[anchor=south,black,inner sep=1.2pt] at (2600.00,-515.36) {20.73};
+\node[anchor=north,black,inner sep=1.2pt] at (1250.00,-1348.73) {-9.57};
+\node[anchor=north,black,inner sep=1.2pt] at (3700.00,-1210.74) {-4.23};
+\node[anchor=north,black,inner sep=1.2pt] at (2000.00,-1172.55) {-2.76};
+\node[anchor=north,black,inner sep=1.2pt] at (4450.00,-1154.13) {-2.05};
+\node[anchor=south,black,inner sep=1.2pt] at (-750.00,-1030.21) {0.83};
+\fill[blue!75!black,opacity=0.12] (-1000.00,-2009.35) -- (-1000.00,-2117.66) -- (-950.00,-2156.18) -- (-900.00,-2194.70) -- (-850.00,-2233.18) -- (-800.00,-2271.60) -- (-750.00,-2309.89) -- (-700.00,-2347.95) -- (-650.00,-2385.68) -- (-600.00,-2422.92) -- (-550.00,-2459.47) -- (-500.00,-2495.11) -- (-450.00,-2529.55) -- (-400.00,-2562.47) -- (-350.00,-2593.49) -- (-300.00,-2622.18) -- (-250.00,-2648.04) -- (-200.00,-2670.51) -- (-150.00,-2688.98) -- (-100.00,-2702.75) -- (-50.00,-2711.08) -- (0.00,-2713.15) -- (50.00,-2708.37) -- (100.00,-2697.44) -- (150.00,-2681.28) -- (200.00,-2660.77) -- (250.00,-2636.71) -- (300.00,-2609.82) -- (350.00,-2580.79) -- (400.00,-2550.22) -- (450.00,-2518.66) -- (500.00,-2486.61) -- (550.00,-2454.52) -- (600.00,-2422.80) -- (650.00,-2391.78) -- (700.00,-2361.80) -- (750.00,-2333.11) -- (800.00,-2305.96) -- (850.00,-2280.56) -- (900.00,-2257.08) -- (950.00,-2235.67) -- (1000.00,-2216.45) -- (1050.00,-2199.53) -- (1100.00,-2184.98) -- (1150.00,-2172.87) -- (1200.00,-2163.24) -- (1250.00,-2156.11) -- (1300.00,-2151.50) -- (1350.00,-2149.40) -- (1400.00,-2149.79) -- (1450.00,-2152.65) -- (1500.00,-2157.92) -- (1550.00,-2165.55) -- (1600.00,-2175.45) -- (1650.00,-2187.55) -- (1700.00,-2201.72) -- (1750.00,-2217.84) -- (1800.00,-2235.77) -- (1850.00,-2255.34) -- (1900.00,-2276.36) -- (1950.00,-2298.61) -- (2000.00,-2321.86) -- (2050.00,-2345.82) -- (2100.00,-2370.21) -- (2150.00,-2394.69) -- (2200.00,-2418.87) -- (2250.00,-2442.36) -- (2300.00,-2464.70) -- (2350.00,-2485.39) -- (2400.00,-2503.89) -- (2450.00,-2519.61) -- (2500.00,-2531.91) -- (2550.00,-2540.10) -- (2600.00,-2543.44) -- (2650.00,-2541.50) -- (2700.00,-2534.85) -- (2750.00,-2524.16) -- (2800.00,-2510.06) -- (2850.00,-2493.15) -- (2900.00,-2473.95) -- (2950.00,-2452.94) -- (3000.00,-2430.56) -- (3050.00,-2407.19) -- (3100.00,-2383.20) -- (3150.00,-2358.87) -- (3200.00,-2334.50) -- (3250.00,-2310.30) -- (3300.00,-2286.48) -- (3350.00,-2263.22) -- (3400.00,-2240.66) -- (3450.00,-2218.92) -- (3500.00,-2198.09) -- (3550.00,-2178.24) -- (3600.00,-2159.44) -- (3650.00,-2141.72) -- (3700.00,-2125.10) -- (3750.00,-2109.60) -- (3800.00,-2095.20) -- (3850.00,-2081.91) -- (3900.00,-2069.69) -- (3950.00,-2058.52) -- (4000.00,-2048.37) -- (4050.00,-2039.19) -- (4100.00,-2030.95) -- (4150.00,-2023.59) -- (4200.00,-2017.08) -- (4250.00,-2011.35) -- (4300.00,-2006.36) -- (4350.00,-2002.05) -- (4400.00,-1998.39) -- (4450.00,-1995.31) -- (4500.00,-1992.76) -- (4550.00,-1990.71) -- (4600.00,-1989.11) -- (4650.00,-1987.90) -- (4700.00,-1987.06) -- (4750.00,-1986.53) -- (4800.00,-1986.29) -- (4850.00,-1986.29) -- (4900.00,-1986.51) -- (4950.00,-1986.92) -- (5000.00,-1987.48) -- (5050.00,-1988.17) -- (5100.00,-1988.97) -- (5150.00,-1989.85) -- (5200.00,-1990.80) -- (5250.00,-1991.80) -- (5300.00,-1992.83) -- (5350.00,-1993.87) -- (5400.00,-1994.93) -- (5450.00,-1995.98) -- (5500.00,-1997.01) -- (5550.00,-1998.03) -- (5600.00,-1999.01) -- (5600.00,-2009.35) -- cycle;
+\draw[thick,blue!75!black] (-1000.00,-2117.66) -- (-950.00,-2156.18) -- (-900.00,-2194.70) -- (-850.00,-2233.18) -- (-800.00,-2271.60) -- (-750.00,-2309.89) -- (-700.00,-2347.95) -- (-650.00,-2385.68) -- (-600.00,-2422.92) -- (-550.00,-2459.47) -- (-500.00,-2495.11) -- (-450.00,-2529.55) -- (-400.00,-2562.47) -- (-350.00,-2593.49) -- (-300.00,-2622.18) -- (-250.00,-2648.04) -- (-200.00,-2670.51) -- (-150.00,-2688.98) -- (-100.00,-2702.75) -- (-50.00,-2711.08) -- (0.00,-2713.15) -- (50.00,-2708.37) -- (100.00,-2697.44) -- (150.00,-2681.28) -- (200.00,-2660.77) -- (250.00,-2636.71) -- (300.00,-2609.82) -- (350.00,-2580.79) -- (400.00,-2550.22) -- (450.00,-2518.66) -- (500.00,-2486.61) -- (550.00,-2454.52) -- (600.00,-2422.80) -- (650.00,-2391.78) -- (700.00,-2361.80) -- (750.00,-2333.11) -- (800.00,-2305.96) -- (850.00,-2280.56) -- (900.00,-2257.08) -- (950.00,-2235.67) -- (1000.00,-2216.45) -- (1050.00,-2199.53) -- (1100.00,-2184.98) -- (1150.00,-2172.87) -- (1200.00,-2163.24) -- (1250.00,-2156.11) -- (1300.00,-2151.50) -- (1350.00,-2149.40) -- (1400.00,-2149.79) -- (1450.00,-2152.65) -- (1500.00,-2157.92) -- (1550.00,-2165.55) -- (1600.00,-2175.45) -- (1650.00,-2187.55) -- (1700.00,-2201.72) -- (1750.00,-2217.84) -- (1800.00,-2235.77) -- (1850.00,-2255.34) -- (1900.00,-2276.36) -- (1950.00,-2298.61) -- (2000.00,-2321.86) -- (2050.00,-2345.82) -- (2100.00,-2370.21) -- (2150.00,-2394.69) -- (2200.00,-2418.87) -- (2250.00,-2442.36) -- (2300.00,-2464.70) -- (2350.00,-2485.39) -- (2400.00,-2503.89) -- (2450.00,-2519.61) -- (2500.00,-2531.91) -- (2550.00,-2540.10) -- (2600.00,-2543.44) -- (2650.00,-2541.50) -- (2700.00,-2534.85) -- (2750.00,-2524.16) -- (2800.00,-2510.06) -- (2850.00,-2493.15) -- (2900.00,-2473.95) -- (2950.00,-2452.94) -- (3000.00,-2430.56) -- (3050.00,-2407.19) -- (3100.00,-2383.20) -- (3150.00,-2358.87) -- (3200.00,-2334.50) -- (3250.00,-2310.30) -- (3300.00,-2286.48) -- (3350.00,-2263.22) -- (3400.00,-2240.66) -- (3450.00,-2218.92) -- (3500.00,-2198.09) -- (3550.00,-2178.24) -- (3600.00,-2159.44) -- (3650.00,-2141.72) -- (3700.00,-2125.10) -- (3750.00,-2109.60) -- (3800.00,-2095.20) -- (3850.00,-2081.91) -- (3900.00,-2069.69) -- (3950.00,-2058.52) -- (4000.00,-2048.37) -- (4050.00,-2039.19) -- (4100.00,-2030.95) -- (4150.00,-2023.59) -- (4200.00,-2017.08) -- (4250.00,-2011.35) -- (4300.00,-2006.36) -- (4350.00,-2002.05) -- (4400.00,-1998.39) -- (4450.00,-1995.31) -- (4500.00,-1992.76) -- (4550.00,-1990.71) -- (4600.00,-1989.11) -- (4650.00,-1987.90) -- (4700.00,-1987.06) -- (4750.00,-1986.53) -- (4800.00,-1986.29) -- (4850.00,-1986.29) -- (4900.00,-1986.51) -- (4950.00,-1986.92) -- (5000.00,-1987.48) -- (5050.00,-1988.17) -- (5100.00,-1988.97) -- (5150.00,-1989.85) -- (5200.00,-1990.80) -- (5250.00,-1991.80) -- (5300.00,-1992.83) -- (5350.00,-1993.87) -- (5400.00,-1994.93) -- (5450.00,-1995.98) -- (5500.00,-1997.01) -- (5550.00,-1998.03) -- (5600.00,-1999.01);
+\draw[thin,black] (-1000.00,-2009.35) -- (5600.00,-2009.35);
+\node[anchor=east,black,inner sep=1.2pt] at (-1132.00,-2009.35) {$y$ (mm)};
+\node[anchor=north,bad,inner sep=1.2pt] at (0.00,-2737.99) {-6.00};
+\node[anchor=north,black,inner sep=1.2pt] at (2600.00,-2568.28) {-4.55};
+\node[anchor=north,black,inner sep=1.2pt] at (750.00,-2357.95) {-2.76};
+\node[anchor=north,black,inner sep=1.2pt] at (-750.00,-2334.73) {-2.56};
+\node[anchor=north,black,inner sep=1.2pt] at (3350.00,-2288.06) {-2.16};
+\node[anchor=north,black,inner sep=1.2pt] at (1800.00,-2260.61) {-1.93};
+\node[anchor=south,black,inner sep=1.2pt] at (4800.00,-1961.45) {0.20};
+\node[anchor=north,black,inner sep=1.2pt] at (4100.00,-2055.79) {-0.18};
+\draw[very thin,densely dotted] (0.00,0.00) -- (0.00,-3002.95);
+\node[anchor=south,black,inner sep=1.2pt] at (0.00,24.84) {rueda 1};
+\draw[very thin,densely dotted] (2594.00,0.00) -- (2594.00,-3002.95);
+\node[anchor=south,black,inner sep=1.2pt] at (2594.00,24.84) {rueda 2};
+\end{tikzpicture}\\[2pt]{\footnotesize Momento y flecha del riel (mm desde la rueda 1). Momento positivo: comprime la cabeza.}\end{center}
+\paso{Constante de la viga con la tosca blanda}{Para el riel gobierna la tosca blanda ($0.5\,k$, C-5): $k_l=17.97$\,MN/m².}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\left(\frac{k_l}{4\,E\,I_x}\right)^{1/4}\\[2pt]
+\beta=\left(\frac{17.97\cdot10^{6}}{4\cdot1.115\cdot10^{6}}\right)^{1/4}=\boxed{1.417\,\mathrm{m^{-1}}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.5 (notación)}
+\paso{Momento del riel bajo la rueda}{Suma de los momentos de las dos ruedas en la sección de la rueda 1, con la rueda a 1\,m de la punta del riel (tabla 8.6, caso 1). $P_1=150.0$\,kN y $P_2=120.9$\,kN, con $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=M(P_1)+M(P_2)\\[2pt]
+M=27.47-0.26=\boxed{27.21\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6}
+\begin{center}
+% esq:tensiones
+\begin{tikzpicture}[x=0.01000cm,y=0.01000cm,font=\scriptsize]
+\draw[thick,black,fill=black!12] (-100.00,0.00) -- (100.00,0.00) -- (100.00,11.00) -- (22.50,22.00) -- (22.50,50.00) -- (37.50,55.00) -- (37.50,85.00) -- (-37.50,85.00) -- (-37.50,55.00) -- (-22.50,50.00) -- (-22.50,22.00) -- (-100.00,11.00) -- cycle;
+\draw[thin,black] (230.00,0.00) -- (230.00,85.00);
+\draw[thin,blue!75!black] (230.00,85.00) -- (170.00,85.00) -- (230.00,45.00) -- cycle;
+\draw[thin,blue!75!black] (230.00,0.00) -- (290.00,0.00) -- (230.00,45.00) -- cycle;
+\node[anchor=south,bad,inner sep=1.2pt] at (165.00,95.00) {$-308$ MPa};
+\node[anchor=north,bad,inner sep=1.2pt] at (295.00,-8.00) {$+308$ MPa};
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-8.00) {sección del riel (esquemática)};
+\end{tikzpicture}\end{center}
+\paso{Tensión de flexión del riel}{Con $\nu$ contra la fluencia sin dividir (C-3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{M}{W_x}\\[2pt]
+\sigma=\frac{27.21\cdot10^{6}}{88.41\cdot10^{3}}=\boxed{307.8\,\mathrm{MPa}}\le0.70\,R_e=361.2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{DIN 536-1 (sección y material)}
+\paso{El riel no se despega de los durmientes}{La mayor flecha hacia arriba que produce una rueda ($\beta x=\pi$) es menor que el asiento por peso del riel y de los durmientes: el apoyo sigue comprimido y las fórmulas valen.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y_{\uparrow}=\frac{P_1}{8\,E\,I_x\,\beta^{3}}\,e^{-\pi}\le y_{pp}=\frac{q_r+W_d/s}{k_l}\\[2pt]
+y_{\uparrow}=0.255\,\mathrm{mm}\le y_{pp}=\boxed{0.304\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6, caso 10}
+\section{Verificaciones con durmientes cada 300 mm (D2)}
+\chequeo{Tosca bajo el durmiente, cada 300 mm (D2)}{combinación 83, posición «Izquierda»}{$128.7\,\mathrm{kPa}$}{$157.0\,\mathrm{kPa}$}{0.82}{\okbox}
+\begin{center}\begin{tikzpicture}[x=0.00333cm,y=0.00333cm,font=\scriptsize]
+\draw[thick,black,fill=black!12] (-540.00,0.00) -- (540.00,0.00) -- (540.00,220.00) -- (-540.00,220.00) -- cycle;
+\draw[thick,black] (-100.00,220.00) -- (100.00,220.00) -- (100.00,305.00) -- (-100.00,305.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-450.00,-230.00) -- (-450.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-300.00,-230.00) -- (-300.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-150.00,-230.00) -- (-150.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-230.00) -- (0.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (150.00,-230.00) -- (150.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (300.00,-230.00) -- (300.00,-15.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (450.00,-230.00) -- (450.00,-15.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,550.00) -- (0.00,320.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,565.00) {$R_d$};
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (580.00,-120.00) {$q$};
+\draw[very thin,black!65] (-540.00,-15.00) -- (-540.00,-315.00) (540.00,-15.00) -- (540.00,-315.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-540.00,-300.00) -- (540.00,-300.00);
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-309.00) {$L=1080$};
+\end{tikzpicture}\end{center}
+\paso{Rigidez del apoyo por metro de riel}{Cada durmiente es un resorte de rigidez $k\,B\,L$; repartido en su separación da la rigidez continua. Gobierna la tosca rígida ($2.0\,k$, C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_l=\frac{k\,B\,L}{s}\\[2pt]
+k_l=\frac{89.6\cdot0.26\cdot1.08}{0.30}=\boxed{83.87\,\mathrm{MN/m^2}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., §8.5}
+\paso{Constante de la viga sobre apoyo elástico}{Relaciona la rigidez del apoyo con la del riel, $E\,I_x=1.115$\,MN\,m².}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\left(\frac{k_l}{4\,E\,I_x}\right)^{1/4}\\[2pt]
+\beta=\left(\frac{83.87\cdot10^{6}}{4\cdot1.115\cdot10^{6}}\right)^{1/4}=\boxed{2.082\,\mathrm{m^{-1}}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.5 (notación)}
+\paso{Flecha del riel bajo la rueda}{Suma de las flechas que producen las dos ruedas en la sección de la rueda 1, con la rueda a 1\,m de la punta del riel (tabla 8.6, caso 1). $P_1=105.8$\,kN y $P_2=68.9$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y=y(P_1)+y(P_2)\\[2pt]
+y=1.36-0.00=\boxed{1.36\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6}
+\paso{Fuerza del durmiente más cargado}{El durmiente bajo la rueda toma la reacción del apoyo continuo en su separación, más el peso del riel y el propio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_d=k_l\,s\,y+q_r\,s+W_d\\[2pt]
+R_d=83.87\cdot0.30\cdot1.36+0.17+1.45=\boxed{35.86\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Presión bajo el durmiente}{Con las combinaciones de servicio da 121.9\,kPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=c_t\,\frac{R_d}{B\,L}\\[2pt]
+q=1.008\cdot\frac{35.86}{0.26\cdot1.08}=\boxed{128.7\,\mathrm{kPa}}\le0.80\cdot196.2=157.0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-41}
+\chequeo{Riel A75, flexión, cada 300 mm (D2)}{combinación 8, posición «Izquierda»}{$298.4\,\mathrm{MPa}$}{$361.2\,\mathrm{MPa}$}{0.83}{\okbox}
+\begin{center}
+% esq:diagramas
+\begin{tikzpicture}[x=0.00121cm,y=0.00121cm,font=\scriptsize]
+\fill[blue!75!black,opacity=0.12] (-1000.00,-1076.40) -- (-1000.00,-1076.40) -- (-950.00,-1075.96) -- (-900.00,-1074.36) -- (-850.00,-1071.17) -- (-800.00,-1065.94) -- (-750.00,-1058.25) -- (-700.00,-1047.67) -- (-650.00,-1033.76) -- (-600.00,-1016.10) -- (-550.00,-994.28) -- (-500.00,-967.86) -- (-450.00,-936.46) -- (-400.00,-899.68) -- (-350.00,-857.14) -- (-300.00,-808.50) -- (-250.00,-753.42) -- (-200.00,-691.61) -- (-150.00,-622.80) -- (-100.00,-546.80) -- (-50.00,-463.43) -- (0.00,-372.60) -- (50.00,-474.31) -- (100.00,-568.58) -- (150.00,-655.54) -- (200.00,-735.38) -- (250.00,-808.33) -- (300.00,-874.65) -- (350.00,-934.66) -- (400.00,-988.68) -- (450.00,-1037.05) -- (500.00,-1080.14) -- (550.00,-1118.30) -- (600.00,-1151.89) -- (650.00,-1181.27) -- (700.00,-1206.78) -- (750.00,-1228.76) -- (800.00,-1247.52) -- (850.00,-1263.37) -- (900.00,-1276.59) -- (950.00,-1287.43) -- (1000.00,-1296.13) -- (1050.00,-1302.91) -- (1100.00,-1307.94) -- (1150.00,-1311.39) -- (1200.00,-1313.38) -- (1250.00,-1314.02) -- (1300.00,-1313.39) -- (1350.00,-1311.53) -- (1400.00,-1308.46) -- (1450.00,-1304.17) -- (1500.00,-1298.64) -- (1550.00,-1291.79) -- (1600.00,-1283.55) -- (1650.00,-1273.79) -- (1700.00,-1262.38) -- (1750.00,-1249.16) -- (1800.00,-1233.95) -- (1850.00,-1216.54) -- (1900.00,-1196.71) -- (1950.00,-1174.24) -- (2000.00,-1148.85) -- (2050.00,-1120.30) -- (2100.00,-1088.30) -- (2150.00,-1052.59) -- (2200.00,-1012.89) -- (2250.00,-968.91) -- (2300.00,-920.40) -- (2350.00,-867.09) -- (2400.00,-808.76) -- (2450.00,-745.19) -- (2500.00,-676.19) -- (2550.00,-601.64) -- (2600.00,-540.77) -- (2650.00,-616.06) -- (2700.00,-685.67) -- (2750.00,-749.69) -- (2800.00,-808.24) -- (2850.00,-861.47) -- (2900.00,-909.57) -- (2950.00,-952.77) -- (3000.00,-991.30) -- (3050.00,-1025.41) -- (3100.00,-1055.37) -- (3150.00,-1081.43) -- (3200.00,-1103.88) -- (3250.00,-1122.98) -- (3300.00,-1138.99) -- (3350.00,-1152.18) -- (3400.00,-1162.80) -- (3450.00,-1171.09) -- (3500.00,-1177.30) -- (3550.00,-1181.64) -- (3600.00,-1184.33) -- (3650.00,-1185.56) -- (3700.00,-1185.52) -- (3750.00,-1184.39) -- (3800.00,-1182.33) -- (3850.00,-1179.48) -- (3900.00,-1175.99) -- (3950.00,-1171.97) -- (4000.00,-1167.53) -- (4050.00,-1162.79) -- (4100.00,-1157.83) -- (4150.00,-1152.72) -- (4200.00,-1147.55) -- (4250.00,-1142.37) -- (4300.00,-1137.23) -- (4350.00,-1132.18) -- (4400.00,-1127.27) -- (4450.00,-1122.51) -- (4500.00,-1117.94) -- (4550.00,-1113.58) -- (4600.00,-1109.44) -- (4650.00,-1105.54) -- (4700.00,-1101.87) -- (4750.00,-1098.45) -- (4800.00,-1095.28) -- (4850.00,-1092.35) -- (4900.00,-1089.66) -- (4950.00,-1087.21) -- (5000.00,-1084.98) -- (5050.00,-1082.97) -- (5100.00,-1081.17) -- (5150.00,-1079.57) -- (5200.00,-1078.16) -- (5250.00,-1076.92) -- (5300.00,-1075.85) -- (5350.00,-1074.93) -- (5400.00,-1074.15) -- (5450.00,-1073.50) -- (5500.00,-1072.96) -- (5550.00,-1072.54) -- (5600.00,-1072.21) -- (5600.00,-1076.40) -- cycle;
+\draw[thick,blue!75!black] (-1000.00,-1076.40) -- (-950.00,-1075.96) -- (-900.00,-1074.36) -- (-850.00,-1071.17) -- (-800.00,-1065.94) -- (-750.00,-1058.25) -- (-700.00,-1047.67) -- (-650.00,-1033.76) -- (-600.00,-1016.10) -- (-550.00,-994.28) -- (-500.00,-967.86) -- (-450.00,-936.46) -- (-400.00,-899.68) -- (-350.00,-857.14) -- (-300.00,-808.50) -- (-250.00,-753.42) -- (-200.00,-691.61) -- (-150.00,-622.80) -- (-100.00,-546.80) -- (-50.00,-463.43) -- (0.00,-372.60) -- (50.00,-474.31) -- (100.00,-568.58) -- (150.00,-655.54) -- (200.00,-735.38) -- (250.00,-808.33) -- (300.00,-874.65) -- (350.00,-934.66) -- (400.00,-988.68) -- (450.00,-1037.05) -- (500.00,-1080.14) -- (550.00,-1118.30) -- (600.00,-1151.89) -- (650.00,-1181.27) -- (700.00,-1206.78) -- (750.00,-1228.76) -- (800.00,-1247.52) -- (850.00,-1263.37) -- (900.00,-1276.59) -- (950.00,-1287.43) -- (1000.00,-1296.13) -- (1050.00,-1302.91) -- (1100.00,-1307.94) -- (1150.00,-1311.39) -- (1200.00,-1313.38) -- (1250.00,-1314.02) -- (1300.00,-1313.39) -- (1350.00,-1311.53) -- (1400.00,-1308.46) -- (1450.00,-1304.17) -- (1500.00,-1298.64) -- (1550.00,-1291.79) -- (1600.00,-1283.55) -- (1650.00,-1273.79) -- (1700.00,-1262.38) -- (1750.00,-1249.16) -- (1800.00,-1233.95) -- (1850.00,-1216.54) -- (1900.00,-1196.71) -- (1950.00,-1174.24) -- (2000.00,-1148.85) -- (2050.00,-1120.30) -- (2100.00,-1088.30) -- (2150.00,-1052.59) -- (2200.00,-1012.89) -- (2250.00,-968.91) -- (2300.00,-920.40) -- (2350.00,-867.09) -- (2400.00,-808.76) -- (2450.00,-745.19) -- (2500.00,-676.19) -- (2550.00,-601.64) -- (2600.00,-540.77) -- (2650.00,-616.06) -- (2700.00,-685.67) -- (2750.00,-749.69) -- (2800.00,-808.24) -- (2850.00,-861.47) -- (2900.00,-909.57) -- (2950.00,-952.77) -- (3000.00,-991.30) -- (3050.00,-1025.41) -- (3100.00,-1055.37) -- (3150.00,-1081.43) -- (3200.00,-1103.88) -- (3250.00,-1122.98) -- (3300.00,-1138.99) -- (3350.00,-1152.18) -- (3400.00,-1162.80) -- (3450.00,-1171.09) -- (3500.00,-1177.30) -- (3550.00,-1181.64) -- (3600.00,-1184.33) -- (3650.00,-1185.56) -- (3700.00,-1185.52) -- (3750.00,-1184.39) -- (3800.00,-1182.33) -- (3850.00,-1179.48) -- (3900.00,-1175.99) -- (3950.00,-1171.97) -- (4000.00,-1167.53) -- (4050.00,-1162.79) -- (4100.00,-1157.83) -- (4150.00,-1152.72) -- (4200.00,-1147.55) -- (4250.00,-1142.37) -- (4300.00,-1137.23) -- (4350.00,-1132.18) -- (4400.00,-1127.27) -- (4450.00,-1122.51) -- (4500.00,-1117.94) -- (4550.00,-1113.58) -- (4600.00,-1109.44) -- (4650.00,-1105.54) -- (4700.00,-1101.87) -- (4750.00,-1098.45) -- (4800.00,-1095.28) -- (4850.00,-1092.35) -- (4900.00,-1089.66) -- (4950.00,-1087.21) -- (5000.00,-1084.98) -- (5050.00,-1082.97) -- (5100.00,-1081.17) -- (5150.00,-1079.57) -- (5200.00,-1078.16) -- (5250.00,-1076.92) -- (5300.00,-1075.85) -- (5350.00,-1074.93) -- (5400.00,-1074.15) -- (5450.00,-1073.50) -- (5500.00,-1072.96) -- (5550.00,-1072.54) -- (5600.00,-1072.21);
+\draw[thin,black] (-1000.00,-1076.40) -- (5600.00,-1076.40);
+\node[anchor=east,black,inner sep=1.2pt] at (-1132.00,-1076.40) {$M$ (kN·m)};
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,-347.76) {26.38};
+\node[anchor=south,black,inner sep=1.2pt] at (2600.00,-515.93) {20.08};
+\node[anchor=north,black,inner sep=1.2pt] at (1250.00,-1338.86) {-8.91};
+\node[anchor=north,black,inner sep=1.2pt] at (3650.00,-1210.40) {-4.09};
+\node[anchor=north,black,inner sep=1.2pt] at (2000.00,-1173.69) {-2.72};
+\node[anchor=north,black,inner sep=1.2pt] at (4400.00,-1152.11) {-1.91};
+\node[anchor=south,black,inner sep=1.2pt] at (-750.00,-1033.41) {0.68};
+\fill[blue!75!black,opacity=0.12] (-1000.00,-1999.55) -- (-1000.00,-2068.02) -- (-950.00,-2108.79) -- (-900.00,-2149.55) -- (-850.00,-2190.28) -- (-800.00,-2230.96) -- (-750.00,-2271.52) -- (-700.00,-2311.87) -- (-650.00,-2351.91) -- (-600.00,-2391.47) -- (-550.00,-2430.36) -- (-500.00,-2468.34) -- (-450.00,-2505.12) -- (-400.00,-2540.35) -- (-350.00,-2573.62) -- (-300.00,-2604.47) -- (-250.00,-2632.35) -- (-200.00,-2656.66) -- (-150.00,-2676.71) -- (-100.00,-2691.76) -- (-50.00,-2700.94) -- (0.00,-2703.35) -- (50.00,-2698.36) -- (100.00,-2686.71) -- (150.00,-2669.44) -- (200.00,-2647.52) -- (250.00,-2621.84) -- (300.00,-2593.18) -- (350.00,-2562.29) -- (400.00,-2529.83) -- (450.00,-2496.40) -- (500.00,-2462.53) -- (550.00,-2428.70) -- (600.00,-2395.32) -- (650.00,-2362.77) -- (700.00,-2331.38) -- (750.00,-2301.43) -- (800.00,-2273.15) -- (850.00,-2246.76) -- (900.00,-2222.43) -- (950.00,-2200.31) -- (1000.00,-2180.52) -- (1050.00,-2163.15) -- (1100.00,-2148.28) -- (1150.00,-2135.97) -- (1200.00,-2126.24) -- (1250.00,-2119.14) -- (1300.00,-2114.65) -- (1350.00,-2112.79) -- (1400.00,-2113.51) -- (1450.00,-2116.80) -- (1500.00,-2122.60) -- (1550.00,-2130.85) -- (1600.00,-2141.48) -- (1650.00,-2154.40) -- (1700.00,-2169.49) -- (1750.00,-2186.64) -- (1800.00,-2205.69) -- (1850.00,-2226.48) -- (1900.00,-2248.81) -- (1950.00,-2272.47) -- (2000.00,-2297.20) -- (2050.00,-2322.74) -- (2100.00,-2348.75) -- (2150.00,-2374.89) -- (2200.00,-2400.77) -- (2250.00,-2425.94) -- (2300.00,-2449.92) -- (2350.00,-2472.17) -- (2400.00,-2492.11) -- (2450.00,-2509.09) -- (2500.00,-2522.41) -- (2550.00,-2531.30) -- (2600.00,-2534.95) -- (2650.00,-2532.88) -- (2700.00,-2525.72) -- (2750.00,-2514.24) -- (2800.00,-2499.15) -- (2850.00,-2481.10) -- (2900.00,-2460.67) -- (2950.00,-2438.39) -- (3000.00,-2414.74) -- (3050.00,-2390.15) -- (3100.00,-2364.99) -- (3150.00,-2339.60) -- (3200.00,-2314.26) -- (3250.00,-2289.21) -- (3300.00,-2264.69) -- (3350.00,-2240.84) -- (3400.00,-2217.84) -- (3450.00,-2195.78) -- (3500.00,-2174.77) -- (3550.00,-2154.87) -- (3600.00,-2136.13) -- (3650.00,-2118.58) -- (3700.00,-2102.24) -- (3750.00,-2087.10) -- (3800.00,-2073.15) -- (3850.00,-2060.37) -- (3900.00,-2048.72) -- (3950.00,-2038.18) -- (4000.00,-2028.69) -- (4050.00,-2020.20) -- (4100.00,-2012.67) -- (4150.00,-2006.04) -- (4200.00,-2000.25) -- (4250.00,-1995.25) -- (4300.00,-1990.98) -- (4350.00,-1987.37) -- (4400.00,-1984.39) -- (4450.00,-1981.96) -- (4500.00,-1980.04) -- (4550.00,-1978.59) -- (4600.00,-1977.54) -- (4650.00,-1976.86) -- (4700.00,-1976.50) -- (4750.00,-1976.42) -- (4800.00,-1976.59) -- (4850.00,-1976.96) -- (4900.00,-1977.51) -- (4950.00,-1978.21) -- (5000.00,-1979.02) -- (5050.00,-1979.94) -- (5100.00,-1980.92) -- (5150.00,-1981.96) -- (5200.00,-1983.03) -- (5250.00,-1984.12) -- (5300.00,-1985.22) -- (5350.00,-1986.31) -- (5400.00,-1987.39) -- (5450.00,-1988.44) -- (5500.00,-1989.46) -- (5550.00,-1990.44) -- (5600.00,-1991.38) -- (5600.00,-1999.55) -- cycle;
+\draw[thick,blue!75!black] (-1000.00,-2068.02) -- (-950.00,-2108.79) -- (-900.00,-2149.55) -- (-850.00,-2190.28) -- (-800.00,-2230.96) -- (-750.00,-2271.52) -- (-700.00,-2311.87) -- (-650.00,-2351.91) -- (-600.00,-2391.47) -- (-550.00,-2430.36) -- (-500.00,-2468.34) -- (-450.00,-2505.12) -- (-400.00,-2540.35) -- (-350.00,-2573.62) -- (-300.00,-2604.47) -- (-250.00,-2632.35) -- (-200.00,-2656.66) -- (-150.00,-2676.71) -- (-100.00,-2691.76) -- (-50.00,-2700.94) -- (0.00,-2703.35) -- (50.00,-2698.36) -- (100.00,-2686.71) -- (150.00,-2669.44) -- (200.00,-2647.52) -- (250.00,-2621.84) -- (300.00,-2593.18) -- (350.00,-2562.29) -- (400.00,-2529.83) -- (450.00,-2496.40) -- (500.00,-2462.53) -- (550.00,-2428.70) -- (600.00,-2395.32) -- (650.00,-2362.77) -- (700.00,-2331.38) -- (750.00,-2301.43) -- (800.00,-2273.15) -- (850.00,-2246.76) -- (900.00,-2222.43) -- (950.00,-2200.31) -- (1000.00,-2180.52) -- (1050.00,-2163.15) -- (1100.00,-2148.28) -- (1150.00,-2135.97) -- (1200.00,-2126.24) -- (1250.00,-2119.14) -- (1300.00,-2114.65) -- (1350.00,-2112.79) -- (1400.00,-2113.51) -- (1450.00,-2116.80) -- (1500.00,-2122.60) -- (1550.00,-2130.85) -- (1600.00,-2141.48) -- (1650.00,-2154.40) -- (1700.00,-2169.49) -- (1750.00,-2186.64) -- (1800.00,-2205.69) -- (1850.00,-2226.48) -- (1900.00,-2248.81) -- (1950.00,-2272.47) -- (2000.00,-2297.20) -- (2050.00,-2322.74) -- (2100.00,-2348.75) -- (2150.00,-2374.89) -- (2200.00,-2400.77) -- (2250.00,-2425.94) -- (2300.00,-2449.92) -- (2350.00,-2472.17) -- (2400.00,-2492.11) -- (2450.00,-2509.09) -- (2500.00,-2522.41) -- (2550.00,-2531.30) -- (2600.00,-2534.95) -- (2650.00,-2532.88) -- (2700.00,-2525.72) -- (2750.00,-2514.24) -- (2800.00,-2499.15) -- (2850.00,-2481.10) -- (2900.00,-2460.67) -- (2950.00,-2438.39) -- (3000.00,-2414.74) -- (3050.00,-2390.15) -- (3100.00,-2364.99) -- (3150.00,-2339.60) -- (3200.00,-2314.26) -- (3250.00,-2289.21) -- (3300.00,-2264.69) -- (3350.00,-2240.84) -- (3400.00,-2217.84) -- (3450.00,-2195.78) -- (3500.00,-2174.77) -- (3550.00,-2154.87) -- (3600.00,-2136.13) -- (3650.00,-2118.58) -- (3700.00,-2102.24) -- (3750.00,-2087.10) -- (3800.00,-2073.15) -- (3850.00,-2060.37) -- (3900.00,-2048.72) -- (3950.00,-2038.18) -- (4000.00,-2028.69) -- (4050.00,-2020.20) -- (4100.00,-2012.67) -- (4150.00,-2006.04) -- (4200.00,-2000.25) -- (4250.00,-1995.25) -- (4300.00,-1990.98) -- (4350.00,-1987.37) -- (4400.00,-1984.39) -- (4450.00,-1981.96) -- (4500.00,-1980.04) -- (4550.00,-1978.59) -- (4600.00,-1977.54) -- (4650.00,-1976.86) -- (4700.00,-1976.50) -- (4750.00,-1976.42) -- (4800.00,-1976.59) -- (4850.00,-1976.96) -- (4900.00,-1977.51) -- (4950.00,-1978.21) -- (5000.00,-1979.02) -- (5050.00,-1979.94) -- (5100.00,-1980.92) -- (5150.00,-1981.96) -- (5200.00,-1983.03) -- (5250.00,-1984.12) -- (5300.00,-1985.22) -- (5350.00,-1986.31) -- (5400.00,-1987.39) -- (5450.00,-1988.44) -- (5500.00,-1989.46) -- (5550.00,-1990.44) -- (5600.00,-1991.38);
+\draw[thin,black] (-1000.00,-1999.55) -- (5600.00,-1999.55);
+\node[anchor=east,black,inner sep=1.2pt] at (-1132.00,-1999.55) {$y$ (mm)};
+\node[anchor=north,bad,inner sep=1.2pt] at (0.00,-2728.19) {-5.36};
+\node[anchor=north,black,inner sep=1.2pt] at (2600.00,-2559.79) {-4.08};
+\node[anchor=north,black,inner sep=1.2pt] at (750.00,-2326.27) {-2.30};
+\node[anchor=north,black,inner sep=1.2pt] at (-750.00,-2296.36) {-2.07};
+\node[anchor=north,black,inner sep=1.2pt] at (3350.00,-2265.68) {-1.84};
+\node[anchor=north,black,inner sep=1.2pt] at (1850.00,-2251.32) {-1.73};
+\node[anchor=south,black,inner sep=1.2pt] at (4750.00,-1951.58) {0.18};
+\draw[very thin,densely dotted] (0.00,0.00) -- (0.00,-2993.15);
+\node[anchor=south,black,inner sep=1.2pt] at (0.00,24.84) {rueda 1};
+\draw[very thin,densely dotted] (2594.00,0.00) -- (2594.00,-2993.15);
+\node[anchor=south,black,inner sep=1.2pt] at (2594.00,24.84) {rueda 2};
+\end{tikzpicture}\\[2pt]{\footnotesize Momento y flecha del riel (mm desde la rueda 1). Momento positivo: comprime la cabeza.}\end{center}
+\paso{Constante de la viga con la tosca blanda}{Para el riel gobierna la tosca blanda ($0.5\,k$, C-5): $k_l=20.97$\,MN/m².}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\left(\frac{k_l}{4\,E\,I_x}\right)^{1/4}\\[2pt]
+\beta=\left(\frac{20.97\cdot10^{6}}{4\cdot1.115\cdot10^{6}}\right)^{1/4}=\boxed{1.472\,\mathrm{m^{-1}}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.5 (notación)}
+\paso{Momento del riel bajo la rueda}{Suma de los momentos de las dos ruedas en la sección de la rueda 1, con la rueda a 1\,m de la punta del riel (tabla 8.6, caso 1). $P_1=150.0$\,kN y $P_2=120.9$\,kN, con $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=M(P_1)+M(P_2)\\[2pt]
+M=26.51-0.13=\boxed{26.38\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6}
+\begin{center}
+% esq:tensiones
+\begin{tikzpicture}[x=0.01000cm,y=0.01000cm,font=\scriptsize]
+\draw[thick,black,fill=black!12] (-100.00,0.00) -- (100.00,0.00) -- (100.00,11.00) -- (22.50,22.00) -- (22.50,50.00) -- (37.50,55.00) -- (37.50,85.00) -- (-37.50,85.00) -- (-37.50,55.00) -- (-22.50,50.00) -- (-22.50,22.00) -- (-100.00,11.00) -- cycle;
+\draw[thin,black] (230.00,0.00) -- (230.00,85.00);
+\draw[thin,blue!75!black] (230.00,85.00) -- (170.00,85.00) -- (230.00,45.00) -- cycle;
+\draw[thin,blue!75!black] (230.00,0.00) -- (290.00,0.00) -- (230.00,45.00) -- cycle;
+\node[anchor=south,bad,inner sep=1.2pt] at (165.00,95.00) {$-298$ MPa};
+\node[anchor=north,bad,inner sep=1.2pt] at (295.00,-8.00) {$+298$ MPa};
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-8.00) {sección del riel (esquemática)};
+\end{tikzpicture}\end{center}
+\paso{Tensión de flexión del riel}{Con $\nu$ contra la fluencia sin dividir (C-3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{M}{W_x}\\[2pt]
+\sigma=\frac{26.38\cdot10^{6}}{88.41\cdot10^{3}}=\boxed{298.4\,\mathrm{MPa}}\le0.70\,R_e=361.2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{DIN 536-1 (sección y material)}
+\paso{El riel no se despega de los durmientes}{La mayor flecha hacia arriba que produce una rueda ($\beta x=\pi$) es menor que el asiento por peso del riel y de los durmientes: el apoyo sigue comprimido y las fórmulas valen.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}y_{\uparrow}=\frac{P_1}{8\,E\,I_x\,\beta^{3}}\,e^{-\pi}\le y_{pp}=\frac{q_r+W_d/s}{k_l}\\[2pt]
+y_{\uparrow}=0.228\,\mathrm{mm}\le y_{pp}=\boxed{0.258\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Roark 7.ª ed., tabla 8.6, caso 10}
+
+\section{Supuestos y pendientes}\label{sec:sup}
+\begin{itemize}\itemsep0pt
+\item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
+\item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
+\item S-V01 (Supuesto): reparto transversal de la presión bajo el durmiente, 1.008; a confirmar con el durmiente del Proveedor.
+\item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
+\end{itemize}
+\end{document}

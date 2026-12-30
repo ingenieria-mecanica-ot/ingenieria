@@ -59,7 +59,7 @@
 ## 4. Vía del puente (piso)
 
 - **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
-- **Vía** (`via-puente/rev-8`): con durmiente cada 350 mm, tosca 0.92 y riel 0.88; cada 300 mm, 0.82 y 0.84. El empuje lateral sobre el durmiente queda fuera de la memoria. La memoria usa el modelo de vía de D-TR8; falta decidir si se rehace con una cuenta cerrada.
+- **Vía** (`via-puente/rev-9`): riel como viga sobre apoyo elástico con fórmulas cerradas (Roark, §8.5), sin modelo numérico. Con durmiente cada 350 mm, tosca 0.92 y riel 0.85; cada 300 mm, 0.82 y 0.83. El empuje lateral sobre el durmiente queda fuera de la memoria.
 - **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
 ## 5. Riel, ruedas y motores del carro (sobre el puente)

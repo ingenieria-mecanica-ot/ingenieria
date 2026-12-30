@@ -25,7 +25,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
 | Cinta–puente | Unión cinta–puente | **Rev. 8 (29 dic)** | V26 | `union-cinta-puente/rev-8/` | 2 fijos y 20 deslizantes con clip VA 105/36/13. AISC 360-22: resistencia 0.87, fatiga 0.71; ISO 5049-1 de control |
-| Traslación | Vía del puente | Rev. 2 (30 dic) | V28 | `via-puente/rev-8/` | Durmiente cada 350 mm: tosca 0.92 (límite 80 %), riel A75 0.88 (límite 70 %). Cada 300: 0.82 y 0.84. Sin levantamiento. Usa el modelo de vía de D-TR8: falta decidir si se pasa a una cuenta cerrada. Reemplaza `rev-7` |
+| Traslación | Vía del puente | Rev. 3 (30 dic) | V28 | `via-puente/rev-9/` | Riel como viga sobre apoyo elástico (Roark 7.ª ed., §8.5 y tabla 8.6), sin modelo numérico. Durmiente cada 350 mm: tosca 0.92 (límite 80 %), riel A75 0.85 (límite 70 %). Cada 300: 0.82 y 0.83. Sin levantamiento. Abierto: S-008, S-009, S-V01 |
 | Testera y traslación | Rueda–riel del puente | Rev. 5 (9 dic) | V19 | `rueda-riel-puente/rev-5/` | Desgaste 97 % sin ν en T5 (con ν 145 %, no corresponde; servicio 96 %). Sección de factores. Reemplaza a la Rev. 4 |
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
