@@ -24,7 +24,7 @@ def mudar(sw, mapa: dict, otras: dict) -> list:
         for a, b in otras.items():
             if r.lower().startswith(a.lower()):
                 r = b + r[len(a):]
-        return bajo.get(r.lower())
+        return bajo.get(r.lower()) if r.lower().endswith(EXT) else None      # los .stp de origen no se cargan ni se pueden cambiar
     fuera = []
     for n in mapa.values():
         if n.lower().endswith(EXT):

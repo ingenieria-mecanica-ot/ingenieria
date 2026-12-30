@@ -14,8 +14,8 @@ BASE = [(0, -3.9), (0, 35.5), (45, 35.5), (45, -35.5), (18.0, -35.5)]
 ALTO_BASE, ASIENTO_TAPA = 20.0, 16.7                 # 20 ACOTADO; 16.7 ESCALA
 CUNA = [(45, 3.2), (45, 35.5), (23.2, 35.5)]         # esquina que queda a 20 y traba la tapa
 COLISA_BASE = ((16.6, -2.8), (26.7, 1.5), 8.6)
-# tapa: 74 x 60 x 36 ACOTADO
-TAPA_PERFIL = [(42.2, 16.7), (42.2, 27.0), (2.8, 27.0), (-4.6, 35.4), (-6.0, 36.0), (-31.8, 36.0), (-31.8, 27.9), (-28.4, 27.9), (-11.6, 26.5), (-6.9, 21.7), (-6.9, 10.1), (-3.2, 10.1), (-3.2, 16.7)]
+# tapa: 74 x 60 x 36 ACOTADO; la nariz baja hasta 2.2 (ESCALA). En la ficha el tramo de 10.1 a 2.2 puede ser más angosto que 60: su ancho no se ve; se toma 60, como el clip de hoy
+TAPA_PERFIL = [(42.2, 16.7), (42.2, 27.0), (2.8, 27.0), (-4.6, 35.4), (-6.0, 36.0), (-31.8, 36.0), (-31.8, 27.9), (-28.4, 27.9), (-11.6, 26.5), (-6.9, 21.7), (-6.9, 2.2), (-3.2, 2.2), (-3.2, 16.7)]
 TAPA_PLANTA = [(42.2, -20.7), (42.2, 17.9), (31.3, 28.6), (-10.7, 28.6), (-31.8, 26.9), (-31.8, -29.7), (-10.7, -31.4), (31.3, -31.4)]
 COLISA_TAPA = ((22.6, -10.8), (12.5, 6.7), 9.3)
 GOMA = [(-28.2, -20.0), (-15.3, -20.0), (-15.3, 20.0), (-28.2, 20.0)]     # ESCALA en X; el ancho 40 no está en la ficha: el del clip de hoy
@@ -48,10 +48,14 @@ class Pieza:
         dibuja(self.sm)
         self.sm.AddToDB = False
         self.d.ClearSelection2(True)
-        assert self.d.Extension.SelectByID2("", "EXTSKETCHPOINT", 0, 0, 0, False, 6, None, 0)      # el origen, referencia de las dos direcciones
-        r = self.sm.FullyDefineSketch(True, True, 1023, True, 1, None, 1, None, 1, 1)
         s = como("ISketch", self.d.GetActiveSketch2())
-        estado = s.GetConstrainedStatus()
+        for relaciones in (True, False):                          # si con relaciones deducidas no cierra, solo cotas
+            self.d.ClearSelection2(True)
+            assert self.d.Extension.SelectByID2("", "EXTSKETCHPOINT", 0, 0, 0, False, 6, None, 0)      # el origen, referencia de las dos direcciones
+            r = self.sm.FullyDefineSketch(True, relaciones, 1023, True, 1, None, 1, None, 1, 1)
+            estado = s.GetConstrainedStatus()
+            if estado == 3:
+                break
         self.sm.InsertSketch(True)
         f = list(cp.operaciones(self.d))[-1]
         f.Name = nombre
@@ -86,7 +90,11 @@ class Pieza:
     def corte(self, f, z0: float, prof: float, nombre: str, lado: bool = False, ambos: bool = False):
         """Desde z0, prof hacia +Z. lado: saca lo de afuera del contorno. ambos: por todo, a los dos lados del plano."""
         f.Select2(False, 0)
-        x = self.fm.FeatureCut4(not ambos, lado, not ambos, 1 if ambos else 0, 1 if ambos else 0, prof / 1000, prof / 1000, False, False, False, False, 0, 0, False, False, False, False, False, True, True, True, True, False, 3 if z0 else 0, z0 / 1000, False, False)
+        for hacia in (False, True):                        # todo el material está en +Z: hacia el otro lado no corta nada y devuelve None
+            f.Select2(False, 0)
+            x = self.fm.FeatureCut4(not ambos, lado, hacia, 1 if ambos else 0, 1 if ambos else 0, prof / 1000, prof / 1000, False, False, False, False, 0, 0, False, False, False, False, False, True, True, True, True, False, 3 if z0 else 0, z0 / 1000, False, False)
+            if x:
+                break
         assert x, f"{self.nombre}: {nombre}"
         como("IFeature", x).Name = nombre
 
@@ -121,7 +129,7 @@ def base(sw):
 
 def tapa(sw):
     p = Pieza(sw, "Clip VA 105 - Tapa")
-    f = p.croquis(1, p.poli([(x, z) for x, z in TAPA_PERFIL]), "Perfil 74x36")
+    f = p.croquis(1, p.poli([(x, -z) for x, z in TAPA_PERFIL]), "Perfil 74x36")
     f.Select2(False, 0)
     x = p.fm.FeatureExtrusion3(True, False, False, 6, 0, 0.08, 0, False, False, False, False, 0, 0, False, False, False, False, True, True, True, 0, 0, False)
     assert x
@@ -151,7 +159,7 @@ def comprados(sw):
     z += ARANDELA[2]
     p = Pieza(sw, "Clip VA 105 - Tuerca M16")
     e = TUERCA[0] / math.sqrt(3)
-    p.saliente(p.croquis(0, p.poli([(BULON[0] + e * math.cos(math.radians(60 * i + 15)), BULON[1] + e * math.sin(math.radians(60 * i + 15))) for i in range(6)]), "Hexágono e/c 24"), z, z + TUERCA[1], "Tuerca")
+    p.saliente(p.croquis(0, p.poli([(BULON[0] + e * math.cos(math.radians(60 * i + 30)), BULON[1] + e * math.sin(math.radians(60 * i + 30))) for i in range(6)]), "Hexágono e/c 24"), z, z + TUERCA[1], "Tuerca")
     p.corte(p.croquis(0, p.circulos(BULON, 8), "Agujero"), 0, 60, "Agujero M16", ambos=True)
     r.append(p.cerrar(ACERO, GRIS))
     return r
@@ -167,7 +175,9 @@ def junta(sw):
         f = como("IPartDoc", p.d).InsertPart3(os.path.join(SAL, f"Clip VA 105 - {n}.SLDPRT"), 1, "")
         assert f, n
     p.d.ForceRebuild3(False)
+    como("IPartDoc", p.d).SetMaterialPropertyName2("", "SOLIDWORKS Materials", ACERO)      # shortcut: la goma también pesa como acero (0.05 kg de más)
     r = [(b.Name, [round(v * 1000, 2) for v in b.GetBodyBox()], round(b.GetMassProperties(1.0)[3] * 1e9, 1)) for b in (como("IBody2", x) for x in como("IPartDoc", p.d).GetBodies2(-1, False))]
+    p.d.ForceRebuild3(False)
     masa = p.d.Extension.CreateMassProperty2().Mass
     cp.guardar(p.d, os.path.join(SAL, p.nombre + ".SLDPRT"))
     sw.CloseAllDocuments(True)
