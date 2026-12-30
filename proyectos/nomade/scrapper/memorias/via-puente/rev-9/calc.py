@@ -307,13 +307,13 @@ Cada rueda produce en el riel la flecha y el momento de una carga concentrada so
 \begin{itemize}\itemsep0pt
 \item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
 \item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
-\item S-V02 (pendiente): fijación del riel a los durmientes para el empuje longitudinal del tope, 46.9\,kN por riel; no forma parte de esta memoria.
+\item S-V02 (pendiente): fijación W14 del riel a los durmientes: falta la ficha del Proveedor. El empuje longitudinal del tope, 46.9\,kN por riel, se trata en la memoria del tope de fin de vía.
 \item S-V01 (Supuesto): reparto transversal de la presión bajo el durmiente, 1.008; a confirmar con el durmiente del Proveedor.
 \item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
 \end{itemize}
 """]
 porta = portada([(n, u) for (n, *_), u in zip(CH, U)], GOB, [('Cargas', 'ISO 5049-1:1994, RISA V28 Pistón'), ('Riel', 'DIN 536-1'), ('Viga sobre apoyo elástico', 'Roark 7.ª ed., §8.5')],
-                'memorias/via-puente/rev-9/calc.py', 'S-008 (hormigón), S-009 (rigidez de la tosca), S-V01 (reparto transversal), S-V02 (fijación longitudinal, pendiente).')
+                'memorias/via-puente/rev-9/calc.py', 'S-008 (hormigón), S-009 (rigidez de la tosca), S-V01 (reparto transversal), S-V02 (ficha de la fijación W14).')
 vals = dict(titulo='Vía del puente', subtitulo='Scrapper · riel A75 sobre durmientes cortos de hormigón', titulo_corto='Vía del puente', rev='3', fecha='30 de diciembre de 2026')
 fc.CAB = '%% contenido: barra\n' + fc.CAB + es.MACRO
 rc, err, ovf = documento(HERE, 'memoria-via-puente', vals, porta, "".join(tx))

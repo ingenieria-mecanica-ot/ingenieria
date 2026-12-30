@@ -11,12 +11,13 @@
 ## Usos máximos
 Rueda del puente 0.97 · motores del puente 0.56 · tope de fin de vía 0.98 · vía 0.92 (0.97 junto al tope) · rueda–riel del carro 0.78 · motores del carro 0.80 · tope-grapa 0.86 (barra en los agujeros 0.84) · topes ⅝″ 0.61 · tope de fin de carrera 0.79.
 
-## Espera a Fede
-1. I-SB1 e I-TB1: casos de fatiga de la AISC para la tope-grapa y los topes ⅝″.
-2. Tope-grapa a 0.86, por encima del objetivo 0.80 (D-152).
-3. Disposición de durmientes junto al tope (D-TR72) y separación general, 350 o 300 mm.
-4. S-V02: fijación del riel A75 a los durmientes para 46.9 kN por riel.
-5. S-TR02: par del freno del Lentax KL2, a pedir al fabricante (se necesitan 9.42 N·m).
+## Resuelto por Fede (30 dic, 19:03)
+Durmientes junto al tope (D-TR73), bulón de la tope-grapa a 0.86 (D-TR74), casos de fatiga I-SB1 e I-TB1 en forma provisoria (D-TR75) y fijación W14 del riel (D-TR76).
+
+## Falta
+1. Ficha de la W14 del proveedor: resistencia longitudinal por durmiente y versión para el patín de 200 mm del A75 (S-V02).
+2. Par del freno del Lentax KL2, a pedir al fabricante: se necesitan 9.42 N·m (S-TR02).
+3. Revisión de Fede de I-SB1 e I-TB1, y su OK para integrar el PR 81.
 
 ## Herramientas
 `esquemas.py`, `control_memoria.py` y el `shigley-tikz.sty` nuevo son del PR 79; las memorias no compilan desde esta rama hasta que se integre.

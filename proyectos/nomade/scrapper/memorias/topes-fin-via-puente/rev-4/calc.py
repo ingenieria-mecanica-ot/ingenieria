@@ -432,7 +432,7 @@ tx.append(r"""\noindent\small Poste: torsión por la excentricidad del contacto 
 
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{itemize}\small
-\item S-V02 (pendiente): la fijación del riel a los durmientes no está definida para el empuje longitudinal del tope, 46.9\,kN por riel.
+\item S-V02 (pendiente): fijación W14 del riel a los durmientes. Con las ruedas patinando contra el tope, su rozamiento empuja el riel hacia el puente con la misma fuerza con que el tope lo empuja hacia la punta (criterio C-1): el riel queda en equilibrio. Falta la ficha del Proveedor, con la resistencia longitudinal por durmiente y la versión para el patín del A75. La ficha de un Fabricante de W14 (voestalpine, 2023) da 9\,kN como mínimo, sin aclarar por qué unidad; si fuera por durmiente, 6 durmientes sostendrían los 46.9\,kN sin contar ese equilibrio.
 \item S-053 (Supuesto): las almas de la testera tienen su cara exterior a 131 y 181\,mm del eje del riel (CAD). El taco cubre el alma entera de los dos lados; se verifica el lado de 131, el más lejano al poste.
 \end{itemize}
 \section{Detalle constructivo y lista de piezas}
@@ -452,7 +452,7 @@ Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 
 
 """)
 porta = portada([(c[0], c[1]) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
-                'memorias/topes-fin-via-puente/rev-4/calc.py', 'S-053 (posición lateral de las almas de la testera), S-V02 (fijación longitudinal del riel, pendiente).')
+                'memorias/topes-fin-via-puente/rev-4/calc.py', 'S-053 (posición lateral de las almas de la testera), S-V02 (ficha de la fijación W14 del riel).')
 vals = dict(titulo='Tope de fin de vía del puente', subtitulo='Scrapper · tope abulonado a fricción sobre el patín del riel A75',
             titulo_corto='Tope de fin de vía del puente', rev='2', fecha='30 de diciembre de 2026')
 def pt(rojo):
