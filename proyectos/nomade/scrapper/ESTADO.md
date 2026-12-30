@@ -59,7 +59,7 @@
 ## 4. Vía del puente (piso)
 
 - **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
-- **Vía** (`via-puente/rev-9`): riel como viga sobre apoyo elástico con fórmulas cerradas (Roark, §8.5), sin modelo numérico. Con durmiente cada 350 mm, tosca 0.92 y riel 0.85; cada 300 mm, 0.82 y 0.83. En los primeros 2 m de cada punta, junto al tope, cada 300 mm: tosca 0.98. El empuje lateral sobre el durmiente queda fuera de la memoria.
+- **Vía** (`via-puente/rev-9`): riel como viga sobre apoyo elástico con fórmulas cerradas (Roark, §8.5), sin modelo numérico. Con durmiente cada 350 mm, tosca 0.92 y riel 0.85; cada 300 mm, 0.82 y 0.83. Junto al tope, en los primeros 2 m de cada punta: un durmiente entre la punta y la placa, el siguiente a no más de 10 mm de la placa y el resto cada 280 mm: tosca 0.97 (a confirmar por Fede). El empuje lateral sobre el durmiente queda fuera de la memoria.
 - **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
@@ -67,7 +67,7 @@
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
 - **Memorias rehechas el 30 dic** con la testera propia, el KL2 y RISA V28, en el formato con esquemas: rueda–riel, motores, sujeción de la barra, topes de ⅝″ y tope de fin de carrera. La garra se verifica en `testera-carro`; `garra-carro/rev-0` queda retirada.
 - **Rueda propia Ø200, 262 BHN** (`rueda-riel-carro/rev-6`): CMAA 70 0.78; control FEM 0.77. Presión de Hertz 593 MPa: la barra de SAE 1045 se marca antes que la rueda (informativo).
-- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.86 (fatiga del bulón a tracción por AISC); ala del HEB 0.79. Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.40. Asignación de casos de fatiga (I-SB1, I-TB1) a confirmar por el responsable.
+- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.86 (fatiga del bulón a tracción por AISC); barra en los agujeros 0.84 a fatiga; ala del HEB 0.79. Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.40. Asignación de casos de fatiga (I-SB1, I-TB1) a confirmar por el responsable.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-1`): 0.79; la rueda queda 221 mm antes del final de la barra.
 - **Motores** (`potencia-traslacion-carro/rev-1`): 2 motorreductores Lentax KL2 de 1.5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Potencia 0.80, par 0.61 y adherencia 0.36 (al excavar).
 - **Falta:** fijación de la garra a la testera (S-042). Con la testera propia terminada hay que rehacer también la memoria rueda–riel (hoy con rueda Demag), la de motores (hoy con F2T3; Fede sigue con el KL2) y la posición de la rueda en el tope de fin de carrera. La barra la agujerea el taller (S-SB01, cerrado).

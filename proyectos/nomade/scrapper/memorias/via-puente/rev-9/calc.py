@@ -60,37 +60,46 @@ D1, D2 = calcula('D1'), calcula('D2')
 
 # ---------------- punta del riel: la placa del tope deja un tramo sin durmiente (S-T02)
 G0, G1 = 0.205, 0.705                          # m desde la punta: placa del tope (memoria del tope de fin de vía)
-def punta(d, s):
+S_P, HUELGO, W_TOPE = 0.28, 0.010, 1520.0     # m, separación en la punta; m, huelgo máximo placa–durmiente; N, peso del tope (155 kg)
+NU_ST = 1.2
+C_TOPE = 46.9e3 * 0.255                       # N m, vuelco del tope cargado sin ν (memoria del tope de fin de vía)
+def punta(d, s, cup=0.0):
     """Caso 1 con apoyo continuo y, en el centro del tramo sin durmiente, una fuerza hacia abajo X igual a la reacción que ahí no existe:
     X = K (y0 + X g), con K = kl·largo. Devuelve el durmiente más cargado (cI) y el mayor momento del riel (cD)."""
     Ld, Bd, Hd, _ = DUR[d]; A = Bd * Ld; Wd = A * Hd * 2400 * 9.81
-    x0, x1 = max(0, G0 - Bd / 2 + s / 2), G1 + Bd / 2 - s / 2; lh, xm = x1 - x0, (x0 + x1) / 2
-    T = R = None; lo = 1e9
+    x0, x1 = max(0, G0 - Bd / 2 + s / 2), G1 + HUELGO + Bd / 2 - s / 2; lh, xm = x1 - x0, (x0 + x1) / 2
+    T = R = None; lo = 1e9; pun = (0, 0)
     for kf in KF:
         kl = K0 * kf * A / s; b = beta(kl); K = kl * lh; g = extremo(1.0, b, xm, xm)[0]; ypp = Q_R / kl
         for cs, uso in ((cI, 'T'), (cD, 'R')):
             for c in cs:
                 for P1, P2 in ((c[0] * 1e3, c[1] * 1e3), (c[1] * 1e3, c[0] * 1e3)):
-                    W = ((P1, A_EXT), (P2, A_EXT + D_R))
+                    W = ((P1, A_EXT), (P2, A_EXT + D_R), (W_TOPE, (G0 + G1) / 2)) + (((cup * (NU_ST if uso == 'R' else 1) / (G1 - G0), G0), (-cup * (NU_ST if uso == 'R' else 1) / (G1 - G0), G1)) if cup else ())
                     y0 = sum(extremo(P, b, a, xm)[0] for P, a in W) + ypp; X = K * y0 / (1 - K * g)
                     for i in range(0, 401):
                         x = i / 100; y = sum(extremo(P, b, a, x)[0] for P, a in W) + X * extremo(1.0, b, xm, x)[0] + ypp
                         M = sum(extremo(P, b, a, x)[1] for P, a in W) + X * extremo(1.0, b, xm, x)[1]
                         o = dict(s=s, A=A, Wd=Wd, lh=lh, xm=xm, kf=kf, kl=kl, b=b, K=K, g=g, y0=y0, X=X, x=x, y=y, M=M, c=c, P1=P1, P2=P2)
                         if uso == 'T' and (x <= x0 or x >= x1): lo = min(lo, kl * s * y + Wd)
+                        if uso == 'T' and x == 0:
+                            Rp = kl * sum((sum(extremo(P, b, a, x0 * (j + .5) / 10)[0] for P, a in W) + X * extremo(1.0, b, xm, x0 * (j + .5) / 10)[0] + ypp) * x0 / 10 for j in range(10)) + Wd
+                            pun = max(pun, (Rp, kf, c), key=lambda t: t[0])
                         if uso == 'T' and x >= x1:
                             o['Rd'] = kl * s * y + Wd; o['q'] = o['Rd'] / A / 1e3 * FT
                             if T is None or o['q'] > T['q']: T = o
                         if uso == 'R' and (R is None or abs(M) > abs(R['M'])): R = o
-    T['lo'] = lo; R['sig'] = abs(R['M']) / (WX * 1e-6) / 1e6
+    T['x0'] = x0; T['pun'] = pun; T['lo'] = lo; R['sig'] = abs(R['M']) / (WX * 1e-6) / 1e6
     return T, R
-PT = {'D1': punta('D1', 0.30), 'D2': punta('D2', 0.30), '350': punta('D1', 0.35)}
-print('punta', {k: (round(t['q'], 1), t['x'], t['kf'], round(r['sig'], 1), r['x'], r['kf']) for k, (t, r) in PT.items()}, CT, CR)
+PT = {'D1': punta('D1', S_P), 'D2': punta('D2', S_P), '300': punta('D1', 0.30), '350': punta('D1', 0.35), 'D1c': punta('D1', S_P, C_TOPE), 'D2c': punta('D2', S_P, C_TOPE)}
+print('punta', {k: (round(t['q'], 1), t['x'], t['kf'], round(t['pun'][0]), round(t['pun'][0] / t['A'] / 1e3), round(t['lo']), round(r['sig'], 1), r['x'], r['kf']) for k, (t, r) in PT.items()}, CT, CR)
 CH = [('Tosca bajo el durmiente, cada 350 mm (D1)', D1['q'], CT, 'kPa'), ('Riel A75, flexión, cada 350 mm (D1)', D1['sig'], CR, 'MPa'),
       ('Tosca bajo el durmiente, cada 300 mm (D2)', D2['q'], CT, 'kPa'), ('Riel A75, flexión, cada 300 mm (D2)', D2['sig'], CR, 'MPa'),
-      ('Tosca junto al tope, en la punta, cada 300 mm', max(PT['D1'][0]['q'], PT['D2'][0]['q']), CT, 'kPa'),
+      ('Tosca junto al tope, en la punta, cada 280 mm', max(PT['D1'][0]['q'], PT['D2'][0]['q']), CT, 'kPa'),
       ('Riel A75, flexión, junto al tope', max(PT['D1'][1]['sig'], PT['D2'][1]['sig']), CR, 'MPa')]
-U = [a / b for _, a, b, _ in CH]; GOB = max(range(6), key=lambda i: U[i])
+TP = max((PT['D1c'], PT['D2c']), key=lambda t: t[0]['pun'][0])
+E_P = (G0 / 2) - (G0 - DUR['D1'][1] / 2)      # m, excentricidad en el durmiente de la punta, a tope con la placa
+CH.append(('Tosca bajo el durmiente de la punta, con el tope cargado', FT * TP[0]['pun'][0] / TP[0]['A'] / 1e3 * (1 + 6 * E_P / DUR['D1'][1]), CT, 'kPa'))
+U = [a / b for _, a, b, _ in CH]; GOB = max(range(7), key=lambda i: U[i])
 assert max(U) < 1 and MIN[0] > 0 and D1['q'] >= D1['qs'] and D2['q'] >= D2['qs'] and min(D1['n'], D2['n']) >= 3
 
 P = lambda c: f"combinación {c[3]}, posición «{c[2].split(' · ')[0].capitalize()}»"
@@ -158,42 +167,74 @@ def ver(d, n, i):
       + paso('Tensión de flexión del riel', al(r"\sigma=\frac{M}{W_x}", r"\sigma=\frac{" + fm(Rr['M'] / 1e3, 2) + r"\cdot10^{6}}{" + fm(WX, 2) + r"\cdot10^{3}}=\boxed{" + fm(d['sig'], 1) + r"\,\mathrm{MPa}}\le" + fm(LIM_R, 2) + r"\,R_e=" + fm(CR, 1) + r"\,\mathrm{MPa}"),
              'DIN 536-1 (sección y material)', 'Con $\\nu$ contra la fluencia sin dividir (C-3).')
       + paso('Apoyo del riel sobre los durmientes', al(r"y_{\uparrow}=\frac{P_1}{8\,E\,I_x\,\beta^{3}}\,e^{-\pi}\le y_{pp}=\frac{q_r+W_d/s}{k_l}", r"y_{\uparrow}=" + fm(d['up'] * 1e3, 3) + r"\,\mathrm{mm}\le y_{pp}=\boxed{" + fm(d['pp'] * 1e3, 3) + r"\,\mathrm{mm}}"),
-             'Roark 7.ª ed., tabla 8.6, caso 10', 'La mayor flecha hacia arriba que produce una rueda ($\\beta x=\\pi$) es menor que el asiento por peso del riel y de los durmientes. Con la tosca rígida, el durmiente menos cargado queda en ' + fm(RMIN / 1e3, 1) + '\\,kN: en ese punto el apoyo se descarga, con una fuerza despreciable frente a los ' + fm(d['T']['v'] / 1e3, 1) + '\\,kN del más cargado.'))
+             'Roark 7.ª ed., tabla 8.6, caso 10', 'Con la tosca blanda, la mayor flecha hacia arriba de una rueda ($\\beta x=\\pi$) es menor que el asiento por peso del riel y de los durmientes. Con la tosca rígida y una rueda a 1\\,m de la punta, el durmiente menos cargado daría ' + fm(RL[0] / 1e3, 1) + '\\,kN: se descarga. Quitar ese apoyo sube la presión máxima ' + fm(RL[1], 1) + '\\,kPa.'))
 assert D1['up'] <= D1['pp'] and D2['up'] <= D2['pp'], (D1['up'], D1['pp'], D2['up'], D2['pp'])
 RMIN = min(kl * s_ * (infinita(P1, beta(kl), x)[0] + infinita(P2, beta(kl), x - D_R)[0]) + Q_R * s_ + Wd_
            for o in (D1, D2) for s_, Wd_, A_ in [(o['s'], o['Wd'], o['A'])] for kf in KF for kl in [K0 * kf * A_ / s_] for c in cI
            for P1, P2 in ((c[0] * 1e3, c[1] * 1e3), (c[1] * 1e3, c[0] * 1e3)) for x in [i / 20 for i in range(-200, 300)])
 RMIN = min(RMIN, PT['D1'][0]['lo'], PT['D2'][0]['lo']); print('RMIN', RMIN)
 
+def f_tope():
+    e = es.E(5.2, -160, 800, 'tope')
+    e.rec(0, 0, 780, 85)
+    e.rec(-55, -200, 205, 0, e='thin', f='fill=red!12').rec(715, -200, 780, 0, e='thin', f='fill=gray!20')
+    e.rec(205, 85, 705, 125, e='thick', f='fill=gray!55').rec(425, 125, 485, 380, e='thick', f='fill=gray!25')
+    e.fle((700, 340), (490, 340), '$F$').fle((102, 330), (102, 90), '$R_p$')
+    e.cota((-55, -200), (205, -200), '260', -1.2).cota((-55, 0), (0, 0), '55', 1.6)
+    return e.out()
+def despegue(o):
+    """Con una rueda a A_EXT de la punta y sin hueco: durmiente menos cargado [N] y aumento de la presión máxima [kPa] al quitar los tramos en tracción."""
+    s, A, Wd = o['s'], o['A'], o['Wd']; peor = (1e9, 0)
+    for kf in KF:
+        kl = K0 * kf * A / s; b = beta(kl); base = Q_R / kl + Wd / (kl * s)
+        f = lambda x, F: sum(extremo(P, b, a, x)[0] for P, a in F) + base
+        xs = [i / 20 for i in range(161)]
+        for c in cI:
+            for P1, P2 in ((c[0] * 1e3, c[1] * 1e3), (c[1] * 1e3, c[0] * 1e3)):
+                W0 = [(P1, A_EXT), (P2, A_EXT + D_R)]; v = [f(x, W0) for x in xs]
+                if kl * s * min(v) >= peor[0]: continue
+                F = W0
+                for _ in range(10): F = W0 + [(kl * .05 * f(x, F), x) for x, y in zip(xs, v) if y < 0]
+                peor = (kl * s * min(v), (max(f(x, F) for x in xs) - max(v)) * kl * s / A / 1e3 * FT)
+    return peor
 def f_punta():
     e = es.E(13.5, -150, 5000, 'punta')
     e.rec(0, 0, 4700, 85)
-    for c in [75, 835 + 0] + [835 + 300 * i for i in range(1, 5)] + [835 + 1200 + 350 * i for i in range(1, 8)]:
+    for c in [75] + [845 + 280 * i for i in range(5)] + [1965 + 350 * i for i in range(1, 8)]:
         e.rec(c - 130, -260, c + 130, 0, e='thin', f='fill=gray!20')
     e.rec(205, 85, 705, 125, e='thick', f='fill=gray!55').tex(455, 135, 'placa del tope', 'south')
     e.fle((1000, 620), (1000, 90), '$P_1$').fle((3594, 620), (3594, 90), '$P_2$').fle((455, -20), (455, -330)).tex(490, -230, '$X$', 'west', es.R)
     e.cota((0, -260), (1000, -260), '1000', -1.5).cota((1000, -260), (3594, -260), '2594', -1.5)
     return e.out()
 
+def ver_tope():
+    t = TP[0]
+    return (chequeo(CH[6][0], P(t['pun'][2]), un(CH[6][1], 'kPa'), un(CT, 'kPa'), U[6]) + "\\begin{center}\n" + f_tope() + "\\\\[2pt]{\\footnotesize Punta de la vía con el tope empujado (mm). En rojo, el durmiente que se verifica.}\\end{center}\n"
+      + paso('Carga del durmiente de la punta', al(r"M_t=F\,h=46.9\cdot0.255=" + fm(C_TOPE / 1e3, 2) + r"\,\mathrm{kN\,m}", r"R_p=\int_0^{x_0}k_l\,y\,dx+W_d=\boxed{" + fm(t['pun'][0] / 1e3, 1) + r"\,\mathrm{kN}}"),
+             'Memoria del tope de fin de vía; Roark 7.ª ed., tabla 8.6, caso 1', 'El empuje $F$ sobre el tope, a la altura $h$, vuelca hacia la punta y se aplica como un par en los bordes de la placa. La integral cubre el tramo que sostiene ese durmiente, hasta $x_0=' + fm(t['x0'], 3) + '$\\,m.')
+      + paso('Presión en el borde', al(r"e=\frac{205}{2}-75=27.5\,\mathrm{mm}", r"q=c_t\,\frac{R_p}{B\,L}\left(1+\frac{6\,e}{B}\right)=\boxed{" + fm(CH[6][1], 1) + r"\,\mathrm{kPa}}\le" + fm(CT, 1) + r"\,\mathrm{kPa}"),
+             'Estática', 'El durmiente sobresale 55\\,mm de la punta del riel y la carga queda descentrada.'))
+RL = min(despegue(o) for o in (D1, D2)); print('despegue', RL, [round(u, 3) for u in U])
 def ver_punta():
     T, Rr = max((PT['D1'], PT['D2']), key=lambda t: t[0]['q']); n3 = PT['350'][0]['q']
     kb = fm(T['kl'] / 1e6, 2)
     return (chequeo(CH[4][0], P(T['c']), un(CH[4][1], 'kPa'), un(CT, 'kPa'), U[4]) + "\\begin{center}\n" + f_punta() + "\\\\[2pt]{\\footnotesize Punta de la vía con el tope (mm). La placa del tope ocupa el lugar de un durmiente.}\\end{center}\n"
-      + paso('Tramo del riel sin apoyo', al(r"l_h=(0.705-0.205)+B-s", "l_h=0.500+0.260-0.300=\\boxed{" + fm(T['lh'], 2) + r"\,\mathrm{m}}"),
-             'CAD (placa del tope)', 'Los durmientes vecinos quedan a tope con la placa. Al hueco entre sus centros se le descuenta la media separación que cada uno ya sostiene.')
-      + paso('Flecha en el centro del tramo, con apoyo continuo', al(r"y_0=y(P_1)+y(P_2)+\frac{q_r}{k_l}=\boxed{" + fm(T['y0'] * 1e3, 3) + r"\,\mathrm{mm}}"),
-             'Roark 7.ª ed., tabla 8.6, caso 1', 'A ' + fm(T['xm'], 3) + '\\,m de la punta, con las ruedas a 1 y a 3.594\\,m, $P_1=' + fm(T['P1'] / 1e3, 1) + '$\\,kN y $P_2=' + fm(T['P2'] / 1e3, 1) + '$\\,kN. Gobierna la tosca rígida ($' + fm(T['kf'], 1) + '\\,k$): $k_l=' + kb + '$\\,MN/m².')
+      + paso('Tramo del riel sin apoyo', al(r"l_h=(0.705-0.205)+j+B-s", "l_h=0.500+0.010+0.260-0.280=\\boxed{" + fm(T['lh'], 2) + r"\,\mathrm{m}}"),
+             'CAD (placa del tope)', 'El durmiente de la punta va a tope con la placa; el del lado del puente, con un huelgo $j$ de hasta 10\\,mm. Al hueco entre sus centros se le descuenta la media separación que cada uno ya sostiene.')
+      + paso('Flecha en el centro del tramo, con apoyo continuo', al(r"y_0=y(P_1)+y(P_2)+y(G_t)+\frac{q_r}{k_l}=\boxed{" + fm(T['y0'] * 1e3, 3) + r"\,\mathrm{mm}}"),
+             'Roark 7.ª ed., tabla 8.6, caso 1', 'A ' + fm(T['xm'], 3) + '\\,m de la punta, con las ruedas a 1 y a 3.594\\,m, $P_1=' + fm(T['P1'] / 1e3, 1) + '$\\,kN y $P_2=' + fm(T['P2'] / 1e3, 1) + '$\\,kN; $G_t$ es el peso del tope. Gobierna la tosca rígida ($' + fm(T['kf'], 1) + '\\,k$): $k_l=' + kb + '$\\,MN/m².')
       + paso('Fuerza que anula el apoyo inexistente', al(r"X=k_l\,l_h\,(y_0+X\,g)\;\Rightarrow\;X=\frac{k_l\,l_h\,y_0}{1-k_l\,l_h\,g}", r"X=\frac{" + fm(T['K'] * T['y0'] / 1e3, 2) + "}{1-" + fm(T['K'] * T['g'], 3) + r"}=\boxed{" + fm(T['X'] / 1e3, 2) + r"\,\mathrm{kN}}"),
              'Estática; Roark 7.ª ed., tabla 8.6, caso 1', 'El apoyo continuo sostiene también el tramo sin durmiente. Se le resta esa reacción con una fuerza igual y contraria, hacia abajo, en su centro. $g$ es la flecha en ese punto por una fuerza unitaria.')
-      + paso('Flecha en el durmiente más cargado', al(r"y=y(P_1)+y(P_2)+y(X)+\frac{q_r}{k_l}=\boxed{" + fm(T['y'] * 1e3, 3) + r"\,\mathrm{mm}}"),
+      + paso('Flecha en el durmiente más cargado', al(r"y=y(P_1)+y(P_2)+y(G_t)+y(X)+\frac{q_r}{k_l}=\boxed{" + fm(T['y'] * 1e3, 3) + r"\,\mathrm{mm}}"),
              'Roark 7.ª ed., tabla 8.6, caso 1', 'A ' + fm(T['x'], 2) + '\\,m de la punta.')
       + paso('Presión bajo ese durmiente', al(r"R_d=k_l\,s\,y+W_d=\boxed{" + fm(T['Rd'] / 1e3, 1) + r"\,\mathrm{kN}}", r"q=c_t\,\frac{R_d}{B\,L}=\boxed{" + fm(T['q'], 1) + r"\,\mathrm{kPa}}\le" + fm(CT, 1) + r"\,\mathrm{kPa}"),
-             'Decisión interna D-41', 'Con los durmientes cada 350\\,mm la misma cuenta da ' + fm(n3, 1) + '\\,kPa y no verifica: en los primeros 2\\,m de cada punta la separación es de 300\\,mm.')
+             'Decisión interna D-41', 'Con los durmientes cada 300\\,mm la misma cuenta da ' + fm(PT['300'][0]['q'], 1) + '\\,kPa, y cada 350\\,mm, ' + fm(n3, 1) + '\\,kPa: no verifican. En los primeros 2\\,m de cada punta la separación es de 280\\,mm.')
+      + ver_tope()
       + chequeo(CH[5][0], P(Rr['c']), un(CH[5][1], 'MPa'), un(CR, 'MPa'), U[5]) + "\\begin{center}\n" + f_pdiag(Rr) + "\\end{center}\n"
-      + paso('Tensión de flexión del riel', al(r"\sigma=\frac{M(P_1)+M(P_2)+M(X)}{W_x}=\frac{" + fm(abs(Rr['M']) / 1e3, 2) + r"\cdot10^{6}}{" + fm(WX, 2) + r"\cdot10^{3}}=\boxed{" + fm(Rr['sig'], 1) + r"\,\mathrm{MPa}}"),
+      + paso('Tensión de flexión del riel', al(r"\sigma=\frac{M(P_1)+M(P_2)+M(G_t)+M(X)}{W_x}=\frac{" + fm(abs(Rr['M']) / 1e3, 2) + r"\cdot10^{6}}{" + fm(WX, 2) + r"\cdot10^{3}}=\boxed{" + fm(Rr['sig'], 1) + r"\,\mathrm{MPa}}"),
              'Roark 7.ª ed., tabla 8.6, caso 1; DIN 536-1', 'Máximo a ' + fm(Rr['x'], 2) + '\\,m de la punta, con $' + fm(Rr['kf'], 1) + '\\,k$.'))
 def f_pdiag(t):
-    f = lambda x, j: sum(extremo(W, t['b'], a, x)[j] for W, a in ((t['P1'], A_EXT), (t['P2'], A_EXT + D_R), (t['X'], t['xm'])))
+    f = lambda x, j: sum(extremo(W, t['b'], a, x)[j] for W, a in ((t['P1'], A_EXT), (t['P2'], A_EXT + D_R), (W_TOPE, (G0 + G1) / 2), (t['X'], t['xm'])))
     xs = [i * 0.05 for i in range(0, 121)]
     return limpia(es.diagramas([('$M$', 'kN·m', [(x * 1e3, f(x, 1) / 1e3) for x in xs]), ('$y$', 'mm', [(x * 1e3, -f(x, 0) * 1e3) for x in xs])], marcas=((1000, 'rueda 1'), (3594, 'rueda 2'))))
 
@@ -240,6 +281,9 @@ $c_t$ & Reparto transversal bajo el durmiente & 1.008 & Supuesto S-V01\\
 $R_d$ & Fuerza del durmiente más cargado & kN & Cálculo\\
 $q_{adm}$ & Presión admisible de la tosca (2\,kg/cm²) & 196.2\,kPa & Decisión interna\\
 $M$ & Momento del riel bajo la rueda & kN·m & Cálculo\\
+$j$ & Huelgo entre la placa del tope y el durmiente del lado del puente & $\le10$\,mm & Requisito de montaje\\
+$G_t$ & Peso del tope de fin de vía & 1.52\,kN & CAD (medidas del tope)\\
+$F$, $h$ & Empuje sobre el tope por riel y su altura & 46.9\,kN / 255\,mm & Memoria del tope de fin de vía\\
 $l_h$ & Tramo del riel sin apoyo junto a la placa del tope & m & CAD; cálculo\\
 $X$, $g$ & Fuerza que descuenta el apoyo inexistente; flecha por una fuerza unitaria & kN, m/N & Cálculo\\
 $R_e$ & Fluencia del riel, $0.6\,(880-20)$ & """ + fm(RE, 0) + r"""\,MPa & Norma (DIN 536-1 §4.2, §4.5)\\
@@ -247,7 +291,7 @@ $R_e$ & Fluencia del riel, $0.6\,(880-20)$ & """ + fm(RE, 0) + r"""\,MPa & Norma
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r c@{}}\toprule Verificación & Demanda & Capacidad & DCR & \\\midrule
 """ + fil + r"""\bottomrule\end{tabularx}\end{center}
-Las dos separaciones verifican lejos de las puntas; la mayor (350\,mm) usa menos durmientes. En los primeros 2\,m de cada punta la separación es de 300\,mm con cualquiera de las dos, con un durmiente entre la placa del tope y la punta del riel. Ninguna rueda del puente se levanta: la menor reacción es """ + fm(MIN[0], 1) + r"""\,kN hacia abajo (""" + P((0, 0, MIN[1], MIN[3])) + r"""), así que no hay tiro sobre la vía.
+Las dos separaciones verifican salvo junto al tope; la mayor (350\,mm) usa menos durmientes. \textbf{Requisito de montaje en cada punta:} un durmiente de 260\,mm entre la punta del riel y la placa del tope, a tope con la placa; del otro lado de la placa, el primer durmiente a no más de 10\,mm, y los siguientes cada 280\,mm entre centros hasta los 2\,m. Ninguna rueda del puente se levanta: la menor reacción es """ + fm(MIN[0], 1) + r"""\,kN hacia abajo (""" + P((0, 0, MIN[1], MIN[3])) + r"""), así que no hay tiro sobre la vía.
 \section{Demanda}
 Cada rueda produce en el riel la flecha y el momento de una carga concentrada sobre una viga con apoyo elástico. Lejos de las puntas vale el caso 10 de la tabla; con la rueda a la distancia $a$ de la punta libre, el caso 1. Los efectos de las dos ruedas se suman.
 """
@@ -263,12 +307,13 @@ Cada rueda produce en el riel la flecha y el momento de una carga concentrada so
 \begin{itemize}\itemsep0pt
 \item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
 \item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
+\item S-V02 (pendiente): fijación del riel a los durmientes para el empuje longitudinal del tope, 46.9\,kN por riel; no forma parte de esta memoria.
 \item S-V01 (Supuesto): reparto transversal de la presión bajo el durmiente, 1.008; a confirmar con el durmiente del Proveedor.
 \item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
 \end{itemize}
 """]
 porta = portada([(n, u) for (n, *_), u in zip(CH, U)], GOB, [('Cargas', 'ISO 5049-1:1994, RISA V28 Pistón'), ('Riel', 'DIN 536-1'), ('Viga sobre apoyo elástico', 'Roark 7.ª ed., §8.5')],
-                'memorias/via-puente/rev-9/calc.py', 'S-008 (hormigón), S-009 (rigidez de la tosca), S-V01 (reparto transversal).')
+                'memorias/via-puente/rev-9/calc.py', 'S-008 (hormigón), S-009 (rigidez de la tosca), S-V01 (reparto transversal), S-V02 (fijación longitudinal, pendiente).')
 vals = dict(titulo='Vía del puente', subtitulo='Scrapper · riel A75 sobre durmientes cortos de hormigón', titulo_corto='Vía del puente', rev='3', fecha='30 de diciembre de 2026')
 fc.CAB = '%% contenido: barra\n' + fc.CAB + es.MACRO
 rc, err, ovf = documento(HERE, 'memoria-via-puente', vals, porta, "".join(tx))

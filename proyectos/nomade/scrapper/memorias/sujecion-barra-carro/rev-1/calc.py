@@ -42,7 +42,9 @@ H_PEST = 14.0          # altura de la pestaña de la rueda propia: (Ø228 − Ø
 FY_P, FU_P = 235.0, 360.0           # F-24, IRAM-IAS U 500-42 t.1 (D-94)
 FY_B, FU_B = 310.0, 570.0           # SAE 1045 HR, Shigley t.A-20 (D-TR55)
 FU_BU, FY_BU, RM_MAX = 1000.0, 900.0, 1200.0   # 10.9: Rm 1000 a 1200, Rp0,2 900 (ISO 5049-1 §6.3.1.3)
-F_TH_G, F_TH_B = 48.0, 110.0                   # AISC t.A-3.1M, casos 8.5 y 2.2
+F_TH_G, F_TH_D = 48.0, 48.0                    # AISC t.A-3.1M, casos 8.5 y 1.5 (agujeros sin bulón pretensado)
+N_SR = 2 * 1.2e6                               # D-125: 1.2e6 pasadas en la vida, 2 ruedas por pasada
+F_SR_D = max(F_TH_D, 6900 * (2.2 / N_SR)**0.333)   # AISC (A-3-1M), categoría D
 F_PRE, M_A_PRE, AS12 = 53.3e3, 126.0, 84.3     # M12: fuerza y par de apriete, sección resistente (ISO t.14)
 MU, N_PL = 0.3, 2                   # ISO t.12, superficies simplemente preparadas (C-7); 2 planos de rozamiento
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}        # ISO t.13
@@ -149,22 +151,44 @@ for f in filas():
         r['u_fA'] = r['sw'] / F_TH_F if f['caso'] == 'I' else 0.0          # AISC ap. 3, categoría F (rige)
         r['u_faA'] = r['sa'] / F_TH_C if f['caso'] == 'I' else 0.0         # AISC ap. 3, categoría C (rige)
         r['sb'] = r['N0'] / AS12; r['u_fbA'] = r['sb'] / F_TH_G if f['caso'] == 'I' else 0.0   # AISC ap. 3 §3.4(b), caso 8.5: toda la tracción al bulón
-        r['sp'] = r['M_p'] / f['nu'] / ((L_P - N_BU * D_H) * T_P**2 / 6); r['u_fpA'] = r['sp'] / F_TH_B if f['caso'] == 'I' else 0.0   # §3.4(a), caso 2.2
+        r['sp'] = r['M_p'] / f['nu'] / ((L_P - N_BU * D_H) * T_P**2 / 6); r['u_fpA'] = r['sp'] / F_TH_D if f['caso'] == 'I' else 0.0   # §3.4(a), caso 1.5
         R.append(r)
 
 KS = ('u_roz', 'u_na', 'u_v', 'u_t', 'u_cp', 'u_cb', 'u_fp', 'u_vp', 'u_w', 'u_bm', 'u_ala', 'u_fA', 'u_faA', 'u_fbA', 'u_fpA', 'u_fat', 'u_fa', 'u_bb')
 G = {k: max(R, key=lambda r: r[k]) for k in KS}
 HG_MAX = max(r['hg'] / r['nu'] for r in R); GG = max(R, key=lambda r: r['hg'] / r['nu']); GH = max(R, key=lambda r: r['H']); GZ = max(R, key=lambda r: r['Fx'])
+# rango lateral de la barra en el caso I, por riel: mayor fuerza hacia un lado y hacia el otro, con el giro sumado a cada una
+H_RG = []
+for rl_, ms_ in RIEL.items():
+    pos_, neg_ = [], []
+    for pp_ in C:
+        for lc_ in LCS:
+            if not 8 <= lc_ <= 17 or str(lc_) not in C[pp_]['E'][ms_[0]]: continue
+            for m_ in ms_:
+                a_ = C[pp_]['E'][m_][str(lc_)]['I'][2] * 1e3; o_ = a_ + C[pp_]['E'][OTRA[m_]][str(lc_)]['I'][2] * 1e3
+                for h_ in (a_, o_): pos_.append(h_ + giro(pp_, lc_)); neg_.append(giro(pp_, lc_) - h_)
+    H_RG.append((max(pos_) + max(neg_), max(pos_), max(neg_)))
+H_RG = max(H_RG); M_RG = 4 * H_RG[0] * S_LAT / 27 / 1.5; S_RG = M_RG / S_n; U_FB = S_RG / F_SR_D
+print('barra fatiga', H_RG, round(S_RG, 1), round(F_SR_D, 1), round(U_FB, 3))
 U_BAR = (LG + M_T + 2 * P_R) / L_ADOP   # la tuerca queda completa, con 2 filetes afuera (D-TR50)
 # mayor empuje hacia arriba de la pestaña sin ν: µ·H − N (FEM 2.131, 2-2.2.5, µ = 0.25), casos I a III, rueda apoyada; igual que la memoria rueda–riel del carro
 E_PES, LC_PES, P_PES = max((0.25 * q['H'] / q['nu'] - n / q['nu'], q['lc'], q['p']) for q in R if q['yc'] == 0 for n in q['N'] if n >= 0)
 FL_PES = E_PES * S_FL**3 / (48 * E_ST * A_B**4 / 12) - FL_D42; SIG_PES = (E_PES * S_FL / 4 - Q_B * S_FL**2 / 8) / (A_B**3 / 6)
+G['u_fBar'] = {**G['u_bb'], 'u_fBar': U_FB}
 assert max(G[k][k] for k in G) < 1 and U_BAR < 1
 for k in G: print(k, round(G[k][k], 3), G[k]['p'], G[k]['lc'], G[k]['riel'], 'yc', G[k]['yc'], G[k]['ch'])
 print('NA', {k: round(v) for k, v in NA.items()}, 'TA', {k: round(v) for k, v in TA.items()}, 'phi', round(PHI_E, 4))
 print('largo bulon', round(LG + M_T + 2 * P_R, 1), 'sigD', SIG_D)
 
 # ---------------- texto (formato C)
+def f_barra():
+    e = es.E(3.2, -40, 110, 'barra')
+    e.rec(0, 0, A_B, A_B).rec(0, A_B / 2 - D_H / 2, A_B, A_B / 2 + D_H / 2, e='thin', f='fill=white')
+    for x in (0, A_B - 5):
+        for y0, y1 in ((0, A_B / 2 - D_H / 2), (A_B / 2 + D_H / 2, A_B)): e.rec(x, y0, x + 5, y1, e='thin', f='fill=red!30')
+    e.fle((95, A_B - 8), (A_B + 2, A_B - 8), r'$\Delta H$')
+    e.cota((0, 0), (A_B, 0), '57.15', -1.2)
+    return e.out()
 pos = lambda r: r['p'].split(' · ')[0].capitalize().replace('Rueda der - centro izquierdo', 'Rueda der.–centro izq.')
 def lcn(r): return f"combinación {r['lc']} ($\\nu={fm(r['nu'], 2)}$), posición «{pos(r)}», riel ${r['riel'].replace('−', '-')}$"
 kN = lambda x, d=2: fm(x / 1e3, d) + r"\,\mathrm{kN}"
@@ -186,7 +210,8 @@ VER = [('Rozamiento con apriete (ISO §6.3.2)', 'u_roz', kN(g('u_roz')['Vs']), k
        ('Fatiga del filete chapa--ala (AISC ap. 3, cat. F)', 'u_fA', fm(g('u_fA')['sw'], 1) + r"\,\mathrm{MPa}", fm(F_TH_F, 0) + r"\,\mathrm{MPa}"),
        ('Fatiga del ala del HEB (AISC ap. 3, cat. C)', 'u_faA', fm(g('u_faA')['sa'], 1) + r"\,\mathrm{MPa}", fm(F_TH_C, 0) + r"\,\mathrm{MPa}"),
        ('Fatiga del bulón (AISC ap. 3, cat. G)', 'u_fbA', fm(g('u_fbA')['sb'], 1) + r"\,\mathrm{MPa}", fm(F_TH_G, 0) + r"\,\mathrm{MPa}"),
-       ('Fatiga de la chapa (AISC ap. 3, cat. B)', 'u_fpA', fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}", fm(F_TH_B, 0) + r"\,\mathrm{MPa}"),
+       ('Fatiga de la chapa (AISC ap. 3, cat. D)', 'u_fpA', fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}", fm(F_TH_D, 0) + r"\,\mathrm{MPa}"),
+       ('Fatiga de la barra en los agujeros (AISC ap. 3, cat. D)', 'u_fBar', fm(S_RG, 1) + r"\,\mathrm{MPa}", fm(F_SR_D, 1) + r"\,\mathrm{MPa}"),
        ('Fatiga del filete chapa--ala (ISO §7, control)', 'u_fat', fm(g('u_fat')['sw'], 1) + r"\,\mathrm{MPa}", fm(SIG_D, 1) + r"\,\mathrm{MPa}"),
        ('Fatiga del ala del HEB (ISO §7, control)', 'u_fa', fm(g('u_fa')['sa'], 1) + r"\,\mathrm{MPa}", fm(SIG_D3, 1) + r"\,\mathrm{MPa}"),
        ('Flexión lateral de la barra', 'u_bb', fm(g('u_bb')['sig'], 0) + r"\,\mathrm{MPa}", fm(0.9 * FY_B, 0) + r"\,\mathrm{MPa}")]
@@ -326,7 +351,7 @@ C-2 & Una sujeción toma sola el empuje lateral de una rueda y toda la fuerza lo
 C-3 & La altura de contacto barra--chapa $y_c$ recorre de 0 a 36\,mm y se toma la peor. La chapa empujada (A) gira en su base y la retienen los bulones; la otra (B) recibe la tracción de los bulones y su filete toma el par $T\,y_b$.\\
 C-4 & La flexión lateral de la barra entre apoyos laterales (paso $s_l$) se acota con dos casos de viga de un tramo: apoyos simples (centro, sección llena) y empotrada (apoyo, sección neta). En las puntas de la media barra se suma el voladizo desde el borde de la tope-grapa extrema.\\
 C-5 & Levantamiento de diseño: 2 veces el peso de la barra en un paso (Decisión interna D-42), con el $\nu$ del caso I, en todas las combinaciones. La pestaña empuja la barra hacia arriba """ + fm(E_PES / 1e3, 2) + r"""\,kN como máximo (memoria rueda--riel del carro), menos que ese valor.\\
-C-6 & Fatiga por AISC, apéndice 3, con las fuerzas del caso I sin $\nu$: filete chapa--ala en categoría F (caso 8.2) y ala del HEB al pie del filete en categoría C (caso 5.8), los dos contra su umbral de vida indefinida (Interpretación I-SB1). Control por ISO: filete de un solo lado que transmite carga, caso K4 de la tabla 18 (452, el más cercano), clase C, $\kappa=0$, con la resultante por unidad de largo sobre la garganta.\\
+C-6 & Fatiga por AISC, apéndice 3, con las fuerzas del caso I sin $\nu$: filete chapa--ala en categoría F (caso 8.2) y ala del HEB al pie del filete en categoría C (caso 5.8), los dos contra su umbral de vida indefinida; chapa y barra en los agujeros, en categoría D (caso 1.5) (Interpretación I-SB1). Control por ISO: filete de un solo lado que transmite carga, caso K4 de la tabla 18 (452, el más cercano), clase C, $\kappa=0$, con la resultante por unidad de largo sobre la garganta.\\
 C-7 & $\mu=0.3$ de la tabla 12 (superficies simplemente preparadas, Fe 360 a Fe 510) se aplica a la cara laminada de la barra SAE 1045 y a la chapa F-24.\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -470,9 +495,17 @@ paso('Rango de tensión del ala al pie del filete, caso I sin $\\nu$', al(r"\sig
 chequeo('Fatiga del bulón (AISC ap. 3, cat. G)', lcn(g('u_fbA')), r"$\sigma_b=" + fm(g('u_fbA')['sb'], 1) + r"\,\mathrm{MPa}$", r"$F_{TH}=" + fm(F_TH_G, 0) + r"\,\mathrm{MPa}$", g('u_fbA')['u_fbA']),
 paso('Rango de tracción de un bulón, caso I sin $\\nu$', al(r"\sigma_b=\frac{T}{\nu\,n_b\,A_s}=\frac{" + fm(g('u_fbA')['N0'] / 1e3, 2) + r"\cdot10^3}{" + fm(AS12, 1) + r"}=\boxed{" + fm(g('u_fbA')['sb'], 1) + r"\,\mathrm{MPa}}", r"\sigma_b\le F_{TH}=" + fm(F_TH_G, 0) + r"\,\mathrm{MPa}"),
      'AISC 360-22 ap. 3 §3.4(b), ec. A-3-1M, y t.A-3.1 caso 8.5', 'El apriete (53.3\\,kN) es menor que el de la tabla J3.1M: la norma manda asignar al bulón toda la tracción variable, sin contar el alivio del apriete.'),
-chequeo('Fatiga de la chapa (AISC ap. 3, cat. B)', lcn(g('u_fpA')), r"$\sigma_p=" + fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}$", r"$F_{TH}=" + fm(F_TH_B, 0) + r"\,\mathrm{MPa}$", g('u_fpA')['u_fpA']),
-paso('Rango de flexión en la sección neta, caso I sin $\\nu$', al(r"\sigma_p=\frac{6\,M}{\nu\,(L^p-n_b d_h)\,(t^p)^2}=\boxed{" + fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}}", r"\sigma_p\le F_{TH}=" + fm(F_TH_B, 0) + r"\,\mathrm{MPa}"),
-     'AISC 360-22 ap. 3 §3.4(a) y t.A-3.1 caso 2.2', 'Material conectado, en la línea de agujeros, con el momento máximo de la chapa (lado seguro).'),
+chequeo('Fatiga de la chapa (AISC ap. 3, cat. D)', lcn(g('u_fpA')), r"$\sigma_p=" + fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}$", r"$F_{TH}=" + fm(F_TH_D, 0) + r"\,\mathrm{MPa}$", g('u_fpA')['u_fpA']),
+paso('Rango de flexión en la sección neta, caso I sin $\\nu$', al(r"\sigma_p=\frac{6\,M}{\nu\,(L^p-n_b d_h)\,(t^p)^2}=\boxed{" + fm(g('u_fpA')['sp'], 1) + r"\,\mathrm{MPa}}", r"\sigma_p\le F_{TH}=" + fm(F_TH_D, 0) + r"\,\mathrm{MPa}"),
+     'AISC 360-22 ap. 3 §3.4(a) y t.A-3.1 caso 1.5', 'Material conectado, en la línea de agujeros, con el momento máximo de la chapa (lado seguro). El apriete no llega al de la tabla J3.1M, así que el agujero se toma como abierto: categoría D.'),
+chequeo('Fatiga de la barra en los agujeros (AISC ap. 3, cat. D)', 'casos I, las dos direcciones', r"$\sigma_r=" + fm(S_RG, 1) + r"\,\mathrm{MPa}$", r"$F_{SR}=" + fm(F_SR_D, 1) + r"\,\mathrm{MPa}$", U_FB),
+r"\begin{center}" + '\n' + f_barra() + "\\\\[2pt]{\\footnotesize Sección de la barra en un agujero (mm). En rojo, los bordes con el mayor rango de tensión.}\\end{center}\n",
+paso('Rango de la fuerza lateral', al(r"\Delta H=H^{+}+H^{-}=" + fm(H_RG[1] / 1e3, 2) + "+" + fm(H_RG[2] / 1e3, 2) + r"=\boxed{" + kN(H_RG[0], 2) + "}"),
+     'Modelo estructural', 'Mayor fuerza lateral de una rueda hacia cada lado, con $\\nu=1.5$ y el giro del carro sumado en los dos sentidos. Se suponen alternadas en cada pasada (lado seguro).'),
+paso('Rango de tensión en la sección neta de la barra', al(r"\sigma_r=\frac{1}{\nu}\,\frac{4\,\Delta H\,s_l/27}{(a-d_h)\,a^2/6}=\boxed{" + fm(S_RG, 1) + r"\,\mathrm{MPa}}"),
+     'C-4', 'Extremos empotrados, con la rueda a $s_l/3$.'),
+paso('Rango admisible', al(r"F_{SR}=6900\left(\frac{2.2}{n_{SR}}\right)^{0.333}=6900\left(\frac{2.2}{2.4\cdot10^{6}}\right)^{0.333}=\boxed{" + fm(F_SR_D, 1) + r"\,\mathrm{MPa}}\ge F_{TH}=48\,\mathrm{MPa}"),
+     'AISC 360-22 ap. 3, ec. A-3-1M y t.A-3.1 caso 1.5; Decisión interna D-125', 'Vida de $1.2\\cdot10^6$ pasadas con dos ruedas cada una. Agujeros con bulón sin pretensado estructural: categoría D.'),
 chequeo('Fatiga del filete chapa--ala (ISO §7, control)', lcn(g('u_fat')), r"$\sigma=" + fm(g('u_fat')['sw'], 1) + r"\,\mathrm{MPa}$", r"$\sigma_D=" + fm(SIG_D, 1) + r"\,\mathrm{MPa}$", g('u_fat')['u_fat']),
 paso('Tensión en la garganta con las cargas del caso I sin $\\nu$', al(r"\sigma=\frac{f_w/\nu}{0.707\,w}=\frac{" + fm(g('u_fat')['fw'], 0) + "/1.5}{0.707\\cdot 6}=\\boxed{" + fm(g('u_fat')['sw'], 1) + r"\,\mathrm{MPa}}"),
      'ISO 5049-1 §7; C-6', 'Se toma toda la fuerza como variable en cada pasada ($\\kappa=0$) y la resultante sobre la garganta (lado seguro).'),
@@ -502,7 +535,7 @@ Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
 \item Sin supuestos abiertos de datos.
-\item Interpretación I-SB1, a confirmar: la tabla A-3.1 del AISC no trae una chapa de apriete soldada al ala con filete de un solo lado. Se asigna el caso 8.2 (corte en la garganta de un filete, categoría F) al filete y el caso 5.8 (metal base al pie de un filete transversal, categoría C) al ala del HEB. El caso 5.7 (raíz) no se usa porque es para un par de filetes con la chapa traccionada; aquí el filete es uno solo y la raíz queda cubierta por el caso 8.2, con toda la fuerza en la garganta.
+\item Interpretación I-SB1, a confirmar: la tabla A-3.1 del AISC no trae una chapa de apriete soldada al ala con filete de un solo lado. Se asigna el caso 8.2 (corte en la garganta de un filete, categoría F) al filete y el caso 5.8 (metal base al pie de un filete transversal, categoría C) al ala del HEB. El caso 5.7 (raíz) no se usa porque es para un par de filetes con la chapa traccionada; aquí el filete es uno solo y la raíz queda cubierta por el caso 8.2, con toda la fuerza en la garganta. La chapa y la barra, en los agujeros, van al caso 1.5 como agujeros abiertos (categoría D), porque los M12 no llegan al pretensado de la tabla J3.1M.
 \end{itemize}
 """]
 
