@@ -5,7 +5,7 @@ import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot 
 from matplotlib.patches import Polygon
 AZ, RO, NE = '#1f4e9c', '#b01515', '#111111'
 RAIZ = Path(__file__).resolve().parents[5]
-n = lambda v, d=2: f'{v:.{d}f}'.rstrip('0').rstrip('.').replace('.', ',')
+n = lambda v, d=2: f'{v:.{d}f}'.rstrip('0').rstrip('.')
 
 
 class Lamina:
