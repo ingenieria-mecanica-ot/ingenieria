@@ -7,18 +7,20 @@
 ## Resultado (AISC 360-22 decide)
 | Memoria | Resistencia | Fatiga | Control ISO mayor que 1 |
 |---|---|---|---|
-| Barras | 0.81 | ver memoria | riel 1.15 |
+| Barras | 0.81 | 0.80 | riel 1.15 |
 | NS-1 | 0.67 | 0.99 (chapa G5) | 1.26 |
 | NS-2 | 0.61 | 0.44 | |
 | NS-7 | 0.70 | 0.85 | 1.12 |
 | NS-8 | 0.93 (pared del larguero) | 0.71 | |
 | NS-10 superior | 0.78 | 0.75 | 1.04 |
 | NS-10 inferior | 0.87 (pared del cordón junto a G5) | 0.39 | 1.02 |
-| UA-1 | ver memoria | 0.63 | 1.97 |
-| UA-4 | ver memoria | ver memoria | 2.29 |
+| UA-1 | 0.50 | 0.79 | 1.97 |
+| UA-4 | 0.76 | 1.02 | 2.29 |
 | UA-5 | 0.71 | 0.62 | 1.51 |
 
 Las que pasan de 1 en el control llevan «Propuestas» (D-151).
+
+Segunda revisión de los nudos: 350 chequeos coinciden; corregidos la tabla resumen de las paredes, el criterio D-153 y los nervios de G6 con el chaflán descontado (0.20). PDF copiados a `Memorias de Cálculo` de G: el 30 dic y comprobados por MD5. La revisión de uniones y barras fue una sola: lo corregido después no tuvo segunda revisión.
 
 ## Abierto
 - A aprobar por el responsable: I-EH6 (UA-3), I-H1 a I-H4, I-NS9a a I-NS9e, I-ESHS1 e I-EH1.
