@@ -43,3 +43,5 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Luz con la diagonal 50×50: 19 mm con el cilindro abierto y 6 mm cerrado (539 mm).
 - Sin verificar: EN1 recortada (un borde de la diagonal pasa de 130 a 115 mm de filete), cuello de EN2 con el contorno nuevo, fatiga, acceso de la llave, revisión independiente.
 - Esquema: `carro/esquema_horquilla_inferior.py`.
+
+**Regla de Fede (30 dic 15:31):** «Rehace los esquemas con la forma final pensada, siempre». Esquema inferior rehecho con contornos finales: rama interior de bordes rectos tangentes al extremo redondo (R40) y al suplemento; suplemento de 120 × 120 con radios de 15; placa del redler ensanchada con borde recto; placa del larguero con muesca a escuadra de radio 12. Luz con la diagonal 50×50: 17.9 mm abierto y 5.3 mm cerrado. El filete de un borde de la diagonal sobre la placa del larguero baja de 131 a 111 mm (sin verificar).

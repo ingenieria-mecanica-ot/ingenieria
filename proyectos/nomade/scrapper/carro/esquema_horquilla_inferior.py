@@ -11,10 +11,21 @@ glob = lambda q: p + np.array([t * T + u * U for t, u in q]); rnd = lambda g, r:
 G, VD, AZ, RJ = '#c9cdc9', '#a9d3b0', '#8fb3d9', '#e58b7b'
 EN1 = Polygon([(873.67, 526.86), (879.07, 532.62), (880.98, 541.41), (849.47, 757.23), (842.65, 776.09), (828.96, 790.76), (817.08, 796.99), (736.44, 824.85), (480, 825), (470.57, 822.64), (463.37, 816.11), (460, 805), (460.03, 703.24), (462.17, 696.27), (467.2, 690.99), (813.46, 496.42), (826.46, 496.92)])
 EN2 = Polygon(glob(Q.P)); B = [(-76, 132), (-16, 132), (-76, 192), (-16, 192)]; H = [(68.8, 151.8), (168.8, 151.8), (68.8, 251.8), (168.8, 251.8)]
-sup = Polygon(glob([(14, 100), (-78, 100), (-108, 130), (-108, 224), (14, 224)])); nec = Polygon(glob([(-40, 0), (40, 0), (14, 102), (14, 132), (-90, 132), (-40, 70)]))
-ram = rnd(unary_union([sup, nec, Point(*p).buffer(40)]), 15)
-bar = unary_union([affinity.rotate(sup, g, origin=tuple(p)) for g in np.arange(-6, 1.1, .5)]).buffer(6); E1 = rnd(max(EN1.difference(bar).geoms, key=lambda g: g.area) if EN1.difference(bar).geom_type != 'Polygon' else EN1.difference(bar), 12)
-EN2N = rnd(unary_union([Polygon(glob([q for q in Q.P if not (q[0] > 225 and q[1] > 130)] )).convex_hull.intersection(EN2.buffer(60)), sup.buffer(1)]), 15)
+T50 = Polygon([(1342, -305), (760, 609), (802, 636), (1384, -278)])                                      # diagonal 50×50 (STEP V9, corte en x 600)
+sup = rnd(Polygon(glob([(14, 102), (-106, 102), (-106, 222), (14, 222)])), 15)                        # suplemento: rectángulo de 120 × 120 con radios de 15
+ram = unary_union([sup, Point(*p).buffer(40)]).convex_hull                                            # rama interior: bordes rectos tangentes al extremo redondo
+gira = lambda g, a: affinity.rotate(g, a, origin=tuple(p))
+bar = unary_union([gira(sup, g) for g in np.arange(-5, .1, .5)]).buffer(6).convex_hull                # barrido del suplemento, cilindro de 539 a 639, con 6 mm de luz
+def corte(al):                                                                                       # muesca de dos bordes rectos a escuadra que contiene el barrido, girada al grados
+    u = np.cos(np.radians(al)) * U + np.sin(np.radians(al)) * T; t = np.cos(np.radians(al)) * T - np.sin(np.radians(al)) * U; q = np.array(bar.exterior.coords) - p; o = p + (q @ u).min() * u + (q @ t).min() * t
+    return Polygon([o, o + 900 * t, o + 900 * t + 900 * u, o + 900 * u])
+LT = [__import__('shapely.geometry').geometry.LineString(T50.exterior.coords[k:k + 2]) for k in (0, 2)]                  # bordes largos de la diagonal: filetes sobre la placa del larguero
+AL = min(np.arange(-30, 30.1, 1), key=lambda al: (-sum(l.intersection(EN1.difference(corte(al))).length for l in LT), EN1.intersection(corte(al)).area)); E1 = rnd(EN1.difference(corte(AL)), 12)
+EN2N = rnd(unary_union([Polygon(glob([q for q in Q.P if not (q[0] > 225 and q[1] > 130)])), sup]).convex_hull, 15)
+if __name__ == '__main__':
+    print('luz suplemento-diagonal: abierto %.1f, cerrado %.1f; rama-diagonal cerrado %.1f' % (sup.distance(T50), gira(sup, -5).distance(T50), gira(ram, -5).distance(T50)))
+    print('ángulo del corte', AL); print('luz placa del larguero-suplemento en el giro: %.1f; borde del agujero %.1f; área EN1 %.0f a %.0f; EN2 %.0f a %.0f mm2' % (min(gira(sup, g).distance(E1) for g in np.arange(-5, .1, .5)), E1.exterior.distance(Point(*p)) - 20.25, EN1.area, E1.area, EN2.area, EN2N.area))
+    print('filete de la diagonal sobre EN1, por borde:', [(round(l.intersection(EN1).length), round(l.intersection(E1).length)) for l in (__import__('shapely.geometry').geometry.LineString(T50.exterior.coords[k:k + 2]) for k in range(4))])
 def pol(a, g, c, z, al=1, ls='-'): a.add_patch(MP(np.array(g.exterior.coords)[:, ::-1], fc=c, ec='#222', lw=1, zorder=z, alpha=al, ls=ls))
 def nota(a, s, q, t): a.annotate(s, q, t, fontsize=10, ha='center', va='center', zorder=30, arrowprops=dict(arrowstyle='-|>', lw=.9), bbox=dict(fc='white', ec='none', pad=1))
 def bul(a, L, c='#9aa19b'):
@@ -25,9 +36,9 @@ def seeger(a, x, d):
     for s in (1, -1): rec(a, min(x, x + d * 1.75), max(x, x + d * 1.75), min(s * 18.75, s * 26), max(s * 18.75, s * 26), '#222', 14)
 f, ax = plt.subplots(2, 2, figsize=(16, 16), height_ratios=[1.15, 1])
 for i, tit in enumerate(('HOY', 'PROPUESTA')):
-    a = ax[0, i]; a.add_patch(MP([(801, 660), (801, 740), (420, 740), (420, 660)], fc='white', ec='#222', zorder=1)); a.add_patch(MP([(637, 798), (611, 760), (420, 870), (420, 930)], fc='white', ec='#222', zorder=1))
+    a = ax[0, i]; a.add_patch(MP([(801, 660), (801, 740), (420, 740), (420, 660)], fc='white', ec='#222', zorder=1)); a.add_patch(MP(np.array(T50.exterior.coords)[:, ::-1], fc='white', ec='#222', zorder=1))
     pol(a, EN2 if not i else EN2N, G, 2); pol(a, EN1 if not i else E1, '#dfe3df', 4, .93); bul(a, H)
-    if i: pol(a, ram, VD, 6, .9); bul(a, B, '#8fbf9a'); a.add_patch(Circle((750, 800), 25, fill=False, ec='#222', lw=3, zorder=15)); nota(a, 'rama interior\n15.88', (700, 850), (560, 1000)); nota(a, '4 M20 nuevos', glob([B[2]])[0][::-1], (500, 950)); nota(a, 'placa del larguero\nrecortada', (600, 815), (470, 800)); nota(a, 'placa del redler,\n56 mm más ancha', (585, 925), (520, 1060)); nota(a, 'Seeger', (750, 825), (810, 870))
+    if i: pol(a, ram, VD, 6, .9); bul(a, B, '#8fbf9a'); a.add_patch(Circle((750, 800), 25, fill=False, ec='#222', lw=3, zorder=15)); nota(a, 'rama interior\n15.88', (700, 850), (560, 1000)); nota(a, '4 M20 nuevos', glob([B[2]])[0][::-1], (500, 950)); nota(a, 'placa del larguero:\nmuesca a escuadra, radio 12', (590, 830), (470, 800)); nota(a, 'placa del redler,\nensanchada con borde recto', (600, 960), (520, 1070)); nota(a, 'Seeger', (750, 825), (810, 870))
     else: a.add_patch(Circle((750, 800), 30, fc=RJ, ec='#222', zorder=9)); nota(a, 'disco soldado', (750, 825), (800, 880)); nota(a, 'placa del larguero', (600, 800), (480, 800)); nota(a, 'placa del redler\n(lleva además topes y oreja)', (760, 960), (560, 1050))
     a.add_patch(Circle((750, 800), 20, fc=AZ, ec='#222', zorder=16)); nota(a, 'larguero', (500, 700), (500, 700)); nota(a, 'diagonal 50×50', (480, 880), (470, 905))
     a.set_aspect('equal'); a.set_xlim(410, 960); a.set_ylim(640, 1120); a.axis('off'); a.set_title(tit + ': vista desde adentro del carro', fontsize=13, weight='bold')
@@ -39,8 +50,8 @@ for i, tit in enumerate(('HOY', 'PROPUESTA')):
         for s in (1, -1): a.add_patch(MP([(625.4, s * 32), (637.4, s * 20), (625.4, s * 20)], fc='#d98b3a', ec='#222', zorder=11)); a.add_patch(MP([(641.3, s * 20), (651.3, s * 20), (641.3, s * 30)], fc='#333', zorder=11))
         nota(a, 'disco soldado', (598, 27), (560, 110)); nota(a, 'perno soldado,\nen voladizo', (647, 0), (695, 20))
     else:
-        placa(a, 587.3, 603.2, -40, 215, VD); rec(a, 603.2, 625.4, 100, 215, '#cfe3d2'); rec(a, 603.2, 607.7, 20.25, 30, '#e8c86a', 5); rec(a, 603.2, 607.7, -30, -20.25, '#e8c86a', 5); rec(a, 579, 650, -20, 20, AZ, 10); seeger(a, 587.3, -1); seeger(a, 641.3, 1)
+        placa(a, 587.3, 603.2, -40, 215, VD); rec(a, 603.2, 625.4, 102, 215, '#cfe3d2'); rec(a, 603.2, 607.7, 20.25, 30, '#e8c86a', 5); rec(a, 603.2, 607.7, -30, -20.25, '#e8c86a', 5); rec(a, 579, 650, -20, 20, AZ, 10); seeger(a, 587.3, -1); seeger(a, 641.3, 1)
         for y in (132, 192): rec(a, 587.3, 641.3, y - 10, y + 10, '#b9c0ba', 8); rec(a, 571.3, 587.3, y - 16, y + 16, '#9aa19b', 9); rec(a, 641.3, 654.3, y - 16, y + 16, '#9aa19b', 9)
-        nota(a, 'suplemento\n22.23', (614, 160), (614, 160)); nota(a, 'rama\ninterior', (595, 70), (545, 80)); nota(a, 'perno suelto Ø40\ncon dos Seeger', (647, -22), (700, -45)); nota(a, 'M20,\nsin soldadura', (662, 132), (700, 110)); nota(a, 'arandelas', (605.4, 26), (560, 30))
+        nota(a, 'suplemento\n22.23', (614, 160), (614, 160)); nota(a, 'rama\ninterior', (595, 70), (545, 80)); nota(a, 'perno suelto Ø40\ncon dos Seeger', (647, -22), (700, -45)); nota(a, 'M20,\nsin soldadura', (655, 132), (700, 110)); nota(a, 'arandelas', (605.4, 26), (560, 30))
     a.set_aspect('equal'); a.set_xlim(520, 730); a.set_ylim(-160, 260); a.axis('off'); a.set_title('Corte por el eje del perno', fontsize=13, weight='bold')
 f.suptitle('Agarre inferior (pivote del redler): horquilla abulonada con perno suelto', fontsize=16, weight='bold'); f.tight_layout(rect=(0, 0, 1, .97)); f.savefig(OUT / 'inferior-horquilla-abulonada.png', dpi=95)
