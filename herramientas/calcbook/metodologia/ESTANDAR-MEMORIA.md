@@ -59,6 +59,8 @@ El cálculo se escribe como un ejemplo resuelto de Shigley: con la memoria sola,
 ## 4. Esquemas
 Dibujos de línea (contornos negros, cortes en zigzag, ejes de trazo y punto), color solo en el esquema del resumen. Sin superposición de flechas, cotas ni rótulos; rótulos dentro de las piezas. Cotas desde bordes de pieza (D-74). Compilación con 0 cajas desbordadas (Overfull).
 
+Toda gráfica es vectorial y usa la letra del documento: se dibuja en TikZ con `esquemas.py`. Si una gráfica sale de matplotlib (vistas del STEP, curvas con muchos puntos), se exporta en `.pgf` o `.pdf`, nunca en PNG, con `font.family: serif`, `font.size` igual al del texto (11 pt) y el ancho definido en pulgadas a partir de `\textwidth`, sin escalar después con `\resizebox`. Las vistas 3D pesadas van en `.pdf` vectorial: en `.pgf` pueden pasar la memoria de LaTeX. (Fede, 30 dic 2026.)
+
 ## 5. Memorias de uniones (aprobado el 16 dic 2026, D-115)
 Toda unión se verifica con el procedimiento de la skill `verificacion-estructural` (plugin `ingenieria`) y su memoria sigue el ejemplo de referencia. Además de lo anterior lleva:
 1. **Identificación de la unión**, al comienzo de la demanda, en una tabla: barra que pasa, barras que terminan, pieza de unión, interfaces numeradas, unión tipo del Manual AISC, reparto de la fuerza y dónde termina la fuerza. Cada fila con su origen (CAD, Manual, norma).

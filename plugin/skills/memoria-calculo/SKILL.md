@@ -32,6 +32,7 @@ Se escribe como un ejemplo resuelto de Shigley. Por pieza, en este orden: funci�
 
 - La primera línea del `.tex` declara el contenido: `%% contenido: union, barra, eje, pieza, contacto, fatiga` (lo que corresponda). La tabla del estándar dice qué dibujos pide cada uno.
 - Los dibujos se hacen con `esquemas.py`, de esta carpeta: clase `E` (piezas, cotas, fuerzas, cordones), `diagramas`, `elemento`, `mohr`, `contacto`, `sn` y `ciclo`. En un cuerpo libre hecho con `E` se antepone la línea `% esq:dcl`; en una sección con sus tensiones, `% esq:tensiones`.
+- Toda gráfica es vectorial y usa la letra del documento: se dibuja en TikZ con `esquemas.py`. Si una gráfica sale de matplotlib (vistas del STEP, curvas con muchos puntos), se exporta en `.pgf` o `.pdf`, nunca en PNG, con `font.family: serif`, `font.size` igual al del texto (11 pt) y el ancho definido en pulgadas a partir de `\textwidth`, sin escalar después con `\resizebox`. Las vistas 3D pesadas van en `.pdf` vectorial: en `.pgf` pueden pasar la memoria de LaTeX.
 - `hertz` da la franja y la presión de contacto. Se informa al lado de lo que pide la norma.
 - Prohibido resolver una placa o una pieza con un modelo numérico propio (mallas, diferencias finitas, franjas). Se usa la expresión de la norma o del libro; si no hay, se declara.
 
