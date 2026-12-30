@@ -65,6 +65,7 @@
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
 
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
+- **Desactualizadas (Fede, 29 dic):** las memorias de garra, motores y rueda–riel del carro no corresponden a la testera propia; hay que rehacerlas, junto con la del tope de fin de carrera. Hay un aviso en la carpeta de PDF de `10.04-Carro Redler`, que se saca al rehacerlas.
 - **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0.57 y desgaste 0.68. Alternativa FORVIS: 0.45 y 0.53. **Las ruedas Demag salen del diseño (D-RG7).** Desde el 28 dic la testera se diseña completa en el departamento (D-CR24): cabezal integrado, rueda Ø200, chaveta (D-CR25). Memoria `memorias/testera-carro/rev-0/`, **el PDF tiene errores, se rehace**. Montaje del motor: B descartada (D-CR27); propuesta vigente, F2T3 de eje hueco con brida y 4 bujes de goma, y conjunto de rueda que entra armado por abajo (`handoffs/2026-12-28_testera-carro-brida-y-bujes.md`). Espera el visto bueno de Fede.
 - **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0.75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0.49.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0.78. **Garra antivuelco** (`garra-carro/rev-0`): 0.59.
