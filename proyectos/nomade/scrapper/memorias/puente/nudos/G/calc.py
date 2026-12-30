@@ -175,7 +175,7 @@ def g6_checks(ext, cs):
     fu = g6_interfaz(cc, ac, H, cs)
     out['G6.filete_unico'] = fu
     out['G6.borde_unico'] = g6_borde(cc, fu)
-    out['G6.base_tubo'] = cc.metal_base(out['G6.filete_tubo']['q'])
+    out['G6.base_tubo'] = cc.metal_base(out['G6.filete_tubo']['q'], dict(t=cc.tubo['t'], Fu=cc.tubo['Fu']))
     out['G6.base_col'] = cc.metal_base(fu['qpk'], dict(t=T_COL, Fu=B.FU_TUBO))
     out['G6.nervio'] = nervio(max(ac['N'], 0.0), cc)
     # Pared de la columna bajo G6: fuerza normal equivalente = pico de q⊥ (de los dos filetes) en todo el largo (Interpretación I-G02)
@@ -198,7 +198,7 @@ def fop(ext):
 
 def _long(Rk, Mk, N, B_, t, Fy, fo, t1=6.35):
     R = abs(Rk) * 1e3                     # fuerza normal a la cara (DG 24 t.7-2: chapa longitudinal bajo carga axial)
-    r = V.placa_long(R, B_, t, Fy, t1, N, fo, Fu=(B.FU_F24 if Fy > 230 else B.FU_TUBO))
+    r = V.placa_long(R, B_, t, Fy, t1, N, fo, Fu=(B.FU_F24 if Fy > 230 else B.FU_TUBO), Mk=Mk)
     r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=Fy)
     return r
 

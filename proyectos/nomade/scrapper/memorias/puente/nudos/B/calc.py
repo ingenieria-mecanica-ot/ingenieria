@@ -76,7 +76,7 @@ def fop(ext):
 
 def _long(Rk, Mk, N, B_, t, Fy, fo, t1=6.35):
     R = abs(Rk) * 1e3                     # fuerza normal a la cara (DG 24 t.7-2: chapa longitudinal bajo carga axial)
-    r = V.placa_long(R, B_, t, Fy, t1, N, fo, Fu=(B.FU_F24 if Fy > 230 else B.FU_TUBO))
+    r = V.placa_long(R, B_, t, Fy, t1, N, fo, Fu=(B.FU_F24 if Fy > 230 else B.FU_TUBO), Mk=Mk)
     r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=Fy)
     return r
 

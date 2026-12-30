@@ -1252,7 +1252,7 @@ Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría
 En la sección neta, con toda la fuerza en la primera fila de bulones, la tensión máxima de servicio llegaría a 1.10 veces $0.66\,F_y$.\par
 \chequeo{Chapa EI en la boca del larguero}{instancia z+750}{$96.1\MPa$}{$151.6\MPa$}{0.63}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 115.9\MPa,\quad f_{mín} = 19.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho (posición simétrica), LC~13; Derecha-Centro, LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 96.1\MPa,\quad f_{SR,quieto} = 14.0\MPa = 0.15\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho (posición simétrica), LC~13; Derecha-Centro, LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 96.1\MPa,\quad f_{SR,quieto} = 14.0\MPa = 0.146\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría E (caso 4.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.05\cdot10^5}\right)^{0.333} = \boxed{151.6\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
@@ -1272,10 +1272,10 @@ En la sección neta, con toda la fuerza en la primera fila de bulones, la tensi�
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,1.11) {96};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{96.1}{151.6} = \boxed{0.63}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 75.9\MPa,\quad U_{ISO} = \frac{115.9}{75.9} = 1.53\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase B}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 75.9\MPa,\quad U_{ISO} = \frac{115.9}{75.9} = 1.53\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase B}
 \chequeo{Chapa central EI, sección bruta}{instancia z+750}{$57.4\MPa$}{$149.2\MPa$}{0.38}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 81.2\MPa,\quad f_{mín} = 23.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Derecha-Centro, LC~12; Izquierda, LC~10.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 57.4\MPa,\quad f_{SR,quieto} = 14.5\MPa = 0.25\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Derecha-Centro, LC~12; Izquierda, LC~10.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 57.4\MPa,\quad f_{SR,quieto} = 14.5\MPa = 0.253\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría B (caso 2.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{12.00}{1.2\cdot10^6}\right)^{0.333} = \boxed{149.2\MPa} \ge F_{TH} = 110\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.95) -- (0.00,0.00) -- (2.75,0.00);
@@ -1295,12 +1295,12 @@ En la sección neta, con toda la fuerza en la primera fila de bulones, la tensi�
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {57};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{57.4}{149.2} = \boxed{0.38}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 146.7\MPa,\quad U_{ISO} = \frac{115.9}{146.7} = 0.79\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 146.7\MPa,\quad U_{ISO} = \frac{115.9}{146.7} = 0.79\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Filetes tubo–HI, garganta}{instancia z+750}{$29.6\MPa$}{$107.1\MPa$}{0.28}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta en el mismo punto del filete: vector con sus tres componentes, del mismo método elástico que en la verificación a resistencia. El rango es el módulo de la diferencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec f &= \frac{\vec q}{\nu\,0.707\,w}\\[2pt]
 \vec f_1 &= (-17.9;\ -1.3;\ -0.4)\MPa,\quad \vec f_2 = (-45.2;\ 9.9;\ 1.8)\MPa\\[2pt]
 f_{SR} &= |\vec f_1 - \vec f_2| = 29.6\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2 y 3.3(b)}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 29.6\MPa,\quad f_{SR,quieto} = 4.2\MPa = 0.14\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 29.6\MPa,\quad f_{SR,quieto} = 4.2\MPa = 0.141\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría F (caso 8.2)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} = 690\left(\frac{1.5}{1.05\cdot10^5}\right)^{0.167} = \boxed{107.1\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.59) -- (0.00,0.00) -- (2.75,0.00);
@@ -1320,7 +1320,7 @@ f_{SR} &= |\vec f_1 - \vec f_2| = 29.6\MPa\end{aligned}$\par\vspace{2pt}}{AISC 3
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {30};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{29.6}{107.1} = \boxed{0.28}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.36,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{46.3}{113.0} = 0.41\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.36,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{46.3}{113.0} = 0.41\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

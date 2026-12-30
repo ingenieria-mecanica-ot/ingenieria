@@ -856,7 +856,7 @@ U &= \frac{\max(-F_n,0)}{\phi R_n} = \frac{2.58}{0.90\cdot177.7} = \boxed{0.016}
 \item El rango es el máximo menos el mínimo de la tensión en un mismo punto, entre las 7 posiciones del carro, sus simétricas y las diez combinaciones. \hfill\textit{Decisiones internas D-125 y D-127}
 \item Ciclos en la vida útil: $1.05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1.2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
 \item En las diagonales se toman los esfuerzos normales y de corte del extremo, sin momentos, para las uniones; la tensión de la barra sí incluye los momentos. \hfill\textit{Decisión interna D-107}
-\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, la mayor llega a 0.21 y todas verifican. \hfill\textit{Decisión interna D-134}
+\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, la mayor llega a 0.22 y todas verifican. \hfill\textit{Decisión interna D-134}
 \item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
 \end{enumerate}
 \begin{table}[H]\centering\footnotesize
@@ -893,7 +893,7 @@ Riel HEB 120 (cordón superior): metal base en el nudo & 4.1 o 7.1 & E & 2 & 1 &
 \par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.094 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Chapa R-ALA a flexión entre las alas del riel}{nudo N396}{$15.0\MPa$}{$67.3\MPa$}{0.22}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 10.8\MPa,\quad f_{mín} = -4.2\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 15.0\MPa,\quad f_{SR,quieto} = 4.0\MPa = 0.27\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 15.0\MPa,\quad f_{SR,quieto} = 4.0\MPa = 0.267\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría E (caso 4.1 o 7.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{0.333} = \boxed{67.3\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.31) -- (0.00,0.00) -- (2.75,0.00);
@@ -913,12 +913,12 @@ Riel HEB 120 (cordón superior): metal base en el nudo & 4.1 o 7.1 & E & 2 & 1 &
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {15};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{15.0}{67.3} = \boxed{0.22}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.39,\quad \sigma_D = 32.4\MPa,\quad U_{ISO} = \frac{10.8}{32.4} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.39,\quad \sigma_D = 32.4\MPa,\quad U_{ISO} = \frac{10.8}{32.4} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Filete de R-ALA contra las alas del riel, garganta}{nudo N399}{$8.8\MPa$}{$71.3\MPa$}{0.12}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta en el mismo punto del filete: vector con sus tres componentes, del mismo método elástico que en la verificación a resistencia. El rango es el módulo de la diferencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec f &= \frac{\vec q}{\nu\,0.707\,w}\\[2pt]
 \vec f_1 &= (-0.4;\ 0.2;\ -5.4)\MPa,\quad \vec f_2 = (-0.7;\ 0.5;\ 3.5)\MPa\\[2pt]
 f_{SR} &= |\vec f_1 - \vec f_2| = 8.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2 y 3.3(b)}
-\paso{Rango y ciclos}{Estados: Derecha, LC~11; Derecha-Centro (posición simétrica), LC~10.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 8.8\MPa,\quad f_{SR,quieto} = 2.8\MPa = 0.32\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Derecha, LC~11; Derecha-Centro (posición simétrica), LC~10.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 8.8\MPa,\quad f_{SR,quieto} = 2.8\MPa = 0.322\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría F (caso 8.2)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} = 690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167} = \boxed{71.3\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.38) -- (0.00,0.00) -- (2.75,0.00);
@@ -938,7 +938,7 @@ f_{SR} &= |\vec f_1 - \vec f_2| = 8.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 36
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.32) {9};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{8.8}{71.3} = \boxed{0.12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.64,\quad \sigma_D = 70.0\MPa,\quad U_{ISO} = \frac{5.4}{70.0} = 0.08\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.64,\quad \sigma_D = 70.0\MPa,\quad U_{ISO} = \frac{5.4}{70.0} = 0.08\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

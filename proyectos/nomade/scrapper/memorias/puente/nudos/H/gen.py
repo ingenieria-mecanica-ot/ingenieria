@@ -39,13 +39,7 @@ _cara0 = MN.p_cara
 
 
 def p_cara(r, g, cid):
-    pas = _cara0(r, g, cid)[:3]                       # el paso de punzonado se trata aparte (p_punz)
-    x = r['res']
-    if 'Mn' in x:
-        pas.append(paso('Momento de interfaz sobre la pared', al(
-            rf"\phi M_n &= F_y t^2 N\left[\frac{{1}}{{2\eta}}+\frac{{2}}{{\sqrt{{1-\beta}}}}+\frac{{\eta}}{{1-\beta}}\right]Q_f = \boxed{{{fm(x['Mn'],2)}\kNm}},\quad M = {fm(abs(x['Mk']),2)}\kNm",
-            rf"U &= \frac{{R}}{{\phi R_n}} + \frac{{M}}{{\phi M_n}} = {fm(x['dcr_R'],3)} + \frac{{{fm(abs(x['Mk']),2)}}}{{{fm(x['Mn'],2)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
-            'AISC Design Guide 24, t.~9-2 (plastificación de la cara, $\\phi=1{,}00$), aplicada a la chapa', '$\\beta = t_p/B$, $\\eta = N/B$. Suma lineal, sin contar la rigidez de la placa BLT-G a la que también se suelda la chapa: lado seguro.'))
+    pas = _cara0(r, g, cid)[:4 if 'Mn' in r['res'] else 3]       # el paso de punzonado se trata aparte (p_punz)
     return [p.replace('t_p = 6{,}35', 't_p = 12{,}7') for p in pas]
 
 

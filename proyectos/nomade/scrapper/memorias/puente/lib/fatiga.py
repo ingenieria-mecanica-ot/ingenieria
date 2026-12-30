@@ -67,7 +67,8 @@ def iso(cat, n, hi, lo, dS):
     1,05e5 (la A no está relevada; B queda del lado seguro) y C para 1,2e6 (W2 y corte, siempre C). Garganta: τ de la t.24. Bulón: sin control."""
     if cat == 'G': return None
     if cat == 'F':
-        k = max((hi - dS) / hi, -1.0) if hi > 0 else 1.0; a = V.tau_D(k); return hi / a, k, a, 'C'
+        m = hi - dS; s, o = (hi, m) if abs(hi) >= abs(m) else (m, hi)            # estado de mayor módulo y su opuesto
+        k = max(o / s, -1.0) if abs(s) > 1e-9 else 1.0; a = V.tau_D(k); return abs(s) / a, k, a, 'C'
     s, o = (hi, lo) if abs(hi) >= abs(lo) else (lo, hi)
     if abs(s) < 1e-9: return 0.0, 1.0, 1.0, 'C'
     g, c = ('W2', 'C') if cat == 'B' else ('K4', 'B' if n < 6e5 else 'C')

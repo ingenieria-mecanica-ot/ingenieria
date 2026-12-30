@@ -174,11 +174,11 @@ def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
         vistos.add(r['cat']); ex, eq, ref = _tension(r, fm); cap, rc = _cap(r, fm)
         s += chequeo(k, f"{_donde(r)}", f"${fm(r['dS'], 1)}\\MPa$", f"${fm(r['FSR'], 1)}\\MPa$", r['U'])
         s += paso('Tensión en los dos estados', al(*eq), ref, ex)
-        s += paso('Rango y ciclos', al(rf"f_{{SR}} &= f_{{máx}} = {fm(r['dS'], 1)}\MPa,\quad n_{{SR}} = {_n(r, fm)}"), 'AISC 360-22, ap. 3, 3.4', 'Se toma la mayor cantidad de ciclos.') if r['cat'] == 'G' else paso('Rango y ciclos', al(rf"f_{{SR}} &= {fm(r['dS'], 1)}\MPa,\quad f_{{SR,quieto}} = {fm(r['dQ'], 1)}\MPa = {fm(r['dQ'] / max(r['dS'], 1e-9), 2)}\,f_{{SR}}\ \Rightarrow\ n_{{SR}} = {_n(r, fm)}"), 'Decisión interna D-125', f"Estados: {_est(r['hi'])}; {_est(r['lo'])}.")
+        s += paso('Rango y ciclos', al(rf"f_{{SR}} &= f_{{máx}} = {fm(r['dS'], 1)}\MPa,\quad n_{{SR}} = {_n(r, fm)}"), 'AISC 360-22, ap. 3, 3.4', 'Se toma la mayor cantidad de ciclos.') if r['cat'] == 'G' else paso('Rango y ciclos', al(rf"f_{{SR}} &= {fm(r['dS'], 1)}\MPa,\quad f_{{SR,quieto}} = {fm(r['dQ'], 1)}\MPa = {fm(r['dQ'] / max(r['dS'], 1e-9), 3)}\,f_{{SR}}\ \Rightarrow\ n_{{SR}} = {_n(r, fm)}"), 'Decisión interna D-125', f"Estados: {_est(r['hi'])}; {_est(r['lo'])}.")
         s += paso(f"Rango admisible, categoría {_cat(r['cat'])} (caso {_caso(k, r)})", al(cap), rc, 'Rango que la categoría admite para esa cantidad de ciclos.', fig=_sn(r))
         s += paso('Uso', al(rf"U &= \frac{{f_{{SR}}}}{{F_{{SR}}}} = \frac{{{fm(r['dS'], 1)}}}{{{fm(r['FSR'], 1)}}} = \boxed{{{fm(r['U'], 2)}}}"), 'AISC 360-22, ap. 3, 3.3', 'Cociente entre el rango calculado y el admisible.')
         if r.get('iso'):
-            q = r['iso']; s += paso('Control ISO 5049-1', al(rf"\kappa &= {fm(q['kappa'], 2)},\quad \sigma_D = {fm(q['cap'], 1)}\MPa,\quad U_{{ISO}} = \frac{{{fm(q['U'] * q['cap'], 1)}}}{{{fm(q['cap'], 1)}}} = {fm(q['U'], 2)}"), 'ISO 5049-1 §7.3, ' + ('tabla~24' if r['cat'] == 'F' else 'tablas~20 y 21') + f", clase {q['clase']}", 'Informativo: no rige.')
+            q = r['iso']; s += paso('Control ISO 5049-1', al(rf"\kappa &= {fm(q['kappa'], 2)},\quad \sigma_D = {fm(q['cap'], 1)}\MPa,\quad U_{{ISO}} = \frac{{{fm(q['U'] * q['cap'], 1)}}}{{{fm(q['cap'], 1)}}} = {fm(q['U'], 2)}"), 'ISO 5049-1 §7.3, ' + ('tabla~24' if r['cat'] == 'F' else 'tablas~20 y 21') + f", clase {q['clase']}", 'Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.')
     return s
 
 

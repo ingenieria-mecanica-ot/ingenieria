@@ -138,14 +138,19 @@ def Qf_long(U):
     return min(1.0, 1 - 0.3 * U * (1 + U))
 
 
-def placa_long(Rn_dem, B, t, Fyo, t1, N, fop, Fu=None, Fyp=235.0):
+def placa_long(Rn_dem, B, t, Fyo, t1, N, fop, Fu=None, Fyp=235.0, Mk=0.0):
     """Chapa longitudinal soldada sobre la cara de un tubo rectangular, carga normal a la cara.
     Plastificación de la pared (líneas de fluencia): DG 24 t.7-2, ec. K1-9 (AISC 360-10), φ = 1,00 (AISC 360-22 J10.10,
-    Comm. K2.2); Qf de AISC 360-22 K1-3 con U = f_op/Fy (K1-6, Fc = Fy). Rn_dem [N]: fuerza normal a la cara."""
+    Comm. K2.2); Qf de AISC 360-22 K1-3 con U = f_op/Fy (K1-6, Fc = Fy). Rn_dem [N]: fuerza normal a la cara.
+    Mk [kN·m]: momento en el plano de la chapa; se suma lineal (D-153) con Mn de DG 24 t.9-2, ec. K3-11, igual a la 9-32 del Manual AISC, parte 9."""
     U = max(fop, 0.0) / Fyo
     q = Qf_long(U)
     Rn = Fyo * t ** 2 / (1 - t1 / B) * (2 * N / B + 4 * math.sqrt(1 - t1 / B) * q)
     out = dict(dcr=abs(Rn_dem) / Rn, Rn=Rn, Qf=q, U=U, kp=q)
+    if Mk:
+        b, e = t1 / B, N / B
+        Mn = Fyo * t ** 2 * N * (1 / (2 * e) + 2 / (1 - b) ** .5 + e / (1 - b)) * q / 1e6
+        out.update(Mn=Mn, dcr_R=out['dcr'], dcr=out['dcr'] + abs(Mk) / Mn)
     if Fu:                                # DG 24 t.7-2, K1-10: espesor de chapa que no punzona la pared
         out.update(tp_max=Fu * t / Fyp)
     return out

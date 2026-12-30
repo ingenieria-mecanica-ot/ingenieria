@@ -1331,7 +1331,7 @@ Placa BLT-G a flexión, línea arriba & 5.7 & C & 3 & 3 & $1.2\cdot10^6$ & 107 &
 \par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.564 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Placa BLT-G a flexión, línea afuera}{instancia N17}{$65.9\MPa$}{$106.8\MPa$}{0.62}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 87.5\MPa,\quad f_{mín} = 21.6\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Derecha, LC~8; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 65.9\MPa,\quad f_{SR,quieto} = 23.3\MPa = 0.35\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Derecha, LC~8; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 65.9\MPa,\quad f_{SR,quieto} = 23.3\MPa = 0.354\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría C (caso 5.7)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{0.333} = \boxed{106.8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.63) -- (0.00,0.00) -- (2.75,0.00);
@@ -1351,11 +1351,11 @@ Placa BLT-G a flexión, línea arriba & 5.7 & C & 3 & 3 & $1.2\cdot10^6$ & 107 &
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {66};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{65.9}{106.8} = \boxed{0.62}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.25,\quad \sigma_D = 58.0\MPa,\quad U_{ISO} = \frac{87.5}{58.0} = 1.51\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.25,\quad \sigma_D = 58.0\MPa,\quad U_{ISO} = \frac{87.5}{58.0} = 1.51\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Filetes nervio inferior–placa, garganta}{instancia N17}{$38.7\MPa$}{$107.1\MPa$}{0.36}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta del filete, en la esquina más exigida de la sección eficaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{P}{t_w l_e} \pm \frac{M_{ip}}{S_{ip}} \pm \frac{M_{op}}{S_{op}}\right)\\[2pt]
 f_{máx} &= 56.0\MPa,\quad f_{mín} = 17.4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5 y ap. 3, 3.3(b)}
-\paso{Rango y ciclos}{Estados: Derecha, LC~12; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 38.7\MPa,\quad f_{SR,quieto} = 7.3\MPa = 0.19\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Derecha, LC~12; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 38.7\MPa,\quad f_{SR,quieto} = 7.3\MPa = 0.189\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría F (caso 8.2)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} = 690\left(\frac{1.5}{1.05\cdot10^5}\right)^{0.167} = \boxed{107.1\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.41) -- (0.00,0.00) -- (2.75,0.00);
@@ -1375,10 +1375,10 @@ f_{máx} &= 56.0\MPa,\quad f_{mín} = 17.4\MPa\end{aligned}$\par\vspace{2pt}}{AI
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {39};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{38.7}{107.1} = \boxed{0.36}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.31,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{56.0}{113.0} = 0.50\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.31,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{56.0}{113.0} = 0.50\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \chequeo{Nervio inferior junto a la placa, raíz}{instancia N373}{$14.2\MPa$}{$48.1\MPa$}{0.30}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 25.0\MPa,\quad f_{mín} = 10.7\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Izquierda-Centro, LC~8; Derecha, LC~9.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 14.2\MPa,\quad f_{SR,quieto} = 5.1\MPa = 0.36\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda-Centro, LC~8; Derecha, LC~9.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 14.2\MPa,\quad f_{SR,quieto} = 5.1\MPa = 0.361\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría C$''$ (caso 5.7)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{FIL} &= \frac{0.103 + 1.24\,(w/t_p)}{t_p^{0.167}} = \frac{0.103 + 1.24\cdot6.0/12.70}{12.70^{0.167}} = 0.451 \le 1\\[2pt]F_{SR} &= 6900\,R_{FIL}\left(\frac{4.4}{n_{SR}}\right)^{0.333} = \boxed{48.1\MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-5M y A-3-6M}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.12) -- (0.00,0.00) -- (2.75,0.00);
@@ -1398,7 +1398,7 @@ f_{máx} &= 56.0\MPa,\quad f_{mín} = 17.4\MPa\end{aligned}$\par\vspace{2pt}}{AI
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {14};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{14.2}{48.1} = \boxed{0.30}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.43,\quad \sigma_D = 75.2\MPa,\quad U_{ISO} = \frac{25.0}{75.2} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.43,\quad \sigma_D = 75.2\MPa,\quad U_{ISO} = \frac{25.0}{75.2} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Bulón a tracción}{instancia N17}{$10.1\MPa$}{$48.0\MPa$}{0.21}{\okbox}
 \paso{Tensión en los dos estados}{Tracción de cada bulón por la fuerza cíclica, tomada al 20\,\% por ser una junta pretensada; se usa la tracción total, con la carga permanente incluida, como rango; $A_t$ es el área neta de la rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_t &= \frac{\pi}{4}(20 - 0.9382\cdot2.5)^2 = 245\,\mathrm{mm^2}\\[2pt]
 f &= 0.20\,\frac{T}{\nu A_t}\\[2pt]

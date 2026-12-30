@@ -138,11 +138,11 @@ def p_base(r, g, cid):
     x = r['res']; m = cid.split('.')[-1]
     c = [rf"\phi r_{{chapa}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,\tfrac{{t}}{{2}} = {fm(x['caps']['cartela'],0)}\,\mathrm{{N/mm}}"]
     if 'pieza que recibe' in x['caps']:
-        c.append(rf"\phi r_{{recibe}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,t = {fm(x['caps']['pieza que recibe'],0)}\,\mathrm{{N/mm}}")
+        c.append(rf"\phi r_{{pared}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,t = {fm(x['caps']['pieza que recibe'],0)}\,\mathrm{{N/mm}}")
     c.append(rf"U &= \frac{{q}}{{\phi r}} = \frac{{{fm(x['q'],0)}}}{{{fm(x['cap'],0)}}} = \boxed{{{fm(x['dcr'],3)}}}")
     return [paso('Metal base junto al filete', al(*c), 'AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3',
                  'La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. '
-                 + ('Rige la chapa.' if x['rige'] == 'cartela' else 'Rige la pieza que recibe.')
+                 + ('Rige la chapa.' if x['rige'] == 'cartela' else 'Rige la pared del tubo.' if m == 'base_tubo' else 'Rige la pieza que recibe.')
                  + (' $q$: del filete barra--chapa.' if m == 'base_tubo' else ' $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).'), DN.base(x))]
 
 
@@ -167,8 +167,13 @@ def p_cara(r, g, cid):
            paso('Interacción con el esfuerzo del cordón', al(rf"U &= \frac{{f_{{op}}}}{{F_y}} = \frac{{{fm(x['fop'],1)}}}{{{fm(x['Fy'],0)}}} = {fm(x['U'],3)},\quad Q_f = 1 - 0{{,}}3\,U(1+U) = \boxed{{{fm(x['Qf'],3)}}}"),
                 'AISC 360-22 K1-3 y K1-6 ($F_c = F_y$)', 'Chapa longitudinal; $Q_f = 1$ con la cara traccionada.'),
            paso('Plastificación de la pared', al(rf"R_n &= \frac{{F_y t^2}}{{1 - t_p/B}}\left(\frac{{2N}}{{B}} + 4\sqrt{{1 - t_p/B}}\,Q_f\right) = \boxed{{{fm(x['Rn']/1e3,2)}\kN}}",
-                                                  rf"U &= R/(\phi R_n) = {fm(x['R']/1e3,2)}/{fm(x['Rn']/1e3,2)} = \boxed{{{fm(x['dcr'],3)}}}\quad(\phi = 1{{,}}00)"),
+                                                  rf"\frac{{R}}{{\phi R_n}} &= {fm(x['R']/1e3,2)}/{fm(x['Rn']/1e3,2)} = \boxed{{{fm(x.get('dcr_R', x['dcr']),3)}}}\quad(\phi = 1{{,}}00)"),
                 'AISC DG 24 t.7-2, ec.~K1-9; AISC 360-22 J10.10', f"Líneas de fluencia en la pared: $B = {fm(x['B'],0)}$, $t = {fm(x['t'],2)}$ (espesor de diseño), $t_p = 6{{,}}35$, $N = {fm(x['N'],1)}$~mm.")]
+    if 'Mn' in x:
+        pas.append(paso('Momento de la interfaz sobre la pared', al(
+            rf"\phi M_n &= F_y t^2 N\left[\frac{{1}}{{2\eta}}+\frac{{2}}{{\sqrt{{1-\beta}}}}+\frac{{\eta}}{{1-\beta}}\right]Q_f = \boxed{{{fm(x['Mn'],2)}\kNm}},\quad M = {fm(abs(x['Mk']),2)}\kNm",
+            rf"U &= \frac{{R}}{{\phi R_n}} + \frac{{M}}{{\phi M_n}} = {fm(x['dcr_R'],3)} + \frac{{{fm(abs(x['Mk']),2)}}}{{{fm(x['Mn'],2)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
+            'Manual AISC 15.ª, parte 9, ec. 9-32; DG 24 t.~9-2; Decisión interna D-153', '$\\beta = t_p/B$, $\\eta = N/B$, $\\phi = 1{,}00$. La fuerza y el momento se suman en forma lineal.'))
     if 'tp_max' in x:
         ok = x['tp_max'] >= 6.35
         pas.append(paso('Punzonado de la pared', al(rf"t_p &= 6{{,}}35\mm \;{'\\le' if ok else '>'}\; \frac{{F_u}}{{F_{{yp}}}}\,t = \boxed{{{fm(x['tp_max'],2)}\mm}}"),
@@ -405,7 +410,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         b = r is orden[0][1][1]
         nm = meta.nombre(gid)
         filas.append(f"{('\\textbf{' + nm + '}') if b else nm} & {de} & {ca} & {fm(r['dcr'],2)} & {estado(r['dcr'])}")
-    d.add(r"\section{Resumen de verificaciones}" + "\n" + r"\subsection{Resistencia estática}" + "\n" +
+    d.add((r"\clearpage" if carpeta.name == "H" else "") + r"\section{Resumen de verificaciones}" + "\n" + r"\subsection{Resistencia estática}" + "\n" +
           tabla(r'Verificación & Demanda & Capacidad & DCR & Estado', filas, '@{}p{7.4cm}rrcc@{}',
                 'Resumen estático (lados $\\pm$ juntos, el peor).', size='footnotesize'))
     ff = []

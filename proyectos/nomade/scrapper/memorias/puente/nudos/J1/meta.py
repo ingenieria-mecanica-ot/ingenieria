@@ -88,7 +88,7 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 
 \begin{itemize}[nosep]
 \item \textbf{Barras de alma} (diagonal, cruces): axil y corte del extremo; sin momentos ni torsión de extremo. \hfill\textit{Decisión interna D-107}
-\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-106}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-107}
 \item \textbf{Columna y transversal:} todos sus esfuerzos de extremo, trasladados a la cara de apoyo.
 \item \textbf{Barras del modelo:} los roles se asignan por dirección, no por el nombre del grupo.
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con la tensión normal en la fibra inferior en las estaciones del modelo vecinas al nudo.

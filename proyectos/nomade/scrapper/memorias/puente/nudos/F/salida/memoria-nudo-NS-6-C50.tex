@@ -517,14 +517,14 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
 \textbf{Cruces horizontales 50×50: metal base en el nudo} & 4.1 o 7.1 & E & 10 & 3 & $1.2\cdot10^6$ & 67 & 0.15 & 0.18\\
-Filete de las barras cruzadas, garganta & 8.2 & F & 15 & 3 & $1.05\cdot10^5$ & 107 & 0.14 & 0.03\\
+Filete de las barras cruzadas, garganta & 8.2 & F & 15 & 3 & $1.05\cdot10^5$ & 107 & 0.14 & 0.14\\
 \bottomrule\end{tabular}\end{table}
 \par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.129 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Cruces horizontales 50×50: metal base en el nudo}{barra M243}{$9.9\MPa$}{$67.3\MPa$}{0.15}{\okbox}
-\paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango (tracción positiva).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
+\paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango. La tensión es positiva a tracción; $N$ es positivo a compresión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
 f_{máx} &= \frac{1}{1.5}\left(-\frac{1\,225}{755} - \frac{0.003\cdot10^6}{10\,090} + \frac{0.012\cdot10^6}{10\,090}\right) = -0.5\MPa\\[2pt]
 f_{mín} &= \frac{1}{1.5}\left(-\frac{12\,693}{755} - \frac{0.004\cdot10^6}{10\,090} + \frac{0.016\cdot10^6}{10\,090}\right) = -10.4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~16; Izquierda-Centro (posición simétrica), LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 9.9\MPa,\quad f_{SR,quieto} = 2.5\MPa = 0.25\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~16; Izquierda-Centro (posición simétrica), LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 9.9\MPa,\quad f_{SR,quieto} = 2.5\MPa = 0.254\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría E (caso 4.1 o 7.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{0.333} = \boxed{67.3\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.59) -- (0.00,0.00) -- (2.75,0.00);
@@ -544,11 +544,11 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{12\,693}{755} - \frac{0.004\cdot10^6}{10\,
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {10};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{9.9}{67.3} = \boxed{0.15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.05,\quad \sigma_D = 56.8\MPa,\quad U_{ISO} = \frac{10.4}{56.8} = 0.18\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.05,\quad \sigma_D = 56.8\MPa,\quad U_{ISO} = \frac{10.4}{56.8} = 0.18\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Filete de las barras cruzadas, garganta}{nudo N204}{$14.5\MPa$}{$107.1\MPa$}{0.14}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta del filete, en la esquina más exigida de la sección eficaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{P}{t_w l_e} \pm \frac{M_{ip}}{S_{ip}} \pm \frac{M_{op}}{S_{op}}\right)\\[2pt]
 f_{máx} &= 1.3\MPa,\quad f_{mín} = -13.3\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5 y ap. 3, 3.3(b)}
-\paso{Rango y ciclos}{Estados: Rueda Der - Centro Izquierdo, LC~11; Derecha (posición simétrica), LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 14.5\MPa,\quad f_{SR,quieto} = 2.6\MPa = 0.18\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Rueda Der - Centro Izquierdo, LC~11; Derecha (posición simétrica), LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 14.5\MPa,\quad f_{SR,quieto} = 2.6\MPa = 0.181\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría F (caso 8.2)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} = 690\left(\frac{1.5}{1.05\cdot10^5}\right)^{0.167} = \boxed{107.1\MPa} \ge 55\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-2M}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.07) -- (0.00,0.00) -- (2.75,0.00);
@@ -568,7 +568,7 @@ f_{máx} &= 1.3\MPa,\quad f_{mín} = -13.3\MPa\end{aligned}$\par\vspace{2pt}}{AI
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {15};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{14.5}{107.1} = \boxed{0.14}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -1.00,\quad \sigma_D = 57.8\MPa,\quad U_{ISO} = \frac{1.5}{57.8} = 0.03\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.10,\quad \sigma_D = 93.0\MPa,\quad U_{ISO} = \frac{13.3}{93.0} = 0.14\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

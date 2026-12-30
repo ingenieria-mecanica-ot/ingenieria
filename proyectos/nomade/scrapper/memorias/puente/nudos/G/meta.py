@@ -100,7 +100,7 @@ DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las c
 
 \begin{itemize}[nosep]
 \item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto va soldado, no se cuenta en la resistencia, y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
-\item \textbf{Nervios de G6:} planchuela de 25$\times$6,35$\times$100~mm por cara, horizontal, soldada a la columna y a la chapa, con el eje a 168~mm bajo el ala inferior del HEB. Parte en dos el tramo de chapa entre el extremo del tubo y la columna. \hfill\textit{Decisión interna D-130}
+\item \textbf{Nervios de G6:} planchuela de 25$\times$6,35$\times$100~mm por cara, horizontal, con chaflán de 10$\times$10~mm en el rincón, soldada a la columna y a la chapa, con el eje a 168~mm bajo el ala inferior del HEB. Parte en dos el tramo de chapa entre el extremo del tubo y la columna. \hfill\textit{Decisiones internas D-130 y D-158}
 \item \textbf{Eje del refuerzo:} forma """ + fm(_g6['th_risa'], 1) + r"""° con la vertical en el modelo estructural y """ + fm(_g6['th'], 1) + r"""° en el CAD. \hfill\textit{Modelo estructural y CAD}
 \end{itemize}
 """ + esquema.figura()
@@ -108,7 +108,7 @@ DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las c
 DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. En las diagonales Pratt y las cruces se toman $N$ y $V$, con torsión y momentos nulos (Decisión interna D-107). Del refuerzo columna--testera se toma solo $N$, con corte y momentos nulos (Decisión interna D-124). Cada chequeo usa los esfuerzos de una sola combinación y posición del carro.
 
 \begin{itemize}[nosep]
-\item \textbf{G9, G7 y G5:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»). \hfill\textit{Decisión interna D-90, D-91, D-106}
+\item \textbf{G9, G7 y G5:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»). \hfill\textit{Decisión interna D-90, D-91, D-107}
 \item \textbf{G6:} una sola interfaz (columna); la acción completa del refuerzo se traslada del extremo del tubo al centro del filete. La pared de la columna se verifica con la fuerza normal equivalente al pico de $q_\perp$ del filete en todo su largo: $R = 2\,q_{\perp,\max}\,l_c$. \hfill\textit{Interpretación I-NG1, I-NG2}
 \item \textbf{Barras sobre una cara:} la columna sobre el ala del HEB y la transversal sobre R-ALA, con el axil y los momentos del extremo trasladados a la cara.
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con la tensión del ala inferior (puntas y eje del alma) en las estaciones del modelo vecinas al nudo, a ambos lados.

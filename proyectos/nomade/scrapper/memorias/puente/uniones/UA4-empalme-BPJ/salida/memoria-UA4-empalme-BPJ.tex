@@ -1487,7 +1487,7 @@ Chapa exterior BPJ-P, sección neta (control) & 1.5 & C & 143 & 14 & $1.05\cdot1
 Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Decisión interna D-133}\par
 \chequeo{Chapa interior roscada BPJ-R, sección bruta}{instancia M643}{$159.7\MPa$}{$335.9\MPa$}{0.48}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 79.9\MPa,\quad f_{mín} = -79.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho, LC~8; Rueda Izq - Centro Derecho (posición simétrica), LC~8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 159.7\MPa,\quad f_{SR,quieto} = 20.9\MPa = 0.13\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho, LC~8; Rueda Izq - Centro Derecho (posición simétrica), LC~8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 159.7\MPa,\quad f_{SR,quieto} = 20.9\MPa = 0.131\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría B (caso 2.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{12.00}{1.05\cdot10^5}\right)^{0.333} = \boxed{335.9\MPa} \ge F_{TH} = 110\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.51) -- (0.00,0.00) -- (2.75,0.00);
@@ -1507,10 +1507,10 @@ Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.59) {160};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{159.7}{335.9} = \boxed{0.48}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -1.00,\quad \sigma_D = 80.9\MPa,\quad U_{ISO} = \frac{79.9}{80.9} = 0.99\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -1.00,\quad \sigma_D = 80.9\MPa,\quad U_{ISO} = \frac{79.9}{80.9} = 0.99\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Alma del riel en los agujeros, neta}{instancia M641}{$47.0\MPa$}{$106.8\MPa$}{0.44}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= -29.9\MPa,\quad f_{mín} = -76.9\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Centrado, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 47.0\MPa,\quad f_{SR,quieto} = 19.5\MPa = 0.41\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Centrado, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 47.0\MPa,\quad f_{SR,quieto} = 19.5\MPa = 0.415\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría C (caso 1.5)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{0.333} = \boxed{106.8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.86) -- (0.00,0.00) -- (2.75,0.00);
@@ -1530,7 +1530,7 @@ Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {47};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{47.0}{106.8} = \boxed{0.44}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.39,\quad \sigma_D = 83.7\MPa,\quad U_{ISO} = \frac{76.9}{83.7} = 0.92\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.39,\quad \sigma_D = 83.7\MPa,\quad U_{ISO} = \frac{76.9}{83.7} = 0.92\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Bulón a tracción}{instancia M643}{$5.4\MPa$}{$48.0\MPa$}{0.11}{\okbox}
 \paso{Tensión en los dos estados}{Tracción de cada bulón por la fuerza cíclica, tomada al 20\,\% por ser una junta pretensada; se usa la tracción total, con la carga permanente incluida, como rango; $A_t$ es el área neta de la rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_t &= \frac{\pi}{4}(20 - 0.9382\cdot2.5)^2 = 245\,\mathrm{mm^2}\\[2pt]
 f &= 0.20\,\frac{T}{\nu A_t}\\[2pt]

@@ -624,9 +624,9 @@ M_y &= -0.16\kNm,\qquad M_z = -11.21\kNm\end{aligned}$\par\vspace{2pt}}{Modelo e
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1025.00,-416.67) -- (1025.00,-74.56);
 \node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (989.91,-263.16) {$26.8$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1599.99,438.60) -- (1599.99,74.56);
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (1564.91,350.88) {$P=68.4$ kN};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (1635.08,372.81) {$P=68.4$ kN};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1109.58,100.80) arc (50:130:131.58);
-\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1025.00,157.90) {$0.27$ kN·m};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1025.00,184.21) {$0.27$ kN·m};
 \node[anchor=south east,bad,inner sep=1.2pt,rotulo] at (-52.63,157.90) {$0.43$ kN·m};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-74.56,129.15) arc (120:240:149.13);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (2102.63,157.90) {$6.82$ kN·m};
@@ -650,7 +650,7 @@ M_y &= -0.16\kNm,\qquad M_z = -11.21\kNm\end{aligned}$\par\vspace{2pt}}{Modelo e
 \draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1708.33,171.06) -- (1708.33,70.18);
 \draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1936.11,171.06) -- (1936.11,70.18);
 \draw[very thin,blue!75!black] (0.00,171.06) -- (2050.00,171.06);
-\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (410.00,179.83) {$w=0.74$ kN/m};
+\node[anchor=south west,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,342.11) {$w=0.74$ kN/m};
 \end{tikzpicture}\caption{Cuerpo libre del tramo del riel, visto de costado: axil en las puntas, montante en el nudo intermedio y rueda del carro. Cotas en mm.}\end{figure}
 \paso{Equilibrio vertical}{Las fuerzas salen de los saltos de corte entre las secciones que informa el modelo; $w$ es la carga repartida del tramo en el modelo, $\times\nu$, en kN/m. El equilibrio de momentos ubica la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum F &= F_1+F_5+R_n-P-w\,L\\[2pt]
 &= -0.6+43.7+26.8-68.4-0.74\cdot2.05 = 0.0\kN\end{aligned}$\par\vspace{2pt}}{Estática}
@@ -1247,7 +1247,7 @@ Salientes 50×50, metal base & 4.1 o 7.1 & E & 10 & 3 & $1.2\cdot10^6$ & 67 & 0.
 \paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango. La tensión es positiva a tracción; $N$ es positivo a compresión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
 f_{máx} &= \frac{1}{1.5}\left(-\frac{108\,917}{3\,400} + \frac{0.008\cdot10^6}{52\,900} - \frac{0.388\cdot10^6}{144\,000}\right) = -23.1\MPa\\[2pt]
 f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{52\,900} - \frac{3.324\cdot10^6}{144\,000}\right) = -76.6\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural}
-\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 53.5\MPa,\quad f_{SR,quieto} = 17.3\MPa = 0.32\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 53.5\MPa,\quad f_{SR,quieto} = 17.3\MPa = 0.324\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \pasoesq{Rango admisible, categoría E (caso 4.1 o 7.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{0.333} = \boxed{67.3\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
@@ -1267,7 +1267,7 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{
 \node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.71) {54};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{53.5}{67.3} = \boxed{0.80}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.30,\quad \sigma_D = 75.4\MPa,\quad U_{ISO} = \frac{76.6}{75.4} = 1.02\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.30,\quad \sigma_D = 75.4\MPa,\quad U_{ISO} = \frac{76.6}{75.4} = 1.02\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \section{Conclusiones, supuestos y pendientes}\label{sec:sup}
 \begin{itemize}[nosep]
 \item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = 0.81 en el alma bajo la rueda, comparada con la resistencia de extremo (J10.2), y 0.80 como barra comprimida y flexionada (H1).
