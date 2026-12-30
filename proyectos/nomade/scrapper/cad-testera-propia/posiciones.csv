@@ -9,24 +9,24 @@ motriz,4,Anillo Seeger de eje 80,1250.0,-0.0,662.27
 motriz,4,Anillo Seeger de eje 80,-1250.0,-0.0,662.27
 motriz,5,Casquillo de la rueda,1250.0,0.0,705.8
 motriz,5,Casquillo de la rueda,-1250.0,0.0,705.8
-motriz,6,Alojamiento de rodamiento,1250.0,-0.0,677.19
-motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,677.19
-motriz,6,Alojamiento de rodamiento,1250.0,-0.0,822.81
-motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,822.81
-motriz,7,Retén 90x110x10,1250.0,-0.0,703.6
-motriz,7,Retén 90x110x10,-1250.0,-0.0,703.6
-motriz,7,Retén 90x110x10,1250.0,-0.0,796.4
-motriz,7,Retén 90x110x10,-1250.0,-0.0,796.4
-motriz,7,Retén 90x110x10,1250.0,-0.0,850.2
-motriz,7,Retén 90x110x10,-1250.0,-0.0,850.2
+motriz,6,Alojamiento de rodamiento,1250.0,-0.0,679.8
+motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,679.8
+motriz,6,Alojamiento de rodamiento,1250.0,-0.0,820.2
+motriz,6,Alojamiento de rodamiento,-1250.0,-0.0,820.2
+motriz,7,Retén 90x110x10,1250.0,-0.0,703.9
+motriz,7,Retén 90x110x10,-1250.0,-0.0,703.9
+motriz,7,Retén 90x110x10,1250.0,-0.0,796.1
+motriz,7,Retén 90x110x10,-1250.0,-0.0,796.1
+motriz,7,Retén 90x110x10,1250.0,-0.0,847.2
+motriz,7,Retén 90x110x10,-1250.0,-0.0,847.2
 motriz,8,Tapa ciega,1250.0,-0.0,650.61
 motriz,8,Tapa ciega,-1250.0,-0.0,650.61
-motriz,9,Tapa del lado del motor - motriz,1250.0,-0.0,848.68
-motriz,9,Tapa del lado del motor - motriz,-1250.0,-0.0,848.68
-motriz,10,Pared lateral,1259.67,25.44,678.53
-motriz,10,Pared lateral,-1259.67,25.44,678.53
-motriz,11,Pared lateral con 4 roscas M16 - motriz,1259.76,25.67,821.48
-motriz,11,Pared lateral con 4 roscas M16 - motriz,-1259.76,25.67,821.48
+motriz,9,Tapa del lado del motor - motriz,1250.0,-0.0,848.72
+motriz,9,Tapa del lado del motor - motriz,-1250.0,-0.0,848.72
+motriz,10,Pared lateral,1259.69,25.5,678.53
+motriz,10,Pared lateral,-1259.69,25.5,678.53
+motriz,11,Pared lateral con 4 roscas M16 - motriz,1259.78,25.74,821.48
+motriz,11,Pared lateral con 4 roscas M16 - motriz,-1259.78,25.74,821.48
 motriz,12,Tapa de cabecera,1449.52,22.43,750.0
 motriz,12,Tapa de cabecera,-1449.52,22.43,750.0
 motriz,13,Barrevías,1436.82,-78.75,750.0
@@ -80,22 +80,22 @@ conducida,4,Anillo Seeger de eje 80,1250.0,-0.0,837.73
 conducida,4,Anillo Seeger de eje 80,-1250.0,-0.0,837.73
 conducida,5,Casquillo de la rueda,1250.0,0.0,705.8
 conducida,5,Casquillo de la rueda,-1250.0,0.0,705.8
-conducida,6,Alojamiento de rodamiento,1250.0,-0.0,677.19
-conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,677.19
-conducida,6,Alojamiento de rodamiento,1250.0,-0.0,822.81
-conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,822.81
-conducida,7,Retén 90x110x10,1250.0,-0.0,703.6
-conducida,7,Retén 90x110x10,-1250.0,-0.0,703.6
-conducida,7,Retén 90x110x10,1250.0,-0.0,796.4
-conducida,7,Retén 90x110x10,-1250.0,-0.0,796.4
+conducida,6,Alojamiento de rodamiento,1250.0,-0.0,679.8
+conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,679.8
+conducida,6,Alojamiento de rodamiento,1250.0,-0.0,820.2
+conducida,6,Alojamiento de rodamiento,-1250.0,-0.0,820.2
+conducida,7,Retén 90x110x10,1250.0,-0.0,703.9
+conducida,7,Retén 90x110x10,-1250.0,-0.0,703.9
+conducida,7,Retén 90x110x10,1250.0,-0.0,796.1
+conducida,7,Retén 90x110x10,-1250.0,-0.0,796.1
 conducida,8,Tapa ciega,1250.0,-0.0,650.61
 conducida,8,Tapa ciega,-1250.0,-0.0,650.61
 conducida,8,Tapa ciega,1250.0,-0.0,849.39
 conducida,8,Tapa ciega,-1250.0,-0.0,849.39
-conducida,10,Pared lateral,1259.67,25.44,678.53
-conducida,10,Pared lateral,-1259.67,25.44,678.53
-conducida,10,Pared lateral,1259.67,25.44,821.48
-conducida,10,Pared lateral,-1259.67,25.44,821.48
+conducida,10,Pared lateral,1259.69,25.5,678.53
+conducida,10,Pared lateral,-1259.69,25.5,678.53
+conducida,10,Pared lateral,1259.69,25.5,821.48
+conducida,10,Pared lateral,-1259.69,25.5,821.48
 conducida,12,Tapa de cabecera,1449.52,22.43,750.0
 conducida,12,Tapa de cabecera,-1449.52,22.43,750.0
 conducida,13,Barrevías,1436.82,-78.75,750.0

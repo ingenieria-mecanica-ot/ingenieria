@@ -60,12 +60,12 @@ def eje(motriz):
 LCR, LCD = 60., 100.                                  # largo de la chaveta de la rueda, con sus puntas redondas, y tramo recto de la del reductor, que suma 7 de punta redonda hacia adentro
 def chaveta_rueda(c=LCR / 2 - 11): return caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - c, Z0 + c)).union(cy(22, (33.5, 47.5), X0, Z0 - c)).union(cy(22, (33.5, 47.5), X0, Z0 + c))
 def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 10 - LCD, Z1 + LH - 10)).union(cy(14, (19.5, 28.5), X0, Z1 + LH - 10 - LCD))
-def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -42.9, 0))).cut(cil(140, zz(s, p, -27.6, 20))).cut(cil(128, zz(s, p, -29.6, 0))).cut(cil(110, zz(s, p, -39.9, 0))).cut(cil(102, zz(s, p, -44, 0))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
+def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -42.9, 0))).cut(cil(140, zz(s, p, -27.6, 20))).cut(cil(128, zz(s, p, -29.6, 0))).cut(cil(110, zz(s, p, -39.9, 0))).cut(cil(104, zz(s, p, -44, 0))).cut(anillo(158.7, 148.9, *zz(s, p, 9.3, 12))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
 LUZ = .2                                             # bajo la brida de la tapa: el centrado de 6.8 aprieta el aro (cara a 5.4 de la pared) y la brida no apoya
 def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado, desde la cara de la pared más LUZ
     p += s * LUZ
     t = cil(D_BR, zz(s, p, 12, 24)).union(cil(139.8, zz(s, p, h, 12))).cut(cil(128, zz(s, p, 0, 10.7 if paso else 18)))
-    if paso: t = t.cut(cil(96, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 0, 21)))
+    if paso: t = t.cut(cil(104, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 0, 21)))
     return corta(t, [cil(13.5, zz(s, p, 11, 25), *polo(a)) for a in ANG])
 def m12(s, p): p += s * LUZ; return une([cil(12, zz(s, p, -13.5, 26.5), *polo(a)).union(cil(24, zz(s, p, 24, 26.5), *polo(a))).union(cil(19, zz(s, p, 26.5, 34), *polo(a))) for a in ANG])
 E_M8 = T_LAT / 2                                      # el M8 va centrado en el canto de la pared
@@ -109,7 +109,11 @@ def rodam_skf(a):                                    # CAD de SKF del 22216 E (8
             f.write(lzma.open(Path(__file__).resolve().parents[3] / 'cad/SKF-22216-E.stp.xz').read()); f.flush(); RODAM.append(cq.Workplane(cq.Compound.makeCompound(cq.importers.importStep(f.name).solids().vals())).rotate((0, 0, 0), (0, 1, 0), -90))
         b = RODAM[0].val().BoundingBox(); assert abs(b.xlen - 140) < .1 and abs(b.zlen - 33) < .1 and abs(b.zmin) < .1
     return RODAM[0].translate((X0, 0, a))
-def retn(a): return cil(110, (a, a + 10)).cut(cil(90, (a - 1, a + 11)))
+def retn(a): return cil(110, (a, a + 10)).cut(cil(91.2, (a - 1, a + 11)))      # el agujero deja lugar a la camisa y a su cono (Ø91 a 2 de la pestaña); el labio real llega a Ø90
+def oring(s, p): return anillo(156., 148.9, *zz(s, p, 9.3, 12 + LUZ))      # Parker 2-257, 148.82 x 3.53, ya aplastado contra la tapa
+def camisa():                                        # CAD de SKF de la Speedi-Sleeve 99352, con la pestaña contra el collar; se recorta el apriete de 0.08 en diámetro contra el eje
+    c = cq.importers.importStep(str(Path(__file__).resolve().parents[3] / 'cad/SKF-99352.stp')).rotate((0, 0, 0), (0, 1, 0), -90); b = c.val().BoundingBox(); assert abs(b.xlen - 101.6) < .1 and abs(b.zlen - 13.67) < .1 and abs(b.zmin) < .1
+    return c.translate((X0, 0, Z0 + 39)).cut(cil(90, (Z0 + 38, Z0 + 53)))
 def see(a): return cil(87, (a, a + 2.5)).cut(cil(76.5, (a - 1, a + 3)))
 def anillo(D, d, a, b): return cil(D, (a, b)).cut(cil(d, (a - 1, b + 1)))
 def brida(x, V8, n):                                 # contorno y agujeros del CAD V8; espesor único 28.575 (1 1/8 pulgada)
@@ -126,7 +130,7 @@ def testera(motriz, V8):
     N = {}; e, _ = eje(motriz)
     H = {'Rueda': rueda(), 'Eje': e, 'Chaveta de la rueda': chaveta_rueda(), 'Anillo Seeger interior': see(Z_SEE - 2.575), 'Casquillo de la rueda': anillo(90, 80, Z_RI, Z0 - 35),
          'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1]), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
-         'Retén interior': retn(LI[0] + 29.9), 'Retén exterior': retn(LE[1] - 39.9), 'Tapa interior': tapa(-1, LI[0], 5.2, False), 'Tapa exterior': tapa(1, LE[1], 5.2, motriz),
+         'O-ring interior': oring(-1, LI[0]), 'O-ring exterior': oring(1, LE[1]), 'Camisa del retén': camisa(), 'Retén interior': retn(LI[0] + 29.9), 'Retén exterior': retn(LE[1] - 39.9), 'Tapa interior': tapa(-1, LI[0], 5.2, False), 'Tapa exterior': tapa(1, LE[1], 5.2, motriz),
          'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
          'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE, motriz), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
@@ -171,8 +175,8 @@ if __name__ == '__main__':
         print('bulones que tocan otra pieza (mm3; rosca = esperado):', {(a, b): round(v) for a, b in itertools.combinations(dr, 2) if rosca(a, b) and (v := vol(dr[a], dr[b])) > 1})
         def pasa(t, mov, fijas, D):
             print(' ', t, {(a, b) for d in D for a in mov for b in fijas if vol(dr[a].translate(cq.Vector(*d)), dr[b]) > 1} or 'sale libre')
-        caj = [k for k in dr if k.startswith(SOLD)] + ['Barra del riel', 'HEB 120']; ii = ['Alojamiento interior', 'Rodamiento interior', 'Retén interior', 'Tapa interior', 'Casquillo de la rueda', 'Anillo Seeger interior']
-        ee = [k for k in ('Eje', 'Chaveta de la rueda', 'Alojamiento exterior', 'Rodamiento exterior', 'Retén exterior', 'Tapa exterior', 'Retén del reductor', 'Casquillo del reductor', 'Chaveta del reductor', 'Anillo Seeger exterior') if k in dr]
+        caj = [k for k in dr if k.startswith(SOLD)] + ['Barra del riel', 'HEB 120']; ii = ['Alojamiento interior', 'Rodamiento interior', 'Retén interior', 'O-ring interior', 'Tapa interior', 'Casquillo de la rueda', 'Anillo Seeger interior']
+        ee = [k for k in ('Eje', 'Chaveta de la rueda', 'Alojamiento exterior', 'Rodamiento exterior', 'Retén exterior', 'Camisa del retén', 'O-ring exterior', 'Tapa exterior', 'Retén del reductor', 'Casquillo del reductor', 'Chaveta del reductor', 'Anillo Seeger exterior') if k in dr]
         pasa('alojamiento interior, hacia adentro:', ii, caj + ['Rueda'], [(0, 0, -z) for z in (2, 6, 12, 20, 30, 42, 60)])
         pasa('eje con alojamiento exterior, hacia afuera:', ee, caj + ['Rueda', 'Pierna de la garra', 'Labio de la garra', 'Suplementos de la garra'], [(0, 0, z) for z in range(2, 240, 14)])
         pasa('rueda, por la punta:', ['Rueda'], caj, [(x, 0, 0) for x in range(5, 330, 25)])

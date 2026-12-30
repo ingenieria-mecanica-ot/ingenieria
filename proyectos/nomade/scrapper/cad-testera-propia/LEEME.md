@@ -40,7 +40,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 |---|---|---|
 | Ø6.8 | M8 × 25 | Canto de las paredes laterales |
 | Ø8.5 | M10 | Cubo de la rueda, 4 de 25 de profundidad para el extractor |
-| Ø10.2 | M12 pasante | Paredes laterales, 6 en Ø186 |
+| Ø10.2 | M12 pasante | Paredes laterales, 8 en Ø186, el primero a 22.5° |
 | Ø14 | M16 pasante, salvo en los ejes: M16 × 35 | Barra roscada de la garra, pared TT17, base del larguero y puntas de los ejes |
 | Ø9, Ø13.5 y Ø18 | Paso de M8, M12 y M16 | |
 
@@ -55,6 +55,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Eje y rueda | Chaveteros | P9 |
 | Rueda | Agujero Ø85 | H7 |
 | Alojamiento | Ø140 / Ø110 / Ø160 exterior | H7 / H8 / h7 |
+| Tapa del lado del motor | Ø110, asiento del retén | H8 |
 | Pared lateral | Ø160 | H7, mecanizado con las dos paredes ya soldadas |
 
 **SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje y de 1.0 a 1.1 en el fondo de los dos chaveteros del eje. El chavetero del cubo de la rueda lleva 0.4 a 0.6, el de la DIN 6885. Las chavetas llevan chaflán de 1.2 × 45° solo del lado del eje, en las dos aristas largas y siguiendo por las puntas redondas, para no tocar ese radio. Del lado del cubo llevan el comercial: 0.6 a 0.8 la de la rueda y 0.4 a 0.6 la del reductor. La de la rueda es 22 × 14 × 60 con las dos puntas redondas (forma A). La del reductor es 14 × 9 × 107, con la punta de adentro redonda y la de afuera recta (forma AB): 100 de tramo recto más 7 de radio. Como los dos lados tienen chaflán distinto, el lado del eje se marca: al revés no asienta. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
@@ -63,17 +64,27 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 - Los dos 22216 de cada rueda quedan sujetos entre el resalte de su alojamiento y su tapa. No hay láminas de ajuste.
 - La tapa ciega TP1 es la misma en los tres lugares donde va: 2 en la motriz y 4 en la conducida. TP2, con paso para el eje, va solo del lado del motor en la motriz.
 - Centrado de las tapas: 6.8 +0.05/0 de largo, contra un alojamiento de 39.6 0/−0.05 de profundidad. Aprieta el rodamiento, que mide 33 0/−0.15 de ancho, y deja una luz de 0.05 a 0.3 bajo la brida (0.2 en el modelo).
-- Las tapas son de acero F-36, no F-24. Los 6 M12 se aprietan a 20 N·m con fijador de rosca: más apriete dobla la tapa.
+- Las tapas son de acero F-36, no F-24. Son 8 M12 por alojamiento en Ø186, el primero a 22.5° de la horizontal, para que ninguno caiga contra el borde de abajo de la pared. Se aprietan a 15 N·m con fijador de rosca: más apriete dobla la tapa.
 - Los 4 alojamientos de cada testera se dibujan iguales, con la medida final. Uno por rueda, el del lado de la vía, se fabrica con 0.5 de más en la cara de apoyo de la brida y se tornea a medida en el armado.
 - Montaje: los 4 M16 del soporte del motor contra la pared se aprietan al final, con el carro rodado unos metros y apoyado en sus ruedas.
+
+## Retenes
+- Cada retén apoya en un resalte de 3 mm del lado de afuera: Ø interior 104, para librar la pestaña de Ø101.6 de la camisa 99352, del lado de la rueda en los alojamientos y del lado del motor en la tapa TP2. Entra desde el lado del rodamiento, antes de montarlo (SKF Sellos, pág. 79).
+- Asiento de 10.3 de profundidad, H8, con la boca en chaflán de 1 a 20° (SKF Sellos, pág. 83: 0.3 más que el retén como mínimo y entrada de 15 a 30°). El chaflán no está en el STEP.
+- La punta libre del casquillo CQ2 lleva un chaflán de Ø90 a Ø85.5 a 20°, para no dañar el labio al calar la tapa (SKF Sellos, tabla 8). En los otros dos se usa manga de montaje.
+
+## O-rings
+- Cierran la luz de 0.05 a 0.30 que queda bajo la brida de cada tapa. Ranura en la cara del alojamiento: Ø148.9 interior, 4.9 ±0.1 de ancho, 2.7 de profundidad, radio de fondo de 0.2 a 0.6 y rugosidad Ra 0.8. Aplastamiento de 15 a 22 %; el catálogo Parker pide de 12 a 25 % en uso estático (pág. 2). Compuesto N3000-70A, nitrilo.
+- La cara de la tapa que apoya en el O-ring va torneada lisa.
 
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |
 |---|---|---|
 | Lentax KL2 90 L, patas, H1a | 2 | En el zip, sin freno. Con freno, la cola del motor queda a 649 del eje de la rueda, no a 589: reservar 60 más. Al importarlo, comprobar que el agujero mida Ø50: el archivo puede venir en otra unidad |
 | Rodamiento NSK 22216EAE4, juego C3 | 8 | Elegido por Fede (29 dic). Mide lo mismo que el SKF 22216 E del zip: se usa ese cuerpo y se cambian el nombre y el código |
-| Camisa SKF Speedi-Sleeve 99352 | 4 | Va calada sobre el Ø90 de cada eje, con la pestaña contra el collar. Pared de 0.25: no hace falta modelarla, solo figura en la lista |
-| Retén SKF 90X110X10 HMSA10 RG | 10 | En el zip (`comerciales`), bajado por Fede de SKF. Reemplaza al cuerpo simple 07. La cara cerrada, con el labio contra el polvo, mira hacia la suciedad: a la rueda en los alojamientos y al motor en la tapa. La cara abierta mira al rodamiento |
+| Camisa SKF Speedi-Sleeve 99352 | 4 | Va calada sobre el Ø90 de cada eje, con la pestaña contra el collar. CAD de SKF en `comerciales`, bajado por Fede. Para comprar, la versión Gold, que SKF indica para ambientes muy abrasivos (pág. 240) |
+| O-ring Parker 2-257, 148.82 × 3.53, nitrilo de 70 Shore A | 8 | Uno por tapa, en la ranura del alojamiento. Cuerpo en `comerciales`, sin aplastar |
+| Retén SKF 90X110X10 HMSA10 RG | 10 | En el zip (`comerciales`), bajado por Fede de SKF. Reemplaza al cuerpo simple 07. El labio con resorte (cara abierta) mira hacia la suciedad: a la rueda en los alojamientos y al motor en la tapa. La cara cerrada mira al rodamiento (SKF Rodamientos, pág. 197, fig. 15; SKF Sellos, pág. 22) |
 | Anillo Seeger DIN 471, 80 × 2.5 | 6 | Toolbox |
 | Bulones de la testera | Lista del artefacto | Toolbox maestra |
 | M16 8.8 con arandela, brida BR1-G de 12.7 con la testera | × 35 en la base del larguero (BR1-UT3); × 40 en las bridas de la columna y de la diagonal | Toolbox maestra. **Un × 40 en la base toca el alma** |

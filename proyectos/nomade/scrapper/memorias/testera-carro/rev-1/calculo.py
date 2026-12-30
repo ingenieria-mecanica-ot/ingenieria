@@ -61,6 +61,7 @@ _q12 = lambda z: _v12(z['R'], z['H']) / z['nu'] + z['H'] / z['nu'] / 8; GI12 = m
 AT12 = pi / 4 * (12 - .9382 * 1.75)**2; FSG = lambda N: max(6900 * (.39 / N)**(1 / 3), 48.)      # tabla A-3.1, caso 8.5, categoría G
 v('Alojamiento y pared', '8 M12: fatiga sin contar la precarga (cat. G)', P12 * 1e3 / AT12, FSG(NC), 'MPa')
 v('Alojamiento y pared', 'Alojamiento: resalte del rodamiento, apriete y empuje', 6 * 8 * F12 * 1e3 * 8 / (pi * 134 * 10**2), .9 * F24, 'MPa')      # el aro empuja en Ø134; brazo 8 hasta el medio de la pared de 10; los 8 bulones como el más cargado
+v('Alojamiento y pared', 'Alojamiento: brida con la ranura del O-ring', 4 * 8 * F12 * 1e3 * 18 / (pi * 158.7 * 9.3**2), .9 * F36, 'MPa')      # la pared de Ø140/Ø160 tira en Ø150 y la brida apoya, a lo sumo, en el círculo de los bulones: brazo 18. Quedan 12 - 2.7 = 9.3 bajo la ranura. Módulo plástico, F11
 v('Alojamiento y pared', 'Tapas de F-36: aro de 12, apriete y empuje', 4 * 8 * F12 * 1e3 * 26 / (pi * 130 * 12**2), .9 * F36, 'MPa')      # el aro empuja en Ø134 y los bulones toman en Ø186: brazo 26. Módulo plástico, F11
 TB8 = .7 * 830 * 36.6 / 1e3; v('Alojamiento y pared', 'M8 de la cabecera: barrido de rosca en el canto con el pretensado', TB8, .75 * .6 * FU36 * .875 * pi * 8 * 16 / 1e3, 'kN')      # largo roscado tomado 16 de los 25
 F_EX = [x for x in R if x[1].startswith('Extractor')][0][2]

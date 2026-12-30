@@ -285,7 +285,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica el conjunto de rueda de la testera del carro del redler: rueda Ø200, eje, rodamientos, chavetas, alojamientos y paredes del cajón que los reciben. Son cuatro conjuntos por carro. Dos llevan motorreductor (ruedas M508 y M511) y dos son conducidos.
 
 Fuera del alcance: el cajón, la garra antivuelco y el soporte del motorreductor, que tienen memoria propia; el riel y su viga.
-\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{llp{0.6\linewidth}}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -332,7 +332,7 @@ $n$ & Giro de la rueda a 20\,m/min & 31.83\,rpm & Decisión interna D-43\\
 $K_t$, $K_{ts}$ & Factores de forma a flexión y a torsión & sección 7 & Peterson\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 41 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: pared: flexión del puente sobre el agujero.
+Las 42 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: pared: flexión del puente sobre el agujero.
 \begin{center}\small\begin{tabular}{@{}p{10.0cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & -- & \cumple\\
 Cubo de la rueda: calado con la interferencia máxima & 0.54 & 2.8 & \cumple\\
@@ -374,6 +374,7 @@ Bulones M12: junta sin separación & 0.52 & 1.9 & \cumple\\
 Bulones M12: fatiga & 0.70 & 2.1 & \cumple\\
 Bulones M12: control con la mayor oblicuidad en cada movimiento & 0.64 & 1.6 & \cumple\\
 Alojamiento: resalte del rodamiento & 0.68 & 2.2 & \cumple\\
+Alojamiento: brida con la ranura del O-ring & 0.68 & 2.2 & \cumple\\
 Tapas: flexión por el apriete y el empuje & 0.72 & 2.0 & \cumple\\
 \bottomrule\end{tabular}\end{center}
 FS es el factor de seguridad global: la resistencia del material sin reducir, dividida por el esfuerzo sin $\nu$. En las filas de AISC vale $\nu/(\phi\,\mathrm{DCR})$. En el eje se mide contra la rotura y en las chavetas y el cubo, contra la fluencia. En fatiga, vida y presión de la rueda no se define.
@@ -407,7 +408,7 @@ T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=\boxed{434\,\mathrm{N\cdot m}}\end{align
 T_r=0.25\cdot59.95\cdot 100=\boxed{1\,499\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 91, rueda M508}
 \subsection{Equilibrio del eje con su rueda}
 El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fuerzas que recibe, en valores de servicio, y se controla que cierren. En rojo, lo que empuja: el riel ($N$, $H$) y el motorreductor. En azul, lo que sostiene: los dos rodamientos y, a lo largo del eje, el soporte del motor.
-\begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
+\begin{center}\begin{tikzpicture}[x=0.335mm,y=0.335mm,font=\scriptsize]
 \fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5); \fill[gray!30] (-28,-50) rectangle (28,50); \draw (-28,-50) rectangle (28,50); \draw[dash pattern=on 6pt off 2pt on 1pt off 2pt] (-104,0) -- (300,0);
 \draw[red,thick,-stealth] (0,-88) -- (0,-52) node[at start,below] {$N$}; \draw[red,thick,-stealth] (-70,-50) -- (-30,-50) node[at start,left] {$H$};
 \draw[red,thick,-stealth] (190,46) -- (190,7) node[at start,above] {$S$}; \draw[red,thick,stealth-] (225,-20) arc (-60:60:22) node[above] {$M_S$};
@@ -427,7 +428,7 @@ I, más a un rodamiento & 8 & 47.04 & 5.24 & 0.17 & 5.04 & 0.03 & -3.55 & 20.11 
 Fuerzas en kN, sin $\nu$. El empuje nunca llega entero al soporte: se reparte entre los dos rodamientos y el soporte.
 \subsection{Reacciones y momentos en el eje}
 El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerzas de afuera; en azul, las reacciones.
-\begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
+\begin{center}\begin{tikzpicture}[x=0.335mm,y=0.335mm,font=\scriptsize]
 \fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5);
 \draw[red,thick,-stealth] (0,52) -- (0,9) node[at start,above] {$N$}; \draw[red,thick,-stealth] (-52,-50) -- (-6,-50) node[at start,left] {$H$ (en la llanta, a $D/2$)}; \draw[dashed] (0,-8) -- (0,-50);
 \draw[red,thick,-stealth] (110,52) -- (110,9) node[at start,above] {$S$}; \draw[red,thick,-stealth] (185,-22) arc (-90:90:22) node[above] {$M_m$};
@@ -535,6 +536,8 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 \section{Rodamientos}
 \textbf{Disposición de los rodamientos.} El catálogo SKF \emph{Rodamientos} (págs. 70 a 78) describe tres: fijo y libre, ajustada, en la que cada rodamiento frena un sentido, y flotante. Se adopta que los dos sujeten el eje, como en la ajustada, que SKF indica para ejes cortos y con rodamientos de contacto angular o de rodillos cónicos. Para los oscilantes SKF indica las otras dos. No se usan porque el motorreductor, abulonado al cajón, también sujeta al eje: todo lo que el eje se corre lo empuja contra el soporte, que no lo resiste a fatiga (1.07 y 1.38 veces lo admisible). A cambio, la distancia entre los dos rodamientos se ajusta en el armado.
 
+\textbf{Sellado.} Cada alojamiento lleva un retén SKF 90×110×10 HMSA10 contra la rueda, y la tapa del lado del motor, otro. El labio con resorte mira hacia afuera, porque lo principal es que no entre arena (catálogos SKF \emph{Rodamientos}, pág. 197, y \emph{Sellos}, pág. 22). Un resalte de 3\,mm del lado de afuera no los deja salir. Entre cada tapa y su alojamiento va un O-ring Parker 2-257, de 148.82 × 3.53, que cierra la luz bajo la brida. La ranura está en el alojamiento, para no debilitar la tapa. Con 2.7 de profundidad y la luz de 0.05 a 0.30, el O-ring queda aplastado entre 15 y 22\,\%, dentro del 12 a 25\,\% que pide el catálogo Parker (\emph{O-Ring}, pág. 2) para uso estático.
+
 Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 8 M12 se aprietan a 15\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
 \chequeo{Rodamiento del lado del motor: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$186.21\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.71}{\okbox}
 \paso{Carga radial}{$R_r$ es lo que el motorreductor suma o resta a este rodamiento, con su fuerza, su momento y el empuje que recibe el soporte (memoria del soporte). $R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}+R_r\right]^2+R_x^2}\\[2pt]
@@ -610,6 +613,8 @@ S=\frac{P}{A_t}=\boxed{33.8\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \paso{Rango y capacidad}{No lo pide la norma de cargas. Tampoco se cuenta la precarga, que mantiene cerrada la junta y baja el rango real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{P_s}{A_t}=\frac{3\,256}{84.3}=\boxed{38.6\,\mathrm{MPa}}\,,\qquad F_{SR}=6900\left(\frac{0.39}{0.575\cdot10^6}\right)^{1/3}=\boxed{60.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3}
 \chequeo{Alojamiento: resalte del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$144.60\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.68}{\okbox}
 \paso{Flexión del resalte}{El aro exterior empuja en Ø134 contra un resalte de 10 de espesor. Los ocho bulones se cuentan como el más cargado. Se cuenta con la fluencia del F-24.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{6\cdot8\cdot15\,852\cdot8}{\pi\cdot134\cdot10^2}=\boxed{144.6\,\mathrm{MPa}}\le0.9\cdot235=211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, módulo elástico}
+\chequeo{Alojamiento: brida con la ranura del O-ring}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$211.74\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.68}{\okbox}
+\paso{Flexión de la brida bajo la ranura}{La ranura del O-ring mide 2.7 de profundidad y llega a $d_r=158.7$: quedan $t_r=12-2.7=9.3$. La pared del alojamiento tira de la brida en Ø150. La brida apoya contra la pared del cajón, como máximo, en el círculo de los bulones: brazo de 18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_r\,t_r^2}=\frac{4\cdot8\cdot15\,852\cdot18}{\pi\cdot158.7\cdot9.3^2}=\boxed{211.7\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}
 \chequeo{Tapas: flexión por el apriete y el empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$224.26\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.72}{\okbox}
 \paso{Flexión del aro de 12}{El rodamiento empuja la tapa en Ø134 y los bulones la toman en Ø186: brazo 26. Los ocho bulones se cuentan como el más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{4\cdot8\cdot15\,852\cdot26}{\pi\cdot130\cdot12^2}=\boxed{224.3\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}

@@ -6,7 +6,7 @@ import cadquery as cq
 AQUI = Path(__file__).resolve().parent; sys.path.insert(0, str(AQUI.parent / 'memorias/testera-carro/rev-1'))
 import testera as t
 V8, OUT = sys.argv[1], Path(sys.argv[2]); (OUT / 'piezas').mkdir(parents=True, exist_ok=True)
-SIN = ('Bulones', 'Tornillo', 'Rodamiento')          # Toolbox y CAD de SKF
+SIN = ('Bulones', 'Tornillo', 'Rodamiento', 'O-ring', 'Camisa')          # Toolbox y CAD de SKF
 MANO = [r for r in ((a, b) for a in itertools.product((1, -1), repeat=3) for b in itertools.permutations(range(3)))]
 def det(sg, p): return sg[0] * sg[1] * sg[2] * (1 if p in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1)
 def mover(s, sg, p):                                  # gira o espeja sobre los ejes, con la caja centrada en 0

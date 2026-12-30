@@ -4,12 +4,12 @@
 3,CH1,Chaveta de la rueda,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, fluencia 430 a 550 MPa",mecanizado,2,0,2,0,22.0,14.0,60.0,17026,0.134,1250.0,40.5,750.0,03 - Chaveta de la rueda.step
 4,DIN 471 80 x 2.5,Anillo Seeger de eje 80,10.04.02.04 - Rueda y Accionamiento,comercial,comercial,2,0,4,0,87.0,87.0,2.5,3371,0.026,1250.0,-0.0,662.27,04 - Anillo Seeger de eje 80.step
 5,CQ1,Casquillo de la rueda,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, Ø90 templado a 45 HRC",torneado y mecanizado,2,0,2,0,90.0,90.0,18.4,24567,0.193,1250.0,0.0,705.8,05 - Casquillo de la rueda.step
-6,AL1,Alojamiento de rodamiento,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,4,0,4,0,222.0,222.0,51.6,520026,4.082,1250.0,-0.0,677.19,06 - Alojamiento de rodamiento.step
-7,SKF 90X110X10 HMSA10 RG,Retén 90x110x10,10.04.02.04 - Rueda y Accionamiento,comercial,comercial,6,0,4,0,110.0,110.0,10.0,31416,0.247,1250.0,-0.0,703.6,07 - Retén 90x110x10.step
-8,TP1,Tapa ciega,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,4,0,222.0,222.0,18.8,393854,3.092,1250.0,-0.0,650.61,08 - Tapa ciega.step
-9,TP2,Tapa del lado del motor - motriz,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,0,0,222.0,222.0,18.8,362733,2.847,1250.0,-0.0,848.68,09 - Tapa del lado del motor - motriz.step
-10,TT16,Pared lateral,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,4,0,372.0,243.0,19.05,1282298,10.066,1259.67,25.44,678.53,10 - Pared lateral.step
-11,TT17,Pared lateral con 4 roscas M16 - motriz,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,0,0,372.0,243.0,19.05,1270568,9.974,1259.76,25.67,821.48,11 - Pared lateral con 4 roscas M16 - motriz.step
+6,AL1,Alojamiento de rodamiento,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,4,0,4,0,222.0,222.0,54.9,548213,4.303,1250.0,-0.0,679.8,06 - Alojamiento de rodamiento.step
+7,SKF 90X110X10 HMSA10 RG,Retén 90x110x10,10.04.02.04 - Rueda y Accionamiento,comercial,comercial,6,0,4,0,110.0,110.0,10.0,29708,0.233,1250.0,-0.0,703.9,07 - Retén 90x110x10.step
+8,TP1,Tapa ciega,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,4,0,222.0,222.0,18.8,390418,3.065,1250.0,-0.0,650.61,08 - Tapa ciega.step
+9,TP2,Tapa del lado del motor - motriz,10.04.02.04 - Rueda y Accionamiento,F-36,torneado y mecanizado,2,0,0,0,222.0,222.0,18.8,360986,2.834,1250.0,-0.0,848.72,09 - Tapa del lado del motor - motriz.step
+10,TT16,Pared lateral,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,4,0,372.0,243.0,19.05,1279185,10.042,1259.69,25.5,678.53,10 - Pared lateral.step
+11,TT17,Pared lateral con 4 roscas M16 - motriz,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,0,0,372.0,243.0,19.05,1267454,9.95,1259.78,25.74,821.48,11 - Pared lateral con 4 roscas M16 - motriz.step
 12,TT18,Tapa de cabecera,10.04.02.01 - Cajón,F-36,corte láser,2,0,2,0,19.05,249.35,180.0,831124,6.524,1449.52,22.43,750.0,12 - Tapa de cabecera.step
 13,TT19,Barrevías,10.04.02.01 - Cajón,F-24,corte láser,2,0,2,0,6.35,80.0,112.0,45872,0.36,1436.82,-78.75,750.0,13 - Barrevías.step
 14,TT20,Barra roscada de la garra,10.04.02.01 - Cajón,F-36,corte y roscado,2,0,2,0,48.0,186.0,19.05,164213,1.289,990.0,23.11,821.47,14 - Barra roscada de la garra.step

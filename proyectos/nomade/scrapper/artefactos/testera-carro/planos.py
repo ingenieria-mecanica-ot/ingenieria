@@ -67,24 +67,24 @@ def eje(motriz):
     p.dh(0, q(S[0]), 100, n(q(S[0]), 2), (38.25, 38.25)); p.ref(q(S[0]) + 1.3, -38.25, 60, 428, f'ranura Seeger 80: Ø76.5 × 2.65 (a {n(t.Z_SEE - 2.65 - z0, 2)} de la punta)' + ('' if motriz else f'; la otra, a {n(q(S[1]), 2)}'), 'start')
     return p.svg('Eje ' + ('motriz' if motriz else 'conducido'))
 def aloj():
-    p = P(980, 515, 1.9, 250, 235); pr = [(-39.6, 55), (-39.6, 80), (0, 80), (0, 111), (12, 111), (12, 70), (-27.6, 70), (-27.6, 64), (-29.6, 64), (-29.6, 55)]
+    p = P(980, 575, 1.9, 250, 255); pr = [(-42.9, 52), (-42.9, 80), (0, 80), (0, 111), (12, 111), (12, 79.35), (9.3, 79.35), (9.3, 74.45), (12, 74.45), (12, 70), (-27.6, 70), (-27.6, 64), (-29.6, 64), (-29.6, 55), (-39.9, 55), (-39.9, 52)]
     p.rev(pr); p.eje(-48, 24)
-    for z, r in ((-39.6, 55), (-29.6, 64), (-27.6, 70), (12, 70)): p.lin((z, r), (z, -r), 'vis')
+    for z, r in ((-42.9, 52), (-39.9, 55), (-29.6, 64), (-27.6, 70), (12, 70)): p.lin((z, r), (z, -r), 'vis')
     for s in (1, -1): p.pol([(0, s * 93 - 6.75), (12, s * 93 - 6.75), (12, s * 93 + 6.75), (0, s * 93 + 6.75)], 'vacio')
-    p.dv(60, -80, 80, 'Ø160 h7', -39.6).dv(90, -55, 55, 'Ø110 H8', -39.6).dv(330, -70, 70, 'Ø140 H7', 12).dv(362, -111, 111, 'Ø222', 12).dv(135, -64, 64, 'Ø128', -29.6)
-    p.dh(-39.6, 0, 462, '39.6', (-80, -111)).dh(0, 12, 462, '12', (-111, -111)).dh(-27.6, 12, 26, '39.6', (70, 111)).dh(-39.6, -29.6, 26, '10', (80, 64))
-    for d, c in ((222, 'vis'), (186, 'aux n'), (140, 'vis'), (128, 'vis'), (110, 'vis')): p.cir(240, 0, d, c)
-    circ(p, 240, 0, 93, 13.5, t.ANG); p.ref(240 + 46.5, 80.5, 800, 16, '6 agujeros Ø13.5 en Ø186', 'middle').txt(490, 488, 'Fondo para el rodamiento: 39.6 0/−0.05 desde el apoyo del aro hasta la cara de la tapa').txt(490, 506, 'El del lado de la vía llega con 0.5 de más en la cara de apoyo de la brida (la que toca la pared) y se tornea a medida'); return p.svg('Alojamiento de rodamiento')
+    p.dv(60, -80, 80, 'Ø160 h7', -42.9).dv(90, -55, 55, 'Ø110 H8', -39.9).dv(330, -70, 70, 'Ø140 H7', 12).dv(362, -111, 111, 'Ø222', 12).dv(135, -64, 64, 'Ø128', -29.6)
+    p.dv(30, -52, 52, 'Ø104', -42.9).dh(-42.9, 0, 482, '42.9', (-80, -111)).dh(0, 12, 482, '12', (-111, -111)).dh(-27.6, 12, 30, '39.6', (70, 111)).dh(-39.9, -29.6, 72, '10.3', (55, 64)).dh(-42.9, -39.9, 52, '3', (80, 55))
+    for d, c in ((222, 'vis'), (186, 'aux n'), (140, 'vis'), (128, 'vis'), (104, 'vis'), (148.9, 'vis'), (158.7, 'vis')): p.cir(240, 0, d, c)
+    circ(p, 240, 0, 93, 13.5, t.ANG); p.ref(240 + 35.6, 85.9, 800, 16, '8 agujeros Ø13.5 en Ø186', 'middle').txt(490, 546, 'Fondo para el rodamiento: 39.6 0/−0.05 desde el apoyo del aro hasta la cara de la tapa').txt(490, 564, 'El del lado de la vía llega con 0.5 de más en la cara de apoyo de la brida (la que toca la pared) y se tornea a medida').txt(490, 528, 'Asiento del retén: entra desde el rodamiento hasta el resalte; boca con chaflán de 1 a 20°').txt(490, 510, 'Ranura del O-ring 2-257, en la cara de la tapa: Ø148.9 interior × 4.9 ±0.1 de ancho × 2.7 de profundidad, radio 0.2 a 0.6, Ra 0.8'); return p.svg('Alojamiento de rodamiento')
 def tapa(h, paso, tit):
     p = P(420, 420, 1.6, 140, 220); f = 12 if paso else 18; c = 46 if paso else 0; pr = [(h, 64), (h, 69.9), (12, 69.9), (12, 111), (24, 111)]
-    pr = pr + ([(24, 55), (14, 55), (14, 46), (12, 46), (12, 64)] if paso else [(24, 0), (18, 0), (18, 64)]); p.rev(pr); p.eje(-6, 34)
-    if paso: p.lin((12, 46), (12, -46), 'vis').lin((24, 55), (24, -55), 'vis')
+    pr = pr + ([(24, 52), (21, 52), (21, 55), (10.7, 55), (10.7, 64)] if paso else [(24, 0), (18, 0), (18, 64)]); p.rev(pr); p.eje(-6, 34)
+    if paso: p.lin((10.7, 64), (10.7, -64), 'vis').lin((21, 55), (21, -55), 'vis').lin((24, 52), (24, -52), 'vis')
     p.lin((h, 64), (h, -64), 'vis')
     for s in (1, -1): p.pol([(12, s * 93 - 6.75), (24, s * 93 - 6.75), (24, s * 93 + 6.75), (12, s * 93 + 6.75)], 'vacio')
     p.dv(60, -111, 111, 'Ø222', 12).dv(90, -69.9, 69.9, 'Ø140 g7', h).dv(118, -64, 64, 'Ø128', h); p.dh(12, 24, 408, '12', (-111, -111)).dh(h, 12, 16, n(12 - h) + ' +0.05/0', (69.9, 111))
-    if paso: p.dv(222, -46, 46, 'Ø92', 24).dv(252, -55, 55, 'Ø110 H8', 24).dh(14, 24, 38, '10', (55, 55))
+    if paso: p.dv(222, -52, 52, 'Ø104', 24).dv(252, -55, 55, 'Ø110 H8', 21).dh(10.7, 21, 38, '10.3', (64, 111)).dh(21, 24, 60, '3', (111, 111))
     else: p.dh(18, 24, 38, '6', (0, 111))
-    p.txt(340, 362, 'Acero F-36').txt(340, 380, '6 agujeros Ø13.5').txt(340, 398, 'en Ø186'); return p.svg(tit)
+    p.txt(340, 362, 'Acero F-36').txt(340, 380, '8 agujeros Ø13.5').txt(340, 398, 'en Ø186'); return p.svg(tit)
 def pared():
     p = P(1040, 640, 1.9, 130, 320 + 30); a = lambda x: x - t.XL; H = t.X1 - t.XL
     e = a(t.XE); p.pol([(e, t.YLB), (H, t.YLB), (H, t.YS), (0, t.YS), (0, t.YI)] + [(e - 25 + 25 * sin(radians(q)), t.YI - 25 + 25 * cos(radians(q))) for q in range(0, 91, 10) if t.YI - 25 + 25 * cos(radians(q)) > t.YLB]); c = a(t.X0); p.cir(c, 0, 160, 'vacio'); circ(p, c, 0, 93, 10.2, t.ANG); p.cir(c, 0, 186, 'aux n').cir(c, 0, t.D_AL, 'fina n').lin((c - 125, 0), (c + 125, 0), 'ej').lin((c, -112), (c, 148), 'ej')
@@ -93,7 +93,7 @@ def pared():
         for y in (-55, 55): p.cir(c + x, y, 16, 'vacio')
     p.ref(c + 140, -55, 500, 570, '4 M16 a ±140 y ±55, solo afuera en la motriz', 'start')
     p.dh(0, c, 598, n(c), (t.YLB, 0)).dh(c, H, 598, n(H - c), (0, t.YLB)).dh(0, H, 626, n(H), (t.YI, t.YLB)).dh(0, e, 572, n(e), (t.YI, t.YLB)).dv(62, t.YLB, t.YS, n(t.YS - t.YLB), 0).dv(90, t.YI, t.YS, n(t.YS - t.YI), 0).dv(118, 0, t.YS, n(t.YS), 0)
-    p.dv(p.X(H) + 34, -91, t.YS, '229', H).dv(p.X(H) + 62, 125, t.YS, '13', H); p.ref(c - 56.6, 56.6, 150, 26, 'Ø160 H7, mecanizado con las dos paredes ya soldadas', 'start').ref(c + 46.5, 80.5, 560, 48, '6 M12 pasantes en Ø186', 'start').ref(H - 15, 125, 860, 26, '2 M8 × 25, centrados en el canto', 'middle').ref(e - 7, t.YI - 7, 250, 490, 'R25 amolado', 'middle').ref(c - 83.4, -83.4, 330, 16 + 600 - 60, 'borde del alma, Ø236', 'middle')
+    p.dv(p.X(H) + 34, -91, t.YS, '229', H).dv(p.X(H) + 62, 125, t.YS, '13', H); p.ref(c - 56.6, 56.6, 150, 26, 'Ø160 H7, mecanizado con las dos paredes ya soldadas', 'start').ref(c + 35.6, 85.9, 560, 48, '8 M12 pasantes en Ø186', 'start').ref(H - 15, 125, 860, 26, '2 M8 × 25, centrados en el canto', 'middle').ref(e - 7, t.YI - 7, 250, 490, 'R25 amolado', 'middle').ref(c - 83.4, -83.4, 330, 16 + 600 - 60, 'borde del alma, Ø236', 'middle')
     return p.svg('Pared lateral')
 def alma():
     p = P(1040, 300, .335, 520, 160); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)])
@@ -171,6 +171,7 @@ def anillos():
         c = 2 if d == 60 else 0      # chaflán contra el rodamiento, libra el radio del eje
         for s in (1, -1): p.pol([(x + c, s * d / 2), (x + L, s * d / 2), (x + L, s * D / 2), (x, s * D / 2), (x, s * (d / 2 + c))])
         if c: p.ref(x + 1, -d / 2 - 1, p.X(x) + 10, 22, 'chaflán 2 × 45°, solo de este lado')
+        if c: p.ref(x + L - 1, D / 2 - 1, p.X(x + L) + 40, 44, 'punta libre: de Ø90 a Ø85.5 a 20°, para el labio del retén', 'middle')
         p.lin((x, d / 2), (x, -d / 2), 'vis').lin((x + L, d / 2), (x + L, -d / 2), 'vis').eje(x - 8, x + L + 8); p.dh(x, x + L, 252, n(L), (-D / 2, -D / 2)).dv(p.X(x) - 12, -D / 2, D / 2, f'Ø{D}' + (' h9' if D == 90 else ''), x).dv(p.X(x + L) + 28, -d / 2, d / 2, {80: 'Ø80.1 +0.1/0', 60: 'Ø60 H7', 17: 'Ø17'}[d], x + L); p.txt(p.X(x + L / 2), 284, tx); x += 145
     return p.svg('Casquillos y arandela')
 def barras():
