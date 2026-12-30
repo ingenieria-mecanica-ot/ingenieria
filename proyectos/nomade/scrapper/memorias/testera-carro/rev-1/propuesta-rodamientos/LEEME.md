@@ -23,3 +23,5 @@
 Fuera de esa tolerancia: 0.82 a 0.84 con el eje 40 °C más caliente que el cajón y ajuste 0; 0.83 con +0.25.
 
 **Sin verificar:** pared, resalte y tapa del lado motor con empuje; ángulo real del NSK (medido en el CAD de SKF); rozamiento; temperatura real. `h4.py`, `par.py`, `par2.py`, `jt2.py` y `v.py` se corren desde `rev-1/` con los módulos de `propuesta-soporte/`.
+
+**Corrección (30 dic 2026, pregunta de Fede).** Los 7.9 kN de arriba son el empuje lateral total, cargado entero al soporte. Repartido entre el rodamiento de la punta y el soporte, con el criterio vigente (S-CR67), en fijo-libre el soporte recibe 5.6 kN: KL2 0.75, chapa del soporte 0.87 a resistencia y 1.12 en el control con oblicuidad en cada movimiento. Con los dos sujetos: 4.1 kN, 0.54, 0.65 y 0.70. La decisión D-CR52 no cambia. Cuenta: `python3 fijo_libre.py libre` (o `dos`), desde `rev-1/`; sin revisión independiente.
