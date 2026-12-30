@@ -10,11 +10,12 @@ from doc import Doc, fm, al, chequeo, tabla, estado  # noqa: E402
 import doc as _doc  # noqa: E402
 
 
-def paso(tit, exp, eq, ref):
+def paso(tit, exp, eq, ref, fig=None):
     """Orden del formato C: título, qué se calcula, ecuación en bloque, referencia."""
-    return _doc.paso(tit, eq, ref, exp)
+    return _doc.paso(tit, eq, ref, exp, fig)
 
 import calc as K  # noqa: E402
+import dibujos as G_  # noqa: E402
 
 R = json.load(open(AQUI / 'resultados.json'))
 G, GEO = R['G'], R['geo']
@@ -72,6 +73,7 @@ SUPS = ('S-UA2-1 (filetes), S-UA2-2 (contorno y agujeros sin plano de fabricaci�
 
 d = Doc('Llave superior de las columnas (ES / HS)', 'Puente recuperador Scrapper (Nómade) · unión central · UA-2',
         'Llave superior ES/HS (UA-2)', rev='3', fecha='22 de diciembre de 2026')
+d.contenido = 'union, pieza'
 d.pre = d.pre.replace(r'\begin{document}', '') + '\\usepackage{shigley-tikz}\n'
 port = [(r'Separación longitudinal entre bulones (AISC J3.6a; apartamiento aceptado, D-131)', DCR_SEP, gob.startswith('Separación'))]
 port += [(t, G[c]['dcr'], t == gob) for c, t, *_ in FILAS_E if c in ('neta_HS', 'flex_HS', 'filete_HS', 'base_HS', 'filete_ES', 'bloque', 'desliz', 'aplast', 'corte')]
@@ -94,7 +96,7 @@ Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de l
 
 \textbf{Alcance.} Bulones (corte y deslizamiento), chapas (aplastamiento y desgarro, bloque de corte, flexión, corte, sección neta), filetes chapa--columna (método elástico), separaciones y distancias a borde.
 
-\textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga de la unión. No hay piezas roscadas: no aplica el barrido de rosca.
+\textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga: en el modelo estructural ninguna fuerza variable pasa por la llave. No hay piezas roscadas: no aplica el barrido de rosca.
 
 \begin{table}[H]\centering\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
 2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\
@@ -226,17 +228,17 @@ A(r"""\section{Datos de entrada}
 La geometría se mide en el STEP del CAD (10.03, 7 dic 2026): contornos de ES y HS, centros y diámetros de los agujeros (caras cilíndricas), espesores y posición de las columnas y de las arandelas. Las dos llaves son iguales.
 
 \begin{figure}[H]\centering
-""" + vista() + r"""
+""" + G_.registrar('figura-vista', vista()) + r"""
 \caption{Vista lateral de la llave desde afuera del puente (CAD, mm). HS adelante; ES atrás, entre las dos HS. Las columnas se dibujan detrás de las chapas para mostrar el tramo de chapa que entra en ellas. Cotas desde bordes de pieza.}\label{fig:vista}\end{figure}
 
 \begin{figure}[H]\centering
-""" + corte() + r"""
+""" + G_.registrar('figura-corte', corte()) + r"""
 \caption{Corte A--A por una fila de bulones (CAD, mm): ES ($\tfrac12$″) entre las dos HS ($\tfrac14$″), bulón M20 con arandelas. Filetes con símbolo ISO 2553 (sistema A, cateto $z$); su medida es el Supuesto S-UA2-1.}\label{fig:corte}\end{figure}
 """)
 
 A(tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen',
         ['Chapas ES y HS & F-24 (IRAM-IAS U 500-42, $e\\le16$~mm) & 235 & 360 & Decisión interna D-94',
-         'Columnas CUP-E, CUP-H & Tubo 80×80×6,35, U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119',
+         'Columnas CUP-E, CUP-H & Tubo 80×80×6.35, U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119',
          'Bulones & ISO 898-1 clase 10.9, M20 & 900 ($R_{p0,2}$) & 1000 & ISO 5049-1 §6.3.1.3',
          'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'],
         '@{}p{3.0cm}p{4.9cm}ccp{2.9cm}@{}', 'Materiales.'))
@@ -318,7 +320,7 @@ A(r"""\textbf{Lectura.} La llave resiste la carga mínima con margen en todos lo
 
 # ======================================================================== 5. demanda
 A(r"""\section{Demanda}
-\textbf{Origen.} En el modelo estructural RISA-3D (V23) lo que cruza la junta es el cordón inferior y el riel HEB 120. Las columnas de las dos mitades no están unidas entre sí. La llave no recibe fuerza de análisis y se verifica con la carga mínima de la I-ESHS1.
+\textbf{Origen.} En el modelo estructural RISA-3D (V28) lo que cruza la junta es el cordón inferior y el riel HEB 120. Las columnas de las dos mitades no están unidas entre sí. La llave no recibe fuerza de análisis y se verifica con la carga mínima de la I-ESHS1.
 
 \paso{Carga mínima}{Se aplica en el plano de la junta, a la altura del baricentro $C$ de los bulones, con un ángulo $\theta$ desde la luz.}{""" + al(
     r"P &= 44\kN,\qquad F_z = P\cos\theta,\quad F_y = P\sin\theta") + r"""}{AISC 360-22, comentario J1.1; I-ESHS1}
@@ -333,6 +335,8 @@ A(r"""\section{Demanda}
 \paso{Cuerpo libre de cada chapa}{La fuerza de los bulones y la de los filetes de la misma chapa se equilibran. El momento en la cara de la columna es el de la fuerza vertical por su distancia a la junta.}{""" + al(
     r"M &= F_y\cdot79\mm = 44\cdot0{,}079\,\sin\theta = " + fm(44 * .079, 3) + r"\,\sin\theta\ \kNm") + r"""}{Equilibrio; CAD}
 
+\begin{figure}[H]\centering """ + G_.cuerpo_libre() + r"""\hspace{4mm}""" + G_.grupo(K.demanda(90), K.bulones(K.demanda(90), 1)[0]) + r"""\caption{Izquierda: cuerpo libre de la chapa ES con la carga vertical, cortada en la cara de la columna (se dibuja el extremo inferior). Derecha: fuerza que cada uno de los 20 bulones le hace a la chapa ES con esa carga.}\end{figure}
+
 \textbf{Bulones.} ES está centrada entre las dos HS: la carga en el plano no produce tracción en los bulones.
 """)
 
@@ -340,14 +344,14 @@ A(r"""\section{Demanda}
 A(r"\section{Verificaciones de resistencia}")
 # 6.1 separaciones
 A(chequeo('Separación y distancias a borde', 'Geometría del CAD', f'{fm(GEO["s_grupos"], 0)} mm', f'{fm(SEP["s_max"], 1)} mm', DCR_SEP))
-A(paso('Separación mínima', '', al(
+A(paso('Separación mínima', 'Entre centros y entre bordes de agujeros vecinos.', al(
     rf"s_{{\min}} &= \tfrac{{8}}{{3}}d = {fm(SEP['s_min'], 1)}\mm\ \le\ \min(55;\ 56) = 55\mm",
     rf"s_{{\text{{libre}}}} &= 55-22 = 33\mm \ge d = 20\mm\quad\cumple"),
     'AISC 360-22 J3.4'))
 A(paso('Distancia mínima a borde', 'Del centro del agujero al borde más cercano, incluidos los chaflanes de las esquinas.', al(
     rf"e_{{\min}} &= 26\mm\ \le\ \min({fm(GEO['edge_ES'], 1)};\ {fm(GEO['edge_HS'], 1)}) = {fm(min(GEO['edge_ES'], GEO['edge_HS']), 1)}\mm\quad\cumple"),
-    'AISC 360-22 J3.5, t.~J3.4M'))
-A(paso('Distancia máxima a borde', '', al(
+    'AISC 360-22 J3.5, t.~J3.4M', G_.bordes()))
+A(paso('Distancia máxima a borde', 'Para que las chapas no se separen en el borde.', al(
     rf"e_{{\max}} &= \min(12t;\ 150) = {fm(SEP['e_max_HS'], 1)}\mm\ \text{{(HS)}}\ \ge\ 35\mm\quad\cumple"), 'AISC 360-22 J3.6'))
 A(paso('Separación longitudinal máxima entre chapas en contacto', 'Chapas no expuestas a corrosión atmosférica (bajo carpa): caso (a), con el espesor de la chapa más delgada (HS).', al(
     rf"s_{{\max}} &= \min(24t;\ 300) = \min(24\cdot{fm(K.HS['t'], 2)};\ 300) = {fm(SEP['s_max'], 1)}\mm",
@@ -360,7 +364,7 @@ A(r'''\textbf{Apartamiento aceptado.} Se mantiene la disposición de bulones del
 g = G['corte']
 A(chequeo('Corte del bulón', est(g), k(g['dem'], 2) + ' kN', k(g['cap'], 1) + ' kN', g['dcr']))
 A(paso('Resistencia por plano', 'Rosca en el plano de corte (lado seguro).', al(
-    rf"\phi R_n &= \phi F_{{nv}} A_b = 0{{,}}75\cdot{fm(K.FNV, 0)}\cdot{fm(K.AB, 1)} = \boxed{{{k(g['cap'], 1)}\kN}}"), 'AISC 360-22 J3-1, t.~J3.2; D-93'))
+    rf"\phi R_n &= \phi F_{{nv}} A_b = 0{{,}}75\cdot{fm(K.FNV, 0)}\cdot{fm(K.AB, 1)} = \boxed{{{k(g['cap'], 1)}\kN}}"), 'AISC 360-22 J3-1, t.~J3.2; D-93', G_.corte_doble(2 * g['dem'])))
 A(paso('Demanda y uso', 'Bulón más cargado, dividido en sus dos planos de corte.', al(
     rf"V &= {k(2 * g['dem'], 2)}/2 = {k(g['dem'], 2)}\kN\qquad \text{{DCR}} = \boxed{{{fm(g['dcr'], 3)}}}\ (\text{{sin }}\phi:\ {fm(g['dcr'] * 0.75, 3)};\ n = {fm(fs_aisc(g, 0.75), 0)})"), 'AISC 360-22 J3.7'))
 # 6.5 deslizamiento
@@ -368,7 +372,7 @@ g = G['desliz']
 A(chequeo('Deslizamiento de los bulones', est(g), k(g['dem'], 2) + ' kN', k(g['cap'], 1) + ' kN', g['dcr']))
 A(paso('Resistencia al deslizamiento por bulón', 'Dos planos de deslizamiento (ES entre las dos HS), agujeros estándar.', al(
     rf"\phi R_n &= \phi\,\mu D_u h_f T_b n_s = 1{{,}}0\cdot0{{,}}30\cdot1{{,}}13\cdot1{{,}}0\cdot179\cdot2 = \boxed{{{k(g['cap'], 1)}\kN}}"),
-    'AISC 360-22 J3-4; Decisión interna D-06, D-126'))
+    'AISC 360-22 J3-4; Decisión interna D-06, D-126', G_.corte_doble(g['dem'], planos=False, T='179 kN')))
 A(paso('Demanda y uso', 'Corte total del bulón más cargado (suma de los dos planos).', al(
     rf"V &= {k(g['dem'], 2)}\kN\qquad \text{{DCR}} = \boxed{{{fm(g['dcr'], 3)}}}\ (n = {fm(fs_aisc(g, 1.0), 0)})"), 'AISC 360-22 J3.9'))
 # 6.6 ISO
@@ -380,12 +384,12 @@ A(paso('Coeficiente de alargamiento y tracción adicional admisible', f'Largo de
 A(paso('Fuerza transmisible por bulón', 'Con la reducción por la tracción adicional admisible (lado seguro: no hay tracción).', al(
     rf"T_a &= \frac{{(F_p - N_a)\,\mu\,n}}{{\nu_T}} = \frac{{(155 - {k(g['Na'], 1)})\cdot0{{,}}3\cdot2}}{{{fm(K.NU_T['I'], 2)}}} = \boxed{{{k(g['cap'], 1)}\kN}}",
     rf"T &= \frac{{V}}{{\nu}} = {k(g['dem'], 2)}\kN\qquad U = \boxed{{{fm(g['dcr'], 3)}}}\qquad n = \frac{{\nu}}{{U}} = {fm(nu / g['dcr'], 0)}"),
-    'ISO 5049-1 §6.3.1, §6.3.2, t.~12--14'))
+    'ISO 5049-1 §6.3.1, §6.3.2, t.~12--14', G_.corte_doble(g['dem'], planos=False, T='155 kN')))
 # 6.7 aplastamiento
 g = G['aplast']
 A(chequeo('Aplastamiento y desgarro en los agujeros', est(g), k(g['dem'], 2) + ' kN', k(g['cap'], 1) + ' kN', g['dcr']))
 A(paso('Distancia libre', 'En la dirección de la fuerza del bulón, en los dos sentidos (ES y HS la reciben opuestas), hasta el borde de la chapa o del agujero siguiente.', al(
-    rf"l_c &= \boxed{{{fm(g['lcl'], 1)}\mm}}\quad \text{{(chapa {g['chapa']}, }} t = {fm(g['t'], 2)}\mm)"), 'AISC 360-22 J3.11; CAD'))
+    rf"l_c &= \boxed{{{fm(g['lcl'], 1)}\mm}}\quad \text{{(chapa {g['chapa']}, }} t = {fm(g['t'], 2)}\mm)"), 'AISC 360-22 J3.11; CAD', G_.desgarro(g['lcl'], g['dem'])))
 A(paso('Resistencia', 'Deformación del agujero en servicio considerada.', al(
     rf"R_n &= \min(2{{,}}4\,d\,t\,F_u;\ 1{{,}}2\,l_c\,t\,F_u) = \min({k(g['Rb'], 1)};\ {k(g['Rt'], 1)}) \kN\qquad \phi R_n = \boxed{{{k(g['cap'], 1)}\kN}}",
     rf"\text{{DCR}} &= \frac{{{k(g['dem'], 2)}}}{{{k(g['cap'], 1)}}} = \boxed{{{fm(g['dcr'], 3)}}}\ (n = {fm(fs_aisc(g, 0.75), 0)})"),
@@ -396,29 +400,32 @@ A(chequeo('Bloque de corte', est(g), k(g['dem'], 2) + ' kN', k(g['cap'], 1) + ' 
 A(paso('Bloque que gobierna', f'Chapa {g["chapa"]}, arranque {"vertical de un grupo de 5 filas (corte por las dos columnas)" if g["dir"] == "vertical" else "a lo largo de la luz (corte por las filas extremas)"}; demanda: suma de las componentes de los bulones del bloque (lado seguro).', al(
     rf"A_{{gv}} &= {fm(g['Agv'], 0)}\mmc,\ A_{{nv}} = {fm(g['Anv'], 0)}\mmc,\ A_{{nt}} = {fm(g['Ant'], 0)}\mmc,\ U_{{bs}} = 1",
     rf"R_n &= \min(0{{,}}6F_uA_{{nv}} + U_{{bs}}F_uA_{{nt}};\ 0{{,}}6F_yA_{{gv}} + U_{{bs}}F_uA_{{nt}}) = {k(g['Rn'], 1)}\kN\qquad \phi R_n = \boxed{{{k(g['cap'], 1)}\kN}}"),
-    'AISC 360-22 J4-5'))
+    'AISC 360-22 J4-5', G_.bloque(g)))
 # 6.9 flexión de chapas
 for n_ in ('ES', 'HS'):
     g = G[f'flex_{n_}']
     A(chequeo(f'Chapa{"s" if n_ == "HS" else ""} {n_}: flexión frente a la columna', est(g), 'interacción', '1,00', g['dcr']))
-    A(paso('Esfuerzos en la sección frente a la columna', f'Sección vertical de {fm(K.H_CH, 0)} mm en la cara de la columna.', al(
-        rf"M &= {km(abs(g['Mz']))}\kNm,\qquad N = {k(abs(g['N']), 1)}\kN"), '§5'))
+    A(paso('Esfuerzos en la sección frente a la columna', f'Sección vertical de {fm(K.H_CH, 0)} mm en la cara de la columna, donde el momento es máximo. El diagrama corresponde a la carga vertical; los saltos de $M$ son el par de las fuerzas horizontales de cada columna de bulones.', al(
+        rf"M &= {km(abs(g['Mz']))}\kNm,\qquad N = {k(abs(g['N']), 1)}\kN"), 'Sección 6 (Demanda)', G_.esfuerzos()))
     A(paso('Resistencia a flexión en el plano', f'Barra rectangular; $L_b$ de la cara de la columna al primer agujero = {fm(g["Lb"], 0)} mm.', al(
-        rf"\frac{{L_b d}}{{t^2}} &= {fm(g['lam'], 0)}\ \Rightarrow\ \text{{{g['rama']}}}:\quad \phi M_n = \boxed{{{km(g['phiMn'], 1)}\kNm}}"), 'AISC 360-22 F11'))
-    A(paso('Interacción', '', al(
+        rf"\frac{{L_b d}}{{t^2}} &= {fm(g['lam'], 0)}\ \Rightarrow\ \text{{{g['rama']}}}:\quad \phi M_n = \boxed{{{km(g['phiMn'], 1)}\kNm}}"), 'AISC 360-22 F11', G_.seccion(abs(g['Mz']) / (K.ES['t'] * K.H_CH ** 2 / 6), abs(g['Mz']))))
+    A(paso('Interacción', 'Suma del uso a carga axil y del uso a flexión.', al(
         rf"U &= \frac{{N}}{{2\,\phi P_n}} + \frac{{M}}{{\phi M_n}} = \frac{{{k(abs(g['N']), 1)}}}{{2\cdot{k(0.9 * K.FY * K.H_CH * (K.ES['t']), 0)}}} + \frac{{{km(abs(g['Mz']))}}}{{{km(g['phiMn'], 1)}}} = \boxed{{{fm(g['dcr'], 3)}}}\ (n = {fm(fs_aisc(g, 0.9), 1)})"),
         'AISC 360-22 H1-1b; I-ESHS2'))
     gi = G[f'iso_chapa_{n_}']
     A(paso('Control ISO', 'Tensión en la sección bruta contra $F_y$.', al(
         rf"\sigma &= {fm(gi['dem'], 1)}\MPa\qquad U_{{ISO}} = \frac{{{fm(gi['dem'], 1)}}}{{235}} = \boxed{{{fm(gi['dcr'], 3)}}}\ ({est_corto(gi)};\ n = {fm(NU_I / gi['dcr'], 2)})"),
         'ISO 5049-1 §5.3'))
+    sg_ = abs(g['Mz']) / (K.ES['t'] * K.H_CH ** 2 / 6) + abs(g['N']) / (K.ES['t'] * K.H_CH); ta_ = abs(K.secciones(K.demanda(g['ang']), 1)[n_]['V']) / (K.ES['t'] * K.H_CH); m_ = math.hypot(sg_ / 2, ta_)
+    A(paso('Tensiones principales en el borde de la chapa', 'Lectura del estado de tensión, con la tensión de flexión del borde y el corte medio (lado seguro: en el borde el corte es nulo).', al(
+        rf"\sigma_1,\,\sigma_2 &= \frac{{\sigma}}{{2}} \pm \sqrt{{\left(\frac{{\sigma}}{{2}}\right)^2 + \tau^2}} = {fm(sg_ / 2 + m_, 1)};\ {fm(sg_ / 2 - m_, 1)}\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', G_.mohr(sg_, ta_, ancho=4.6)))
 # 6.10 corte de chapas
 g, g2 = G['cortey_HS'], G['corter_HS']
 A(chequeo('Chapas ES y HS: corte', est(g2), k(g2['dem'], 2) + ' kN', k(g2['cap'], 1) + ' kN', g2['dcr']))
 A(paso('Fluencia y rotura por corte', 'Corte resultante sobre la sección de 740 mm; ES y el par HS tienen el mismo espesor total.', al(
     rf"\phi R_n &= 1{{,}}0\cdot0{{,}}6F_yA_{{gv}} = {k(g['cap'], 1)}\kN\qquad \text{{DCR}} = {fm(g['dcr'], 3)}",
     rf"\phi R_n &= 0{{,}}75\cdot0{{,}}6F_uA_{{nv}} = 0{{,}}75\cdot0{{,}}6\cdot360\cdot{fm(g2['Anv'], 0)} = {k(g2['cap'], 1)}\kN\qquad \text{{DCR}} = \boxed{{{fm(g2['dcr'], 3)}}}"),
-    'AISC 360-22 J4-3, J4-4'))
+    'AISC 360-22 J4-3, J4-4', G_.seccion_neta(bruta=True)))
 # 6.11 sección neta
 for n_ in ('ES', 'HS'):
     g = G[f'neta_{n_}']
@@ -426,18 +433,18 @@ for n_ in ('ES', 'HS'):
     A(paso('Tensión en la sección neta', 'Sección por la columna de agujeros, con el momento de la cara de la columna (lado seguro).', al(
         rf"\sigma &= \frac{{|N|}}{{A_n}} + \frac{{|M|}}{{S_n}} = \boxed{{{fm(g['dem'], 1)}\MPa}},\qquad A_n = {fm(g['An'], 0)}\mmc,\ S_n = {fm(g['Sn'] / 1e3, 1)}\cmc",
         rf"\phi F_u &= 0{{,}}75\cdot360 = 270\MPa\qquad \text{{DCR}} = \boxed{{{fm(g['dcr'], 3)}}}\ (n = {fm(fs_aisc(g, 0.75), 2)})"),
-        'AISC 360-22 J4-2'))
+        'AISC 360-22 J4-2', G_.seccion_neta()))
 # 6.12 filetes
 for n_ in ('ES', 'HS'):
     g = G[f'filete_{n_}']; gb = G[f'base_{n_}']
     A(chequeo(f'Filetes de {n_} a la columna', est(g), fm(g['q'], 0) + ' N/mm', fm(g['phiRn'], 0) + ' N/mm', g['dcr']))
     A(paso('Fuerza por unidad de largo', f'Método elástico del grupo de filetes ({"dos líneas de 740 mm, una por cara de ES" if n_ == "ES" else "dos líneas de 740 mm, cara exterior de cada HS"}; largo total {fm(g["Lw"], 0)} mm) con la fuerza y el momento trasladados a su baricentro.', al(
         rf"q(\mathbf{{r}}) &= \frac{{\mathbf{{F}}}}{{L}} + \boldsymbol{{\omega}}\times\mathbf{{r}},\qquad \textstyle\sum q\,ds = \mathbf{{F}},\ \sum \mathbf{{r}}\times q\,ds = \mathbf{{M}}_G\qquad q_{{\max}} = \boxed{{{fm(g['q'], 0)}\,\mathrm{{N/mm}}}}"),
-        'AISC Manual, parte 8 (método elástico)'))
-    A(paso('Resistencia del filete', '', al(
+        'AISC Manual, parte 8 (método elástico)', G_.cordones(g['q'], n_)))
+    A(paso('Resistencia del filete', 'Rotura por corte en la garganta, por unidad de largo.', al(
         rf"a &= 0{{,}}707\,z = {fm(g['a'], 2)}\mm\qquad \phi R_n = 0{{,}}75\cdot0{{,}}60\,F_{{EXX}}\,a = \boxed{{{fm(g['phiRn'], 0)}\,\mathrm{{N/mm}}}}",
         rf"\text{{DCR}} &= \boxed{{{fm(g['dcr'], 3)}}}\ (\text{{sin }}\phi:\ {fm(g['dcr'] * 0.75, 3)};\ n = {fm(fs_aisc(g, 0.75), 1)})"),
-        'AISC 360-22 J2-4, t.~J2.5 ($k_{ds}=1$); Supuesto S-UA2-1'))
+        'AISC 360-22 J2-4, t.~J2.5 ($k_{ds}=1$); Supuesto S-UA2-1', G_.filete(6)))
     A(paso('Control ISO', 'Tensión en la garganta contra la admisible ×$\\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).', al(
         rf"\tau_w &= {fm(g['tw'], 1)}\MPa\qquad \tau_{{w,adm}}\,\nu = {fm(g['iso'], 1)}\MPa\qquad U_{{ISO}} = \boxed{{{fm(g['Uiso'], 3)}}}\ (n = {fm(g['n'], 1)})"),
         'ISO 5049-1 §6.1, t.~10'))
@@ -446,6 +453,15 @@ for n_ in ('ES', 'HS'):
         'AISC 360-22 J4-4'))
 
 # ======================================================================== 7. supuestos
+A(r"""\section{Propuestas}\label{sec:prop}
+La única verificación por encima de 1 es la separación máxima entre los dos grupos de bulones. La disposición del CAD se mantiene (Decisión interna D-131); la alternativa queda calculada.
+
+\begin{table}[H]\centering\small\caption{Alternativa para la separación máxima.}
+\begin{tabular}{@{}lp{6.6cm}ccl@{}}\toprule Opción & Qué cambia & Separación & DCR & Estado\\\midrule
+Vigente & Dos grupos de 5 filas & """ + fm(GEO['s_grupos'], 0) + r"""~mm & """ + fm(DCR_SEP, 2) + r""" & Aceptada, D-131\\
+A & Una fila más de 2 bulones M20, a la mitad entre los dos grupos & """ + fm(GEO['s_grupos'] / 2, 0) + r"""~mm & """ + fm(GEO['s_grupos'] / 2 / SEP['s_max'], 2) + r""" & Verifica\\\bottomrule\end{tabular}\end{table}
+""")
+
 A(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{@{}lp{9.6cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-UA2-1 & Filetes de 6~mm: ES en sus dos caras y HS en su cara exterior, contra la cara de la columna que mira a la junta, en todo el alto (740~mm). No se cuentan los filetes de la cara interior de HS ni los de la cara exterior de la columna (lado seguro). El CAD no tiene cordones modelados. & A verificar con el plano de soldadura\\
@@ -465,7 +481,7 @@ I-ESHS2 & Interacción lineal de flexión y axial en las chapas. & Pendiente de 
 \item AISC 360-22, \emph{Specification for Structural Steel Buildings}, 1 ago 2022.
 \item ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}.
 \item IRAM-IAS U 500-42:2000 y U 500-2592:2005.
-\item RISA-3D, modelo Scrapper V23 (22 dic 2026).
+\item RISA-3D, modelo Scrapper V28 (29 dic 2026).
 \item CAD 10.03 Scrapper, STEP del 7 dic 2026.
 \end{enumerate}
 """)
