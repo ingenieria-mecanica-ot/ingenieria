@@ -608,7 +608,7 @@ Bulón & $x$ [mm] & $z$ [mm] & $v_i$ [kN] & $t_i$ [kN]\\\midrule
 \paso{Control de equilibrio}{Los residuos son nulos. La tracción de los bulones se equilibra con el empuje $C$ en los bordes comprimidos; la compresión $F_y$ pasa directa a la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\left|\sum \vec S_i + \vec F_h\right| &= 0.000\N,\quad \left|\sum (\vec r_i \times \vec S_i)_y + M_{C,y}\right| = 0.000\Nmm\\[2pt]
 C_x &= \sum t_{x,i} = 10.05\kN,\quad C_z = \sum t_{z,i} = 3.03\kN\\[2pt]
 \sum t_i - C_x - C_z &= 13.08 - 10.05 - 3.03 = 0.00\kN\end{aligned}$\par\vspace{2pt}}{Autocontrol de calc.py (todas las combinaciones que gobiernan)}
-\section{Verificaciones de resistencia}
+\needspace{26\baselineskip}\section{Verificaciones de resistencia}
 \chequeo{B1 · Corte del bulón}{Izquierda, LC~17 (caso I, $\nu = 1.50$), nudo N373}{3.6 kN}{106.0 kN}{0.03}{\okbox}
 \pasoesq{Resistencia a corte}{Rosca en el plano de corte (Supuesto S-UA6-01).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\,F_{nv}\,A_b = 0.75\cdot450\cdot314.2/1000 = \boxed{106.0\kN}\\[2pt]
 U &= v/\phi R_n = 3.6/106.0 = \boxed{0.034}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1}{\begin{tikzpicture}[x=0.01295cm,y=0.01295cm,font=\scriptsize]
