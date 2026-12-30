@@ -17,7 +17,21 @@ if MODO:                                                            # empuje sin
         return x
     pathlib.Path.read_text = _lee; sys.path.insert(0, str(pathlib.Path(__file__).parent))
     s=re.sub(r"\bassert ([^;\n#]*)",lambda m:"_=("+m[1].rstrip()+")  ",s)
-g={'__file__':p,'__name__':'calculo'}
+if 'estados' in sys.argv:                                          # fatiga del soporte y de los M12 por estados que conviven: traslación (par ±TN) y carro frenado (par del freno), con el signo del empuje de RISA
+    def cam(a, b):
+        global s
+        assert s.count(a) == 1, a; s = s.replace(a, b)
+    cam("HSR = {m: _hs(m) for m in sorted({z['m'] for z in _mI})}", """def _ext(m, tr):
+    o = []; OT = {'M508': 'M509', 'M511': 'M510'}
+    for z in _mI:
+        if z['m'] == m and (not tr or z['lc'] in (14, 15)):
+            E_ = n.d[z['p']]['E']; q = E_[m][str(z['lc'])]['I'][2] / 1.5; t_ = q + E_[OT[m]][str(z['lc'])]['I'][2] / 1.5; t_ = float(np.sign(t_)) * max(abs(t_) - MUF * max(E_[OT[m]][str(z['lc'])]['I'][0], 0.) / 1.5, 0.); w_ = z['H'] / 1.5 - max(abs(q), abs(t_)); assert w_ > -1e-9; o += [q - w_, q + w_, t_ - w_, t_ + w_]
+    return min(o), max(o)
+_ms = sorted({z['m'] for z in _mI}); HSR = {m: _ext(m, False) for m in _ms}; HST = {m: _ext(m, True) for m in _ms}; TFR = max(100 * abs(sum(n.d[z['p']]['E'][r][str(z['lc'])]['I'][1] for r in ('M508', 'M509', 'M510', 'M511'))) / 1.5 for z in _mI if z['lc'] not in (14, 15)); print('extremos', HSR, HST, 'par del freno', TFR, 'TN', TN)""")
+    cam("print('caso I, empuje con signo", "FRT = {k: max(abs(np.subtract(*(rueda(_zm, k, 1, i_, cl, er, u0, h)[0] for h in HST[m]))) for m in HST for i_ in (None, 0, 1) for cl in (.06, .12) for er in (-E_ARM, 0., E_ARM) for u0 in (-U_AR, U_AR)) for k in KK}; print('FR', FR, 'FRT', FRT)\nprint('caso I, empuje con signo")
+    cam("for k_, m in (('R', 2.), ('H', 1.))", "for k_, m in (('R', 2.), ('R', 1 + TFR / TN), ('H', 1.))"); cam("(FR if m == 2 else FZ1)", "(FRT if m == 2 else FR if m > 1 else FZ1)")
+    cam("print('caso I, empuje con signo por rueda'", "_z1 = [z for z in n.C12 if z['nu'] == 1.5]; print('M12 cat G, caso I con su parte', max(_v12(z['R'] / 1.5, a) + a / 6 for z in _top([z for z in _z1 if z['mot']], _q12, 4) + _top([z for z in _z1 if not z['mot']], _q12, 4) for k in (KK if z['mot'] else (1.,)) for a in [max(reparte(z, k)[3:])]) * 1e3 / AT12 / FSG(NC))\nprint('caso I, empuje con signo por rueda'")
+g={'__file__':p,'MUF':0. if MODO in (None,'eje') else float(MODO[3:] or .25),'__name__':'calculo'}
 exec(compile(s,p,'exec'),g)
 print('UAR',g['U_AR'],'FZ',g['FZ'],g['FZ1'])
 for r in g['R']:

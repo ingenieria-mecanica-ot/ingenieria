@@ -31,4 +31,9 @@ Fuera de esa tolerancia: 0.82 a 0.84 con el eje 40 °C más caliente que el caj�
 - Excavación, sin motores: RISA da en la rueda sin motor hasta 7.06 kN (caso II) y 3.78 (caso I) con solo 8.6 kN de peso. Con rozamiento 0.25 (ISO 5049-1, 3.3.4) el resto puede pasar a la rueda con motor: 6.0 y 2.7 kN.
 - Con eso, límite 0.80 (vigente, dos sujetos, fijo-libre): KL2 a lo largo 0.54, 0.40, 0.41; chapa a resistencia 0.65, 0.52, 0.52; raíz a fatiga 0.61, 0.65, 0.66; control del pie 0.70, 0.54, 0.78 (límite 1.00). **Alma del cajón donde termina el fondo, fatiga: 0.75, 0.85, 0.85:.** Esa fila suma máximos que no conviven (par del motor y empuje de excavación, con el carro frenado). Por estados (`alma_fondo.py`) da 0.59 como máximo, con y sin rozamiento. Falta la revisión independiente.
 - Cota extrema, todo el eje en una pestaña sin rozamiento: 8.15 kN; dos sujetos 0.86 en la raíz, fijo-libre 1.12; alma del cajón 1.10.
-- La parte de excavación no pasó por el revisor.
+- **Revisor, 30 dic:** el 0.25 de ISO 5049-1 §3.3.4 es la tracción de ruedas motrices, no una retención lateral garantizada: restarlo queda del lado inseguro. Falta además el giro en excavación. Techo que se adopta para calcular: mu = 0 más giro, 5.24 kN (caso I) y 8.41 kN (caso II), igual en las ruedas con y sin motor. Reemplaza los números de arriba con rozamiento.
+- Resistencia con ese techo: dos sujetos, máximo 0.79; fijo-libre no verifica (cara vertical 0.87).
+- Fatiga por estados que conviven (`fijo_libre.py <dos|libre> eje estados`): raíz de la chapa 0.77 con los dos sujetos y 1.06 en fijo-libre; final del cordón del nervio 0.78 y 1.07. Sin separar estados: 0.89 y 1.26.
+- Alma del cajón donde termina el fondo: el script suma flexión y vuelco con el mismo signo. Con los signos físicos, el revisor obtiene 0.53, y 0.70 con el empuje invertido: verifica.
+- **Abierto: 6 M12 del alojamiento, fatiga sin contar la precarga, 0.94 con ese techo** (0.91 con la parte del empuje que toma cada rodamiento; 0.79 con rozamiento 0.14; 0.67 con 0.25). A estudiar: 8 M12.
+- Sin revisar por el revisor: el emparejamiento de estados del soporte.
