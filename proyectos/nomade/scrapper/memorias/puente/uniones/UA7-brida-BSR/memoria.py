@@ -518,7 +518,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
           + paso('Control de equilibrio del grupo de bulones', al(*eq), 'Combinación del chequeo «Bulón a corte»',
                  'La suma de las fuerzas de los bulones devuelve la acción aplicada.'))
     # verificaciones
-    d.add(r"\section{Verificaciones de resistencia}" + "\n" + r"\subsection{Bulones y rosca}" + "\n" + b_bulon()
+    d.add(r"\needspace{26\baselineskip}\section{Verificaciones de resistencia}" + "\n" + r"\subsection{Bulones y rosca}" + "\n" + b_bulon()
           + r"\subsection{Separaciones y distancias a borde}" + "\n" + tabla('Dato & Valor & Mínimo / máximo & Norma & Estado', [
               f"Separación entre bulones & {fm(G['sep'], 0)} & $\\ge 2\\tfrac23 d$ = 53.3 & AISC J3.4 & {estado(53.3 / G['sep'])}",
               f"Borde (recto) & {fm(G['borde'], 0)} & $\\ge$ 26 & AISC t.J3.4M & {estado(26 / G['borde'])}",

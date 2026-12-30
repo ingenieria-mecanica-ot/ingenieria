@@ -2,7 +2,7 @@
 sección que la verificación a resistencia; rango y ciclos de lib/fatiga.py. UA-2 y UA-3: el modelo no les pasa fuerza (sin rango).
 Chapas de las juntas de deslizamiento crítico: bruta 2.1 B, rige; neta 1.5 C, control (campo «control», no entra en el uso); alma del riel: 1.5 C.
 Bulones pretensados a 179 kN (D-126): 20 % de la tracción cíclica (3.4), categoría G; el corte va por fricción y se controla en las chapas.
-Uso: PUENTE_V23=<carpeta> python3 fatiga_uniones.py [UA1 …]   -> fatiga_uniones.json"""
+Uso: PUENTE_V28=<carpeta> python3 fatiga_uniones.py [UA1 …]   -> fatiga_uniones.json"""
 import importlib.util, json, math, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context

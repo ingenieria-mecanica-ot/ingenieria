@@ -97,7 +97,7 @@ def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
     corte = abs(sx) < .15 * r and txy > 0          # el punto queda bajo el rótulo del eje tau: se corre al costado del círculo
     e.tex(sx + (.72 if corte else .05) * r, txy * .75 if corte else txy + (.05 if abs(txy) > .3 * r else .6) * r, f'({sx:.0f}, {txy:.0f})', 'south west', R)
     e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, rf'$\sigma_1={c + r:.0f}$', 'south west').tex(c - r - .04 * r, .03 * r, rf'$\sigma_2={round(c - r) + 0:.0f}$', 'south east')
-    e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
+    e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north' if abs(c) > .75 * r or abs(c) < .05 * r else 'north west' if c > 0 else 'north east'); return '% esq:mohr\n' + e.out()
 def principales(sx, txy, sy=0.):
     """Centro, radio y ángulo (grados) de la dirección principal. Shigley 11.ª ed. SI, ec. 3-10, 3-13 y 3-14."""
     return (sx + sy) / 2, math.hypot((sx - sy) / 2, txy), math.degrees(math.atan2(2 * txy, sx - sy)) / 2
@@ -112,10 +112,10 @@ def elemento(sx, txy, sy=0., ancho=3.2, n='elemento'):
     if sy: e.tex(.12, 1.95, f'{abs(sy):.0f}', 'west', R)
     if txy: e.tex(-1.2, 1.2, rf'$\tau={abs(txy):.0f}$', 'south east', Z)
     return '% esq:tensiones\n' + e.out()
-def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
+def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None, todos=True):
     """Diagramas apilados de esfuerzos internos, alineados bajo el esquema de la pieza. curvas: [(símbolo, unidad, [(x, valor), ...])], x en la misma
     unidad; un salto son dos puntos con igual x. marcas: [(x, rótulo)] secciones que se verifican.
-    viga: dict(apoyo='izq'|'der'|None, cargas=[(x, rótulo, +1 hacia arriba | -1 hacia abajo)], nombre) dibuja arriba la pieza con sus cargas.
+    viga: dict(apoyo='izq'|'der'|None, cargas=[(x, rótulo, +1 hacia arriba | -1 hacia abajo[, 'izq': rótulo a la izquierda])], nombre) dibuja arriba la pieza con sus cargas.
     Los valores salen del cuerpo libre o del modelo estructural; acá no se calcula nada."""
     xs = [x for _, _, P in curvas for x, _ in P]; a, b = min(xs), max(xs); L = b - a; e = E(ancho, a - .34 * L, b + .22 * L, n); u = 1 / e.k; H = .8 * u; y = 0
     if viga:
@@ -123,9 +123,9 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
         if viga.get('apoyo'):
             x = a if viga['apoyo'] == 'izq' else b; g = -1 if viga['apoyo'] == 'izq' else 1
             e.linea((x, -.45 * u), (x, .45 * u)).raw(rf'\path[pattern={{Lines[angle=45,distance=3pt,line width=0.3pt]}},pattern color=black!60] {pt((x, -.45 * u))} rectangle {pt((x + g * .16 * u, .45 * u))};')
-        for x, tx, sg in viga.get('cargas', ()):
+        for x, tx, sg, *iz in viga.get('cargas', ()):
             p0, p1 = ((x, h / 2 + .62 * u), (x, h / 2 + .03 * u)) if sg < 0 else ((x, -h / 2 - .62 * u), (x, -h / 2 - .03 * u)); e.fle(p0, p1)
-            e.tex(x + .05 * u, p0[1], tx, 'south west' if sg < 0 else 'north west', R)
+            e.tex(x + (-.05 if iz else .05) * u, p0[1], tx, ('south' if sg < 0 else 'north') + (' east' if iz else ' west'), R)
         if viga.get('nombre'): e.tex(a - .2 * u if viga.get('apoyo') == 'izq' else a - .05 * u, 0, viga['nombre'], 'east')
         y = -.75 * u
     y0 = y
@@ -135,12 +135,13 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
         e.macizo([(P[0][0], y)] + q + [(P[-1][0], y)], Z, .14).linea(*q, c=Z).linea((a, y), (b, y), e='semithick')
         e.linea((P[0][0], y), q[0], e='thin', c=Z).linea((P[-1][0], y), q[-1], e='thin', c=Z)                 # cierre vertical en los extremos
         e.tex(a - .1 * u, y + (up + dn) / 2, f'${nom}$ ({un})', 'east').tex(b + .05 * u, y, '0', 'west', 'black!60')
-        vis = []; rot = P if len(P) <= 8 else [P[0], P[-1], max(P, key=lambda p: abs(p[1]))]          # curva con muchos puntos: extremos y máximo
+        vis = []; rot = P if todos and len(P) <= 8 else [P[0], P[-1], max(P, key=lambda p: abs(p[1]))]          # curva con muchos puntos, o todos=False: extremos y máximo
         for x, v in sorted(rot, key=lambda p: -abs(p[1])):
             if abs(v) > .12 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
                 vis.append((x, v)); d = 2 if abs(v) < 10 else 1 if abs(v) < 100 else 0
                 medio = x not in (a, b) and any(abs(x - z) < 1e-9 for z, _ in marcas)          # la línea de la sección marcada no cruza el rótulo
-                e.tex(x + (.04 * u if x == a or medio else -.04 * u if x == b else 0), y + v / m * H + (.04 if v > 0 else -.04) * u, f'${v:.{d}f}$', ('south' if v > 0 else 'north') + (' west' if x == a or medio else ' east' if x == b else ''), R if abs(v) == m else N)
+                op = x in (a, b) and .12 * m < abs(v) < .5 * m; s = (v > 0) != op          # valor chico en el extremo: del otro lado del eje, para no pisar la curva
+                e.tex(x + (.04 * u if x == a or medio else -.04 * u if x == b else 0), y + (0 if op else v / m * H) + (.04 if s else -.04) * u, f'${v:.{d}f}$', ('south' if s else 'north') + (' west' if x == a or medio else ' east' if x == b else ''), R if abs(v) == m else N)
         y += dn - .3 * u
     for x, tx in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0 + .2 * u))} -- {pt((x, y))};').tex(x, y - .03 * u, tx, 'north')
     return '% esq:diagramas\n' + e.out()
@@ -171,7 +172,8 @@ def sn(C, n, S, FSR, FTH, cat, ancho=5.0, exp=1 / 3, k=6900., extra=()):
     e.tex(2.75, -.32, 'ciclos', 'north east').tex(.06, top + .2, r'$S$ (MPa)', 'north west')
     e.tex(2.75, top + .2, f'categoría {cat}', 'north east')
     x = lx(n); e.raw(rf'\draw[very thin,dashed] {pt((x, 0))} -- {pt((x, ly(F(n))))} -- {pt((0, ly(F(n))))};').raw(rf'\draw[very thin,dashed,{R}] {pt((0, ly(Sd)))} -- {pt((x, ly(Sd)))}; \fill[{R}] {pt((x, ly(Sd)))} circle (.045);')
-    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', 'east').tex(-.05, ly(Sd), f'{S:.0f}', 'east', R); return '% esq:fatiga\n' + e.out()
+    jun = abs(ly(F(n)) - ly(Sd)) < .28; ar = ly(Sd) > ly(F(n))                    # dos valores casi iguales: un rótulo arriba y otro abajo
+    e.tex(-.05, ly(F(n)), f'{FSR:.0f}', ('north east' if ar else 'south east') if jun else 'east').tex(-.05, ly(Sd), f'{S:.0f}', ('south east' if ar else 'north east') if jun else 'east', R); return '% esq:fatiga\n' + e.out()
 def ciclo(s, t, ancho=4.6, inv=True):
     """Tensión en una vuelta: se invierte (inv) o va de 0 al máximo."""
     e = E(ancho, -1.6, 7.2, 'ciclo'); f = (lambda x: 1.3 * math.sin(x)) if inv else (lambda x: .9 * (1 - math.cos(x))); e.fle((0, 0), (7, 0), c=N, e='thin').fle((0, -1.7 if inv else -.3), (0, 2.3), c=N, e='thin').tex(6.9, -.12, 'giro' if inv else 'tiempo', 'north east').tex(.15, 2.3, r'$\sigma$', 'north west')

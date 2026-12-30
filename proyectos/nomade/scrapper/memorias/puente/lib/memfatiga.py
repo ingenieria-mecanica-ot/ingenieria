@@ -138,7 +138,7 @@ def sensibilidad(nombre, fm):
     m = [r for k, r in C.items() if not k.endswith('.metal_base')]; u = max((r['U'] for r in m), default=0); n = sum(r['U'] > 1 for r in m)
     fin = f'{n} verificaciones superan 1 y la mayor llega a {fm(u, 2)}' if n > 1 else f'una verificación supera 1 y llega a {fm(u, 2)}' if n else f'la mayor llega a {fm(u, 2)} y todas verifican'
     return (r"\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, " + fin + ('. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma' if n else '') +
-            ('. Queda abierto un control por elementos finitos de la chapa G1' if t == 'J1' else '') + r". \hfill\textit{Decisión interna D-134}" + '\n')
+            ('. El control de la chapa G1 por simulación, pendiente, va en documento aparte' if t == 'J1' else '') + r". \hfill\textit{Decisión interna D-134}" + '\n')
 
 
 def seccion(R, fm, tabla, chequeo, paso, al, extra=''):

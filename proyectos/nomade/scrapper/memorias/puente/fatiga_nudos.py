@@ -1,7 +1,7 @@
 """Fatiga (AISC 360-22 Apéndice 3) de los nudos NS-1 a NS-10: cada filete, chapa y barra con su categoría y su rango (D-122, D-123, D-125, D-127).
 Se corre el mismo cálculo de la verificación a resistencia para cada estado del ciclo y se registra el campo q(r) completo de
 cada grupo de filetes (verif.grupo) o las cuatro esquinas de la sección efectiva (verif.k5); después se toma el rango por punto.
-Uso: PUENTE_V23=<carpeta .txt.xz> python3 fatiga_nudos.py [tipos…]   -> fatiga_nudos.json"""
+Uso: PUENTE_V28=<carpeta .txt.xz> python3 fatiga_nudos.py [tipos…]   -> fatiga_nudos.json"""
 import json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context

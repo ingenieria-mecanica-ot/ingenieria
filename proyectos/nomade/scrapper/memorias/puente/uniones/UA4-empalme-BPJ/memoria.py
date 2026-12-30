@@ -322,7 +322,7 @@ Los esfuerzos salen del reporte del modelo estructural: fuerzas del extremo J de
             caption='Esfuerzos del riel en la junta de las combinaciones que gobiernan (kN, kN\\,m; $\\times\\nu$).', size='scriptsize'))
 
     # ---------- 7. verificaciones
-    A(r"\section{Verificaciones de resistencia}" + "\n")
+    A(r"\needspace{26\baselineskip}\section{Verificaciones de resistencia}" + "\n")
     for k, v in R.items():
         if v['norma'] != 'AISC':
             continue

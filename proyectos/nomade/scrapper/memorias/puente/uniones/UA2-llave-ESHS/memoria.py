@@ -341,7 +341,7 @@ A(r"""\section{Demanda}
 """)
 
 # ======================================================================== 6. verificaciones
-A(r"\section{Verificaciones de resistencia}")
+A(r"\needspace{26\baselineskip}\section{Verificaciones de resistencia}")
 # 6.1 separaciones
 A(chequeo('Separación y distancias a borde', 'Geometría del CAD', f'{fm(GEO["s_grupos"], 0)} mm', f'{fm(SEP["s_max"], 1)} mm', DCR_SEP))
 A(paso('Separación mínima', 'Entre centros y entre bordes de agujeros vecinos.', al(

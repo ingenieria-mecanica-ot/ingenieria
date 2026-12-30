@@ -281,7 +281,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
                  'Autocontrol de calc.py (todas las combinaciones que gobiernan)', 'Los residuos son nulos. La tracción de los bulones se equilibra con el empuje $C$ en los bordes comprimidos; la compresión $F_y$ pasa directa a la base.'))
 
     # 6 verificaciones
-    d.add(r"\section{Verificaciones de resistencia}" + "\n")
+    d.add(r"\needspace{26\baselineskip}\section{Verificaciones de resistencia}" + "\n")
     # B1
     r = E['B1']; nu = NU[r['caso']]
     d.add(chequeo('B1 · Corte del bulón', comb(r), f"{kN(r['v'])} kN", f"{kN(r['cap'])} kN", r['dcr']))

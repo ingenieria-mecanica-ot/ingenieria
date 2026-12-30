@@ -1,6 +1,6 @@
-"""Resistencia (AISC 360-22 LRFD) de los nudos NS-1 a NS-10 con las dos variantes de RISA V23: peor DCR por chequeo.
+"""Resistencia (AISC 360-22 LRFD) de los nudos NS-1 a NS-10 con RISA V28: peor DCR por chequeo.
 Cada chequeo usa una sola posición y combinación; entre variantes no se mezcla nada, se informa la que gobierna.
-Uso: PUENTE_V23=<carpeta .txt.xz> python3 resistencia_nudos.py [tipos…]   -> resistencia_nudos.json"""
+Uso: PUENTE_V28=<carpeta .txt.xz> python3 resistencia_nudos.py [tipos…]   -> resistencia_nudos.json"""
 import importlib.util, json, sys, os
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
@@ -18,7 +18,6 @@ def cargar(t, d):
     if t in ('C', 'D', 'E', 'F', 'F2'):
         import simples as S
         c = S.TIPOS[t]
-        d['M']['M633'] = d['M']['M633'][:2] + ('1_Cruces Verticales C80',)    # 4.ª rama del cruce N527: diagonal con nombre de transversal en RISA
         T = dict(id=t, roles=S.roles_simple, cartelas=[], caras=c['caras'], k5=[], fop=lambda e: 0.0)
         return (lambda d, lc, n, cs: TP.eval_nudo(T, d, lc, n, cs)), [n for y in (c['y'] if isinstance(c['y'], tuple) else (c['y'],)) for n in ND.nudos_por_firma(d, y, c['firma'])]
     sp = importlib.util.spec_from_file_location('nudo_' + t, AQUI / 'nudos' / t / 'calc.py')

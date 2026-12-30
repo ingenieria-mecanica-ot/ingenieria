@@ -104,8 +104,8 @@ def desgarro(lc, V, ancho=4.0):
 
 def tension_alto(H, sN, sM, M, ancho=4.8):
     """Tensión normal en el alto de la chapa, en la cara de la columna: flexión más axial."""
-    e = E(ancho, -150 * H / 250, 240 * H / 250, 'tension chapa'); h = H / 2; f = H / 250; a, b = sM + sN, sN - sM; k = 70 * f / max(abs(a), abs(b))
-    e.linea((0, -h), (110 * f, -h)).linea((0, h), (110 * f, h)).zig((110 * f, -h), (110 * f, h)); y0 = -sN / sM * h
+    e = E(ancho, -150 * H / 250, 240 * H / 250, 'tension chapa'); h = H / 2; f = H / 250; a, b = sM + sN, sN - sM; k = 70 * f / max(abs(a), abs(b), 1e-9)
+    e.linea((0, -h), (110 * f, -h)).linea((0, h), (110 * f, h)).zig((110 * f, -h), (110 * f, h)); y0 = -sN / sM * h if a * b < 0 else 0
     if a * b < 0: e.macizo([(0, y0), (-a * k, h), (0, h)], R, .18).macizo([(0, y0), (-b * k, -h), (0, -h)], Z, .18)
     else: e.macizo([(0, -h), (-b * k, -h), (-a * k, h), (0, h)], R, .18)
     e.linea((-a * k, h), (-b * k, -h), e='semithick').linea((0, -h), (0, h), e='very thick', c=R)

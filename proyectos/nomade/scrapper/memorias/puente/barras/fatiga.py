@@ -6,7 +6,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / 'lib'))
 import base as B, fatiga as F
 
-PORTICO = {'M232', 'M633'}                                                # cruces verticales del pórtico central: 50×50 en el modelo, con nombre de grupo de 80×80
+PORTICO = set()
 
 
 def main():
