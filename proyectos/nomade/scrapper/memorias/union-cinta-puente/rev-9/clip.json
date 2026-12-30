@@ -1,0 +1,690 @@
+{
+ "checks": [
+  {
+   "id": "CW",
+   "titulo": "Clip: cordón de la base (filete 6)",
+   "ref": "AISC 360-22 J2.4 (J2-4)",
+   "que": "El cordón une la base del clip con el asiento y toma el levantamiento, el empuje transversal y el roce de la cinta.",
+   "U": 0.19565274429090795,
+   "dcr": 0.196,
+   "dem": "42.3~MPa",
+   "cap": "216.0~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Grupo de cordones de la base",
+     "e": "Filete de 6 en el fondo, los dos lados y el chaflán de la base; nunca del lado del ala. El centro del grupo se mide desde el eje del poste.",
+     "q": [
+      "a &= 0{,}707\\cdot6 = 4.24\\,\\mathrm{mm},\\qquad L_w = 163.8\\,\\mathrm{mm},\\qquad x_c = 75.1\\,\\mathrm{mm},\\qquad I_z = 31\\,905\\,\\mathrm{mm^3}"
+     ],
+     "r": "Fabricante (ficha VA 105)"
+    },
+    {
+     "t": "Fuerza por milímetro de cordón",
+     "e": "La cinta levanta la tapa a $x_n$ = 11,3 y empuja la base a 14 de altura. Se suman el corte directo y los momentos en los tres ejes, en el punto más cargado.",
+     "q": [
+      "M &= F_{up}\\,(x_c-11{,}3)+F_t\\cdot14 = \\boxed{0.181\\,\\mathrm{kN\\,m}}",
+      "q &= \\sqrt{q_n^2+q_v^2} = \\sqrt{178.9^2+12.0^2} = \\boxed{179.3\\,\\mathrm{N/mm}}"
+     ],
+     "r": "Método elástico del grupo de cordones"
+    },
+    {
+     "t": "Tensión en la garganta",
+     "e": "La fuerza por milímetro dividida por la garganta del filete.",
+     "q": [
+      "f_w &= \\frac{q}{a} = \\frac{179.3}{4.24} = \\boxed{42.3\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 J2.4"
+    },
+    {
+     "t": "Resistencia de diseño del filete",
+     "e": "Electrodo E70; $\\phi$ = 0,75; sin aumento por dirección ($k_{ds}$ = 1).",
+     "q": [
+      "\\phi F_{nw} &= 0{,}75\\cdot0{,}60\\cdot480 = \\boxed{216.0\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 J2.4 (J2-4), t.J2.5"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{42.3}{216.0} = \\boxed{0.20}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "42.3 MPa ≤ 216.0 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 118,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "II",
+    "Fup": 2.624,
+    "Ft": 0.973,
+    "Fx": 0.321,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CB",
+   "titulo": "Asiento ½″: metal base junto al cordón del clip",
+   "ref": "AISC 360-22 J4.2",
+   "que": "La chapa del asiento recibe la fuerza del cordón en su cara superior; se verifica a corte en el espesor.",
+   "U": 0.10011231994020149,
+   "dcr": 0.1,
+   "dem": "179.3~N/mm",
+   "cap": "1790.7~N/mm",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Demanda",
+     "e": "La fuerza por milímetro del chequeo del cordón.",
+     "q": [
+      "q &= \\boxed{179.3\\,\\mathrm{N/mm}}"
+     ],
+     "r": "Verificación del cordón de la base"
+    },
+    {
+     "t": "Resistencia de diseño por milímetro",
+     "e": "El menor entre fluencia ($\\phi$ = 1,00) y rotura por corte ($\\phi$ = 0,75).",
+     "q": [
+      "\\phi r_n &= \\min(0{,}60\\cdot235;\\ 0{,}75\\cdot0{,}60\\cdot360)\\cdot12{,}7 = \\boxed{1791\\,\\mathrm{N/mm}}"
+     ],
+     "r": "AISC 360-22 J4.2 (J4-3, J4-4)"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{179.3}{1790.7} = \\boxed{0.10}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "179.3 N/mm ≤ 1790.7 N/mm",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 118,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "II",
+    "Fup": 2.624,
+    "Ft": 0.973,
+    "Fx": 0.321,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CA",
+   "titulo": "Asiento ½″: flexión del voladizo bajo el clip",
+   "ref": "AISC 360-22 F11.1",
+   "que": "La parte del asiento que sobresale del poste lleva el clip y se flexiona cuando la cinta se levanta: la cara de arriba queda traccionada. Se cuenta solo el ancho del poste, 80 mm (lado seguro).",
+   "U": 0.1790734059767948,
+   "dcr": 0.179,
+   "dem": "56.8~MPa",
+   "cap": "317.2~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Momento máximo en el voladizo",
+     "e": "El asiento recibe la fuerza a través de los cordones del clip. El momento crece desde la cara del poste (x = 40) hacia afuera hasta que los cordones empiezan a descargar; con el reparto elástico del grupo, el máximo queda en x = 53. $f_{n,i}$ es la fuerza normal de cada tramo de cordón exterior a la sección y $l_i$ su largo.",
+     "q": [
+      "M(x) &= \\left|\\sum_{x_i>x} f_{n,i}\\,l_i\\,(x_i-x)-\\frac{F_t}{L_w}\\,\\frac{t}{2}\\sum_{x_i>x} l_i\\right|",
+      "M_{max} &= \\boxed{122\\,174\\,\\mathrm{N\\,mm}}"
+     ],
+     "r": "Equilibrio del tramo exterior del asiento"
+    },
+    {
+     "t": "Tensión de flexión",
+     "e": "Sección de 80 × 12,7.",
+     "q": [
+      "f_b &= \\frac{M}{80\\cdot12{,}7^2/6} = \\frac{122\\,174}{2151} = \\boxed{56.8\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Resistencia de diseño a flexión de la chapa",
+     "e": "Barra rectangular en su eje débil: momento plástico con el tope de 1,5 veces el de fluencia; $\\phi_b$ = 0,90.",
+     "q": [
+      "\\frac{\\phi_b M_n}{S} &= 0{,}90\\cdot235\\cdot1{,}5 = \\boxed{317.2\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 F11.1 (F11-1), F1"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{56.8}{317.2} = \\boxed{0.18}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "56.8 MPa ≤ 317.2 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M647",
+    "lc": 38,
+    "corrida": "Piston RUEDA IZQ - CENTRO DERECHO",
+    "caso": "II",
+    "Fup": 2.6,
+    "Ft": 1.07,
+    "Fx": 0.277,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CT",
+   "titulo": "Clip: flexión de la tapa por el levantamiento",
+   "ref": "AISC 360-22 F11.1",
+   "que": "La tapa retiene el ala cuando la cinta se levanta y hace palanca sobre el bulón.",
+   "U": 0.6226941348643478,
+   "dcr": 0.623,
+   "dem": "197.5~MPa",
+   "cap": "317.2~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Tensión de flexión en el agujero del bulón",
+     "e": "La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Fabricante, ficha VA 105). En el borde de la base la tensión es menor: 101.7 MPa.",
+     "q": [
+      "f_b &= \\frac{F_{up}\\cdot52{,}7}{42\\cdot10^2/6} = \\frac{2624\\cdot52{,}7}{700} = \\boxed{197.5\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Resistencia de diseño a flexión de la chapa",
+     "e": "El clip es de acero St 52-3; se usa $F_y$ = 235 MPa (lado seguro).",
+     "q": [
+      "\\frac{\\phi_b M_n}{S} &= 0{,}90\\cdot235\\cdot1{,}5 = \\boxed{317.2\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 F11.1 (F11-1), F1"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{197.5}{317.2} = \\boxed{0.62}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "197.5 MPa ≤ 317.2 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 118,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "II",
+    "Fup": 2.624,
+    "Ft": 0.973,
+    "Fx": 0.321,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CM",
+   "titulo": "Clip: tracción del bulón M16 8.8",
+   "ref": "AISC 360-22 J3.7 (J3-1)",
+   "que": "La tapa hace palanca entre la nariz y el borde posterior; el bulón toma la reacción.",
+   "U": 0.09237385635798329,
+   "dcr": 0.092,
+   "dem": "8.6~kN",
+   "cap": "93.5~kN",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Tracción por palanca",
+     "e": "Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Fabricante, ficha VA 105).",
+     "q": [
+      "T_u &= F_{up}\\,\\frac{87-11{,}3}{87-64} = \\boxed{8.6\\,\\mathrm{kN}}"
+     ],
+     "r": "Equilibrio"
+    },
+    {
+     "t": "Resistencia de diseño",
+     "e": "Grado 8.8 tomado como grupo 120 de la AISC ($F_{nt}$ = 620 MPa).",
+     "q": [
+      "\\phi F_{nt}A_b &= 0{,}75\\cdot620\\cdot201 = \\boxed{93.5\\,\\mathrm{kN}}"
+     ],
+     "r": "AISC 360-22 J3.7 (J3-1), t.J3.2"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{8.6}{93.5} = \\boxed{0.09}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "8.6 kN ≤ 93.5 kN",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 118,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "II",
+    "Fup": 2.624,
+    "Ft": 0.973,
+    "Fx": 0.321,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CL",
+   "titulo": "Clip: empuje transversal contra la capacidad del fabricante",
+   "ref": "Fabricante, ficha VA 105",
+   "que": "La punta del ala empuja la base del clip hacia afuera; la ficha declara la carga lateral máxima.",
+   "U": 0.024766666666666666,
+   "dcr": 0.025,
+   "dem": "2.97~kN",
+   "cap": "120.00~kN",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Comparación",
+     "e": "Carga lateral máxima de la ficha: 120 kN.",
+     "q": [
+      "\\frac{F_t}{120} &= \\frac{2.97}{120} = \\boxed{0.02}"
+     ],
+     "r": "Fabricante"
+    }
+   ],
+   "eq": "2.97 kN ≤ 120.00 kN",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "Piston DERECHA-CENTRO",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.972,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CC",
+   "titulo": "Contacto de la punta del ala de la UPN con la base del clip",
+   "ref": "AISC 360-22 J4.4",
+   "que": "Con empuje hacia afuera, la punta del ala apoya en la pestaña de la tapa, que lo pasa a la base.",
+   "U": 0.15012830615667494,
+   "dcr": 0.15,
+   "dem": "31.8~MPa",
+   "cap": "211.5~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Presión de contacto",
+     "e": "Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Fabricante, ficha VA 105).",
+     "q": [
+      "f_p &= \\frac{F_t}{2{,}6\\cdot36} = \\frac{2972}{93.6} = \\boxed{31.8\\,\\mathrm{MPa}}"
+     ],
+     "r": "IRAM-IAS U 500-509-2"
+    },
+    {
+     "t": "Resistencia de diseño",
+     "e": "Fluencia por compresión local.",
+     "q": [
+      "\\phi F_y &= 0{,}90\\cdot235 = \\boxed{211.5\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 J4.4 (J4-6)"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{31.8}{211.5} = \\boxed{0.15}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "31.8 MPa ≤ 211.5 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "Piston DERECHA-CENTRO",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.972,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CU",
+   "titulo": "Ala inferior de la UPN 140: flexión local por la tapa",
+   "ref": "AISC 360-22 F11.1",
+   "que": "El ala de la UPN se dobla entre el alma y la nariz del clip cuando la cinta se levanta.",
+   "U": 0.1699226541089681,
+   "dcr": 0.17,
+   "dem": "53.9~MPa",
+   "cap": "317.2~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Tensión de flexión",
+     "e": "Voladizo desde la cara del alma hasta la nariz: 17,5 + 11,3 = 28,8; espesor en el arranque 11.84; ancho 60, el de la tapa (el ala es continua: lado seguro).",
+     "q": [
+      "f_b &= \\frac{F_{up}\\cdot28{,}8}{60\\,t_f^2/6} = \\frac{2624\\cdot28{,}8}{1402} = \\boxed{53.9\\,\\mathrm{MPa}}"
+     ],
+     "r": "IRAM-IAS U 500-509-2"
+    },
+    {
+     "t": "Resistencia de diseño a flexión de la chapa",
+     "e": "Barra rectangular en su eje débil: momento plástico con el tope de 1,5 veces el de fluencia; $\\phi_b$ = 0,90.",
+     "q": [
+      "\\frac{\\phi_b M_n}{S} &= 0{,}90\\cdot235\\cdot1{,}5 = \\boxed{317.2\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 F11.1 (F11-1), F1"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{53.9}{317.2} = \\boxed{0.17}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "53.9 MPa ≤ 317.2 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 118,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "II",
+    "Fup": 2.624,
+    "Ft": 0.973,
+    "Fx": 0.321,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "G7",
+   "titulo": "Chapa vertical ⅜″ del deslizante: flexión por el empuje",
+   "ref": "AISC 360-22 F11.1",
+   "que": "En el deslizante la chapa vertical solo recibe el empuje de la cinta por contacto; el retroceso lo toma la base del clip.",
+   "U": 0.13374292175429636,
+   "dcr": 0.134,
+   "dem": "42.4~MPa",
+   "cap": "317.2~MPa",
+   "tipo": "estática",
+   "pasos": [
+    {
+     "t": "Tensión en el pie de la chapa",
+     "e": "Resultante del contacto a $e_c$ = 43,2 del asiento (Supuesto S-U11); sección 200 × 9,53.",
+     "q": [
+      "f_b &= \\frac{F_t\\,e_c}{200\\,t^2/6} = \\frac{2972\\cdot43{,}2}{3024} = \\boxed{42.4\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Resistencia de diseño a flexión de la chapa",
+     "e": "Barra rectangular en su eje débil: momento plástico con el tope de 1,5 veces el de fluencia; $\\phi_b$ = 0,90.",
+     "q": [
+      "\\frac{\\phi_b M_n}{S} &= 0{,}90\\cdot235\\cdot1{,}5 = \\boxed{317.2\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 F11.1 (F11-1), F1"
+    },
+    {
+     "t": "Relación demanda/capacidad",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "DCR &= \\frac{42.4}{317.2} = \\boxed{0.13}"
+     ],
+     "r": "AISC 360-22 B3.1 (LRFD)"
+    }
+   ],
+   "eq": "42.4 MPa ≤ 317.2 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "Piston DERECHA-CENTRO",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.972,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CWf",
+   "titulo": "Fatiga: cordón de la base del clip",
+   "ref": "ISO 5049-1 §7, t.18 (K4), t.21",
+   "que": "El cordón cambia de tensión cada vez que la cinta se levanta y vuelve a apoyar.",
+   "U": 0.6053311520802156,
+   "dcr": 0.605,
+   "dem": "27.4~MPa",
+   "cap": "45.3~MPa",
+   "tipo": "fatiga",
+   "pasos": [
+    {
+     "t": "Tensión de servicio en la garganta",
+     "e": "Fuerza por milímetro del mismo grupo de cordones, con la carga del caso I dividida por 1,5.",
+     "q": [
+      "\\sigma_{max} &= \\frac{q}{1{,}5\\,a} = \\frac{174.5}{1{,}5\\cdot4.24} = \\boxed{27.4\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.1"
+    },
+    {
+     "t": "Tensión límite de fatiga",
+     "e": "El apoyo pasa de descargado a cargado ($\\kappa$ = 0). Clase de carga C; grupo K4, el más severo de la t.18.",
+     "q": [
+      "\\sigma_D &= \\boxed{45.3\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.2, t.18, t.21"
+    }
+   ],
+   "eq": "27.4 MPa ≤ 45.3 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M647",
+    "lc": 12,
+    "corrida": "Piston RUEDA IZQ - CENTRO DERECHO",
+    "caso": "I",
+    "Fup": 2.55,
+    "Ft": 0.893,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "CAf",
+   "titulo": "Fatiga: asiento ½″ en el voladizo bajo el clip",
+   "ref": "ISO 5049-1 §7, t.18 (K4), t.21",
+   "que": "El voladizo del asiento se dobla con cada levantamiento, junto a los cordones del clip y del poste.",
+   "U": 0.8072249163083421,
+   "dcr": 0.807,
+   "dem": "36.6~MPa",
+   "cap": "45.3~MPa",
+   "tipo": "fatiga",
+   "pasos": [
+    {
+     "t": "Momento máximo en el voladizo",
+     "e": "El asiento recibe la fuerza a través de los cordones del clip. El momento crece desde la cara del poste (x = 40) hacia afuera hasta que los cordones empiezan a descargar; con el reparto elástico del grupo, el máximo queda en x = 53. $f_{n,i}$ es la fuerza normal de cada tramo de cordón exterior a la sección y $l_i$ su largo.",
+     "q": [
+      "M(x) &= \\left|\\sum_{x_i>x} f_{n,i}\\,l_i\\,(x_i-x)-\\frac{F_t}{L_w}\\,\\frac{t}{2}\\sum_{x_i>x} l_i\\right|",
+      "M_{max} &= \\boxed{117\\,959\\,\\mathrm{N\\,mm}}"
+     ],
+     "r": "Equilibrio del tramo exterior del asiento"
+    },
+    {
+     "t": "Tensión de servicio",
+     "e": "Sección de 80 × 12,7; carga del caso I dividida por 1,5.",
+     "q": [
+      "\\sigma_{max} &= \\frac{M}{1{,}5\\cdot2151} = \\boxed{36.6\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.1"
+    },
+    {
+     "t": "Tensión límite de fatiga",
+     "e": "El apoyo pasa de descargado a cargado ($\\kappa$ = 0). Clase de carga C; grupo K4, el más severo de la t.18.",
+     "q": [
+      "\\sigma_D &= \\boxed{45.3\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.2, t.18, t.21"
+    }
+   ],
+   "eq": "36.6 MPa ≤ 45.3 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M646",
+    "lc": 11,
+    "corrida": "Piston RUEDA DER - CENTRO IZQUIERDO",
+    "caso": "I",
+    "Fup": 2.49,
+    "Ft": 1.075,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
+  },
+  {
+   "id": "G8",
+   "titulo": "Fatiga: pie de los filetes de la chapa vertical del deslizante",
+   "ref": "ISO 5049-1 §7, t.18 (K4), t.21",
+   "que": "El pie de los filetes cambia de tensión con el empuje de la cinta.",
+   "U": 0.568751332253707,
+   "dcr": 0.569,
+   "dem": "25.8~MPa",
+   "cap": "45.3~MPa",
+   "tipo": "fatiga",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Empuje del caso I dividido por 1,5, con brazo 43,2.",
+     "q": [
+      "\\sigma_{max} &= \\frac{2707\\cdot43{,}2}{1{,}5\\cdot3024} = \\boxed{25.8\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.1"
+    },
+    {
+     "t": "Tensión límite de fatiga",
+     "e": "El apoyo pasa de descargado a cargado ($\\kappa$ = 0). Clase de carga C; grupo K4, el más severo de la t.18.",
+     "q": [
+      "\\sigma_D &= \\boxed{45.3\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.2, t.18, t.21"
+    }
+   ],
+   "eq": "25.8 MPa ≤ 45.3 MPa",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "grupo": "Deslizante, clip",
+   "fuente": "V28",
+   "rz": {
+    "barra": "M282",
+    "lc": 11,
+    "corrida": "Piston DERECHA-CENTRO",
+    "caso": "I",
+    "Fup": 0.0,
+    "Ft": 2.707,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
+  }
+ ],
+ "geo": {
+  "Lw": 163.81181899828061,
+  "xc": 75.14535376891868,
+  "a": 4.242,
+  "MA": [
+   96394.5,
+   101594.5,
+   106794.5,
+   111994.5,
+   116936.8,
+   120398.0,
+   122017.8,
+   121918.4,
+   120245.6,
+   117120.6,
+   112675.0,
+   107078.2,
+   100726.6,
+   93728.1,
+   86192.9,
+   78206.5,
+   69862.4,
+   61245.3,
+   52443.8,
+   43559.4,
+   34685.9,
+   25891.8,
+   17287.2,
+   8957.0
+  ]
+ }
+}

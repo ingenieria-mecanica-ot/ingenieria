@@ -98,7 +98,7 @@
 
 - **Definido:** 22 apoyos, 2 fijos en el extremo H (M306 y M308) y 20 deslizantes. La cinta va plana sobre el puente (D-RG4).
 - **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12.7 mm sin agujero y poste de 190.95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
-- **Memoria:** Rev. 8 (`union-cinta-puente/rev-8`), cargas RISA V26. AISC 360-22 en resistencia y en fatiga (apéndice 3), ISO 5049-1 de control (D-UC6). Verifica: resistencia 0.87 (fijo) y 0.61 (deslizante); fatiga 0.24 (fijo) y 0.71 (tapa del clip en M646 y M647).
+- **Memoria:** Rev. 9 (`union-cinta-puente/rev-9`), cargas RISA V28 Pistón (D-CR46), con el formato nuevo de esquemas y diagramas. AISC 360-22 en resistencia y en fatiga (apéndice 3), ISO 5049-1 de control (D-UC6). Verifica: resistencia 0.87 (fijo) y 0.62 (deslizante); fatiga 0.24 (fijo) y 0.72 (tapa del clip en M646 y M647).
 - **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
 - **CAD:** los 20 deslizantes con clip ya están en G:, dibujados con `memorias/union-cinta-puente/clip-va105/PAQUETE-CAD.md`. La CT Móvil no se toca por ahora (D-UC8): lo de la UPN 140 y los soportes de retorno queda pendiente.
 - **CAD controlado (29 dic):** los STEP nuevos coinciden con el plano. Llave en la tuerca del M16: entra en +4219; en −2169, lado +x, una placa de la cinta deja 22 mm sobre el bulón y se aprieta con llave de boca, de costado.
