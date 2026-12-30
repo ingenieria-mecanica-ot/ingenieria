@@ -19,13 +19,19 @@ def rama(gi):                                                             # tens
     return o
 
 
+def neta(gi):                                                             # tensión elástica en los dos bordes, sección neta de la primera fila (agujeros 22 + 2)
+    u = H.B[:, 1].min(); w = H.SUP[2] - H.SUP[0]; ts = H.B[H.B[:, 1] == u][:, 0] - (H.SUP[0] + H.SUP[2]) / 2
+    I = H.TR * (w ** 3 / 12 - sum(24 ** 3 / 12 + 24 * t ** 2 for t in ts)); A = H.TR * (w - 24 * len(ts)); m = (gi[0] * u - gi[1] * (H.SUP[0] + H.SUP[2]) / 2) * 1e3 * w / 2 / I
+    return [gi[1] * 1e3 / A + m, gi[1] * 1e3 / A - m]
+
+
 PL = lambda f: np.array([f @ Q.TT, f @ Q.AA])
 CASOS = {
     'inferior: rama interior, sección neta en el agujero del perno': ('E', lambda f: list(PL(f) * H.b / H.L * 1e3 / (2 * BO * H.TR)), {}),
     'inferior: placa del larguero, sección neta en el agujero del perno': ('E', lambda f: list(PL(f) * 1e3 / (2 * BO * 12.7)), {}),
     'inferior: rama interior, flexión en el plano con axil': ('B', lambda f: rama(PL(f) * H.b / H.L), {}),
     'inferior: perno Ø40, flexión': ('B', lambda f: list(PL(f) * H.a * H.b / H.L * 1e3 / W), {}),
-    'inferior: rama interior, sección neta en los M20': ('B', lambda f: list(PL(f) * H.b / H.L * 1e3 / (H.TR * (120 - 2 * 24))), {})}
+    'inferior: rama interior, sección neta en la primera fila de M20, axil con flexión': ('B', lambda f: neta(PL(f) * H.b / H.L), {})}
 
 
 def rangos():

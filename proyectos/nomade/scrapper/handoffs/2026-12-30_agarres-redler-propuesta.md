@@ -62,3 +62,11 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 2. Largo de los M20 nuevos y del perno Ø40 de cada agarre (sin definir).
 3. `carro/CAMBIOS-CAD.md`, secciones 3 y 4: siguen con el diseño anterior. El hilo de SolidWorks todavía no fue avisado de D-CR61.
 4. Artefacto del carro y contornos en DXF.
+
+**Retomado (30 dic 18:30). Primera revisión independiente:** el superior verifica en lo revisado; el inferior no se podía fabricar así. Correcciones hechas en los scripts:
+- **Rama interior inferior en F-24: no verificaba en la primera fila de M20** (sección neta, flexión en el plano 1.09). Pasa a F-36 y el suplemento a 140 × 200 (T −126 a 14, U 192 a 392), con los 4 M20 en (−96, 222), (−16, 222), (−96, 362), (−16, 362): 0.80 sumando la flexión fuera del plano. La rama superior también pasa a F-36, para usar un solo acero.
+- **Deslizamiento de los 4 M20 de la horquilla:** 0.79 caso I, 0.73 caso II, 0.87 VU, 0.96 caso III (antes 1.05). Corte 0.50, o 0.59 con la reducción por suplemento (0.85, AISC 360-22 J5.2(a)).
+- **Una sola arandela** de 3.2 mm, entre la placa del redler y la del larguero. Con arandela de los dos lados la rama interior recibía la fuerza lateral y el filete de la placa del larguero subía a 1.28 en fatiga.
+- Punta de la placa del redler con R50 real en el contorno `EN2C`. Fatiga de la rama en los M20 con momento: 0.18.
+- Luces: 10.0 mm a la placa del larguero en todo el giro, 21.3 mm del suplemento y 12.7 mm de la rama a la diagonal 50×50 con el cilindro cerrado.
+- Los 4 M20 de la placa del redler al anclaje deslizan en caso III (1.18) y apoyan: corte 0.64. No cambian con esta unión.

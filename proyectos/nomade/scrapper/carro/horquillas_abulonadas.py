@@ -6,7 +6,7 @@ import sys, json, math, pathlib
 import numpy as np
 A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A.parent / 'memorias/carro/lib'))
 import pivotes as P
-FY, FU, D = 235., 360., 40.                                               # ramas de 15.88 en F-24
+FY, FU, D = 355., 490., 40.                                               # ramas de 15.88 en F-36
 XI, XO, TR = 585.7, 633.3, 15.88                                          # planos medios de la rama interior y de la exterior; espesor
 PRE, FNV = 179., 469.
 
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     print('SUPERIOR: 61.0 kN, III-5a (M131)')
     F = 61.0; u, ri, ro = perno(F, 609.5, 28); d = np.array([.975, .2215]); B = [(84, 0), (144, 0)]    # suplemento de 120 × 80, de 54 a 174 del perno: 4 mm al ojo del cilindro (R50) y 4 mm al nervio del anclaje del redler (178, STEP V9)
    
-    for k, v in {**u, **rama(max(ri, ro), 25.), **grupo(ri * d, B, 80), **neta(ri, 80)}.items(): print(f'  {v:.2f} {k}')
+    for k, v in {**u, **rama(max(ri, ro), 19.5), **grupo(ri * d, B, 80), **neta(ri, 80)}.items(): print(f'  {v:.2f} {k}')
     print('  reacciones', round(ri, 1), round(ro, 1)); assert abs(ri + ro - F) < 1e-9
     sys.argv = ['x', 'V28']; sys.path.insert(0, str(A.parent / 'memorias/carro/pivote-v18')); import pivote as V
     # INFERIOR: apoyos EN17 (12.7, cara del larguero en x 572.5) y EN1 (12.7, F-36); la fuerza entra por EN2 (centro x 633.3), en voladizo
