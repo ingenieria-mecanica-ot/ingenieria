@@ -1,0 +1,593 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Rueda del carro sobre la barra de rodadura}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · rueda propia Ø200 sobre barra □2¼″ SAE 1045}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Rueda--riel del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{2}
+\newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\Needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\usetikzlibrary{patterns.meta}
+\newsavebox{\cajaec}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}%
+  \begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering #5\end{minipage}\par
+  \ifdim\wd\cajaec>0.62\linewidth #3\fi
+  \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Vida de la rueda, clase F (CMAA 70)} & 0.78 & \cumple\\
+Control: carga máxima (FEM 2.131) & 0.45 & \cumple\\
+Control: desgaste, material de la rueda (FEM 2.131) & 0.54 & \cumple\\
+Control: desgaste, material de la barra (FEM 2.131) & 0.77 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & RISA-3D V28 Pistón, sin $\nu$\\
+Norma & CMAA 70-2015, 4.13; control FEM 2.131\\
+Cálculo & \texttt{memorias/rueda-riel-carro/rev-6/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-041 (chaflán de la barra) y S-CR30 (juego de las pestañas).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+%% contenido: contacto
+\section{Objeto y alcance}
+Se verifica el contacto entre la rueda del carro del redler y la barra de rodadura. La rueda lleva el peso del carro a la barra, y la pestaña lo guía de costado. La memoria responde tres preguntas: si la rueda dura lo pedido, con qué presión se tocan las dos piezas y qué empuje recibe la barra.
+
+\textbf{Fuera del alcance:} cubo, pestaña, eje y rodamientos (memoria de la testera del carro), y sujeción de la barra al HEB (memoria propia).
+\begin{center}\small\begin{tabular}{@{}l l l@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 22 dic 2026 & Emisión\\ 1 & 28 dic 2026 & Emisión con cargas RISA V26\\ 2 & 30 dic 2026 & Rueda propia de 262 BHN, CMAA 70, tensiones de contacto y cargas RISA V28\\\bottomrule\end{tabular}\end{center}
+\section{Normas y documentos}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Documento & Uso & Papel\\\midrule
+CMAA 70-2015 & 4.13.3: carga admisible y vida de la rueda; 4.13.4: juego & Rige\\
+FEM 2.131 (1997) & 4-2.4.1: presión media; 2-2.2.5: rozamiento de la pestaña & Control\\
+ISO 5049-1:1994 & Casos de carga y factores $\nu$ del modelo; 3.2.5: resistencia a rodar & Cargas\\
+Shigley, 9.ª ed. & 3-19: contacto de Hertz; 5-21 y 6-68: resistencias de comparación & Informativo\\
+RISA-3D V28 Pistón & Vínculos de rueda M508 a M511, 7 posiciones del carro & Modelo estructural\\\bottomrule\end{tabularx}\end{center}
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.03308cm,y=0.03308cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,70.00) -- (-52.50,70.00) -- cycle;
+\draw[thick,black] (-52.50,70.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,70.00);
+\draw[thin] (-52.50,70.00) -- (-8.40,70.00) -- (-3.15,72.72) -- (3.15,67.28) -- (8.40,70.00) -- (52.50,70.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black,fill=black!8] (-60.00,-68.15) -- (60.00,-68.15) -- (60.00,-57.15) -- (-60.00,-57.15) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,82.00) -- (0.00,-66.00);
+\draw[very thin,black!65] (-28.57,-58.66) -- (-28.57,-77.41) (28.57,-58.66) -- (28.57,-77.41);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-28.57,-75.89) -- (28.57,-75.89);
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-76.80) {57.15};
+\draw[very thin,black!65] (-32.50,1.51) -- (-32.50,84.65) (32.50,1.51) -- (32.50,84.65);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-32.50,83.14) -- (32.50,83.14);
+\node[anchor=south,black,inner sep=1.2pt] at (0.00,84.05) {garganta 65};
+\draw[very thin,black!65] (-52.50,1.51) -- (-52.50,98.26) (52.50,1.51) -- (52.50,98.26);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-52.50,96.74) -- (52.50,96.74);
+\node[anchor=south,black,inner sep=1.2pt] at (0.00,97.65) {105};
+\draw[very thin,black!65] (30.09,-57.15) -- (70.90,-57.15) (30.09,0.00) -- (70.90,0.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (69.39,-57.15) -- (69.39,0.00);
+\node[anchor=west,black,inner sep=1.2pt] at (70.30,-28.57) {57.15};
+\draw[very thin,black!65] (-54.01,-14.00) -- (-69.13,-14.00) (-54.01,0.00) -- (-69.13,0.00);
+\draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-67.62,-20.65) -- (-67.62,-14.00); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-67.62,6.65) -- (-67.62,0.00);
+\node[anchor=south,black,inner sep=1.2pt] at (-67.62,7.56) {14};
+\draw[very thin,black] (42.00,40.00) -- (72.00,48.00); \fill[black] (42.00,40.00) circle (0.76);
+\node[anchor=west,black,inner sep=1.2pt] at (73.21,48.00) {rueda Ø200, 262 BHN};
+\draw[very thin,black] (-20.00,-45.00) -- (-72.00,-40.00); \fill[black] (-20.00,-45.00) circle (0.76);
+\node[anchor=east,black,inner sep=1.2pt] at (-73.21,-40.00) {barra SAE 1045};
+\draw[very thin,black] (-50.00,-62.15) -- (-72.00,-76.00); \fill[black] (-50.00,-62.15) circle (0.76);
+\node[anchor=east,black,inner sep=1.2pt] at (-73.21,-76.00) {ala del HEB 120};
+\end{tikzpicture}\end{center}
+{\footnotesize Corte por el eje de la rueda. Medidas en mm. Diámetro de pestañas: 228\,mm.}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X r l X@{}}\toprule Dato & Valor & Unidad & Origen\\\midrule
+Diámetro de rodadura $D$, banda plana & 200 & mm & CAD (testera propia)\\
+Garganta entre pestañas & 65 & mm & CAD\\
+Dureza de la rueda $HB$ & 262 & BHN & Decisión interna D-CR34\\
+Lado de la barra & 57.15 & mm & CAD\\
+Chaflán de la barra $c$ & 3 & mm & Supuesto S-041\\
+Resistencia y fluencia de la barra & 570 / 310 & MPa & Supuesto S-040, aceptado (D-TR55)\\
+Velocidad $v$ & 20 & m/min & Decisión interna D-43\\
+Clase de servicio & F & -- & Decisión interna D-CR38\\
+Horas de traslación $T$ & 2\,856 & h & Decisión interna D-TR9\\\bottomrule\end{tabularx}\end{center}
+\subsection{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Unidad & Origen\\\midrule
+$P$ & Carga vertical máxima de una rueda, sin mayorar & kN & Modelo estructural\\
+$W$ & Ancho útil de la barra, sin chaflanes & mm & CMAA 4.13.3\\
+$K$ & Presión admisible sobre el área $D\,W$ & MPa & CMAA 4.13.3\\
+$K_{wt}$, $C_s$, $S_m$ & Factores de carga, velocidad y servicio & -- & CMAA 4.13.3.1 a .3\\
+$K_{wl}$ & Producto de los tres factores & -- & CMAA 4.13.3.4\\
+$P_e$, $P_{adm}$ & Carga equivalente y carga admisible & kN & CMAA 4.13.3.5\\
+$P_{min}$, $P_{max}$, $P_m$ & Carga mínima, máxima y media de una rueda en un caso & kN & FEM 2.131, 4-2.4.1.1\\
+$q$, $p_L$ & Presión media y presión límite del material & MPa & FEM 2.131, 4-2.4.1\\
+$C_1$, $C_2$ & Factores de velocidad y de horas de uso & -- & FEM 2.131, 4-2.4.1\\
+$a$, $p_{max}$ & Medio ancho de la franja de contacto y presión máxima & mm, MPa & Shigley 3-73 y 3-74\\
+$\sigma_x$, $\sigma_y$, $\sigma_z$ & Tensiones a lo largo de la rueda, de la vía y hacia adentro & MPa & Shigley 3-75 a 3-77\\
+$H$, $H_g$ & Empuje lateral sobre la pestaña y su parte por giro del carro & kN & Modelo estructural; D-CR58\\
+$\nu$ & Factor del caso de carga: I 1.5; II 1.33; III 1.2 & -- & ISO 5049-1\\
+DCR & Relación entre demanda y capacidad & -- & --\\\bottomrule\end{tabularx}}
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule Verificación & Rueda & Demanda & Capacidad & DCR & \\\midrule
+\textbf{Vida de la rueda, clase F (CMAA 70)} & A (x$-$, z=$+$750) & 72.02\,kN & 91.93\,kN & 0.78 & \okbox\\
+Control: carga máxima (FEM 2.131) & A (x$-$, z=$+$750) & 4.47\,MPa & 9.94\,MPa & 0.45 & \okbox\\
+Control: desgaste, material de la rueda (FEM 2.131) & A (x$-$, z=$+$750) & 4.32\,MPa & 8.06\,MPa & 0.54 & \okbox\\
+Control: desgaste, material de la barra (FEM 2.131) & A (x$-$, z=$+$750) & 4.32\,MPa & 5.60\,MPa & 0.77 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+La rueda verifica por la norma que rige, y también por la de control.
+\section{Demanda}
+\subsection{Carga vertical}
+Se toman las reacciones que reporta el modelo en las cuatro ruedas, para las 7 posiciones del carro. Cada combinación se divide por su factor $\nu$ (Decisión interna D-TR10): las normas de ruedas trabajan con cargas de servicio.
+\begin{center}\small\begin{tabular}{@{}l rrr rrr r@{}}\toprule & \multicolumn{3}{c}{Caso I} & \multicolumn{3}{c}{Caso II} & \\ Rueda & $P_{min}$ & $P_{max}$ & $P_m$ & $P_{min}$ & $P_{max}$ & $P_m$ & $H$\\\midrule
+A (x$-$, z=$+$750) & 38.1 & 47.2 & 44.2 & 37.9 & 49.6 & 45.7 & 8.4\\
+B (x$-$, z=$-$750) & 7.4 & 13.3 & 11.3 & 6.1 & 13.5 & 11.0 & 8.4\\
+C (x$+$, z=$-$750) & 7.9 & 13.7 & 11.7 & 6.6 & 13.8 & 11.4 & 8.0\\
+D (x$+$, z=$+$750) & 37.7 & 46.8 & 43.8 & 37.6 & 49.2 & 45.3 & 8.0\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize En kN, sin $\nu$. $H$: mayor empuje lateral de los casos I y II.}
+
+\pasofig{Rueda más cargada}{Mayor carga de los casos I y II. Es la rueda A (x$-$, z=$+$750).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{P_{RISA}}{\nu}=\frac{65.99}{1.33}=\boxed{49.62\kN}\end{aligned}$\par\vspace{2pt}}{RISA-3D V28, combinación 118, M508, posición «Izquierda»}{\begin{tikzpicture}[x=0.02917cm,y=0.02917cm,font=\scriptsize]
+\draw[thick,black] (-52.50,48.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,48.00);
+\draw[thin] (-52.50,48.00) -- (-8.40,48.00) -- (-3.15,51.09) -- (3.15,44.91) -- (8.40,48.00) -- (52.50,48.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,78.00) -- (0.00,50.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,79.71) {$P=49.6$ kN};
+\end{tikzpicture}}
+\subsection{Cuerpo libre de la rueda}
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.03083cm,y=0.03083cm,font=\scriptsize]
+\draw[thick,black] (-52.50,78.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,78.00);
+\draw[thin] (-52.50,78.00) -- (-8.40,78.00) -- (-3.15,80.92) -- (3.15,75.08) -- (8.40,78.00) -- (52.50,78.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,122.00) -- (0.00,80.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,123.62) {$P=49.6$ kN};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-44.00) -- (0.00,-2.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (0.00,-45.62) {$N=49.6$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-98.00,58.00) -- (-56.00,58.00);
+\node[anchor=east,bad,inner sep=1.2pt] at (-99.62,58.00) {$H=3.3$ kN};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (78.00,-8.00) -- (33.50,-8.00);
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (79.62,-8.00) {$H=3.3$ kN};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-19.66,44.23) arc (215:325:24.00);
+\node[anchor=north,bad,inner sep=1.2pt] at (0.00,28.00) {$M=0.33$ kN\,m};
+\end{tikzpicture}\end{center}
+{\footnotesize Rojo: lo que entrega el eje. Azul: lo que devuelve la barra. Combinación 118, sin $\nu$.}
+
+\paso{Equilibrio}{La barra empuja la pestaña a la altura de la banda, a medio diámetro del eje. El momento $M$ que resulta lo toma el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum F_{vertical}=P-N=49.62-49.62=0\\[2pt]
+\sum F_{lateral}=H-H=3.28-3.28=0\\[2pt]
+\sum M_{eje}=M-H\,\frac{D}{2}=0.328-3.28\cdot0.100=0\ \mathrm{kN\,m}\end{aligned}$\par\vspace{2pt}}{Estática}
+\subsection{Empuje lateral}
+\pasofig{Giro del carro}{Los dos motores están en un solo riel. Lo que el otro riel frena ($F_x$) hace girar el carro, y lo paran las pestañas. $F_{ob}$ es la parte de la oblicuidad, que el modelo ya aplica como empuje lateral. $N_2$ es la carga vertical de las dos ruedas sin motor, y entra solo con el carro en marcha.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_g=\left(|F_x-F_{ob}|+0.03\,N_2\right)\frac{1.5}{2.5}\\[2pt]
+H_{g,max}=\boxed{1.27\kN}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-CR58; ISO 5049-1, 3.2.5}{\begin{tikzpicture}[x=1.36842cm,y=1.36842cm,font=\scriptsize]
+\draw[very thin,black] (-1.75,0.75) -- (1.75,0.75);
+\draw[very thin,black] (-1.75,-0.75) -- (1.75,-0.75);
+\draw[thick,black,fill=white] (-1.41,0.69) -- (-1.09,0.69) -- (-1.09,0.81) -- (-1.41,0.81) -- cycle;
+\draw[thick,black,fill=white] (-1.41,-0.81) -- (-1.09,-0.81) -- (-1.09,-0.69) -- (-1.41,-0.69) -- cycle;
+\draw[thick,black,fill=white] (1.09,0.69) -- (1.41,0.69) -- (1.41,0.81) -- (1.09,0.81) -- cycle;
+\draw[thick,black,fill=white] (1.09,-0.81) -- (1.41,-0.81) -- (1.41,-0.69) -- (1.09,-0.69) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.55,-0.91) -- (-0.35,-0.91);
+\node[anchor=west,bad,inner sep=1.2pt] at (0.59,-0.91) {$F_x$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.35,0.91) -- (0.55,0.91);
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.39,0.91) {motores};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.25,-0.10) -- (-1.25,0.45);
+\node[anchor=north,blue!75!black,inner sep=1.2pt] at (-1.25,-0.14) {$H_g$};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1.25,0.10) -- (1.25,-0.45);
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (1.25,0.14) {$H_g$};
+\draw[very thin,black!65] (-1.25,-0.79) -- (-1.25,-1.33) (1.25,-0.79) -- (1.25,-1.33);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.25,-1.30) -- (1.25,-1.30);
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-1.32) {2.5 m};
+\draw[very thin,black!65] (1.29,-0.75) -- (1.83,-0.75) (1.29,0.75) -- (1.83,0.75);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (1.80,-0.75) -- (1.80,0.75);
+\node[anchor=west,black,inner sep=1.2pt] at (1.82,0.00) {1.5 m};
+\end{tikzpicture}}
+\paso{Empuje total}{$V_z$ es el empuje de la rueda o la suma de las dos del mismo eje, lo que sea mayor. Es dato para la sujeción de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=V_z+H_g=8.15+0.25=\boxed{8.41\kN}\end{aligned}$\par\vspace{2pt}}{RISA-3D V28, combinación 97, M508, posición «Izquierda»}
+\section{Verificaciones}
+\chequeo{Vida de la rueda, clase F}{CMAA 70, combinación 118}{72.02\,kN}{91.93\,kN}{0.78}{\okbox}
+\pasofig{Ancho útil de la barra}{La rueda apoya solo en la parte plana de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}W=57.15-2\,c=57.15-2\cdot3=\boxed{51.15\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3}{\begin{tikzpicture}[x=0.03194cm,y=0.03194cm,font=\scriptsize]
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-52.50,26.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,26.00);
+\draw[thin] (-52.50,26.00) -- (-8.40,26.00) -- (-3.15,28.82) -- (3.15,23.18) -- (8.40,26.00) -- (52.50,26.00);
+\draw[very thin,bad!65] (-25.57,1.57) -- (-25.57,32.87) (25.57,1.57) -- (25.57,32.87);
+\draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-25.57,31.30) -- (25.57,31.30);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,32.24) {$W=51.15$};
+\end{tikzpicture}}
+\paso{Presión admisible}{Depende de la dureza de la rueda. La norma la da en psi.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K=1300\left(\frac{HB}{260}\right)^{0.33}=1300\left(\frac{262}{260}\right)^{0.33}=1\,303.3\ \mathrm{psi}\\[2pt]
+K=1\,303.3\cdot0.0068948=\boxed{8.986\MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3 (dureza mayor que 260 BHN)}
+\pasofig{Carga admisible}{La presión admisible por el área proyectada de la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{adm}=D\,W\,K=200\cdot51.15\cdot8.986\\[2pt]
+P_{adm}=\boxed{91.93\kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3}{\begin{tikzpicture}[x=0.03056cm,y=0.03056cm,font=\scriptsize]
+\draw[thick,black] (-52.50,40.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,40.00);
+\draw[thin] (-52.50,40.00) -- (-8.40,40.00) -- (-3.15,42.95) -- (3.15,37.05) -- (8.40,40.00) -- (52.50,40.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$K$};
+\end{tikzpicture}}
+\paso{Factor de velocidad}{Más vueltas por minuto gastan más la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n=\frac{v}{\pi D}=\frac{20}{\pi\cdot0.200}=31.83\,\mathrm{rpm}\\[2pt]
+C_s=1+\frac{n-31.5}{328.5}=\boxed{1.001}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3.2 (más de 31.5 rpm)}
+\paso{Factor de vida}{$K_{wt}$ reduce la carga cuando la rueda no siempre va cargada. Se adopta 1.00, su valor máximo: el redler va siempre colgado del carro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_{wl}=K_{wt}\,C_s\,S_m=1.00\cdot1.001\cdot1.45=\boxed{1.451}\\[2pt]
+K_{wl}\ge0.95\ \text{(mínimo de la clase F)}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3.3, 4.13.3.4 y tabla 4.13.3-3}
+\pasofig{Carga equivalente}{La carga máxima, llevada a la vida que pide la clase.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_e=P\,K_{wl}=49.62\cdot1.451=\boxed{72.02\kN}\\[2pt]
+\mathrm{DCR}=\frac{P_e}{P_{adm}}=\frac{72.02}{91.93}=\boxed{0.78}\end{aligned}$\par\vspace{2pt}}{CMAA 70, 4.13.3.5}{\begin{tikzpicture}[x=0.02917cm,y=0.02917cm,font=\scriptsize]
+\draw[thick,black] (-52.50,48.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,48.00);
+\draw[thin] (-52.50,48.00) -- (-8.40,48.00) -- (-3.15,51.09) -- (3.15,44.91) -- (8.40,48.00) -- (52.50,48.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,78.00) -- (0.00,50.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,79.71) {$P_e=72.0$ kN};
+\end{tikzpicture}}
+\chequeo{Control: carga máxima}{FEM 2.131, caso II, rueda A (x$-$, z=$+$750)}{4.47\,MPa}{9.94\,MPa}{0.45}{\okbox}
+\paso{Carga media}{Con la mínima y la máxima de la misma rueda en el caso II.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_m=\frac{P_{min}+2\,P_{max}}{3}=\frac{37.91+2\cdot49.62}{3}=\boxed{45.72\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, 4-2.4.1.1}
+\pasofig{Presión media}{Repartida en el área proyectada. El ancho útil es el mismo $W$ (4-2.4.1.2, cabeza plana).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_m}{W\,D}=\frac{45\,717}{51.15\cdot200}=\boxed{4.47\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, 4-2.4.1, ec. (1)}{\begin{tikzpicture}[x=0.03056cm,y=0.03056cm,font=\scriptsize]
+\draw[thick,black] (-52.50,40.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,40.00);
+\draw[thin] (-52.50,40.00) -- (-8.40,40.00) -- (-3.15,42.95) -- (3.15,37.05) -- (8.40,40.00) -- (52.50,40.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$q=4.47$ MPa};
+\end{tikzpicture}}
+\paso{Límite}{La presión límite sale de la resistencia de la rueda, que se obtiene de su dureza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_m=3.4\,HB=3.4\cdot262=891\MPa\ \Rightarrow\ p_L=7.2\MPa\\[2pt]
+q_{lim}=1.38\,p_L=1.38\cdot7.2=\boxed{9.94\MPa}\\[2pt]
+\mathrm{DCR}=\frac{4.47}{9.94}=\boxed{0.45}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, tabla T.4-2.4.1.3; Shigley, ec. (2-21)}
+\chequeo{Control: desgaste}{FEM 2.131, caso I, rueda A (x$-$, z=$+$750)}{4.32\,MPa}{8.06 / 5.60\,MPa}{0.77}{\okbox}
+\pasofig{Carga y presión medias}{Con las cargas del caso I, las del trabajo de todos los días.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_m=\frac{38.10+2\cdot47.24}{3}=44.19\kN\\[2pt]
+q=\frac{44\,195}{51.15\cdot200}=\boxed{4.32\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, 4-2.4.1, ec. (2)}{\begin{tikzpicture}[x=0.03056cm,y=0.03056cm,font=\scriptsize]
+\draw[thick,black] (-52.50,40.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,40.00);
+\draw[thin] (-52.50,40.00) -- (-8.40,40.00) -- (-3.15,42.95) -- (3.15,37.05) -- (8.40,40.00) -- (52.50,40.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\fill[bad,opacity=0.25] (-25.57,0.00) -- (25.57,0.00) -- (25.57,12.00) -- (-25.57,12.00) -- cycle;
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,13.00) {$q=4.32$ MPa};
+\end{tikzpicture}}
+\paso{Límite con el material de la rueda}{$C_1$ sale de Ø200 a 20\,m/min. $C_2$ sale de 2\,856\,h, clase T4.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=p_L\,C_1\,C_2=7.2\cdot1.00\cdot1.12=\boxed{8.06\MPa}\\[2pt]
+\mathrm{DCR}=0.54\end{aligned}$\par\vspace{2pt}}{FEM 2.131, tablas T.4-2.4.1.4 y T.4-2.4.1.5}
+\paso{Límite con el material de la barra}{La norma mira solo la rueda. Se repite con la barra, que es el material más blando de los dos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=5.0\cdot1.00\cdot1.12=\boxed{5.60\MPa}\\[2pt]
+\mathrm{DCR}=\frac{4.32}{5.60}=\boxed{0.77}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, tabla T.4-2.4.1.3 ($R_m$ mayor que 500\,MPa)}
+\section{Tensiones de contacto (informativo)}
+Las normas anteriores usan una presión media sobre el área proyectada. La presión real es mucho mayor, porque una rueda cilíndrica y una barra plana se tocan en una franja muy angosta. Esta sección la calcula. No decide: la aceptación es la de la CMAA 70.
+\begin{center}
+% esq:contacto
+\begin{tikzpicture}[x=1.32530cm,y=1.32530cm,font=\scriptsize]
+\draw[thick,black] (-1.70,0.00) -- (1.70,0.00);
+\fill[bad,opacity=0.15] (1.00,0.00) -- (0.99,0.14) -- (0.98,0.27) -- (0.95,0.40) -- (0.91,0.53) -- (0.87,0.65) -- (0.81,0.76) -- (0.74,0.87) -- (0.67,0.97) -- (0.59,1.05) -- (0.50,1.13) -- (0.41,1.19) -- (0.31,1.24) -- (0.21,1.27) -- (0.10,1.29) -- (0.00,1.30) -- (-0.10,1.29) -- (-0.21,1.27) -- (-0.31,1.24) -- (-0.41,1.19) -- (-0.50,1.13) -- (-0.59,1.05) -- (-0.67,0.97) -- (-0.74,0.87) -- (-0.81,0.76) -- (-0.87,0.65) -- (-0.91,0.53) -- (-0.95,0.40) -- (-0.98,0.27) -- (-0.99,0.14) -- (-1.00,0.00) -- cycle;
+\draw[thick,bad] (1.00,0.00) -- (0.99,0.14) -- (0.98,0.27) -- (0.95,0.40) -- (0.91,0.53) -- (0.87,0.65) -- (0.81,0.76) -- (0.74,0.87) -- (0.67,0.97) -- (0.59,1.05) -- (0.50,1.13) -- (0.41,1.19) -- (0.31,1.24) -- (0.21,1.27) -- (0.10,1.29) -- (0.00,1.30) -- (-0.10,1.29) -- (-0.21,1.27) -- (-0.31,1.24) -- (-0.41,1.19) -- (-0.50,1.13) -- (-0.59,1.05) -- (-0.67,0.97) -- (-0.74,0.87) -- (-0.81,0.76) -- (-0.87,0.65) -- (-0.91,0.53) -- (-0.95,0.40) -- (-0.98,0.27) -- (-0.99,0.14) -- (-1.00,0.00);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.60,1.04) -- (-0.60,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.30,1.24) -- (-0.30,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.30) -- (0.00,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.30,1.24) -- (0.30,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.60,1.04) -- (0.60,0.03);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,1.36) {$p_{max}=593$ MPa};
+\draw[very thin,black!65] (-1.00,-0.04) -- (-1.00,-0.38) (1.00,-0.04) -- (1.00,-0.38);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.00,-0.34) -- (1.00,-0.34);
+\node[anchor=north,black,inner sep=1.2pt] at (0.00,-0.36) {$2b=2.08$ mm};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (6.30,-0.90);
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (3.00,2.09);
+\node[anchor=north east,black,inner sep=1.2pt] at (6.30,-0.98) {$z/b$};
+\node[anchor=east,black,inner sep=1.2pt] at (2.94,2.01) {$\sigma/p_{max}$};
+\draw[thick,black] (3.00,1.70) -- (3.05,1.70) -- (3.10,1.69) -- (3.15,1.67) -- (3.20,1.65) -- (3.25,1.62) -- (3.30,1.59) -- (3.35,1.55) -- (3.40,1.51) -- (3.45,1.47) -- (3.50,1.43) -- (3.55,1.38) -- (3.60,1.33) -- (3.65,1.28) -- (3.70,1.23) -- (3.75,1.18) -- (3.80,1.13) -- (3.85,1.08) -- (3.90,1.03) -- (3.95,0.98) -- (4.00,0.94) -- (4.05,0.89) -- (4.10,0.85) -- (4.15,0.81) -- (4.20,0.76) -- (4.25,0.72) -- (4.30,0.69) -- (4.35,0.65) -- (4.40,0.61) -- (4.45,0.58) -- (4.50,0.54) -- (4.55,0.51) -- (4.60,0.48) -- (4.65,0.45) -- (4.70,0.42) -- (4.75,0.39) -- (4.80,0.36) -- (4.85,0.34) -- (4.90,0.31) -- (4.95,0.29) -- (5.00,0.26) -- (5.05,0.24) -- (5.10,0.22) -- (5.15,0.20) -- (5.20,0.18) -- (5.25,0.16) -- (5.30,0.14) -- (5.35,0.12) -- (5.40,0.10) -- (5.45,0.08) -- (5.50,0.07) -- (5.55,0.05) -- (5.60,0.03) -- (5.65,0.02) -- (5.70,0.00) -- (5.75,-0.01) -- (5.80,-0.03) -- (5.85,-0.04) -- (5.90,-0.05) -- (5.95,-0.07) -- (6.00,-0.08);
+\draw[thin,black!55] (3.00,1.70) -- (3.05,1.45) -- (3.10,1.22) -- (3.15,1.01) -- (3.20,0.81) -- (3.25,0.64) -- (3.30,0.48) -- (3.35,0.34) -- (3.40,0.21) -- (3.45,0.09) -- (3.50,-0.01) -- (3.55,-0.10) -- (3.60,-0.19) -- (3.65,-0.26) -- (3.70,-0.32) -- (3.75,-0.38) -- (3.80,-0.43) -- (3.85,-0.48) -- (3.90,-0.52) -- (3.95,-0.55) -- (4.00,-0.58) -- (4.05,-0.61) -- (4.10,-0.64) -- (4.15,-0.66) -- (4.20,-0.68) -- (4.25,-0.70) -- (4.30,-0.72) -- (4.35,-0.73) -- (4.40,-0.74) -- (4.45,-0.76) -- (4.50,-0.77) -- (4.55,-0.78) -- (4.60,-0.79) -- (4.65,-0.79) -- (4.70,-0.80) -- (4.75,-0.81) -- (4.80,-0.82) -- (4.85,-0.82) -- (4.90,-0.83) -- (4.95,-0.83) -- (5.00,-0.84) -- (5.05,-0.84) -- (5.10,-0.84) -- (5.15,-0.85) -- (5.20,-0.85) -- (5.25,-0.85) -- (5.30,-0.86) -- (5.35,-0.86) -- (5.40,-0.86) -- (5.45,-0.86) -- (5.50,-0.86) -- (5.55,-0.87) -- (5.60,-0.87) -- (5.65,-0.87) -- (5.70,-0.87) -- (5.75,-0.87) -- (5.80,-0.87) -- (5.85,-0.88) -- (5.90,-0.88) -- (5.95,-0.88) -- (6.00,-0.88);
+\draw[thin,black!55] (3.00,0.66) -- (3.05,0.58) -- (3.10,0.51) -- (3.15,0.44) -- (3.20,0.38) -- (3.25,0.32) -- (3.30,0.26) -- (3.35,0.21) -- (3.40,0.16) -- (3.45,0.11) -- (3.50,0.06) -- (3.55,0.02) -- (3.60,-0.02) -- (3.65,-0.05) -- (3.70,-0.09) -- (3.75,-0.12) -- (3.80,-0.15) -- (3.85,-0.18) -- (3.90,-0.21) -- (3.95,-0.23) -- (4.00,-0.25) -- (4.05,-0.28) -- (4.10,-0.30) -- (4.15,-0.32) -- (4.20,-0.34) -- (4.25,-0.35) -- (4.30,-0.37) -- (4.35,-0.39) -- (4.40,-0.40) -- (4.45,-0.41) -- (4.50,-0.43) -- (4.55,-0.44) -- (4.60,-0.45) -- (4.65,-0.46) -- (4.70,-0.48) -- (4.75,-0.49) -- (4.80,-0.50) -- (4.85,-0.51) -- (4.90,-0.51) -- (4.95,-0.52) -- (5.00,-0.53) -- (5.05,-0.54) -- (5.10,-0.55) -- (5.15,-0.55) -- (5.20,-0.56) -- (5.25,-0.57) -- (5.30,-0.58) -- (5.35,-0.58) -- (5.40,-0.59) -- (5.45,-0.59) -- (5.50,-0.60) -- (5.55,-0.61) -- (5.60,-0.61) -- (5.65,-0.62) -- (5.70,-0.62) -- (5.75,-0.63) -- (5.80,-0.63) -- (5.85,-0.63) -- (5.90,-0.64) -- (5.95,-0.64) -- (6.00,-0.65);
+\draw[thick,bad] (3.00,-0.38) -- (3.05,-0.34) -- (3.10,-0.31) -- (3.15,-0.29) -- (3.20,-0.26) -- (3.25,-0.25) -- (3.30,-0.24) -- (3.35,-0.23) -- (3.40,-0.22) -- (3.45,-0.21) -- (3.50,-0.18) -- (3.55,-0.16) -- (3.60,-0.14) -- (3.65,-0.13) -- (3.70,-0.12) -- (3.75,-0.12) -- (3.80,-0.12) -- (3.85,-0.12) -- (3.90,-0.13) -- (3.95,-0.13) -- (4.00,-0.14) -- (4.05,-0.15) -- (4.10,-0.16) -- (4.15,-0.17) -- (4.20,-0.18) -- (4.25,-0.19) -- (4.30,-0.20) -- (4.35,-0.21) -- (4.40,-0.22) -- (4.45,-0.23) -- (4.50,-0.24) -- (4.55,-0.26) -- (4.60,-0.27) -- (4.65,-0.28) -- (4.70,-0.29) -- (4.75,-0.30) -- (4.80,-0.31) -- (4.85,-0.32) -- (4.90,-0.33) -- (4.95,-0.34) -- (5.00,-0.35) -- (5.05,-0.36) -- (5.10,-0.37) -- (5.15,-0.38) -- (5.20,-0.39) -- (5.25,-0.40) -- (5.30,-0.40) -- (5.35,-0.41) -- (5.40,-0.42) -- (5.45,-0.43) -- (5.50,-0.44) -- (5.55,-0.44) -- (5.60,-0.45) -- (5.65,-0.46) -- (5.70,-0.46) -- (5.75,-0.47) -- (5.80,-0.48) -- (5.85,-0.48) -- (5.90,-0.49) -- (5.95,-0.49) -- (6.00,-0.50);
+\node[anchor=south west,black,inner sep=1.2pt] at (4.00,1.02) {$|\sigma_z|$};
+\node[anchor=south west,black!55,inner sep=1.2pt] at (3.30,0.56) {$|\sigma_y|$};
+\node[anchor=south west,black!55,inner sep=1.2pt] at (5.50,-0.85) {$|\sigma_x|$};
+\draw[very thin,dashed,bad] (3.79,-0.90) -- (3.79,-0.12) -- (3.00,-0.12);
+\node[anchor=north,bad,inner sep=1.2pt] at (3.79,-0.98) {0.786};
+\node[anchor=east,bad,inner sep=1.2pt] at (2.94,-0.12) {0.30};
+\node[anchor=south west,bad,inner sep=1.2pt] at (5.10,-0.25) {$\tau_{max}$};
+\end{tikzpicture}\end{center}
+{\footnotesize Izquierda: presión en la franja de contacto. Derecha: tensiones hacia adentro del material, sobre el eje de la franja; $b$ en el dibujo es el medio ancho $a$.}
+
+\paso{Medio ancho de la franja}{Las dos piezas son de acero: $E=207\,000$\,MPa y Poisson $\nu_p=0.3$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a=\sqrt{\frac{2P}{\pi W}\cdot\frac{2\,(1-\nu_p^2)/E}{1/D+0}}\\[2pt]
+a=\sqrt{\frac{2\cdot49\,619}{\pi\cdot51.15}\cdot\frac{2\,(1-0.3^2)/207\,000}{1/200}}=\boxed{1.04\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Shigley, ec. (3-73), con la barra como superficie plana}
+\paso{Presión máxima}{En el centro de la franja, con la carga máxima de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_{max}=\frac{2P}{\pi\,a\,W}=\frac{2\cdot49\,619}{\pi\cdot1.042\cdot51.15}=\boxed{593\MPa}\end{aligned}$\par\vspace{2pt}}{Shigley, ec. (3-74)}
+\pasofig{Tensiones en el punto crítico}{El corte mayor no está en la superficie: está apenas adentro, a menos de un milímetro. Ahí empiezan las picaduras.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}z=0.786\,a=0.82\,\mathrm{mm}\\[2pt]
+\sigma_x=-2\nu_p\,p_{max}\left(\sqrt{1+u^2}-u\right)=-173\MPa\\[2pt]
+\sigma_y=-p_{max}\left(\frac{1+2u^2}{\sqrt{1+u^2}}-2u\right)=-110\MPa\\[2pt]
+\sigma_z=\frac{-p_{max}}{\sqrt{1+u^2}}=-466\MPa\\[2pt]
+u=z/a=0.786\end{aligned}$\par\vspace{2pt}}{Shigley, ec. (3-75) a (3-77)}{% esq:tensiones
+\begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
+\draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1.90,0.00) -- (1.10,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.90) -- (0.00,1.10);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.90,0.00) -- (-1.10,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.90) -- (0.00,-1.10);
+\node[anchor=south,bad,inner sep=1.2pt] at (1.95,0.12) {110};
+\node[anchor=west,bad,inner sep=1.2pt] at (0.12,1.95) {466};
+\end{tikzpicture}}
+\pasofig{Corte máximo}{Las tres tensiones son principales. El círculo de Mohr de $\sigma_y$ y $\sigma_z$ es el mayor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_{max}=\frac{\sigma_y-\sigma_z}{2}=\frac{-110-(-466)}{2}=\boxed{178\MPa}\end{aligned}$\par\vspace{2pt}}{Shigley, §3-19: máximo de 0.300 $p_{max}$}{% esq:mohr
+\begin{tikzpicture}[x=0.00799cm,y=0.00799cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-528.21,0.00) -- (97.87,0.00);
+\node[anchor=north east,black,inner sep=1.2pt] at (97.87,-8.90) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-204.65) -- (0.00,231.34);
+\node[anchor=north west,black,inner sep=1.2pt] at (7.12,231.34) {$\tau$};
+\draw[thick,black] (-287.97,0.00) circle (177.95);
+\draw[thin,black] (-110.02,0.00) -- (-465.92,0.00);
+\fill[bad] (-110.02,0.00) circle (5.63) (-465.92,0.00) circle (5.63);
+\fill (-110.02,0.00) circle (5.63) (-465.92,0.00) circle (5.63);
+\node[anchor=south west,black,inner sep=1.2pt] at (-102.90,5.34) {-110};
+\node[anchor=south west,black,inner sep=1.2pt] at (-457.02,5.34) {-466};
+\draw[very thin,black] (-287.97,0.00) -- (-287.97,-177.95);
+\node[anchor=north,black,inner sep=1.2pt] at (-287.97,-185.07) {$\tau_{max}=178$};
+\end{tikzpicture}}
+\subsection{Comparación con la resistencia de cada pieza}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r X@{}}\toprule Comparación & Tensión & Referencia & Relación & Fuente de la referencia\\\midrule
+Fatiga superficial de la rueda, 262 BHN & 593 & 653 & 0.91 & Shigley (6-68), a $10^8$ ciclos\\
+Fatiga superficial de la barra, 168 BHN & 593 & 393 & 1.51 & Shigley (6-68), a $10^8$ ciclos\\
+Fluencia por corte de la barra & 178 & 179 & 0.99 & Shigley (5-21): $0.577\cdot310$\\\bottomrule\end{tabularx}\end{center}
+{\footnotesize En MPa. Dureza de la barra deducida de su resistencia: $570/3.4$. Shigley (6-68): $S_C=2.76\,HB-70$.}
+
+La rueda gira 5.5 millones de vueltas en la vida pedida, menos que los $10^8$ ciclos de la referencia. La barra queda por encima de su referencia: lo esperable es que se marque y se gaste antes que la rueda. La norma que rige no pide verificar la barra, y el control con su material da 0.77. Con una dureza de 240 BHN o más, la barra también quedaría por debajo de su referencia.
+\section{Empuje de la pestaña sobre la barra}
+\pasofig{Rozamiento hacia arriba}{Una pestaña que empuja de costado puede levantar la barra por rozamiento si la rueda casi no pesa. En los casos I y II no pasa. En el caso III aparece este tiro, que es dato para la sujeción de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\mu\,H-N\\[2pt]
+E_{I,II}=-5.32\kN\le0\\[2pt]
+E_{III}=0.25\cdot7.51-0.17=\boxed{1.71\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2.131, 2-2.2.5; RISA-3D V28, combinación 66, M510}{\begin{tikzpicture}[x=0.02949cm,y=0.02949cm,font=\scriptsize]
+\draw[thick,black] (-52.50,40.00) -- (-52.50,-14.00) -- (-32.50,-14.00) -- (-32.50,0.00) -- (32.50,0.00) -- (32.50,-14.00) -- (52.50,-14.00) -- (52.50,40.00);
+\draw[thin] (-52.50,40.00) -- (-8.40,40.00) -- (-3.15,43.05) -- (3.15,36.95) -- (8.40,40.00) -- (52.50,40.00);
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,black] (-28.57,-3.00) -- (-25.57,0.00) -- (25.57,0.00) -- (28.57,-3.00) -- (28.57,-54.15) -- (25.57,-57.15) -- (-25.57,-57.15) -- (-28.57,-54.15) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (68.00,-6.00) -- (33.50,-6.00);
+\node[anchor=west,bad,inner sep=1.2pt] at (69.70,-6.00) {$H$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (29.77,-34.00) -- (29.77,-12.00);
+\node[anchor=north west,bad,inner sep=1.2pt] at (29.77,-35.70) {$\mu H$};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,66.00) -- (0.00,42.00);
+\node[anchor=south,bad,inner sep=1.2pt] at (0.00,67.70) {$N$};
+\end{tikzpicture}}
+\paso{Rueda menos cargada}{Si es negativo, la rueda tira hacia arriba. Ese tiro lo toma la garra antivuelco, no la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_{min,I,II}=6.14\kN\ge0\\[2pt]
+N_{min,III}=\boxed{-0.78\kN}\end{aligned}$\par\vspace{2pt}}{RISA-3D V28, combinaciones 118 (M509) y 66 (M509)}
+\section{Supuestos y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule ID & Dato & Valor adoptado & Estado\\\midrule
+S-041 & Chaflán de la barra & 3\,mm; se mide al recibirla & a verificar\\
+S-CR30 & Juego total entre pestañas y barra & 7.85\,mm. La CMAA 70, 4.13.4, da 19 a 25\,mm, para ruedas de puente & a verificar\\\bottomrule\end{tabularx}\end{center}
+\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Grado del acero de la rueda: está fijada la dureza, 262 BHN, y falta el grado. Se cierra con la compra.
+\item Certificado de la barra, con su dureza.
+\end{itemize}
+\end{document}
