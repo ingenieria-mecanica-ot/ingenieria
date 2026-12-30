@@ -21,3 +21,14 @@ Pedido (Fede, 30 dic 12:43 ART): más detalle de diseño en las uniones del carr
 - Sin soldar: B, horquilla (dos Seeger, separador soldado; abajo habría que agregar rama y separador, sin calcular); C, resalte torneado y tuerca M36, precarga de unos 177 kN y 1270 N·m (estimado con K = 0.2, sin verificar la rosca).
 - En la horquilla de hoy la rama interior termina al ras del separador: arriba no hay lugar para el filete calculado. Si se elige B, la rama sigue unos 15 mm más.
 - Fatiga del perno superior soldado, AISC apéndice 3, contra el umbral de la categoría (V28, rango 4.8 kN): perno 0.24, EN7 0.37, garganta 0.14. A revisar.
+
+## Tercera propuesta: perno suelto apoyado en dos placas (30 dic, tarde)
+
+Motivo: a Fede no lo convence el perno soldado y pidió buscar en la bibliografía. Falta su aprobación.
+
+- **Fuentes leídas:** Bhandari, *Design of Machine Elements*, 3.ª ed., §4.11 (unión de horquilla: pocas piezas, desarme simple); Rexroth RE 17051 (2022-10) pág. 35, soporte CLCB 40 (ISO 8133): perno Ø40 suelto entre dos orejas, trabado con una placa atornillada, para ojo de 28 mm y 80 kN. El CLCB no se puede usar: su perno va paralelo a la base y el nuestro es perpendicular a la placa del redler.
+- **Superior:** EN7 de 15.88 F-36, suplemento único de 31.75, rama interior de 15.88 × 80 redondeada (F-24), 2 M20 10.9 a 80 y 145 mm del perno, dos Seeger. Sin soldadura. Perno 0.25, deslizamiento de los 2 M20 0.38, EN7 0.68 (cuenta anterior).
+- **Inferior:** EN17 (hoy 75 × 60 × 9.53, cierra la punta del travesaño) pasa a 12.7 y sube hasta el perno. El perno pasa por EN17, EN1 y EN2, con dos Seeger. Perno 0.65 en SAE 1045 (310/570 MPa, S-040), EN1 0.64 y tiene que ser F-36, filetes de EN17 0.33 sin las cargas del travesaño. Salen el disco, los topes y la oreja de EN2.
+- **Una horquilla en EN2 no entra:** la rama interior y los bulones caen sobre EN1.
+- **Pendiente antes de pasar al CAD:** EN17 y el larguero con el travesaño y el perno a la vez; fatiga de los dos agarres; espacio de montaje; revisión independiente.
+- Cuentas: `carro/horquillas_abulonadas.py`. Esquemas: `carro/esquema_perno_dos_placas.py`.
