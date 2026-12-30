@@ -36,7 +36,7 @@ for c in filter(V.caso, V.D):
         gi = g * ri / F; cb = B.mean(0); r = B - cb; J = (r ** 2).sum(); M = -cb[0] * gi[1] + cb[1] * gi[0]
         v = np.linalg.norm(np.c_[gi[0] / len(B) - M * r[:, 1] / J, gi[1] / len(B) + M * r[:, 0] / J], axis=1); ex = XE - XI
         t = ex * (abs(gi[0]) * abs(r[:, 0]) / (r[:, 0] ** 2).sum() + abs(gi[1]) * abs(r[:, 1]) / (r[:, 1] ** 2).sum())    # cupla por la separación entre la rama y EN2
-        pon('4 M20 de la horquilla, deslizamiento', max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), q); pon('4 M20 de la horquilla, corte', max(v) / (.75 * FNV * math.pi * 100 / 1e3), q)
+        pon('4 M20 de la horquilla, deslizamiento', max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), q); pon('4 M20 de la horquilla, corte con suplemento de más de 6 mm (J5.2(a), 0.85)', max(v) / (.85 * .75 * FNV * math.pi * 100 / 1e3), q)
         kl = 192 / (TR / 12 ** .5); fe = math.pi ** 2 * 200000 / kl ** 2; fcr = .658 ** (FY / fe) * FY                    # AISC 360-22 E3 (J4.4: KL/r > 25), K = 1.0, largo libre 180 entre el perno y el suplemento, ancho 80
         pon('rama interior F-36, pandeo fuera del plano (E3, K = 1.0, L = 192, ancho 80)', abs(gi[1]) * 1e3 / (.9 * fcr * TR * 80), q)
         pon('EN2 F-36, ala ensanchada: corte en la línea entre el suplemento y la placa de anclaje (122 mm, J4.2)', np.linalg.norm(gi) * 1e3 / (1.0 * .6 * 355 * TR * 122), q)
@@ -44,7 +44,7 @@ for c in filter(V.caso, V.D):
             pon('rama interior %s, flexión en el plano con axil y corte (sección más exigida)' % nom, max(P.interp((abs(gi[0]) * u + abs(gi[1]) * abs(tc)) * 1e3 / (.9 * fy * TR * w ** 2 / 4), abs(gi[1]) * 1e3 / (.9 * fy * TR * w), abs(gi[0]) * 1e3 / (.6 * fy * TR * w), 0, 0) for u, w, tc in SECR), q)
         u0 = B[:, 1].min(); ts = B[B[:, 1] == u0][:, 0]; xs = np.arange(SUP[0], SUP[2], .1) + .05; xs = xs[np.all([abs(xs - t_) > 12 for t_ in ts], 0)]     # primera fila de M20 de la horquilla: sección neta, agujero 22 + 2 (B4.3b)
         Mn = abs(gi[0] * u0 - gi[1] * (SUP[0] + SUP[2]) / 2) * 1e3; An = len(xs) * .1 * TR; Zn = abs(xs - np.median(xs)).sum() * .1 * TR; Mf = ri * 1e3 * TR / 2; Zf = len(xs) * .1 * TR ** 2 / 4    # Mf: flexión fuera del plano, brazo de medio espesor
-        for fu, nom in ((360., 'F-24'), (FU, 'F-36')): pon('rama interior %s, primera fila de M20, sección neta: flexión en los dos planos con axil (F13, D2)' % nom, Mn / (.75 * fu * Zn) + Mf / (.75 * fu * Zf) + (abs(gi[1]) * 1e3 / (.75 * fu * An)) ** 2, q)
+        for fu, nom in ((360., 'F-24'), (FU, 'F-36')): pon('rama interior %s, primera fila de M20, sección neta: flexión en los dos planos con axil (J4.5 y D2, módulo plástico neto: S-CR71)' % nom, Mn / (.75 * fu * Zn) + Mf / (.75 * fu * Zf) + (abs(gi[1]) * 1e3 / (.75 * fu * An)) ** 2, q)
         pon('rama interior F-36, M20: desgarro y aplastamiento con la fuerza del bulón más cargado (J3.11), borde 30', max(v) * 1e3 / (.75 * min(1.2 * (30 - 11), 2.4 * 20) * TR * FU), q)
         G = np.array([f[0] * a / L, f[1], f[2] * a / L]); pon('EN2 F-36, cuello', Q.en2(G, TR, [], -TR / 2, CU, 355.)['u'], q)
         G = np.array(f); pon('EN2 F-36, línea del primer bulón al redler', Q.en2(G, TR, [], XE - XL, SEC2, 355.)['u'], q)

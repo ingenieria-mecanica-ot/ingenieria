@@ -30,7 +30,7 @@ def grupo(R, B, w):
     f = (B[-1] - B[0]) / np.linalg.norm(B[-1] - B[0]); s = r @ f; ex = (625.4 - XI) * abs(R @ f)              # cupla en la dirección de la fila
     t = ex * abs(s) / (s ** 2).sum(); lat = abs(R @ np.array([-f[1], f[0]])) * (625.4 - XI)
     ab = math.pi * 100
-    return {'bulones, deslizamiento': max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), 'bulones, corte': max(v) / (.75 * FNV * ab / 1e3), 'junta: se despega de costado': lat / (len(B) * PRE * w / 6)}
+    return {'bulones, deslizamiento': max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), 'bulones, corte con suplemento (J5.2(a), 0.85)': max(v) / (.85 * .75 * FNV * ab / 1e3), 'junta: se despega de costado': lat / (len(B) * PRE * w / 6)}
 
 
 def neta(R, b):

@@ -70,3 +70,12 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Punta de la placa del redler con R50 real en el contorno `EN2C`. Fatiga de la rama en los M20 con momento: 0.18.
 - Luces: 10.0 mm a la placa del larguero en todo el giro, 21.3 mm del suplemento y 12.7 mm de la rama a la diagonal 50×50 con el cilindro cerrado.
 - Los 4 M20 de la placa del redler al anclaje deslizan en caso III (1.18) y apoyan: corte 0.64. No cambian con esta unión.
+
+**Segunda revisión independiente (30 dic): los dos agarres verifican** en resistencia y fatiga, con estas condiciones:
+- Apriete real de 179 kN en los M20 (S-B01 sigue abierto). Con 102 kN la horquilla desliza en caso I (1.39) y los 4 M20 al redler también (1.46).
+- Juego lateral controlado en el montaje: la luz de EN1 a la rama interior, 1 mm o más por encima de la luz de la arandela del otro pivote. Si la rama toca, el filete de EN1 puede pasar de 0.79 a 1.28 en fatiga.
+- Superficies abulonadas preparadas, también las dos caras del suplemento.
+- Los M20 al redler dan 0.83 a deslizamiento en caso I (margen propio 0.80) y no cumplen el control ISO 5049-1 tabla 13 en caso III (0.92 contra 1.1). La memoria tiene que llevar una propuesta de mejora (D-151).
+- Abiertos: S-CR71 (módulo plástico neto), S-CR72 (fuerza de costado arriba), S-CR73 (placa del anclaje), S-CR24 (acero del perno), criterio del rango de fatiga entre posiciones del carro (0.83 en el filete de EN1).
+
+**Entregado:** `carro/CAMBIOS-CAD.md` §3 y §4, contornos en `/mnt/project-files/scrapper/carro/agarres-redler/dxf/` (`carro/agarres_dxf.py`) y artefacto del carro. Los largos M20×90 y M20×95, con ISO 7412 sin leer: confirmar en la Toolbox.
