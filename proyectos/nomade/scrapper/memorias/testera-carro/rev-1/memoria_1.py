@@ -55,7 +55,7 @@ NSK, ficha 22216EAE4 e informe técnico E728 & Capacidades, factores y rigidez d
 \item \textbf{Clase F de la CMAA} (Supuesto S-CR26). Es la más exigente: fija la vida de 40\,000\,h (Decisión interna D-CR38).
 \item \textbf{Qué decide en el eje} (Decisión interna D-CR50): la CMAA 70. El resultado con Shigley se informa al final como control.
 \item \textbf{Par de cálculo} (Decisión interna D-CR50): fatiga y vida con el par de placa del motor; resistencia con el par que hace patinar la rueda, que es el mayor que el riel puede devolver.
-\item \textbf{Fatiga con el empuje lateral.} El empuje dobla la punta del eje, porque una parte pasa por el motorreductor al soporte. En la punta decide el empuje del caso I de la ISO 5049-1, el de servicio normal. Además se controla como si la mayor oblicuidad del carro actuara en todas las vueltas: ese control no lo pide la norma de cargas, se informa aparte y se compara con 1.00.
+\item \textbf{Fatiga con el empuje lateral.} El empuje dobla la punta del eje, porque una parte pasa por el motorreductor al soporte. En la punta decide el empuje del caso I de la ISO 5049-1, el de servicio normal. Además se controla como si la mayor oblicuidad del carro actuara en todas las vueltas: ese control no lo pide la norma de cargas, se informa aparte y se compara con 1.00 (Decisión interna D-CR53).
 \item \textbf{Factores.} Cada uno se aplica una sola vez. Lo nuevo se dimensiona hasta un DCR de 0.80.
 \end{itemize}
 
@@ -309,7 +309,7 @@ falta = [r[1] for r in c.R if r[0] in ('Rueda y eje', 'Alojamiento y pared') and
 NOR = [i for i, (a, _) in enumerate(CHQ) if not a.startswith(('Eje: control', 'Pared: control', 'Bulones M12: control'))]; assert max(CHQ[i][1] for i in NOR) <= .80
 gob = max([i for i in range(len(CHQ)) if 'control' not in CHQ[i][0]], key=lambda i: CHQ[i][1]); assert max(x for _, x in CHQ) <= 1.
 TX[IR] = (r"""\section{Resumen de verificaciones}
-Las """ + str(len(CHQ)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00. El mayor es el de los bulones M12 de los rodamientos. Gobierna: """ + (CHQ[gob][0][0].lower() + CHQ[gob][0][1:]) + r""".
+Las """ + str(len(CHQ)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: """ + (CHQ[gob][0][0].lower() + CHQ[gob][0][1:]) + r""".
 \begin{center}\small\begin{tabular}{@{}p{10.0cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule
 """ + ''.join((r'\textbf{' + a + '}' if i == gob else a) + f' & {fm(d, 2)} & ' + ('--' if FSG[i] is None else fm(FSG[i], 1)) + ' & ' + r'\cumple\\' + '\n' for i, (a, d) in enumerate(CHQ)) + r"""\bottomrule\end{tabular}\end{center}
 FS es el factor de seguridad global: la resistencia del material sin reducir, dividida por el esfuerzo sin $\nu$. En las filas de AISC vale $\nu/(\phi\,\mathrm{DCR})$. En el eje se mide contra la rotura y en las chavetas y el cubo, contra la fluencia. En fatiga, vida y presión de la rueda no se define.

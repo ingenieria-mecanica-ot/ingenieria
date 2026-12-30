@@ -11,6 +11,6 @@
 **Resultados.** Lo que pide la norma, 0.79 o menos. Controles con la mayor oblicuidad en cada movimiento: 0.85 (M12), 0.84 y 0.81 (punta del eje).
 
 **Falta**
-1. Que Fede acepte 1.00 como límite de esos controles; después, copiar la memoria 1 a G: (`Ruedas`). La 2 y la 3 ya están.
+1. Nada en las memorias: Fede aceptó 1.00 para los controles extra (D-CR53) y las tres están en G:.
 2. Lista «Por definir» del artefacto. Pedido del KL2: 9.0 kN radial en servicio, 11.0 con la rueda patinando y 4.1 a lo largo.
 3. Sin comprobar por el revisor: límite axial de 7.52 kN del KL2, datos del NSK y temperatura real del eje. El modelo de placa del soporte no tiene un segundo modelo independiente.
