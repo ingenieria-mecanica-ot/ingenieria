@@ -18,7 +18,7 @@ import risa
 
 P40 = 'RUEDA IZQ - CENTRO DERECHO'          # S-PN2: corrida con contrapeso 40 kN
 
-# ------------------------------------------------------------------ geometría (STEP 7 dic, instancia x<0, z<0)
+# ------------------------------------------------------------------ geometría (STEP 24 dic, instancia x<0, z<0)
 G = dict(
     # placa del puente BLT-G: F-24 ½″, 300 × 325, esquinas R 31,75, agujeros Ø22
     tG=12.7, bG=300.0, hG=325.0, dh=22.0, xG=(-900.0, -600.0), yG=(-1100.0, -775.0), zG=(-10196.25, -10183.55),
@@ -121,7 +121,7 @@ def fuerzas_pernos(F, M, rN, sx, sz):
     """F [N] y M [N·mm] (suma de las barras sobre el nudo, en rN) -> tracción y corte de cada bulón [N]."""
     C, n, u, v = pernos_risa(sx, sz)
     Mc = M + np.cross(rN - C, F)
-    pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])
+    pu = -sz * np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])   # Z de RISA = −sz·x del STEP (a_risa)
     nb = len(pu)
     N = F @ n
     Vu, Vv = F @ u, F @ v
@@ -204,6 +204,8 @@ def flex_G(T):
         lej = m & np.isclose(b, b[m].max())
         bm = float(b[m].max())
         beff = min(L, 2 * bm * lej.sum(), float(np.ptp(otra[lej])) + 2 * bm)
+        c1 = (EJE_V if nom in ('adentro', 'afuera') else 0.0); f0, f1 = c1 - BT / 2, c1 + BT / 2       # la línea no pasa del largo de la cara del cordón
+        med = float(otra[lej].mean()); beff = min(beff, max(0.0, min(med + beff / 2, f1) - max(med - beff / 2, f0)))
         if nom in RIB:
             S = modulo(beff, G['tG'], RIB[nom][1], 12.7)
             cap = 0.9 * FY_G * S; tipo = 'nervio'
@@ -307,12 +309,16 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     out['flex_UT'] = flex_UT(T)
     for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
         r = nervio(T, lin, fo); sn_, ta = r['M'] / (NV['t'] * NV['Lz'] ** 2 / 6), r['Fz'] / (NV['t'] * NV['Lz'])   # sección del nervio junto al cordón (H3.3)
-        usec = max(sn_ / (0.9 * FY_G), ta / (0.9 * 0.6 * FY_G)); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        Mnr, Vnr = 0.9 * FY_G * NV['t'] * NV['Lz'] ** 2 / 4, 1.0 * 0.6 * FY_G * NV['t'] * NV['Lz']   # J4.5 con F11-1 (Z = 1.5 S) y J4.2 (J4-3)
+        assert NV['H'] * NV['Lz'] / NV['t'] ** 2 <= 0.08 * 200e3 / FY_G                                  # F11.2(a): sin pandeo lateral
+        usec = max(r['M'] / Mnr, r['Fz'] / Vnr)
+        kp = T_CORD ** 2 * B.FY_TUBO / 4 * r['pared']['Qf']; Lz = NV['Lz']                               # D-153: Manual AISC 15.ª, parte 9, ec. 9-32
+        Mnp = kp * Lz * (2 * BT / Lz + 4 * Lz / (BT - NV['t']) + 8 * (BT / (BT - NV['t'])) ** .5); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
         for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
-                     ('nerv_sec', dict(dcr=usec, dem=sn_, cap=0.9 * FY_G, tau=ta)),
+                     ('nerv_sec', dict(dcr=usec, dem=r['M'], cap=Mnr, Vn=Vnr, sig=sn_, tau=ta)),
                      ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
                      ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
-                     ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
+                     ('nerv_pared', dict(dcr=r['M'] / Mnp, dem=r['M'], cap=Mnp, Qf=r['pared']['Qf'], fo=fo))):
             if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])
     # corte de la placa G en su sección bruta (J4.2a), fuerza en el plano completa
     Vtot = math.hypot(*fp['Vt'])

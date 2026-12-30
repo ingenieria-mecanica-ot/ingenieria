@@ -189,9 +189,9 @@ def main():
     # --- filas del resumen
     filas = [
         ('Placa G: flexión en la línea de la cara del cordón', 'flex_G', 'AISC F11'),
-        ('Pared del cordón bajo el nervio G3: plastificación', 'nerv_pared', 'DG 24 t.~7-2'),
+        ('Pared del cordón bajo el nervio G3: plastificación', 'nerv_pared', 'Manual AISC 9-32'),
         ('Filetes del nervio G3 contra la placa G (z 6)', 'nerv_placa', 'AISC J2.4'),
-        ('Nervio G3: tensiones junto al cordón', 'nerv_sec', 'AISC H3.3'),
+        ('Nervio G3: sección junto al cordón', 'nerv_sec', 'AISC J4.5, F11'),
         ('Nervio G3 junto a sus filetes (metal base)', 'nerv_metal', 'AISC J4.2'),
         ('Pared del cordón junto al filete del nervio G3', 'nerv_corte_pared', 'AISC J4.2'),
         ('Filetes del nervio G3 contra el cordón (z 6)', 'nerv_cordon', 'AISC J2.4'),
@@ -216,7 +216,7 @@ def main():
     port = [(f'{t} ({c})', E[k]['todas']['dcr'], t == gmax) for t, k, c in sorted(filas, key=lambda f: -E[f[1]]['todas']['dcr'])[:7]]
     SUP = ('S-U08 (análisis directo), S-048 (corrimiento STEP--RISA), S-UA5-01 (reparto por barra), '
            'S-UA5-02 (superficies de contacto), S-UA5-04 (sin palanca), '
-           'S-UA5-05 (material de la testera), S-UA5-06 (medidas del nervio G3).')
+           'S-UA5-05 (material de la testera), S-UT-1 (filete de la base), S-UA5-06 (medidas del nervio G3).')
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
               r'RISA-3D V28, siete posiciones del carro, contrapeso 35~kN',
               'STEP del 24 dic 2026 (10.03 Scrapper)', 'memorias/puente/uniones/UA5-brida-BLT/calc.py', SUP)
@@ -244,7 +244,9 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     # ================================================================ 2. normas
     A(r"\section{Normas y criterios}")
     A(tabla('Norma & Cláusulas & Uso', [
-        r'ANSI/AISC 360-22 & J2.2b, J2.4 (t.~J2.4, J2-4), J3.1, J3.3--J3.11 (t.~J3.1M--J3.4M), J4.2, F11 & Rige: resistencias (LRFD)',
+        r'ANSI/AISC 360-22 & J2.2b, J2.4 (t.~J2.4, J2-4), J3.1, J3.3--J3.11 (t.~J3.1M--J3.4M), J4.2, J4.5, F11, B4.2; apéndice 3 (t.~A-3.1) & Rige: resistencias (LRFD) y fatiga',
+        r'Manual AISC, 15.ª ed. & parte 9, ec. 9-2 y 9-32 & Metal base junto al filete; pared del tubo con momento (Decisión interna D-153)',
+        r'AISC Design Guide 24 & t.~7-2 ($Q_f$) & Factor de tensión del cordón',
         r'ISO 5049-1:1994 & §6.3.1, §6.3.2, t.~12--16 & Cargas ($\nu$) y control lado a lado',
         r'IRAM-IAS U 500-42 / U 500-503:2012 & t.~1 / t.~1 & Placa F-24 (Decisión interna D-94); base F-36, $16<e\le40$'],
         '@{}p{3.6cm}p{6cm}p{5.6cm}@{}', 'Normas aplicadas.'))
@@ -259,7 +261,6 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 \item Flexión de placas: franja en voladizo entre la línea de apoyo (cara del cordón, o filete de borde en la base) y los bulones exteriores, con ancho eficaz $B+2b$ en G y $4e$ por bulón en UT; donde una cartela cruza la línea se toma la sección T placa--cartela con $M=\phi F_y S$.
 \item Nervios G3: cada nervio toma toda la tracción de los bulones de su lado (camino único, sin descontar lo que lleva la placa). El momento llega a la pared del cordón como un par de fuerzas normales, una por cada mitad del borde soldado.
 \item Bloque de corte: no aplica. La carga entra por el cordón en el centro y sale por los bulones; no hay un bloque entre la carga y un borde libre. El desgarro de cada bulón se verifica con J3.11.
-\item Tensiones del nervio G3 junto al cordón: tensión normal y de corte elásticas, comparadas por separado con $0.90\,F_y$ y $0.90\cdot0.6\,F_y$ (límites de AISC 360-22 H3.3). Es un control adicional; la resistencia del nervio la deciden sus filetes y el corte de J4.2.
 \end{enumerate}
 """)
 
@@ -318,6 +319,10 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     A(tabla(r'Verificación & Cláusula & Gobierna & DCR & Estado', rows, '@{}p{7cm}p{2.6cm}p{2.6cm}cc@{}',
             r'Resumen (las cuatro bridas juntas, la peor). La fila que gobierna, en negrita.', size='footnotesize'))
     A(r"\noindent La combinación completa de cada fila (posición del carro y nudo) está en la cabecera de su banda.")
+    import json as _j
+    _f = _j.loads((AQUI.parents[1] / 'fatiga_uniones.json').read_text())['UA5']; _k = max(_f, key=lambda k: _f[k]['U']); _i = max(v.get('iso', {}).get('U', 0) for v in _f.values())
+    A(tabla('Fatiga & Lugar & DCR & Estado', [f"AISC 360-22, apéndice 3 (rige) & {_k} & {fm(_f[_k]['U'], 2)} & {estado(_f[_k]['U']) if 'estado' in globals() else 'Verifica'}",
+            f"ISO 5049-1 §7 (control, no rige) & máximo de la unión & {fm(_i, 2)} & {'ver Propuestas' if _i > 1 else 'Verifica'}"], '@{}lp{6cm}cl@{}', 'Fatiga: máximo de la unión. El detalle está en la sección de fatiga.', size='footnotesize'))
 
     # ================================================================ 5. demanda
     t_rec = E['traccion']['todas']
@@ -342,10 +347,10 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
               r"M_{C,Z} &= M_Z + d_X F_Y - d_Y F_X = " + f"{fm(M0[2]/1e6,3)} {sg(MF[2])} = {kNm(Mc[2], 3)}",
               rf"|M_n| &= |M_{{C,X}}| = \boxed{{{kNm(abs(fp['Mloc'][0]))}}},\quad |M_u| = |M_{{C,Z}}| = \boxed{{{kNm(abs(fp['Mloc'][1]))}}},\quad |M_v| = |M_{{C,Y}}| = \boxed{{{kNm(abs(fp['Mloc'][2]))}}}"),
            'Equilibrio; Modelo estructural', r'$\mathbf{d}$ es la distancia del centro de los bulones al nudo del modelo. $M_n$ hace girar la placa en su plano; $M_u$ y $M_v$ la despegan por un borde.'))
-    pu = np.array([p[0] for p in Gm['pernos']]); pv = np.array([p[1] for p in Gm['pernos']]); T = np.array(fp['T'])
-    sx = D.NUDOS[t_rec['nudo']][0]; gu = np.sign(fp['Mloc'][1] * sx); gv = np.sign(-fp['Mloc'][2] * sx); yv = gu * pv + np.abs(pv).max(); yu = gv * pu + np.abs(pu).max()
+    sx, sz_ = D.NUDOS[t_rec['nudo']]; pu = -sz_ * np.array([p[0] for p in Gm['pernos']]); pv = np.array([p[1] for p in Gm['pernos']]); T = np.array(fp['T'])
+    gu = np.sign(fp['Mloc'][1] * sx); gv = np.sign(-fp['Mloc'][2] * sx); yv = gu * pv + np.abs(pv).max(); yu = gv * pu + np.abs(pu).max()
     Cu = abs(fp['Mloc'][1]) * yv.sum() / (yv**2).sum(); Cv = abs(fp['Mloc'][2]) * yu.sum() / (yu**2).sum(); assert abs(T.sum() - fp['N'] - Cu - Cv) < 1
-    A(r"\begin{figure}[H]\centering " + '% esq:dcl\n' + G_.giro(Gm['pernos'], fp['N'], fp['Mloc'][1], gu, 7.2) + r"\hspace{8mm}" + G_.tracciones(Gm['pernos'], T, t_rec['i'], 6.0)
+    A(r"\begin{figure}[H]\centering " + '% esq:dcl\n' + G_.giro(Gm['pernos'], fp['N'], fp['Mloc'][1], gu, 7.2, T=T) + r"\hspace{8mm}" + G_.tracciones(Gm['pernos'], T, t_rec['i'], 6.0)
       + r"\caption{Cuerpo libre de la placa G. Izquierda, corte vertical: el tubo la separa y la gira, los bulones tiran y la base empuja en la fila comprimida. Derecha, vista de frente: tracción de cada bulón en kN.}\end{figure}")
     A(paso('Control de equilibrio de la placa', al(r"C_u &= |M_u|\,\frac{\sum y_v}{\sum y_v^2} = " + rf"{fm(abs(fp['Mloc'][1])/1e3, 0)}\cdot\frac{{{fm(yv.sum(), 0)}}}{{{fm((yv**2).sum(), 0)}}} = {kN(Cu, 1)},\qquad C_v = |M_v|\,\frac{{\sum y_u}}{{\sum y_u^2}} = {kN(Cv, 1)}",
               rf"\sum T_i - C_u - C_v - N &= {fm(T.sum()/1e3, 1)} - {fm(Cu/1e3, 1)} - {fm(Cv/1e3, 1)} - {fm(fp['N']/1e3, 1)} = \boxed{{{fm((T.sum()-Cu-Cv-fp['N'])/1e3 + 0., 1)}}}"),
@@ -465,7 +470,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     A(ch(f"Nervio G3 {LN[r['linea']]}: filetes contra la placa G", comb(r), qv(r['dem']), qv(r['cap']), r['dcr']))
     A(paso('Fuerza y momento que toma el nervio',
            al(rf"F_z &= \textstyle\sum T_i = {kN(r['Fz'])},\qquad M = \sum T_i\,b_i = {kNm(r['Mn'], 3)}"),
-           'I-UA5-06', 'Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón. Todo el momento se asigna al nervio, del lado seguro para sus filetes y para la pared del cordón. La placa sola, sin contar el nervio, también resiste ese momento: 0,85 en régimen plástico (F11-1).',
+           'I-UA5-06', 'Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón. Todo el momento se asigna al nervio, del lado seguro para sus filetes y para la pared del cordón.',
            fig=G_.nervio(n, r['Fz'], r['Mn'])))
     A(paso('Fuerza por largo en los dos filetes contra G',
            al(rf"L_p &= H - c = {fm(n['Lp'], 0)}\mm,\qquad e_c = \tfrac{{H+c}}{{2}} = {fm(n['ec'], 1)}\mm",
@@ -495,23 +500,26 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            exp='La pared del tubo recibe por corte la fuerza de cada filete.',
            fig=G_.pared(r['dem'] * n['Lz'] / 2)))
     r = rn['nerv_pared']
-    A(ch(f"Pared del cordón bajo el nervio G3 {LN[r['linea']]}: plastificación", comb(r), kN(r['dem']), kN(r['cap']), r['dcr']))
-    A(paso('Par sobre la pared y resistencia por líneas de fluencia',
-           al(rf"R &= \frac{{M}}{{L_z/2}} = \frac{{{fm(r['Mn'] / 1e6, 3)}\cdot10^3}}{{{fm(n['Lz'] / 2, 1)}}} = {kN(r['dem'])},\qquad N = L_z/2 = {fm(n['Lz'] / 2, 1)}\mm",
-              r"R_n &= \frac{F_y\,t^2}{1-t^{G3}/B}\left(\frac{2N}{B}+4\sqrt{1-\frac{t^{G3}}{B}}\,Q_f\right) = \boxed{" + kN(r['cap']) + rf"}},\qquad Q_f = {fm(r['Qf'], 2)}",
-              rf"U &= \frac{{R}}{{\phi R_n}} = \boxed{{{fm(r['dcr'], 3)}}}\qquad(\phi = 1{{,}}00)"),
-           'AISC DG 24 t.~7-2 (K1-9); AISC 360-22 K1-3; I-UA5-06', 'Fuerza normal a la cara del tubo en cada mitad del borde soldado, contra la resistencia de la pared a una chapa longitudinal.',
-           fig=G_.pared(r['dem'])))
-    r = E['nerv_sec']['todas']; s_, ta = r['dem'], r['tau']; W_ = n['t'] * n['Lz']**2 / 6; Aw = n['t'] * n['Lz']; c_, rad, ang = principales(s_, ta)
-    A(ch(f"Nervio G3 {LN[r['linea']]}: tensiones junto al cordón", comb(r), fm(s_, 1) + r'\MPa', fm(r['cap'], 1) + r'\MPa', r['dcr']))
+    A(ch(f"Pared del cordón bajo el nervio G3 {LN[r['linea']]}: plastificación", comb(r), kNm(r['dem'], 3), kNm(r['cap'], 3), r['dcr']))
+    A(paso('Momento del nervio sobre la pared y resistencia por líneas de fluencia',
+           al(rf"M &= {kNm(r['dem'], 3)},\qquad N = 0",
+              r"M_n &= \frac{t^2 F_y}{4}\,Q_f\,L_z\left(\frac{2B}{L_z}+\frac{4L_z}{B-t^{G3}}+8\sqrt{\frac{B}{B-t^{G3}}}\right) = \boxed{" + kNm(r['cap'], 2) + rf"}},\qquad Q_f = {fm(r['Qf'], 2)}",
+              rf"U &= \frac{{M}}{{\phi M_n}} = \boxed{{{fm(r['dcr'], 3)}}}\qquad(\phi = 1.00)"),
+           'Manual AISC 15.ª, parte 9, ec. 9-32; Decisión interna D-153; I-UA5-06',
+           'El nervio le pasa a la cara del tubo un momento en su plano. La fuerza del nervio corre a lo largo del tubo, así que no hay fuerza normal a la cara. $t = 5.91$ mm, $B = 120$ mm, $L_z = 110$ mm.',
+           fig=G_.pared(r['dem'] / (n['Lz'] / 2))))
+    r = E['nerv_sec']['todas']; s_, ta = r['sig'], r['tau']; W_ = n['t'] * n['Lz']**2 / 6; Aw = n['t'] * n['Lz']; c_, rad, ang = principales(s_, ta)
+    A(ch(f"Nervio G3 {LN[r['linea']]}: sección junto al cordón", comb(r), kNm(r['dem'], 3), kNm(r['cap'], 3), r['dcr']))
     A(paso('Diagramas del nervio', al(rf"V &= F_z = {kN(r['Fz'])},\qquad M = {kNm(r['Mn'], 3)}"), 'Cuerpo libre del nervio', 'El nervio trabaja como una ménsula empotrada en el cordón: los bulones tiran a la distancia media $M/F_z$ de la cara del tubo.',
            fig=G_.voladizo(r['Fz'], r['Mn'] / r['Fz'], r['Mn'], 5.0)))
     A(paso('Tensiones en los puntos de la sección', al(rf"\sigma_A &= \frac{{M}}{{t\,L_z^2/6}} = \frac{{{fm(r['Mn']/1e6, 3)}\cdot10^6}}{{{fm(W_, 0)}}} = \boxed{{{fm(s_, 1)}\MPa}}", rf"\tau &= \frac{{F_z}}{{t\,L_z}} = \frac{{{fm(r['Fz']/1e3, 1)}\cdot10^3}}{{{fm(Aw, 0)}}} = \boxed{{{fm(ta, 1)}\MPa}}"),
-           'Resistencia de materiales; $L_z=110$ mm, $t=12.7$ mm', 'Sección pegada al cordón. En los extremos A y B la flexión es máxima, con signo contrario; el corte se toma parejo en todo el largo, y se suma en A del lado seguro.', fig=G_.seccion_nervio(s_, ta)))
-    A(paso('Tensiones principales en A', al(rf"\sigma_{{1,2}} &= \frac{{\sigma_A}}{{2}} \pm \sqrt{{\left(\frac{{\sigma_A}}{{2}}\right)^2+\tau^2}} = {fm(c_, 1)} \pm {fm(rad, 1)}", rf"\sigma_1 &= \boxed{{{fm(c_+rad, 1)}\MPa}},\quad \sigma_2 = {fm(c_-rad, 1)}\MPa", rf"\tau_{{máx}} &= {fm(rad, 1)}\MPa,\qquad \theta = {fm(ang, 1)}^\circ"),
-           'Shigley, 11.ª ed. SI, ec. 3-13 y 3-14', r'El círculo de Mohr reúne las tensiones del punto en todas las direcciones. $\theta$ es el giro hasta la dirección de $\sigma_1$.', fig=G_.mohr(s_, ta, ancho=5.0)))
-    A(paso('Uso', al(rf"U_\sigma &= \frac{{\sigma_A}}{{0.90\,F_y}} = \frac{{{fm(s_, 1)}}}{{{fm(r['cap'], 1)}}} = {fm(s_/r['cap'], 3)}", rf"U_\tau &= \frac{{\tau}}{{0.90\cdot0.6\,F_y}} = \frac{{{fm(ta, 1)}}}{{{fm(.6*r['cap'], 1)}}} = {fm(ta/.6/r['cap'], 3)},\qquad U = \boxed{{{fm(r['dcr'], 3)}}}"),
-           'AISC 360-22 H3.3 (H3-7, H3-8)', 'La norma compara por separado la tensión normal y la de corte con su límite de fluencia.', fig=G_.elemento(s_, ta)))
+           'Resistencia de materiales; $L_z=110$ mm, $t=12.7$ mm', 'Sección pegada al cordón, con reparto elástico. En los extremos A y B la flexión es máxima, con signo contrario; el corte se toma parejo en todo el largo, y se suma en A del lado seguro.', fig=G_.seccion_nervio(s_, ta)))
+    A(paso('Tensiones principales en A', al(rf"\sigma_1,\ \sigma_2 &= \frac{{\sigma_A}}{{2}} \pm \sqrt{{\left(\frac{{\sigma_A}}{{2}}\right)^2+\tau^2}} = {fm(c_, 1)} \pm {fm(rad, 1)}", rf"\sigma_1 &= \boxed{{{fm(c_+rad, 1)}\MPa}},\quad \sigma_2 = {fm(c_-rad, 1)}\MPa", rf"\tau_{{máx}} &= {fm(rad, 1)}\MPa,\qquad \theta = {fm(ang, 1)}^\circ"),
+           'Shigley, 11.ª ed. SI, ec. 3-13 y 3-14', r'El círculo de Mohr reúne las tensiones del punto en todas las direcciones. $\theta$ es el giro hasta la dirección de $\sigma_1$. Es una lectura del estado de tensiones; la resistencia se decide en el paso siguiente.', fig=G_.mohr(s_, ta, ancho=5.0)))
+    A(paso('Resistencia a flexión y a corte', al(rf"\phi M_n &= 0.90\,F_y\,\frac{{t\,L_z^2}}{{4}} = 0.90\cdot235\cdot\frac{{12.7\cdot110^2}}{{4}} = \boxed{{{kNm(r['cap'], 2)}}},\qquad U_M = \frac{{{fm(r['Mn']/1e6, 3)}}}{{{fm(r['cap']/1e6, 2)}}} = {fm(r['Mn']/r['cap'], 3)}",
+              rf"\phi V_n &= 1.00\cdot0.60\,F_y\,t\,L_z = {kN(r['Vn'])},\qquad U_V = \frac{{{fm(r['Fz']/1e3, 1)}}}{{{fm(r['Vn']/1e3, 1)}}} = {fm(r['Fz']/r['Vn'], 3)}",
+              rf"\frac{{H\,L_z}}{{t^2}} &= \frac{{60\cdot110}}{{12.7^2}} = {fm(60*110/12.7**2, 1)} \le \frac{{0.08\,E}}{{F_y}} = {fm(.08*200e3/235, 1)},\qquad U = \boxed{{{fm(r['dcr'], 3)}}}"),
+           'AISC 360-22 J4.5, F11 (F11-1, F11.2a) y J4.2 (J4-3)', 'La chapa llega a su momento plástico; por su proporción no pandea de costado. El corte se compara aparte.', fig=G_.elemento(s_, ta)))
     ru = E['flex_UT']['todas']
     A(ch('Base UT: flexión junto al filete', comb(ru), kNm(ru['dem'], 3), kNm(ru['cap'], 3), ru['dcr']))
     A(paso('Franja entre el filete del borde y la fila vecina',
@@ -582,6 +590,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     A(tabla('ID & Dato & Valor adoptado & Fuente & Estado', [
         r'S-U08 & Análisis del modelo estructural & método de análisis directo de la AISC (0,8\,EA, 0,8\,$\tau_b$EI), sin cargas nocionales & Modelo estructural & a verificar',
         r'S-048 & Corrimiento STEP--RISA & $|x_{RISA}|=|z_{STEP}|-56$~mm & CAD y modelo estructural & a verificar',
+        r'S-UT-1 & Filete base UT--testera & 8 mm todo alrededor, común a las bridas BLT, BS y BSR & Propuesta de diseño & a definir',
         r'S-UA5-01 & Reparto entre bridas & cordón, Pratt y cruz de piso por la BLT; columna, cruz vertical y saliente por la BS & Equilibrio de cada barra con su placa & a verificar',
         r'S-UA5-02 & Superficies de contacto G--UT & limpias, sin pintura: clase A, $\mu$ = 0,30 (ISO: simplemente preparadas) & AISC J3.9; ISO t.~12 & a verificar',
         r'S-UA5-04 & Reparto de la tracción & giro alrededor de la fila extrema comprimida; sin acción de palanca (la tracción externa es mucho menor que el pretensado: la unión no se descomprime) & Método & a verificar',
@@ -608,11 +617,11 @@ La placa G verifica por la norma que rige (AISC 360-22). El control de fatiga co
 """)
         A(paso('Uso con otro espesor de placa', al(r"U(t) &= U(12.7)\left(\frac{12.7}{t}\right)^2"), 'Resistencia de materiales',
                'La tensión de flexión de la placa baja con el cuadrado del espesor. Se mantienen la franja y las fuerzas de los bulones.', fig=G_.espesor(rf_['sig'][lin], 235)))
-        F_ = lambda tt: (12.7 / tt)**2
-        A(tabla('Alternativa & Fatiga AISC & Control ISO & Comentario', [f"Placa de {n_} & {fm(f['U'] * F_(tt), 2)} & {fm(f['iso']['U'] * F_(tt), 2)} & {c_}" for n_, tt, c_ in (
-            ('12.7 mm (actual)', 12.7, 'Verifica con la norma que rige'), ('15.9 mm (5/8 pulgada)', 15.875, 'Todavía no alcanza el control'), ('19.05 mm (3/4 pulgada)', 19.05, 'Cumple las dos'))],
-            '@{}lccl@{}', 'Alternativas para la placa G.'))
-        A(r"""\textbf{Recomendación.} Mantener la placa de 12.7~mm. AISC 360-22 rige la fatiga (Decisión interna D-122) y la ISO va solo como control. Si se rehacen las bridas por otro motivo, conviene la placa de 19.05~mm.
+        F_ = lambda tt: (12.7 / tt)**2; Le = lambda tt: 45 - 4 - tt - 5; ub = lambda tt: rb['dcr'] * Le(12.7) / Le(tt)
+        A(tabla('Alternativa & Fatiga AISC & Control ISO & Barrido de la rosca', [f"Placa de {n_} & {fm(f['U'] * F_(tt), 2)} & {fm(f['iso']['U'] * F_(tt), 2)} & {fm(ub(tt), 2)}" for n_, tt in (
+            ('12.7 mm (actual)', 12.7), ('15.9 mm (5/8 pulgada)', 15.875), ('19.05 mm (3/4 pulgada)', 19.05))],
+            '@{}lccc@{}', 'Alternativas para la placa G, con el mismo bulón M20$\\times$45. Con placa más gruesa quedan menos filetes de rosca dentro de la base y sube el uso al barrido.'))
+        A(r"""\textbf{Recomendación.} Mantener la placa de 12.7~mm. AISC 360-22 rige la fatiga (Decisión interna D-122) y la ISO va solo como control. Si se rehacen las bridas por otro motivo, la placa de 15.9~mm cumple también el control; un espesor mayor pide otro largo de bulón y volver a verificar la rosca.
 """)
     for s in t:
         d.add(s)

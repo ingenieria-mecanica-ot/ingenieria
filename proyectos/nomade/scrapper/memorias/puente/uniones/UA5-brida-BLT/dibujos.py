@@ -27,15 +27,15 @@ def tracciones(P, T, i, ancho=5.0):
     return e.out()
 
 
-def giro(P, N_, Mu, dv, ancho=5.0):
+def giro(P, N_, Mu, dv, ancho=5.0, T=None):
     """Corte vertical: la placa gira alrededor de la fila extrema comprimida y cada fila toma en proporción a su distancia."""
     e = E(ancho, -150, 230, 'giro'); vs = sorted({v for _, v in P}); g = 1 if dv > 0 else -1; piv = -g * max(abs(v) for v in vs)
     e.rer(-45, V0, -13, V1 - 50, ang=-45, paso=2.6).rer(-12.7, V0, 0, V1, paso=2.2)
     e.linea((0, EV + BC), (75, EV + BC)).linea((0, EV - BC), (75, EV - BC)).zig((75, EV - BC), (75, EV + BC))
-    e.linea((-60, piv), (-60 - 80, -piv), e='very thin', c=Z).linea((-60, piv), (-60, -piv), e='very thin', c=Z)
-    for v in vs: x = 80 * abs(v - piv) / (2 * abs(piv)); e.eje((-55, v), (12, v)); (x > 2 and e.fle((-60, v), (-60 - x, v), c=Z))
+    e.linea((-60, piv), (-60, -piv), e='very thin', c=Z); tm = {v: sum(t for (_, w), t in zip(P, T) if w == v) for v in vs}; tx = max(tm.values())   # tracción real de cada fila, con N incluida
+    for v in vs: x = 80 * tm[v] / tx; e.eje((-55, v), (12, v)); (x > 2 and e.fle((-60, v), (-60 - x, v), c=Z))
     e.fle((-85, piv), (-48, piv), '$C_u$', Z).fle((80, EV), (135, EV), f'').tex(138, EV, f'$N={kn(N_)}$ kN', 'west', R)
-    e.mom(100, EV, 62, -50 * g, 50 * g, '', R).tex(118, EV + 62, f'$|M_u|={abs(Mu) / 1e6:.2f}$ kN·m', 'south', R).tex(-100, -piv + 6 * g, '$T_i$', 'south' if g > 0 else 'north', Z)
+    e.mom(100, EV, 62, 50 * g, -50 * g, '', R).tex(118, EV + 62, f'$|M_u|={abs(Mu) / 1e6:.2f}$ kN·m', 'south', R).tex(-100, -piv + 6 * g, '$T_i$', 'south' if g > 0 else 'north', Z)
     e.cota((0, piv), (0, -piv), f'{2 * abs(piv):.0f}', -.55 if g > 0 else .55)
     return e.out()
 
@@ -118,7 +118,7 @@ def nervio(n, F, M, qp=None, qv=None, qm=None, rk=None, metal=None, ancho=4.8, n
     """Nervio G3 de costado. Horizontal: contra la placa G (abajo). Vertical: contra el cordón (izquierda)."""
     H, L, c, f = n['H'], n['L'], n['c'], n['fin']; e = E(ancho, -62, H + 62, nom); e.ray(CONT(H, L, c, f), paso=3.4)
     e.rec(-14, -13, H + 22, -.3, e='thin').rec(-9, 0, -.3, L + 14, e='thin').tex(H + 24, -7, 'placa G', 'west').tex(-5, L + 16, 'cordón', 'south')
-    if F is not None: e.fle((H * .62, -48), (H * .62, -15)).tex(H * .62 + 4, -42, f'$F_z={kn(F)}$ kN', 'west', R)
+    if F is not None: e.fle((H * .62, -15), (H * .62, -48)).tex(H * .62 + 4, -42, f'$F_z={kn(F)}$ kN', 'west', R)
     if M is not None and rk is None: e.tex(H + 4, L * .62, f'$M={M / 1e6:.2f}$ kN·m', 'west', R).mom(H * .3, L * .45, 17, 200, -20, '', R)
     if qp: e.linea((c, 0), (H, 0), e='very thick', c=R).tex(H + 4, 14, f'$q_p={qp:.0f}$ N/mm', 'west', R).cota((c, 0), (H, 0), f'{H - c:.0f}', -1.25 if F is None else -.95)
     if qv:
