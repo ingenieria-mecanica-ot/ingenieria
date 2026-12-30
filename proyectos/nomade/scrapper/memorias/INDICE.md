@@ -45,8 +45,8 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Riel del carro | Topes laterales □⅝″ de la barra | Rev. 3 (28 dic) | V26 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0.49 (K4) |
 | Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Descartada (D-TR68):** el puente no lleva garras. Queda como antecedente |
 | Carro | Rueda, eje y rodamientos de la testera | Rev. 2 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-1/` | Máx. 0.79, extractor M10 de la rueda. Contacto rueda–riel: ver `rueda-riel-carro` |
-| Carro | Cajón de la testera y sus cordones | Rev. 2 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-2/` | Máx. 0.78, rincón R25 de la pared |
-| Carro | Soporte del motorreductor KL2 | Rev. 2 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-3/` | Máx. 0.67, alma del cajón en los agujeros Ø18, a fatiga |
+| Carro | Cajón de la testera y sus cordones | Rev. 2 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-2/` | Máx. 0.79, rincón R25 de la pared |
+| Carro | Soporte del motorreductor KL2 | Rev. 2 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-3/` | Máx. 0.76, chapa entre las patas y los nervios. Abierto: S-CR70, momento sobre el eje hueco del KL2 |
 | Carro | Garra antivuelco del carro, a 990 del centro | Rev. 1 (30 dic) | V28 y V20 | `testera-carro/rev-1/memoria-4/` | Máx. 0.79, alma del riel HEB 120. Reemplaza a `garra-carro/rev-0/` |
 | Carro | Garra antivuelco del carro, diseño anterior | Rev. 1 (28 dic), reemplazada | V26 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4.7 kN; 0.59. Abierto: S-042 y fijación a la testera |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |

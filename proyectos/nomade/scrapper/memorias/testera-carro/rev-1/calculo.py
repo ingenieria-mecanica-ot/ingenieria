@@ -1,7 +1,7 @@
 """Cuentas de la testera propia (testera.py). Uso: python3 calculo.py. Sin memoria emitida: a verificar.
 Cargas: RISA V28 con pistones (ruedas); V20 Articulada con pistones (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
 import sys, csv, re, types
-from math import exp, pi, acos, hypot, sqrt, cos, sin, radians
+from math import exp, pi, acos, hypot, sqrt, cos, sin, radians, tan, log
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent / 'rev-0')]
 import numeros_tapas as nt, testera as t, eje_cmaa as ec
@@ -19,8 +19,7 @@ def de(gr, clave, nom): c = CH[clave]; k = 1e3 if c[4] == 'kN·mm' else 1.; v(gr
 de('Rueda y eje', 'Rueda: presión y vida (CMAA 4.13.3, clase F)', 'Rueda Ø200, 262 BHN: presión y vida, clase F')
 de('Rueda y eje', 'Pestaña de la rueda: flexión', 'Pestaña de la rueda: flexión por el empuje lateral')
 de('Rueda y eje', 'Eje: caso extremo, rueda patinando', 'Eje: resistencia, rueda patinando')
-_zh = max((z for z in n.C12 if z['mot']), key=lambda z: z['H'] / z['nu']); T_HP = .25 * _zh['N'] / _zh['nu'] * .1; WB5 = pi * 50**3 / 32      # kN·m: par que hace patinar a la rueda del mayor empuje
-v('Rueda y eje', 'Eje: resistencia, mayor empuje con su rueda patinando', hypot(nt.MB * 1e6 / WB5, sqrt(3) * T_HP * 1e6 / 2 / WB5), n.SU / 5, 'MPa')
+WB5 = pi * 50**3 / 32
 de('Rueda y eje', 'Eje: fatiga bajo el cubo de la rueda', 'Eje: fatiga bajo la rueda')
 de('Rueda y eje', 'Eje: fatiga en el hombro del rodamiento', 'Eje: fatiga en el hombro del rodamiento')
 de('Rueda y eje', 'Eje: fatiga en el escalón de la punta', 'Eje: control en el escalón de la punta, mayor oblicuidad en todas las vueltas')
@@ -198,6 +197,13 @@ def rincon(x):                                                      # MPa: rango
     return types.SimpleNamespace(x=x, S=sum(s_), s=s_, A=A, y=y, I=I, M=M, b=b_, ha=ha, hp=hp_, cb=cb, hn=hn_, Ip=Ip, Ib=Ib, m=m_, Al=Al)
 RC = max((rincon(t.XF + 2 + .05 * i_) for i_ in range(501)), key=lambda q: q.S); XRC = RC.x; SR = RC.S      # el peor punto del arco, recorrido cada 0.05 mm
 v('Cajón', 'Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga (cat. C)', SR, fsr('C'), 'MPa')
+def rosca12(x, dy, H):                                              # rango en la pared en las roscas M12 del alojamiento. A 80 o menos de la rueda la flexión hacia afuera la comparte el cuerpo del alojamiento (caño 160/140 x 42.9)
+    q = rincon(x); u_ = t.X0 - x; tw = t.T_LAT; hn_ = q.hn - 24.; ci = 2 * sqrt(max(70.**2 - u_**2, 0.)); ca = max(2 * sqrt(max(80.**2 - u_**2, 0.)) - ci, 0.); Ip, Ib, Ia = hn_ * tw**3 / 12, (q.cb - ci) * 12.**3 / 12, ca * 42.9**3 / 12
+    A = q.A - 48 * tw; I = q.I - sum(2 * tw * 12 * (82 + s_ * dy - q.y)**2 for s_ in (1, -1)); yb = max(q.y - 82 + dy, 82 + dy - q.y) + 6; m_ = 2 * H * 1e3 * ra * (x - t.XL)
+    s = (dN / 1.5 * 1e3 / A, q.M * yb / I, 2 * HL * u_ / 166 * 1e3 / (q.Al - 24 * tw), m_ * Ip / (Ip + Ib + Ia) * 6 / (hn_ * tw**2))
+    return types.SimpleNamespace(x=x, S=sum(s), s=s, A=A, y=q.y, I=I, yb=yb, M=q.M, hn=hn_, Ip=Ip, Ib=Ib, Ia=Ia, ca=ca, cb=q.cb - ci, m=m_, Al=q.Al - 24 * tw)
+RM = max((rosca12(t.X0 - 93 * cos(a), 93 * sin(a), HL) for a in (pi / 8, 3 * pi / 8)), key=lambda q: q.S); RMC = max(rosca12(t.X0 - 93 * cos(a), 93 * sin(a), HS).S for a in (pi / 8, 3 * pi / 8))
+v('Cajón', 'Pared en las roscas M12 del alojamiento, sección neta: fatiga (cat. D)', RM.S, fsr('D'), 'MPa'); v('Cajón', 'Pared en las roscas M12: control con la mayor oblicuidad (cat. D)', RMC, fsr('D'), 'MPa')
 Np = PW / 2 * (dN / 1.5 * 1e3 / A_ + Mx * (y0 - 110) / I_ + SHX); Mp_ = Mx * t.T_LAT * 220**3 / 12 / I_; Lp = t.XE - t.XL
 Vp = (DV + 4 * HL * EV / 166) * 1e3 * t.T_LAT * 220 / (2 * t.T_LAT * 220 + 9.6 * (220 - hq))
 G = [q for i in range(200) for q in ((0, -110 + 220 * (i + .5) / 200, 1.1 * .707 * 4.5), (Lp * (i + .5) / 200, 110, Lp / 200 * .707 * 6), (LF * (i + .5) / 200, -110, LF / 200 * .707 * 5))]
@@ -209,7 +215,7 @@ R[ip] = (R[ip][0], 'Pared: pie del cordón Ø236, empuje lateral invertido más 
 XH = t.X0 - 118.; yn = (2 * 220 * 4.8 * 110. + 180 * 6.35 * 223.175) / (2 * 220 * 4.8 + 180 * 6.35); N2 = dN / 1.5 / 2 * 1e3 + 2 * HL * 118. / 166 * 1e3; V2 = (DV / 2 + 2 * HL * EV / 166) * 1e3; M2 = V2 * 118. + 2 * TN * 1e3
 G0 = [q for i in range(300) for q in ((t.X0 + 116 * cos(pi / 2 + pi * (i + .5) / 300), 82 + 116 * sin(-pi / 2 + pi * (i + .5) / 300), pi * 116 / 300 * .707 * 4.5), (XH + (t.X1 - XH) * (i + .5) / 300, 220., (t.X1 - XH) / 300 * .707 * 6)) if q[1] > 0]
 def grupo_cord(G, N, V, M, x0, y0):                                    # tensión máxima en la garganta, método elástico
-    a = sum(q[2] for q in G); xg = sum(q[0] * q[2] for q in G) / a; yg = sum(q[1] * q[2] for q in G) / a; J = sum(((q[0] - xg)**2 + (q[1] - yg)**2) * q[2] for q in G); m = M + N * (yg - y0) + V * (xg - x0)
+    a = sum(q[2] for q in G); xg = sum(q[0] * q[2] for q in G) / a; yg = sum(q[1] * q[2] for q in G) / a; J = sum(((q[0] - xg)**2 + (q[1] - yg)**2) * q[2] for q in G); m = M + N * (yg - y0) - V * (xg - x0)      # M = V(X0 - x0) en x0: el corte lo alivia hacia la rueda
     return max(hypot(N / a - m * (y - yg) / J, s * V / a + m * (x - xg) / J) for x, y, _ in G for s in (1, -1)), a
 v('Cordones', 'Pared: Ø236 y tapa, toda la fuerza en el alma hasta 1132: fatiga (cat. F)', max(grupo_cord(G0, s * N2, V2, M2, XH, yn)[0] for s in (1, -1)), fsr('F'), 'MPa')
 # lo mismo a resistencia: cada estado de la rueda (xnu), con la rueda patinando y el mayor axial del cajón
@@ -321,6 +327,9 @@ _top = lambda Q, f, k=1: sorted(Q, key=f)[-k:]
 _H = lambda z: z['H'] / z['nu']; _m = [z for z in n.C12 if z['mot']]; _l = [z for z in n.C12 if not z['mot']]; _mI = [z for z in _m if z['nu'] == 1.5]
 AX2 = [(z, reparte(z, k), k) for k in KK for z in _top(_m, _H, 2) + _top(_m, lambda z: z['r'][0]) + _top(_m, lambda z: z['H'] / z['N']) + _top(_l, _H) + _top(_l, lambda z: z['r'][0])]
 AX1 = [(z, reparte(z, k), k) for k in KK for z in _top(_mI, _H) + _top(_mI, lambda z: z['N'])]
+_mv = [z for z in n.F if z['mot']]; _q = lambda z: z['N'] / z['nu']; ZV = list({id(z): z for z in _top(_mv, _q, 6) + _top(_mv, _H, 10) + _top(_mv, lambda z: _q(z) + 3 * _H(z), 10)}.values())      # candidatas para el eje con su propio par de patinar, vuelco incluido
+def smax(z, k): return max(abs(rueda(z, k, sg, i_, cl, er, u0)[0]) for sg, i_, cl, er, u0 in itertools.product((1, -1), (None, 0, 1), (.06, .12), (-E_ARM, 0., E_ARM), (-U_AR, U_AR)))
+SVZ = {(id(z), k): smax(z, k) for z in ZV for k in KK}; FZP = {k: max(SVZ[id(z), k] for z in ZV if _q(z) == max(map(_q, _mv))) for k in KK}      # empuje al soporte de cada una, y el de la rueda más cargada
 FZ, FZ1 = ({k: max(r[0] for z, r, q in A_ if q == k) for k in KK} for A_ in (AX2, AX1)); HRD = max(max(r[3:]) for z, r, k in AX2); assert HRD <= HS and 1.33 * HRD <= Hm      # kN de servicio: empuje que llega al soporte (casos I y II, y caso I) y el mayor de un rodamiento
 _oq = [(_v12(z['R'] / z['nu'], a) + a / 8, z, a) for z in _top(_m, _q12, 4) + _top(_l, _q12, 4) for k in (KK if z['mot'] else (1.,)) for a in [max(reparte(z, k)[3:])]]; P12II, GO12, AO12 = max(_oq, key=lambda q: q[0])      # con la parte del empuje que toma de verdad cada rodamiento
 v('Alojamiento y pared', '8 M12: la junta del más cargado no se separa', P12II, FI12, 'kN'); v('Alojamiento y pared', '8 M12: control con oblicuidad en cada movimiento, sin precarga (cat. G)', P12II * 1e3 / AT12, FSG(.575e6), 'MPa')
@@ -377,19 +386,29 @@ for zf in (t.PZ[0], t.PZ[0] - 17.5):                                # borde del 
         for s_, sd, sh_, g_ in itertools.product((1, -1), (1, -1), (1, -1), GAP):
             for nm, T in (('pat', TP), ('serv', TN), ('ser1', TN)):
                 q, p_ = max((resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3, a_ * (FZ if nm == 'serv' else FZ1)[k] * 1e3), sd * D0 + sh_ * DH + g_) for a_ in (1, -1)), key=lambda r: hypot(r[0][2] - (t.ZK - t.Z1) * r[0][1], r[0][3] + (t.ZK - t.Z1) * r[0][0])); SN.update(q=q, p=p_, k=k, d=sd * D0 + sh_ * DH + g_, C=C, T=s_ * T, zf=zf); up('F' + nm, hypot(q[0], q[1]) / 1e3); up('K' + nm, hypot(q[2], q[3]) / 1e6); q0_ = resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3), sd * D0 + sh_ * DH + g_)[0]; up('F' + nm, hypot(q0_[0], q0_[1]) / 1e3) if hypot(q0_[0], q0_[1]) / 1e3 <= O['F' + nm] else SN.update(q=q0_, p=resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3), sd * D0 + sh_ * DH + g_)[1]) or up('F' + nm, hypot(q0_[0], q0_[1]) / 1e3)
-                for lab, z in (('rod', ZR), ('boca', t.Z1)): up('M' + lab + nm, hypot(q[2] - (t.ZK - z) * q[1], q[3] + (t.ZK - z) * q[0]) / 1e6)
+                for a_, (lab, z) in itertools.product((1, 0, -1), (('rod', ZR), ('boca', t.Z1))): q = resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3, a_ * (FZ if nm == 'serv' else FZP if nm == 'pat' else FZ1)[k] * 1e3), sd * D0 + sh_ * DH + g_)[0]; up('M' + lab + nm, hypot(q[2] - (t.ZK - z) * q[1], q[3] + (t.ZK - z) * q[0]) / 1e6)
+            SN['caso'] = 'I'; [toma(resuelve(C, k, ext(nt.W * 1e3, s_ * TN * 1e3, a_ * FZ1[k] * 1e3), sd * D0 + sh_ * DH + g_)[1], 'H', Lf) for a_ in (1, 0, -1)]      # fatiga de los bulones: la tracción va de cero a este valor, con el peso y la luz puestos
             SN['caso'] = 'III'; [toma(resuelve(C, k, ext(1.5 * nt.W * 1e3, s_ * 1.2 * TP * 1e3, a_ * 1.2 * FZ1[k] * 1e3), 1.5 * (sd * D0 + sh_ * DH) + g_)[1], 'E', Lf) for a_ in (1, 0, -1)]      # caso III con el empuje del caso I, mayor que el propio
             SN['caso'] = 'II'
             for a_ in (1, -1): toma(resuelve(C, k, ext(1.33 * nt.W * 1e3, s_ * 1.33 * TN * 1e3, a_ * 1.33 * FZ[k] * 1e3), 1.33 * (sd * D0 + sh_ * DH) + g_)[1], 'E', Lf)
         p1 = resuelve(C, k, ext(0., 0.), D0)[1]
-        for a, b in itertools.product((1, -1), (1, -1)):              # R: rango completo; H: solo la parte que tracciona el bulón
-            for k_, m in (('R', 2.), ('R', 1 + TFR / TN), ('H', 1.)): [toma(resuelve(C, k, ext(0., m * TN * 1e3, a_ * (FRT if m == 2 else FR if m > 1 else FZ1)[k] * 1e3), m * b * DH)[1] + a * p1, k_, Lf) for a_ in (1, -1)]
+        for a, b in itertools.product((1, -1), (1, -1)):              # R: rango completo
+            for k_, m in (('R', 2.), ('R', 1 + TFR / TN)): [toma(resuelve(C, k, ext(0., m * TN * 1e3, a_ * (FRT if m == 2 else FR)[k] * 1e3), m * b * DH)[1] + a * p1, k_, Lf) for a_ in (1, -1)]
         for b, a_ in itertools.product((1, -1), (1, -1)): toma(resuelve(C, k, ext(0., 2 * TN * 1e3, a_ * 2 * FZ[k] * 1e3), 2 * b * DH)[1], 'S', Lf)      # control: oblicuidad invertida en cada movimiento
 _C = soporte(t.PZ[0] - 17.5)[0]; _r = lambda e, d: round(float(np.hypot(*resuelve(_C, 1., e, d)[0][:2])) / 1e3, 1)      # cada causa por separado, para el esquema de cargas
 PDT, PPT, PPP, PLZ, FE, FS_ = _r(ext(0., 0.), D0), _r(ext(0., TN * 1e3), 0 * D0), _r(ext(0., TP * 1e3), 0 * D0), max(_r(ext(0., 0.), q) for q in GAP), O['Fpat'], O['Fserv']
 print('soporte: movimiento en su plano', round(DT, 3), 'mm; eje', {k: round(x, 2) for k, x in O.items() if k[0] in 'FM'})
 assert O['Fpat'] <= nt.RS + nt.RA + .05 and max(O['Mbocapat'], O['Mbocaserv']) <= nt.MB + .005 and max(O['Mrodpat'], O['Mrodserv']) <= nt.MR + .005 and O['Fserv'] <= FSV + .05 and max(O['Mbocapat'], O['Mrodpat']) <= nt.MP + .005, 'subir RS, MR, MB o FSV en numeros_tapas.py'
 v(SO, 'Fuerza sobre el eje hueco del KL2 (catálogo, 21 a 40 rpm), con la rueda patinando', O['Fpat'], 18.8, 'kN')
+def mboca(T, a, k):                                                   # kN·m en la cara del eje hueco
+    b = 0.
+    for zf in (t.PZ[0], t.PZ[0] - 17.5):
+        C = soporte(zf)[0]
+        for s_, sd, sh_, g_, a_ in itertools.product((1, -1), (1, -1), (1, -1), GAP, (1, 0, -1)): q = resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3, a_ * a * 1e3), sd * D0 + sh_ * DH + g_)[0]; b = max(b, hypot(q[2] - (t.ZK - t.Z1) * q[1], q[3] + (t.ZK - t.Z1) * q[0]) / 1e6)
+    return b
+def _se(z, k): T = 25. * _q(z); M = mboca(T, SVZ[id(z), k], k); return hypot(M * 1e6 / WB5, sqrt(3) * T * 1e3 / 2 / WB5), M, T, SVZ[id(z), k], k, z
+SEV = max((_se(z, k) for z in ZV for k in KK), key=lambda q: q[0]); print('eje con el par y el empuje de cada rueda', [round(float(x), 3) for x in SEV[:5]], SEV[5]['p'], SEV[5]['lc'])
+v('Rueda y eje', 'Eje: resistencia, mayor empuje con su rueda patinando', SEV[0], n.SU / 5, 'MPa')
 F_AR = 30. / (.12 * 16); Q_AR = F_AR + 1.33 * max(FZ.values()); FN_AR = .9 * 2 * pi * 235 * 10**2 / 4 / 1e3      # arandela Ø70 x 10 de F-24, tornillo M16 a 30 N·m: placa anular apoyada en el borde y cargada en el borde del agujero (cota inferior); el empuje se suma entero al apriete
 v('Rueda y eje', 'Arandela de la punta del eje: flexión', Q_AR, FN_AR, 'kN'); v('Rueda y eje', 'Tornillo M16 de la punta del eje: tracción', Q_AR, .75 * 600 * AB / 1e3, 'kN'); v('Rueda y eje', 'Tornillo M16 de la punta del eje: barrido de rosca en el eje', Q_AR, .45 * 850 * .875 * pi * 16 * 30 / 1e3, 'kN')
 v(SO, 'Fuerza a lo largo del eje hueco del KL2 (catálogo, 21 a 40 rpm)', max(FZ.values()), 7.52, 'kN')
@@ -398,10 +417,14 @@ def fpunta(k, M):                                                    # MPa: fati
 assert abs(fpunta('punta', nt.MB) - CH['Eje: fatiga en el chavetero del reductor'][2]) < .5
 v('Rueda y eje', 'Eje: fatiga en el chavetero del reductor', fpunta('punta', O['Mbocaser1']), n.SE / n.KC, 'MPa')
 v('Rueda y eje', 'Eje: fatiga en el escalón de la punta', fpunta('cambio', O['Mbocaser1']), n.SE / n.KC, 'MPa')
-v(SO, 'M16 8.8 de las patas: tracción', O['Epata'], .75 * FNT * AB / 1e3, 'kN'); v(SO, 'Patas: tracción contra el pretensado de 91 kN (no se separan)', O['Epata'], 91., 'kN')
-v(SO, 'M16 de las patas: fatiga (cat. G), con toda la tracción en el bulón', O['Hpata'] * 1e3 / 157., max(6900 * (.39 / NC)**(1 / 3), 48.), 'MPa')      # AISC 360-22, ap. 3, al pie de la letra: la carcasa es de fundición, así que no se descuenta nada por el pretensado. La parte del ciclo que comprime la pata pasa por contacto
-# chapa horizontal entre patas y nervios: el pie del KL2, macizo de 28, sujeta la chapa en los bulones y el nervio la sostiene del otro lado. Flexión en una sola curvatura, en el borde del bulón; ancho por bulón, un brazo a cada lado, cortado en el borde de la chapa
 BPN = bv / 2 - bx / 2 - tn / 2; BP_ = BPN - 8; WPN = min(2 * BPN, BPN + t.S_Z - t.PZ[1]); ZPN = WPN * t.S_T**2
+QPT = BP_ / (1.25 * BPN + 8); TTP = O['Epata'] * (1 + QPT)          # palanca del pie sobre el bulón, Q/T = b'/a'
+v(SO, 'M16 8.8 de las patas: tracción', TTP, .75 * FNT * AB / 1e3, 'kN'); v(SO, 'Patas: tracción contra el pretensado de 91 kN (no se separan)', TTP, 91., 'kN')
+def cono(h, D, E, d=16.): return .5774 * pi * E * d / log((1.155 * h + D - d) * (D + d) / ((1.155 * h + D + d) * (D - d)))      # Shigley 11.ª, ec. 8-20
+LG_ = 28. + t.S_T; KM_ = (cono(LG_ / 2, 24., 100e3), cono(t.S_T, 24., 207e3), cono(LG_ / 2 - t.S_T, 24. + 2 * t.S_T * tan(pi / 6), 100e3)); KMP = 1 / sum(1 / x for x in KM_); KBA = AB * 207e3 / LG_; CBP = KBA / (KBA + KMP)      # pie de fundición de 28 (S-CR60) y chapa de 12.7; caño entero sin rosca: el bulón más rígido, del lado seguro
+SGP, SIP = CBP * O['Hpata'] * (1 + QPT) * 1e3 / 2 / 157., 91e3 / 157.; SGA = 129. * (830. - SIP) / (830. + 129.)      # amplitud, precarga y amplitud admisible (Goodman, repetida); Se: tabla 8-17
+v(SO, 'M16 de las patas: fatiga, con la rigidez de la junta', SGP, SGA / 2, 'MPa'); SGL = O['Hpata'] * (1 + QPT) * 1e3 / 157.; print('patas, regla literal de AISC ap. 3.4', round(SGL, 2), round(SGL / 48, 3), 'C', round(CBP, 3), 'nf', round(SGA / SGP, 2))
+# chapa horizontal entre patas y nervios: el pie del KL2, macizo de 28, sujeta la chapa en los bulones y el nervio la sostiene del otro lado. Flexión en una sola curvatura, en el borde del bulón; ancho por bulón, un brazo a cada lado, cortado en el borde de la chapa
 SVE, SVR = O['Epata'] * 1e3 * BP_ * 4 / ZPN, O['Rpata'] * 1e3 * BP_ * 6 / ZPN; SPN = sqrt(SVE**2 + O['Efila']**2 + SVE * O['Efila'])
 v(SO, 'Chapa entre patas y nervios: flexión', SPN, .9 * F24, 'MPa'); v(SO, 'Chapa entre patas y nervios: fatiga (cat. B)', SVR, fsr('B'), 'MPa')
 QNE, QNR = (O[k_ + 'pata'] * 1e3 / WPN / 2 for k_ in 'ER')              # N/mm en cada cordón del nervio: el tiro de la pata, que cuelga la chapa del nervio

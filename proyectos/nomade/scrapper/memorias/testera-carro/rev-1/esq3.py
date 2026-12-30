@@ -150,3 +150,17 @@ def rosca():
     """Bulón M16 roscado en la pared de 19.05."""
     e = E(4.2, -60, 60, 'rosca'); e.rer(-45, -19.05, -8, 0).rer(8, -19.05, 45, 0).rec(-8, -16, 8, 22, e='thin').rec(-12, 22, 12, 32)
     return e.cota((45, -16), (45, 0), '16', -.25, R, lado='b').cota((-45, -19.05), (-45, 0), '19.05', .3).out()
+def palanca(an=5.2):
+    """La chapa sola, entre el nervio y el tope del pie: qué fuerza hace cada uno. Rojo: bulón; azul: nervio y pie."""
+    e = E(an, -30, 130, 'palanca'); xb = 45.25; xq = xb + 50.6
+    e.rer(-14.75, -T, 118, 0).zig((118, -T), (118, 0)).rec(-TN / 2, -T - 30, TN / 2, -T)
+    e.eje((xb, -T - 14), (xb, 12)).fle((xb, 6), (xb, 44), '', R).tex(xb, 47, '$T+Q$', 'south', R).fle((xq, 40), (xq, 3), '', Z).tex(xq, 42, '$Q$', 'south', Z).fle((0, -T - 34), (0, -T - 68), '', Z).tex(5, -T - 60, '$T$', 'west', Z)
+    return '% esq:dcl\n' + e.cota((xb - 8, -T), (xq, -T), "$a'$", -.4).out()
+def conos(an=3.0):
+    """Junta de la pata: pie de fundición de 28 y chapa de 12.7, con los tres conos que aprieta el bulón."""
+    e = E(an, -46, 60, 'conos'); h = (28 + T) / 2; q = tan(pi / 6); r = 12.
+    e.rec(-40, -T, 40, 0).rec(-40, 0, 40, 28).rec(-8, -T - 10, 8, 38, e='thin').rec(-12, 28, 12, 38).rec(-12, -T - 10, 12, -T)
+    for s in (-1, 1):
+        e.linea((s * r, -T), (s * (r + h * q), -T + h), e='thick', c=R).linea((s * (r + h * q), -T + h), (s * r, 28), e='thick', c=R)
+    e.linea((-r - h * q, -T + h), (r + h * q, -T + h), e='thin,dashed', c=R)
+    return e.ref((36, 20), (46, 30), 'fundición, 28', 'west').ref((36, -6), (46, -14), 'acero, 12.7', 'west').ref((r + h * q - 2, -T + h), (46, 8), 'zona apretada', 'west', R).out()

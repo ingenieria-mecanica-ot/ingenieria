@@ -34,7 +34,7 @@ def vuelco(F0, F):
 def garra(k='', F=0., V=0., T=0., M=0., an=4.6):
     """Corte de la garra con lo que se verifica en rojo. k: dcl, M, w, V, T, r, d, b, fb, al."""
     x0, x1, y0, y1, an = {'M': (-15, 175, YG - 12, YF + 75, 5.), 'w': (-15, 240, YG - 12, YF + 75, 5.6), 'V': (30, 170, Y2 - 60, t.YS + 14, 4.4), 'r': (-80, 150, Y2 - 45, t.YS + 14, 5.), 'd': (30, 230, Y2 - 45, t.YS + 14, 5.),
-                          'al': (30, 230, Y2 - 30, t.YS + 14, 5.), 'T': (0, 170, YG - 5, t.YS + 12, 3.4), 'b': (-60, 240, YG - 5, t.YS + 12, 5.6), 'fb': (-60, 150, t.YI - 60, t.YS + 60, 3.6)}.get(k, (-75, 190, -1e3, 1e3, an))
+                          'al': (30, 230, Y2 - 30, t.YS + 14, 5.), 'T': (0, 170, YG - 5, t.YS + 12, 3.4), 'b': (-60, 240, YG - 5, t.YS + 12, 5.6), 'fb': (-95, 150, t.YI - 60, t.YS + 60, 3.6)}.get(k, (-75, 190, -1e3, 1e3, an))
     e = E(an, x0, x1, 'garra ' + k); e.raw(rf'\clip ({x0},{y0}) rectangle ({x1},{y1});') if y0 > -999 else None; corte(e, riel=k in ('dcl', 'M', 'w'), bul=k != 'al')
     if k in ('dcl', 'M', 'w'): e.fle((ZL + 3, YL + 55), (ZL + 3, YL + 1), f'$F={k_(F)}$' if F else '$F$', R)
     if k == 'dcl':
@@ -52,7 +52,7 @@ def garra(k='', F=0., V=0., T=0., M=0., an=4.6):
     if k == 'b': e.linea((ZA, B1), (ZA, B2), e='very thick', c=R).ref((ZA, -20), (ZE + 20, -20), 'dos filetes de 4', 'west', R).cota((ZB, B1), (ZB, B2), '$l_b=186$', .35)
     if k == 'fb':
         e.fle((ZB - 40, Y1), (ZB - 2, Y1), '$T$', R).fle((ZB - 2, Y2), (ZB - 40, Y2), '', R).tex(ZB - 42, Y2, '$T$', 'east', R)
-        d_ = 1 if Y1 > Y2 else -1; xa, xb = ZB + 9 + 24 * d_, ZB + 9 - 24 * d_; e.fle((xa, t.YS + 12), (xb, t.YS + 12), '', Z).tex(ZB + 9, t.YS + 18, r'tapa: $T\cdot130/220$', 'south', Z).fle((xb, t.YI - 12), (xa, t.YI - 12), '', Z).tex(ZB - 22, t.YI - 12, r'fondo: $T\cdot130/220$', 'east', Z)
+        d_ = 1 if Y1 > Y2 else -1; xa, xb = ZB + 20 * d_, ZB - 20 * d_; e.fle((xa, t.YS + 12), (xb, t.YS + 12), '', Z).tex(ZB + 9, t.YS + 18, r'tapa: $T\cdot130/220$', 'south', Z).fle((xb, t.YI - 12), (xa, t.YI - 12), '', Z).tex(ZB - 48, t.YI - 16, r'$T\cdot130/220$', 'east', Z)
     if k == 'al': e.macizo([(ZA, B2), (ZA + t.T_AL, B2), (ZA + t.T_AL, t.YS), (ZA, t.YS)], o=.8).ref((ZA + 2.4, (B2 + t.YS) / 2), (135, t.YS - 5), f'alma sola, {t.YS - B2:.0f}', 'west', R)
     return ('% esq:dcl\n' if k == 'dcl' else '') + e.out()
 def frente():

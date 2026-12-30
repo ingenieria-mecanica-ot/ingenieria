@@ -84,6 +84,9 @@ def pared(k, txt=(), an=6.2):
     if k == 'g2': e.linea((XL, YI), (XL, YS), (X1, YS), e='ultra thick', c=R).linea((XL, YI), (XF, YI), e='ultra thick', c=R)
     if k == 'r25': e.raw(rf'\draw[ultra thick,{R}] ({XF + 2},{YI}) arc (90:0:25);').linea((XE, YB - 25), (XE, YT + 25), e='thin,dashed', c=R).tex(XE, YT + 28, '$x=1176$', 'south', R)
     if k == 'arco': e.raw(rf'\draw[ultra thick,{R}] ({X0 - 100},{-sqrt(118**2 - 100**2)}) arc ({180 + degrees(acos(100 / 118))}:{180 - degrees(acos(100 / 118))}:118);').linea((X0 - 118, YB - 25), (X0 - 118, YT + 25), e='thin,dashed', c=R).tex(X0 - 121, YT + 28, '$x=1132$', 'south east', R).linea((XF, YB - 25), (XF, YT + 25), e='thin,dashed', c=R).tex(XF + 3, YT + 28, '$x=1150$', 'south west', R)
+    if k == 'm12':
+        for i in range(8): a = radians(22.5 + 45 * i); e.cir(X0 + 93 * cos(a), 93 * sin(a), 12, e='very thick', c=R)
+        for u_, l_, k_ in ((93 * cos(pi / 8), '$x=1164$', 'south east'), (93 * cos(3 * pi / 8), '$x=1214$', 'south west')): e.linea((X0 - u_, YB - 25), (X0 - u_, YT + 25), e='thin,dashed', c=R).tex(X0 - u_, YT + 28, l_, k_, R)
     if k == 'media': e.fle((X0, -150), (X0, -8), txt[0] if txt else '$R$', R)
     for i, (x, y, s) in enumerate(txt[1:] if k == 'media' else txt): e.tex(x, y, s, 'west', R)
     return e.out()
@@ -93,6 +96,7 @@ def planta(k='', an=5.):
     e.fle((X0, -75), (X0, -4), '$H$', R).fle((XL - 3, 108), (XL - 3, 24), r'$\alpha H$', Z).fle((X1 + 9, 108), (X1 + 9, 24), r'$\beta H$', Z).cota((XL, 19.05), (X0, 19.05), '$s_1=182$', .75).cota((X0, 19.05), (X1, 19.05), '$s_2=190$', .75)
     e.tex(XL, -66, 'diafragma', 'north').tex(X1 + 10, -66, 'cabecera', 'north')
     if k == 'r': e.linea((XE, -8), (XE, 27), e='thick,dashed', c=R).tex(XE, -16, '1176', 'north', R)
+    if k == 'm12': e.linea((X0 - 35.6, -8), (X0 - 35.6, 27), e='thick,dashed', c=R).tex(X0 - 40, -16, '1214', 'north east', R)
     if k == 'a': e.linea((XL, 0), (XL, 19.05), e='ultra thick', c=R)
     if k == 'b': e.linea((X1, 0), (X1, 19.05), e='ultra thick', c=R)
     return e.out()
