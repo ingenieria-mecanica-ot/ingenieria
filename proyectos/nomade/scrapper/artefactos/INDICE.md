@@ -13,7 +13,7 @@ Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, C
 
 | Artefacto | Link | Fuente | Versión publicada |
 |---|---|---|---|
-| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/salida/index-puente.html` (se edita directo; `puente/tablas.py` regenera las verificaciones) | 1798511869-3469 (29 dic) |
+| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/salida/index-puente.html` (se edita directo; `puente/tablas.py` regenera las verificaciones) | 1798591027-2037 (29 dic) |
 
 Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`, `union-central/`, `brida-blt/`, `caminos-carga/`, `uniones-antiaflojamiento/`, cada una con su `index.html`). El recorte automático a pestañas perdía casi todo su contenido, así que se retiró: se vuelven a sumar enteros, actualizados, cuando se cierre lo que falta (Fede, 14 dic 18:21). Los artefactos borrados son: cuaderno de diseño del puente, Unión central del puente, Brida lateral BLT, Caminos de carga en uniones, Uniones abulonadas antiaflojamiento. «Riel HEB 120 · extremos R-ALA y cartelas» y «Riel HEB del carro» siguen publicados hasta que Fede confirme qué se definió (D-53 y S-047 a S-050 abiertos).
 

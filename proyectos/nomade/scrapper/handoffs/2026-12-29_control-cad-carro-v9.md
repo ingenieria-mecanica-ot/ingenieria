@@ -30,4 +30,4 @@ STEP a 639 rehecho (29 dic 17:59 ART, MD5 6e2de6e42fe980e7c41c07781f902f8c), 991
 
 ## Abierto
 1. Anillos Seeger (DIN 471) del perno superior: aprobados (D-CR52), sin dibujar.
-2. Bulones M20 de los agarres, grapas y demás uniones: sin dibujar.
+2. Bulones de los agarres del cilindro y del pivote: 16 M20×70 10.9, definidos en `carro/CAMBIOS-CAD.md`, sin dibujar. Es la única bulonería que falta: las 10 bridas BR1 ya tienen sus 40 M16. El carro no lleva grapas; las tope-grapas de la barra son del puente. Lugar para tuerca y llave, medido sobre el STEP: libre un radio de 20.5 mm y 70 mm de largo hacia afuera, y un radio de 27 mm y 99 mm de largo hacia adentro.

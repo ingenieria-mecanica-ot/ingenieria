@@ -30,7 +30,7 @@ Cargar en `calc.py` cada dato con su fuente en un comentario:
 ## 2 bis. Forma (normas §7.7–7.11)
 - Estándar completo: `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (manda sobre este resumen).
 - Formato C para toda memoria: resumen con DCR arriba → datos con esquema → demanda → una verificación por modo con cabecera → pasos en bloque (qué y por qué en una línea, fórmula, valores, resultado enmarcado, referencia en cursiva). Referencia: `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`.
-- Memorias de uniones: primero la skill `verificacion-analitica`; la memoria lleva además la tabla de identificación de la unión, la demanda por interfaz con equilibrio, la cadena hasta la pieza que recibe, tres chequeos por cordón y el control con IDEA StatiCa (estándar §5).
+- Memorias de uniones: primero la skill `verificacion-uniones`; la memoria lleva además la tabla de identificación de la unión, la demanda por interfaz con equilibrio, la cadena hasta la pieza que recibe, tres chequeos por cordón y el control con IDEA StatiCa (estándar §5).
 - Lector sin la menor idea del tema. Nada de fórmulas dentro de párrafos. Todo símbolo definido con unidad y origen (también en la tabla de nomenclatura). Ningún número sin justificar.
 - Impersonal ("se verifica"), sin personas ni roles: fuentes rotuladas Norma / Modelo estructural / CAD / Proveedor / Fabricante / Tercero / Decisión interna (ID) / Supuesto (ID) / Interpretación (ID).
 - Si el proyecto tiene reglas propias de memoria (Nómade: criterios de diseño del `CLAUDE.md` del subproyecto), se aplican además de estas.
