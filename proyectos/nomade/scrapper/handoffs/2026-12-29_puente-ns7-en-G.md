@@ -1,6 +1,8 @@
-# Puente: planchuelas NS-7 y grabado del nervio BLT, en copia local
+# Puente: planchuelas NS-7 y grabado del nervio BLT, pasados a G:
 
-29 dic 2026, 21:30 ART, PC LaurusFede. **Nada de esto está en G:.** Copia: `C:\ingenieria\puente-clip-20261229\V_Actual`. Originales apartados en `apartado-antes-ns7`.
+29 dic 2026, 21:35 ART, PC LaurusFede. Fede autorizó el pase en la tarjeta «Sí, pasarlas a G:» (21:22 ART). Lista con sha1 y MD5: `cad-puente-clip/pasado-a-G-ns7.csv`. Respaldo de los 2 archivos reemplazados y del STEP: `C:\ingenieria\respaldo-G-20261229-antes-ns7`.
+
+**Abierto desde G: en solo lectura:** 14169 componentes, 0 errores, 4 planchuelas, 8 nervios y 20 clips activos, 0 con Fix, nada carga de `C:\ingenieria`, no falta ningún archivo, 34363.66 kg y los mismos 54 choques. STEP de la brida BLT rehecho y releído: 5 sólidos; solo cambia el volumen de los 2 nervios, por el grabado.
 
 ## Planchuelas NS7-G6-N (D-130)
 - 2 chapas G6 activas en el puente (extremos E y H): 4 planchuelas de 25×6.35×100, 0.123 kg cada una.
@@ -32,6 +34,5 @@ Son 2 sólidos por pieza: tubo (12.75 dm³) y una capa exterior de Ø406.4 a Ø4
 - −2169, lado +x: placa nodal de la cinta a 22 mm sobre la punta del bulón.
 
 ## Falta
-1. Autorización de Fede para pasar a G: los 3 archivos de `cad-puente-clip/pase-a-G-ns7-pendiente.csv`.
-2. Definir si se carga el acero en el tubo de los 2 caños.
-3. Después del pase, rehacer el STEP `10.03.01.03 - BLT - G`: lleva el grabado viejo.
+1. Material de los 2 caños de los tambores del redler: no se cambió. Fede pidió Plain Carbon Steel en todo lo que sea acero (29 dic, 20:43 ART), pero el coordinador pidió esperar su respuesta sobre estos caños. Se probó en la copia: asignar el material solo al cuerpo del tubo por la API no tomó (la masa quedó igual) y se restauraron los archivos originales.
+2. Planos y DXF de las piezas que cambiaron: desactualizados, no pedidos.
