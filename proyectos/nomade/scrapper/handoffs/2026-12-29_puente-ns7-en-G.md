@@ -36,3 +36,10 @@ Son 2 sólidos por pieza: tubo (12.75 dm³) y una capa exterior de Ø406.4 a Ø4
 ## Falta
 1. Material de los 2 caños de los tambores del redler: no se cambió. Fede pidió Plain Carbon Steel en todo lo que sea acero (29 dic, 20:43 ART), pero el coordinador pidió esperar su respuesta sobre estos caños. Se probó en la copia: asignar el material solo al cuerpo del tubo por la API no tomó (la masa quedó igual) y se restauraron los archivos originales.
 2. Planos y DXF de las piezas que cambiaron: desactualizados, no pedidos.
+
+## STEP del nudo NS-7 para el cálculo
+`cad-ns7-planchuelas/NS7a-extremo-E-con-planchuelas.step` (MD5 `341a619207861713c4e7d75d1077bdde`, 7 sólidos), tomado del CAD de G: en solo lectura. Extremo E, el opuesto a los soportes fijos de la cinta; el H es su espejo, salvo los grabados. Recorte: por encima de y = 330 y z entre −10520 y −10215 mm, como el paquete anterior.
+- Punta de 25 de cada planchuela: separación 0 contra la cara de la columna, salvo la franja del borde libre (menos de 1 mm), que cae sobre el radio de la esquina del tubo (0.03 mm de separación).
+- Canto de 100 contra la G6: separación 0. Las dos planchuelas están enfrentadas, una por cara. Al refuerzo, 68.5 mm.
+- Grabado: 24.5 a la columna y 10.4 a la G6. En una planchuela queda hacia arriba y en la otra hacia abajo.
+- En G: quedó viejo `Archivos Exportados\STEP\Nudos\NS-7a - Nudo superior de cabecera con refuerzo.STEP` (24 dic 01:56), sin planchuelas. No se tocó.
