@@ -25,3 +25,10 @@ Fuera de esa tolerancia: 0.82 a 0.84 con el eje 40 °C más caliente que el caj�
 **Sin verificar:** pared, resalte y tapa del lado motor con empuje; ángulo real del NSK (medido en el CAD de SKF); rozamiento; temperatura real. `h4.py`, `par.py`, `par2.py`, `jt2.py` y `v.py` se corren desde `rev-1/` con los módulos de `propuesta-soporte/`.
 
 **Corrección (30 dic 2026, pregunta de Fede).** Los 7.9 kN de arriba son el empuje lateral total, cargado entero al soporte. Repartido entre el rodamiento de la punta y el soporte, con el criterio vigente (S-CR67), en fijo-libre el soporte recibe 5.6 kN: KL2 0.75, chapa del soporte 0.87 a resistencia y 1.12 en el control con oblicuidad en cada movimiento. Con los dos sujetos: 4.1 kN, 0.54, 0.65 y 0.70. La decisión D-CR52 no cambia. Cuenta: `python3 fijo_libre.py libre` (o `dos`), desde `rev-1/`; sin revisión independiente.
+
+**Empuje lateral, a corregir en las memorias (30 dic 2026, abierto).** `empuje_ii2.py` y `fijo_libre.py <dos|libre> roz0.25`.
+- El criterio C-5 (D-TR22) suma el giro por los motores con las fuerzas X de RISA, que ya traen el par X de la oblicuidad (BLC 21: 3.5 kN a lo largo y 2.1 de costado por rueda, dos pares que se anulan). La oblicuidad queda contada dos veces: 7.9 y 8.1 kN en lugar de 3.9 y 4.1 por rueda. Confirmado por el revisor independiente. El mismo criterio se usa en potencia de traslación, rueda-riel y sujeción de la barra del carro: avisar si se cambia.
+- Excavación, sin motores: RISA da en la rueda sin motor hasta 7.06 kN (caso II) y 3.78 (caso I) con solo 8.6 kN de peso. Con rozamiento 0.25 (ISO 5049-1, 3.3.4) el resto puede pasar a la rueda con motor: 6.0 y 2.7 kN.
+- Con eso, límite 0.80 (vigente, dos sujetos, fijo-libre): KL2 a lo largo 0.54, 0.40, 0.41; chapa a resistencia 0.65, 0.52, 0.52; raíz a fatiga 0.61, 0.65, 0.66; control del pie 0.70, 0.54, 0.78 (límite 1.00). **Alma del cajón donde termina el fondo, fatiga: 0.75, 0.85, 0.85: abierto.**
+- Cota extrema, todo el eje en una pestaña sin rozamiento: 8.15 kN; dos sujetos 0.86 en la raíz, fijo-libre 1.12; alma del cajón 1.10.
+- La parte de excavación no pasó por el revisor.
