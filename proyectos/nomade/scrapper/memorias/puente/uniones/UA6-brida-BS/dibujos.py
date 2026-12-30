@@ -2,7 +2,7 @@
 desde el centro del grupo de bulones. Solo dibuja: los valores entran ya calculados."""
 import math
 from esquemas import E, R, Z, N, mohr, elemento
-from dibujos_u import kn, registrar, bulon, apriete, voladizo, espesor, grupo, filete
+from dibujos_u import kn, registrar, bulon, apriete, voladizo, espesor, grupo, filete, chapa
 
 B = [(-180, 80), (0, 80), (180, 80), (-180, -80), (0, -80), (180, -80)]
 CHAPAS = [(-96.3, -124, -83.6, -50), (-40, -6.4, 207.8, 6.4), (-96.3, 40, -83.6, 105), (-195, -6.4, -130, 6.4), (53.7, 6.4, 66.4, 71.3), (53.7, -71.4, 66.4, -6.4)]
@@ -74,18 +74,6 @@ def franja(b, p, ancho=5.2):
 
 def separacion(ancho=5.2):
     e = planta(ancho, 'separacion', 40, False); return e.cota((-180, -110), (0, -110), '180', -.45).cota((180, -80), (180, 80), '160', -.75).cota((180, -110), (210, -110), '30', -.45, lado='b').out()
-
-
-def chapa(L, h, N_, V_, M_, smax, nom, ancho=4.8):
-    """Cartela cortada en su base, con la fuerza que baja por ella y la distribución de tensión normal en la cara del corte."""
-    e = E(ancho, -.85 * L, .85 * L, 'chapa ' + nom); H = .8 * L
-    e.linea((-L / 2, 0), (-L / 2, H)).linea((L / 2, 0), (L / 2, H)).zig((-L / 2, H), (L / 2, H)).linea((-L / 2, 0), (L / 2, 0), e='very thick', c=R)
-    s0 = N_ / (L * 12.7); s1 = 6 * M_ / (12.7 * L**2); q = .32 * L / (s0 + s1); a, b = (s0 + s1) * q, (s0 - s1) * q
-    e.macizo([(-L / 2, 0), (-L / 2, -a), (L / 2, -b), (L / 2, 0)], Z, .18).linea((-L / 2, 0), (-L / 2, -a), (L / 2, -b), (L / 2, 0), e='thin', c=Z)
-    e.fle((0, H + .42 * L), (0, H + .05 * L)).tex(.05 * L, H + .3 * L, f'$N={kn(N_)}$ kN', 'west', R).fle((-.25 * L, .5 * H), (.2 * L, .5 * H)).tex(0, .54 * H, f'$V={kn(V_)}$ kN', 'south', R)
-    e.tex(-.48 * L, -a - .05 * L, f'${s0 + s1:.1f}$ MPa', 'north', Z)
-    e.tex(0, .1 * H, f'$M={M_ / 1e6:.2f}$ kN·m', 'south', R)
-    return '% esq:tensiones\n' + e.out()
 
 
 def perimetro(q, ancho=5.0):

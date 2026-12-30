@@ -61,3 +61,15 @@ def filete(h, ancho=3.8):
     """Garganta del filete."""
     e = E(ancho, -30, 34, 'filete'); e.rer(-26, -12, 26, 0, paso=2.4).rer(-26, 0, -14 + 8, 26, ang=-45, paso=2.4)
     e.pol([(-6, 0), (10, 0), (-6, 16)], f='fill=black!15').linea((-6, 0), (2, 8), e='very thick', c=R).ref((-1, 5), (10, 18), f'$a=0.707\\cdot{h:.0f}$', c=R).cota((-6, 0), (10, 0), f'$z={h:.0f}$', -1.05); return e.out()
+
+
+def chapa(L, h, N_, V_, M_, smax, nom, ancho=4.8):
+    """Cartela cortada en su base, con la fuerza que baja por ella y la distribución de tensión normal en la cara del corte."""
+    e = E(ancho, -.85 * L, .85 * L, 'chapa ' + nom); H = .8 * L
+    e.linea((-L / 2, 0), (-L / 2, H)).linea((L / 2, 0), (L / 2, H)).zig((-L / 2, H), (L / 2, H)).linea((-L / 2, 0), (L / 2, 0), e='very thick', c=R)
+    s0 = N_ / (L * 12.7); s1 = 6 * M_ / (12.7 * L**2); q = .32 * L / (s0 + s1); a, b = (s0 + s1) * q, (s0 - s1) * q
+    e.macizo([(-L / 2, 0), (-L / 2, -a), (L / 2, -b), (L / 2, 0)], Z, .18).linea((-L / 2, 0), (-L / 2, -a), (L / 2, -b), (L / 2, 0), e='thin', c=Z)
+    e.fle((0, H + .42 * L), (0, H + .05 * L)).tex(.05 * L, H + .3 * L, f'$N={kn(N_)}$ kN', 'west', R).fle((-.25 * L, .5 * H), (.2 * L, .5 * H)).tex(0, .54 * H, f'$V={kn(V_)}$ kN', 'south', R)
+    e.tex(-.48 * L, -a - .05 * L, f'${s0 + s1:.1f}$ MPa', 'north', Z)
+    e.tex(0, .1 * H, f'$M={M_ / 1e6:.2f}$ kN·m', 'south', R)
+    return '% esq:tensiones\n' + e.out()
