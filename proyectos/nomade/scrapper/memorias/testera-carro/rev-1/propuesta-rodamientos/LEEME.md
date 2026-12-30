@@ -36,4 +36,6 @@ Fuera de esa tolerancia: 0.82 a 0.84 con el eje 40 °C más caliente que el caj�
 - Fatiga por estados que conviven (`fijo_libre.py <dos|libre> eje estados`): raíz de la chapa 0.77 con los dos sujetos y 1.06 en fijo-libre; final del cordón del nervio 0.78 y 1.07. Sin separar estados: 0.89 y 1.26.
 - Alma del cajón donde termina el fondo: el script suma flexión y vuelco con el mismo signo. Con los signos físicos, el revisor obtiene 0.53, y 0.70 con el empuje invertido: verifica.
 - **Abierto: 6 M12 del alojamiento, fatiga sin contar la precarga, 0.94 con ese techo** (0.91 con la parte del empuje que toma cada rodamiento; 0.79 con rozamiento 0.14; 0.67 con 0.25). A estudiar: 8 M12.
-- Sin revisar por el revisor: el emparejamiento de estados del soporte.
+- Revisor, segunda vuelta: la fatiga del soporte por estados es correcta con el par limitado a TN = 434 N·m. **Falta el par nominal del freno del motor**: si frena con más, el rango sube.
+- **PROPUESTA para los bulones: 8 M12 a 15 N·m**, mismo círculo Ø186, girados 22.5° (`fijo_libre.py dos eje estados 8M12`): fatiga 0.70, control 0.64, tapa 0.72, resalte 0.68, junta 0.52. Pared en los agujeros: 0.70 estimado por el revisor, falta la fila. A 20 N·m la tapa daría 0.88. Figura: `bulones_fig.py`.
+- Descartado: 6 M16 a 30 N·m (0.51); el centro de la rosca queda a 13 del agujero Ø160, menos de un diámetro (AISC 360-22, tabla J3.4M, nota [a]).

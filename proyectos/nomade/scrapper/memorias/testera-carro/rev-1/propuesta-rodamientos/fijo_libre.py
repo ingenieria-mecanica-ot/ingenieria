@@ -31,6 +31,10 @@ _ms = sorted({z['m'] for z in _mI}); HSR = {m: _ext(m, False) for m in _ms}; HST
     cam("print('caso I, empuje con signo", "FRT = {k: max(abs(np.subtract(*(rueda(_zm, k, 1, i_, cl, er, u0, h)[0] for h in HST[m]))) for m in HST for i_ in (None, 0, 1) for cl in (.06, .12) for er in (-E_ARM, 0., E_ARM) for u0 in (-U_AR, U_AR)) for k in KK}; print('FR', FR, 'FRT', FRT)\nprint('caso I, empuje con signo")
     cam("for k_, m in (('R', 2.), ('H', 1.))", "for k_, m in (('R', 2.), ('R', 1 + TFR / TN), ('H', 1.))"); cam("(FR if m == 2 else FZ1)", "(FRT if m == 2 else FR if m > 1 else FZ1)")
     cam("print('caso I, empuje con signo por rueda'", "_z1 = [z for z in n.C12 if z['nu'] == 1.5]; print('M12 cat G, caso I con su parte', max(_v12(z['R'] / 1.5, a) + a / 6 for z in _top([z for z in _z1 if z['mot']], _q12, 4) + _top([z for z in _z1 if not z['mot']], _q12, 4) for k in (KK if z['mot'] else (1.,)) for a in [max(reparte(z, k)[3:])]) * 1e3 / AT12 / FSG(NC))\nprint('caso I, empuje con signo por rueda'")
+if '8M12' in sys.argv:                                             # 8 M12 a 15 N·m en lugar de los 6 M12 a 20 de los alojamientos, en el mismo círculo, girados 22.5°
+    for a_, b_, k_ in (('/ (3 * .093)', '/ (4 * .093)', 1), ("z['H'] / 6)", "z['H'] / 8)", 1), ("G12['H'] / 6 ", "G12['H'] / 8 ", 1), ("z['nu'] / 6;", "z['nu'] / 8;", 1), ('T12 = 20.', 'T12 = 15.', 1), ('6 * FI12', '8 * FI12', 1), ('6 * 6 * F12', '6 * 8 * F12', 1), ('4 * 6 * F12', '4 * 8 * F12', 1)):
+        assert s.count(a_) == k_, (a_, s.count(a_)); s = s.replace(a_, b_)
+    s = s.replace('a + a / 6', 'a + a / 8').replace('+ a / 6', '+ a / 8')
 g={'__file__':p,'MUF':0. if MODO in (None,'eje') else float(MODO[3:] or .25),'__name__':'calculo'}
 exec(compile(s,p,'exec'),g)
 print('UAR',g['U_AR'],'FZ',g['FZ'],g['FZ1'])
