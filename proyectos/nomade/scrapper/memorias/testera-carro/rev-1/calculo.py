@@ -226,11 +226,11 @@ _a, _n = bh * t.S_T, 2 * tn * hn; yb_ = _n * (t.S_T + hn) / 2 / (_a + _n); IT = 
 _nr = 2 * tn * (hn - t.S_CH); _yr = _nr * (t.S_T + hn + t.S_CH) / 2 / (_a + _nr); ITR = bh * t.S_T**3 / 12 + _a * _yr**2 + 2 * tn * (hn - t.S_CH)**3 / 12 + _nr * ((t.S_T + hn + t.S_CH) / 2 - _yr)**2; WTR = ITR / max(_yr + t.S_T / 2, t.S_T / 2 + hn - _yr)      # la misma sección en la raíz, con el chaflán de los nervios descontado
 # El soporte se calcula como dos marcos en L en paralelo, uno por nervio. Cada marco son tres barras: la franja de la cara vertical al costado del agujero, desde el borde inferior de los suplementos; la misma franja debajo del agujero,
 # con la mitad del ancho de la chapa; y media chapa horizontal con su nervio, hasta la primera fila de patas. Flexibilidad por carga unitaria (Shigley, 4-8, Castigliano): normal, corte, flexión y torsión de cada barra
-YF = -t.S_SY; YA = -t.S_D / 2; XH = sqrt((t.S_D / 2)**2 - YF**2); BF = t.S_W - XH; EF = (t.S_W + XH) / 2      # franja en el borde de los suplementos: ancho y distancia al eje
+YF = -t.S_SY; YA = -t.S_D / 2; XHS = sqrt((t.S_D / 2)**2 - YF**2); BF = t.S_W - XHS; EF = (t.S_W + XHS) / 2      # franja en el borde de los suplementos: ancho y distancia al eje
 XA = sqrt((t.S_D / 2)**2 - ((YF + YA) / 2)**2); BA, EA = t.S_W - XA, (t.S_W + XA) / 2; BB = bh / 2             # franja al costado del agujero, a mitad de altura; debajo del agujero, media chapa horizontal
 def secT(h, y0, b=0.):                                              # media chapa horizontal, menos el agujero b, con su nervio de alto h desde y0: áreas, baricentro bajo el plano medio e inercia
     a1, a2 = (bh / 2 - b) * t.S_T, tn * h; c = a2 * (y0 + h / 2) / (a1 + a2); return a1, a2, c, (bh / 2 - b) * t.S_T**3 / 12 + a1 * c**2 + tn * h**3 / 12 + a2 * (y0 + h / 2 - c)**2
-S1 = secT(hn, t.S_T / 2); SR = secT(hn - t.S_CH, t.S_T / 2 + t.S_CH); SA = secT(hn, t.S_T / 2, 18.)      # entera; en la raíz, con el chaflán del nervio descontado; en la primera fila, con el agujero de 18
+S1 = secT(hn, t.S_T / 2); SRz = secT(hn - t.S_CH, t.S_T / 2 + t.S_CH); SA = secT(hn, t.S_T / 2, 18.)      # entera; en la raíz, con el chaflán del nervio descontado; en la primera fila, con el agujero de 18
 def _franja(b): return np.diag([1.2 / G_ / (b * t.S_T), 1 / E_ / (b * t.S_T), 1.2 / G_ / (b * t.S_T), 12 / E_ / (b * t.S_T**3), 3 / G_ / (b * t.S_T**3), 12 / E_ / (t.S_T * b**3)])
 _hz = np.diag([1.2 / G_ / S1[0], 1.2 / G_ / S1[1], 1 / E_ / (S1[0] + S1[1]), 1 / E_ / S1[3], 12 / E_ / (t.S_T * BB**3), 3 / G_ / (BB * t.S_T**3 + hn * tn**3)])
 @functools.lru_cache(None)
@@ -332,7 +332,7 @@ def toma(p, k, Lf):
     a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); C_ = soporte(t.ZGE + Lf)[0]; SN.update(a=a, b=b, f=f_, w=w, e=e, Lf=Lf, pr=p); qs = {}
     for s_, K_ in marcos(t.ZGE + Lf).items():                      # chapa horizontal: cada mitad con su nervio, con lo que le toca a su marco por rigidez
         pm = K_ @ (C_ @ p); xr = xm + s_ * bv / 2; mr = {}
-        for nm, z_, S_ in (('raiz', t.ZGE, SR), ('cordon', t.ZGE + t.S_CH, S1), ('fila', t.ZGE + Lf, SA)):
+        for nm, z_, S_ in (('raiz', t.ZGE, SRz), ('cordon', t.ZGE + t.S_CH, S1), ('fila', t.ZGE + Lf, SA)):
             q = en(pm, (xr, ys, z_)); mr[nm] = q; A_ = S_[0] + S_[1]; sn_ = abs(q[2]) / A_ + abs(q[4]) / (t.S_T * BB**2 / 6 if nm != 'fila' else t.S_T * (BB**3 - 18.**3) / 6 / BB); m_ = abs(q[3]) / S_[3]
             ch, ne = m_ * (t.S_T / 2 + S_[2]) + sn_, m_ * (t.S_T / 2 + hn - S_[2]) + sn_; qs[s_, nm] = q, ch, ne, sn_
             SN.update(marco=s_, qm=q, sm=(ch, ne, sn_, m_), sec=nm, pm=pm); up(k + nm, ch); up(k + 'nervio', ne); up(k + 'tors', abs(q[5]) * t.S_T / ((BB * t.S_T**3 + hn * tn**3) / 3))

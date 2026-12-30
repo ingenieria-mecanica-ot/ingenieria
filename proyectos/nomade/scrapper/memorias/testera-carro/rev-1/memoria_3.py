@@ -19,7 +19,7 @@ def mh(sx, txy): return esq.elemento(sx, txy, ancho=2.6) + '\\\\[2pt]\n' + esq.m
 OB_ = r'Control: mayor oblicuidad invertida en cada movimiento, sin $\nu$'
 # --- esfuerzos de cada verificación, del caso que le da el máximo
 def marco_(k):                                                     # sección de la chapa horizontal que gobierna la clave k
-    d = OD[k]; S = {'raiz': c.SR, 'cordon': c.S1, 'fila': c.SA}[d['sec']]; return d, S, d['qm'], d['sm']
+    d = OD[k]; S = {'raiz': c.SRz, 'cordon': c.S1, 'fila': c.SA}[d['sec']]; return d, S, d['qm'], d['sm']
 def secfig(k):
     d, S, q, sm = marco_(k); mm = sm[3]; return e3.sec_T(S, [(-TT / 2, -mm * (TT / 2 + S[2]), 'A'), (S[2], 0., 'G'), (TT / 2 + S[1] / tn, mm * (TT / 2 + S[1] / tn - S[2]), 'C')], ag=18. if d['sec'] == 'fila' else 0.)
 def cara_(k):

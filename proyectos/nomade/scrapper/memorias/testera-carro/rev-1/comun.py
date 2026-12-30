@@ -29,7 +29,7 @@ class Memoria:
         B = lambda i, x: r'\textbf{' + x + '}' if i == g else x
         return (r"""\section{Resumen de verificaciones}
 Las """ + str(len(s.C)) + r""" verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80""" + (r""". Los controles con la mayor oblicuidad en cada movimiento no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53)""" if any(s.C[i][1] > .80 for i in ct) else '') + r""". Gobierna: """ + s.C[g][0][0].lower() + s.C[g][0][1:] + r""".
-\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.8cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
 """ + ''.join(B(i, a) + ' & ' + s.D[i][0] + ' & ' + s.D[i][1] + ' & ' + s.D[i][2] + ' & ' + B(i, fm(d, 2)) + ' & ' + ('--' if s.FS[i] is None else fm(s.FS[i], 1)) + r' & \cumple\\' + '\n' for i, (a, d) in enumerate(s.C)) + r"""\bottomrule\end{longtable}\end{center}
 DCR es la demanda dividida por la capacidad. FS es el factor de seguridad global: la resistencia sin reducir dividida por el esfuerzo sin el factor de carga $\nu$. En fatiga no se define.
 """)
