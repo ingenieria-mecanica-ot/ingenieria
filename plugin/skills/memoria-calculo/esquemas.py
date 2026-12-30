@@ -96,7 +96,7 @@ def mohr(sx, txy, sy=0., ancho=5.0, n='mohr'):
     e.raw(rf'\fill {pt((c + r, 0))} circle ({d:.2f}) {pt((c - r, 0))} circle ({d:.2f});').tex(c + r + .04 * r, .03 * r, f'{c + r:.0f}', 'south west').tex(c - r + .05 * r, .03 * r, f'{c - r:.0f}', 'south west')
     e.linea((c, 0), (c, -r), e='very thin').tex(c, -r - .04 * r, rf'$\tau_{{max}}={r:.0f}$', 'north'); return '% esq:mohr\n' + e.out()
 def principales(sx, txy, sy=0.):
-    """Centro, radio y ángulo (grados) de la dirección principal. Shigley 10.ª ed., ec. 3-10, 3-13 y 3-14."""
+    """Centro, radio y ángulo (grados) de la dirección principal. Shigley 11.ª ed. SI, ec. 3-10, 3-13 y 3-14."""
     return (sx + sy) / 2, math.hypot((sx - sy) / 2, txy), math.degrees(math.atan2(2 * txy, sx - sy)) / 2
 def elemento(sx, txy, sy=0., ancho=3.2, n='elemento'):
     """Cubito del punto con sus tensiones. Rojo: tensiones en las caras."""
@@ -126,10 +126,10 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=()):
     for x, t in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0))} -- {pt((x, y))};').tex(x, y0 + .03 / e.k, t, 'south')
     return '% esq:diagramas\n' + e.out()
 def hertz(F, l, d1, d2=math.inf, E1=207e3, E2=207e3, nu=.3):
-    """Contacto de dos cilindros paralelos (N, mm, MPa): semiancho b y presión máxima. d2 infinito: plano; negativo: cara interior. Shigley 10.ª ed., ec. 3-73 y 3-74."""
+    """Contacto de dos cilindros paralelos (N, mm, MPa): semiancho b y presión máxima. d2 infinito: plano; negativo: cara interior. Shigley 11.ª ed. SI, ec. 3-73 y 3-74."""
     b = math.sqrt(2 * F / (math.pi * l) * (1 - nu**2) * (1 / E1 + 1 / E2) / (1 / d1 + 1 / d2)); return b, 2 * F / (math.pi * b * l)
 def hertz_z(u, nu=.3):
-    """sx, sy, sz y tmax a la profundidad u = z/b, sobre la presión máxima. Shigley 10.ª ed., ec. 3-75 a 3-77."""
+    """sx, sy, sz y tmax a la profundidad u = z/b, sobre la presión máxima. Shigley 11.ª ed. SI, ec. 3-75 a 3-77."""
     w = math.sqrt(1 + u * u); s = (-2 * nu * (w - u), -((1 + 2 * u * u) / w - 2 * u), -1 / w); return *s, (max(s) - min(s)) / 2
 def contacto(b, p, ancho=9., nu=.3, n='contacto'):
     """Presión en la franja de contacto (izquierda) y tensiones hacia adentro sobre el eje (derecha). b en mm, p en MPa."""
