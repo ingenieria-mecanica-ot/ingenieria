@@ -204,7 +204,7 @@ def fatiga(tit, clave, k, f, d, M, nom, exp, comb=None):
     assert comb == CI1 or abs(r / FT[k][0] - 1) < 2e-3, (k, r, FT[k][0])
     P('Tensiones ' + nom, al(r"\sigma_b=\frac{32\cdot" + fm(M, 3) + r"\cdot10^6}{\pi\cdot" + fm(d, 0) + r"^3}=" + u(s, 'MPa', 1) + r"\,,\qquad\tau=\frac{16\cdot" + fm(n.T_PLACA, 0) + r"\cdot10^3}{\pi\cdot" + fm(d, 0) + "^3}=" + u(ta, 'MPa', 1)), 'Shigley 11.ª, sección 3-10 y 3-12', exp)
     P('Tensión de fatiga', al(r"\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(" + fm(a, 2) + X + fm(s, 1) + r")^2+3\,(" + fm(b, 2) + X + fm(ta, 1) + ")^2}=" + box(r, 'MPa', 1), r"\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}"), 'CMAA 70-2015, 4.11.4.2 (c)', r'La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.')
-fatiga('Eje: fatiga bajo la rueda', 'Eje: fatiga bajo la rueda', 'cubo', fcub, 85., MC, 'en Ø85', 'Momento $M_c$ de la sección 5.4 y par de placa.')
+fatiga('Eje: fatiga bajo la rueda', 'Eje: fatiga bajo la rueda', 'cubo', fcub, 85., MC, 'en Ø85', 'Momento $M_c$ de la sección 5.5 y par de placa.')
 MR = (RS_ * 16.5 + MOV * 1e3) / 1e3
 r = fila('Eje: fatiga en el hombro del rodamiento'); USA.pop()
 fatiga('Eje: fatiga en el hombro del rodamiento', 'Eje: fatiga en el hombro del rodamiento', 'rodamiento', frod, 80., MR, 'en Ø80', r'El hombro está a 16.5\,mm del centro del rodamiento: $M=R_s\cdot16.5+M_m=(' + fm(RS_, 2) + r'\cdot16.5+' + fm(MOV * 1e3, 0) + r')\,10^{-3}=' + fm(MR, 3) + r'$\,kN·m.')
@@ -222,7 +222,7 @@ Las seis secciones cumplen los cuatro controles de la CMAA, contados con la mayo
 \begin{center}\small\begin{tabular}{@{}l cccc c cc@{}}\toprule & \multicolumn{4}{c}{DCR con la CMAA 70} && \multicolumn{2}{c}{Factor con Shigley}\\\cmidrule{2-5}\cmidrule{7-8}
 Sección & Combinada & Tors.+corte & Fat. comb. & Fat. tors. && Fatiga & Fluencia\\\midrule
 """ + ''.join(f"{a} & {' & '.join(fm(x, 2) for x in us)} && {fm(sh[0], 2)} & {fm(sh[1], 2)}\\\\\n" for a, us, sh in EJ) + r"""\bottomrule\end{tabular}\end{center}
-El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supone que la carga mayor actúa en todas las vueltas y que la torsión se invierte, condición más severa que la real. En ninguna sección baja de 1.
+El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supone que la carga mayor, con la mayor oblicuidad, actúa en todas las vueltas y que la torsión se invierte. Con esa hipótesis queda apenas por debajo de 1 bajo la rueda y en el chavetero del reductor. Con la carga de servicio normal (caso I de la ISO 5049-1) sube a 1.06 bajo la rueda y a 1.17 en el chavetero. Decide la CMAA 70, que las seis secciones cumplen.
 """)
 
 # --- chavetas
@@ -366,6 +366,8 @@ S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se c
 \item Budynas y Nisbett, \emph{Shigley's Mechanical Engineering Design}, 11.ª ed. SI, 2021: capítulos 3, 6, 7 y 11.
 \item NSK, ficha de producto 22216EAE4, 2025.
 \item Lentax, catálogo 723, línea KL.
+\item SKF, catálogos \emph{Rodamientos} y \emph{Sellos}.
+\item Parker, catálogo \emph{O-Ring}.
 \end{enumerate}
 """)
 if __name__ == '__main__':
