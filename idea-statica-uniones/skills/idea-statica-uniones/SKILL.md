@@ -7,7 +7,7 @@ description: Armar, corregir, calcular, leer o informar modelos de uniones de ac
 
 Leer [reglas.md](reglas.md) completo antes de empezar: trae los pasos, las reglas con su motivo y su fuente, los controles con su límite, qué se lee y las figuras. **Si una regla no se puede cumplir o un control falla, se para y se pregunta.** Lo de «Por definir» está abierto: se declara en el informe.
 
-Rigen además las normas de trabajo del departamento. La sintaxis de la API sale de la skill `ideastatica:connection-api`; la ficha de la unión, de `ingenieria:verificacion-analitica`.
+Rigen además las normas de trabajo del departamento. La sintaxis de la API sale de la skill `ideastatica:connection-api`; la ficha de la unión, de `ingenieria:verificacion-uniones`.
 
 ## Orden de trabajo
 1. **Ficha.** Barras, chapas, cordones y bulones contados contra el CAD. Corrida de RISA con versión y fecha.
