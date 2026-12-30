@@ -9,6 +9,9 @@ A = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(A.parent / 'mem
 import pivote as V, pivotes as P, horquilla as Q
 D, TR, XI, XL, XO, XE = 40., 15.88, 595.23, 614.05, 633.34, 625.4       # perno, espesor de rama, planos medios (rama interior, EN1, EN2), cara de contacto de EN2
 B = np.array([(-76, 210), (-16, 210), (-76, 330), (-16, 330)], float); PRE, FNV = 179., 469.
+from shapely.geometry import Point, box, LineString
+RAMA = Point(0, 0).buffer(40).union(box(-106, 180, 14, 360)).convex_hull     # contorno de la rama interior en (T, U): extremo redondo R40 y suplemento de 120 × 180
+SECR = [(u, c.length, (c.coords[0][0] + c.coords[1][0]) / 2) for u in range(45, 181, 15) for c in [RAMA.intersection(LineString([(-300, u), (300, u)]))]]   # (brazo desde el perno, ancho, corrimiento del centro)
 AR = math.pi * D ** 2 / 4; FY, FU = 235., 360.
 V.fijar(12.7, 15.88, 'F-36', D); L = XO - XI; a, b = XL - XI, XO - XL
 top = {}
@@ -27,7 +30,11 @@ for c in filter(V.caso, V.D):
         v = np.linalg.norm(np.c_[gi[0] / len(B) - M * r[:, 1] / J, gi[1] / len(B) + M * r[:, 0] / J], axis=1); ex = XE - XI
         t = ex * (abs(gi[0]) * abs(r[:, 0]) / (r[:, 0] ** 2).sum() + abs(gi[1]) * abs(r[:, 1]) / (r[:, 1] ** 2).sum())    # cupla por la separación entre la rama y EN2
         pon('4 M20 de la horquilla, deslizamiento', max(v / (.3 * 1.13 * PRE * (1 - t / (1.13 * PRE)))), q); pon('4 M20 de la horquilla, corte', max(v) / (.75 * FNV * math.pi * 100 / 1e3), q)
-        pon('rama interior, cuello de 80 (flexión en el plano con axil)', P.interp(abs(gi[0]) * 72 * 1e3 / (.9 * FY * TR * 80 ** 2 / 4), abs(gi[1]) * 1e3 / (.9 * FY * TR * 80), abs(gi[0]) * 1e3 / (.6 * FY * TR * 80), 0, 0), q)
+        kl = 180 / (TR / 12 ** .5); fe = math.pi ** 2 * 200000 / kl ** 2; fcr = .658 ** (FY / fe) * FY                    # AISC 360-22 E3 (J4.4: KL/r > 25), K = 1.0, largo libre 180 entre el perno y el suplemento, ancho 80
+        pon('rama interior F-24, pandeo fuera del plano (E3, K = 1.0, L = 180, ancho 80)', abs(gi[1]) * 1e3 / (.9 * fcr * TR * 80), q)
+        pon('EN2 F-36, ala ensanchada: corte en la línea entre el suplemento y la placa de anclaje (122 mm, J4.2)', np.linalg.norm(gi) * 1e3 / (1.0 * .6 * 355 * TR * 122), q)
+        for fy, nom in ((FY, 'F-24'), (355., 'F-36')):                  # rama interior: secciones entre el perno y el suplemento, con el contorno real (bordes rectos tangentes)
+            pon('rama interior %s, flexión en el plano con axil y corte (sección más exigida)' % nom, max(P.interp((abs(gi[0]) * u + abs(gi[1]) * abs(tc)) * 1e3 / (.9 * fy * TR * w ** 2 / 4), abs(gi[1]) * 1e3 / (.9 * fy * TR * w), abs(gi[0]) * 1e3 / (.6 * fy * TR * w), 0, 0) for u, w, tc in SECR), q)
         G = np.array([f[0] * a / L, f[1], f[2] * a / L]); pon('EN2 F-36, cuello', Q.en2(G, TR, [], -TR / 2, CU, 355.)['u'], q)
         G = np.array(f); pon('EN2 F-36, línea del primer bulón al redler', Q.en2(G, TR, [], XE - XL, P.SEC, 355.)['u'], q)
         T, vb = Q.bulones(G, XE - XL)
