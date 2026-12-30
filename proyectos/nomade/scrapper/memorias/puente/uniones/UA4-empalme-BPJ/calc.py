@@ -55,7 +55,6 @@ shank = [c for b in _bul for c in b['cilindros'] if c['r'] == 10.0][0]
 x_punta = shank['caja'][0]                                         # 708,15
 x_R_int = _R['caja'][0]                                            # 715
 L_BUL = 50.0                                                       # M20×50 ISO 7412 (D-114); el STEP tiene M20×60
-L_fuera = round(x_R_int - x_punta - (60.0 - L_BUL), 2)             # negativo: la punta queda dentro de R
 lim_web = (hH / 2 - tf)                                            # del eje del alma a la cara interior del ala (49)
 assert s_b == [35, 95, 155] and abs(Lp - 400) < 0.5 and abs(hp - 70) < 0.5
 
@@ -86,7 +85,8 @@ mu, ns, hf, Du = 0.30, 2, 1.0, 1.13
 P_rosca = 2.5
 phi_v = phi_t = 0.75
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}                           # ISO 5049-1 t.13
-lg = tP + tw + t_ar                                                 # largo de apriete (I-UA4-10)
+lg = tP + tw + t_ar                                                 # largo de apriete (I-UA4-9)
+L_fuera = round(L_BUL - lg - tR, 2)                                 # negativo: la punta del M20×50 queda dentro de R
 PHI_EL = [(0.5, 0.43), (1.0, 0.42), (1.5, 0.40), (2.0, 0.38)]       # ISO 5049-1 t.15
 phi_el = float(np.interp(lg / d_b, *zip(*PHI_EL)))
 
@@ -379,7 +379,7 @@ def iso_Na(r):
     p = p_bulon(r) + [('Tracción adicional admisible', f'Largo de apriete $l_g = t^P + t^w + t_{{ar}} = {fm(lg, 1)}$~mm, $l_g/d = {fm(lg / d_b, 2)}$, $\\phi_{{el}} = {fm(phi_el, 3)}$ (t.15).',
                        [f"N_a = \\frac{{0{{,}}12R_{{p0,2}}A_s}}{{\\nu_a\\phi_{{el}}}} = \\frac{{0{{,}}12\\cdot{fm(Rp02, 0)}\\cdot{fm(As, 0)}}}{{{fm(r['nu'], 2)}\\cdot{fm(phi_el, 3)}}} = \\boxed{{{fm(Na / 1e3, 1)}\\kN}}",
                         f"U = \\frac{{N_s}}{{N_a}} = \\frac{{{fm(Ns / 1e3, 2)}}}{{{fm(Na / 1e3, 1)}}} = \\boxed{{{fm(u, 3)}}}"],
-                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8')]
+                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-9')]
     return dict(dcr=u, dem=f"{fm(Ns / 1e3, 1)} kN", cap=f"{fm(Na / 1e3, 1)} kN", pasos=p, n=r['nu'] / u if u else 99)
 
 

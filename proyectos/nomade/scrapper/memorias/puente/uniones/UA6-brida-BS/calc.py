@@ -283,7 +283,7 @@ def fin(o):
     M = o['P1']['t'] * B_FLEX; Z = P_FLEX * G['t'] ** 2 / 4; S = P_FLEX * G['t'] ** 2 / 6
     o['P1'].update(M=M, Z=Z, S=S, cap=0.9 * FY_G * min(Z, 1.5 * S), dcr=M / (0.9 * FY_G * min(Z, 1.5 * S)), sig=M / S)
     # metal base (J4.2(b); Manual parte 9, ec. 9-2 y 9-3): tapa de la testera (un filete) y chapas G1 y G2 (dos filetes enfrentados)
-    for k, w, cb in (('M1', 'W1', .45 * 360 * TAPA['t']), ('M2', 'W2', .45 * 360 * 12.7 / 2), ('M3', 'W3', .45 * 360 * 12.7 / 2)):
+    for k, w, cb in (('M1', 'W1', B.corte(FY_G, 360) * TAPA['t']), ('M2', 'W2', B.corte(FY_G, 360) * 12.7 / 2), ('M3', 'W3', B.corte(FY_G, 360) * 12.7 / 2)):
         o[k] = dict(o[w], dcr=o[w]['q'] / cb, cap=cb)
     for k, h in (('W1', H_UT), ('W2', H_GG), ('W3', H_GG)):
         o[k].update(V.filete(o[k]['q'], h, o['_caso'], FY_G))

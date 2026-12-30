@@ -288,7 +288,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA7-1 (caña lisa del bulón), S-UA7-3 (ranura del tubo), S-UA7-4 (filete base--testera), S-U08 (análisis directo).\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA7-1 (caña lisa del bulón), S-UA7-3 (ranura del tubo), S-UT-1 (filete base--testera), S-U08 (análisis directo).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -1057,8 +1057,8 @@ U &= \max\left(\frac{\sigma}{0.9F_y};\ \frac{\tau}{1.0\cdot0.6F_y}\right) = \box
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (26.83,-30.50) {$\tau_{max}=29$};
 \end{tikzpicture}}
 \chequeo{Pared del tubo a corte en la ranura}{Izquierda, LC~8 (caso I), barra M272}{$q = 255$ N/mm}{$\phi R_n = 824$ N/mm}{0.31}{\okbox}
-\pasoesq{Rotura por corte de la pared a lo largo del filete}{$q$: mayor fuerza por unidad de largo de los filetes tubo--G1 (método elástico, chequeo de esos filetes); un filete por pared y por lado.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,(0.93\,t) = 0.75\cdot0.60\cdot310\cdot5.905 = \boxed{824\ \mathrm{N/mm}}\\[2pt]
-U &= \boxed{0.310}\quad(\text{sin }\phi:\ 0.232);\quad n = \frac{\nu}{U/\phi} = 6.5\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4), B4.2}{\begin{tikzpicture}[x=0.02444cm,y=0.02444cm,font=\scriptsize]
+\pasoesq{Corte de la pared a lo largo del filete}{$q$: mayor fuerza por unidad de largo de los filetes tubo--G1 (método elástico, chequeo de esos filetes); un filete por pared y por lado.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,(0.93\,t) = \min(132;\ 139.5)\cdot5.905 = \boxed{824\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0.310}\quad(\text{sin }\phi:\ 0.232);\quad n = \frac{\nu}{U/\phi} = 6.5\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4), B4.2}{\begin{tikzpicture}[x=0.02444cm,y=0.02444cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (33.65,-40.00) -- (40.00,-40.00) -- (40.00,40.00) -- (33.65,40.00) -- cycle;
 \draw[thick,black] (33.65,-40.00) -- (40.00,-40.00) -- (40.00,40.00) -- (33.65,40.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-40.00) -- (-33.65,-40.00) -- (-33.65,40.00) -- (-40.00,40.00) -- cycle;
@@ -1141,8 +1141,8 @@ U &= \boxed{0.279}\quad(\text{sin }\phi:\ 0.209);\quad n = \frac{\nu}{U/\phi} = 
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
-\paso{Metal base de G1 junto a los filetes}{Los dos filetes enfrentados se apoyan en la misma chapa: cada uno dispone de medio espesor.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,\frac{t^{G1}}{2} = 0.75\cdot0.60\cdot360\cdot\frac{12.69}{2} = \boxed{1\,028\ \mathrm{N/mm}}\\[2pt]
-U &= \boxed{0.248}\quad(\text{sin }\phi:\ 0.186);\quad n = \frac{\nu}{U/\phi} = 8.1\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-3}
+\paso{Metal base de G1 junto a los filetes}{Los dos filetes enfrentados se apoyan en la misma chapa: cada uno dispone de medio espesor.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,\frac{t^{G1}}{2} = \min(141;\ 162)\cdot\frac{12.69}{2} = \boxed{1\,028\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0.248}\quad(\text{sin }\phi:\ 0.186);\quad n = \frac{\nu}{U/\phi} = 8.1\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-3}
 \paso{Control ISO}{Tensión $\times\nu$ contra la admisible $\times\nu$; metal base F-24 o tubo ($F_y/235$).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 60.2\MPa;\quad \tau_{w,adm}\,\nu = 158.7\MPa;\quad U_{ISO} = \boxed{0.379};\quad n = 3.96\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
 \chequeo{Filetes G1 – G}{Izquierda, LC~8 (caso I), barra M272}{$q = 348$ N/mm}{$\phi R_n = 916$ N/mm}{0.38}{\okbox}
 \paso{Grupo de filetes}{G1 a G: dos filetes de 144.8. Los filetes de las N1 a G no se cuentan (cota inferior de la resistencia).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}L &= 289.6\mm;\quad c = (-0.0;\ 12.7;\ -2.4)\mm\end{aligned}$}\par\vspace{2pt}}{CAD; filetes del esquema de la figura~\ref{fig:corte}}
@@ -1173,8 +1173,8 @@ U &= \boxed{0.379}\quad(\text{sin }\phi:\ 0.284);\quad n = \frac{\nu}{U/\phi} = 
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
-\paso{Metal base de G1 junto a los filetes}{Los dos filetes enfrentados se apoyan en la misma chapa: cada uno dispone de medio espesor.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,\frac{t^{G1}}{2} = 0.75\cdot0.60\cdot360\cdot\frac{12.69}{2} = \boxed{1\,028\ \mathrm{N/mm}}\\[2pt]
-U &= \boxed{0.338}\quad(\text{sin }\phi:\ 0.254);\quad n = \frac{\nu}{U/\phi} = 5.9\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-3}
+\paso{Metal base de G1 junto a los filetes}{Los dos filetes enfrentados se apoyan en la misma chapa: cada uno dispone de medio espesor.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,\frac{t^{G1}}{2} = \min(141;\ 162)\cdot\frac{12.69}{2} = \boxed{1\,028\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0.338}\quad(\text{sin }\phi:\ 0.254);\quad n = \frac{\nu}{U/\phi} = 5.9\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-3}
 \paso{Control ISO}{Tensión $\times\nu$ contra la admisible $\times\nu$; metal base F-24 o tubo ($F_y/235$).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 81.9\MPa;\quad \tau_{w,adm}\,\nu = 169.5\MPa;\quad U_{ISO} = \boxed{0.483};\quad n = 3.10\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
 \chequeo{Filete UT – tapa de la testera}{Izquierda, LC~8 (caso I), barra M272}{$q = 162$ N/mm}{$\phi R_n = 1\,222$ N/mm}{0.13}{\okbox}
 \paso{Grupo de filetes}{Cuatro tramos rectos de 156.5~mm (los arcos de las esquinas no se cuentan, lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}L &= 626.0\mm;\quad c = (0.0;\ -31.7;\ -0.0)\mm\end{aligned}$}\par\vspace{2pt}}{CAD; filetes del esquema de la figura~\ref{fig:corte}}
@@ -1223,7 +1223,7 @@ U &= \boxed{0.132}\quad(\text{sin }\phi:\ 0.099);\quad n = \frac{\nu}{U/\phi} = 
 \node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,41.70) {$T_b=155$ kN};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-58.00) -- (0.00,-33.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-70.00,6.30) -- (-47.00,6.30);
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-72.00,6.30) {$V=0.0$ kN};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-72.00,6.30) {$V=2.4$ kN};
 \draw[very thick,bad] (-45.00,0.00) -- (45.00,0.00);
 \draw[very thin,bad] (38.00,0.00) -- (52.00,-14.00); \fill[bad] (38.00,0.00) circle (0.85);
 \node[anchor=west,bad,inner sep=1.2pt,rotulo] at (53.36,-14.00) {$\mu$};
@@ -1262,9 +1262,6 @@ U &= \max(U_T;U_N) = \boxed{0.073}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-40.00) -- (0.00,38.00);
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,6.00) {G};
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (52.00,-11.00) {UT};
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-62.00,6.30) -- (-51.00,6.30);
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-64.00,6.30) {$V=2.4$ kN};
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (62.00,-26.00) -- (51.00,-26.00);
 \end{tikzpicture}}
 \needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 \textbf{Criterios de cálculo}
@@ -1420,7 +1417,7 @@ S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & Modelo estructur
 \begin{enumerate}[nosep]
 \item Confirmar el largo de rosca del bulón (S-UA7-1): con el vástago liso por debajo de la cara superior de UT el bulón no entra en la rosca.
 \item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
-\item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UA7-4).
+\item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UT-1).
 \end{enumerate}
 
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.

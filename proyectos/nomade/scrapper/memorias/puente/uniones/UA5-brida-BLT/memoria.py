@@ -256,7 +256,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 \begin{enumerate}[nosep,label=I-UA5-0\arabic*:,leftmargin=5.2em]
 \item Bulón ISO 10.9 en la AISC: fila «threaded parts» de la t.~J3.2 con $F_u=1000$~MPa (ISO 5049-1 t.~16, nota). La rosca cae en el plano de corte G--UT.
 \item Deslizamiento AISC (J3-4) con $D_u=1{,}13$ y $T_b=179$~kN (t.~J3.1M; Decisión interna D-126). El control ISO §6.3.2 conserva su fuerza de cálculo $F=155$~kN (t.~14): $T_a=(F-N_a)\mu n/\nu_T$.
-\item Barrido de la rosca de la base: rotura por corte (AISC J4.2, J4-4) en el cilindro de diámetro $d$, con el ancho de filete del perfil básico M20$\times$2,5. Se exige además que el barrido nominal supere la rotura del bulón ($A_s R_{m,\text{máx}}$).
+\item Barrido de la rosca de la base: rotura por corte (AISC J4.2, J4-4) en el cilindro de diámetro $d$, con el ancho de filete del perfil básico M20$\times$2.5. Se exige además que el barrido nominal supere la rotura del bulón ($A_s R_{m,\text{máx}}$).
 \item Largo apretado de la ISO §6.3.2: arandela más placa G (la rosca está en la base).
 \item Flexión de placas: franja en voladizo entre la línea de apoyo (cara del cordón, o filete de borde en la base) y los bulones exteriores, con ancho eficaz $B+2b$ en G y $4e$ por bulón en UT; donde una cartela cruza la línea se toma la sección T placa--cartela con $M=\phi F_y S$.
 \item Nervios G3: cada nervio toma toda la tracción de los bulones de su lado (camino único, sin descontar lo que lleva la placa). El momento llega a la pared del cordón como un par de fuerzas normales, una por cada mitad del borde soldado.
@@ -480,9 +480,9 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            fig=G_.nervio(n, None, None, qp=r['dem'])))
     r = rn['nerv_metal']
     A(paso('Metal base del nervio entre los dos filetes',
-           al(r"\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t^{G3} = 0{,}75\cdot0{,}60\cdot360\cdot12{,}7 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}'),
+           al(r"\phi R_n &= \min(0{,}6F_y;\ 0{,}75\cdot0{,}6F_u)\,t^{G3} = \min(141;\ 162)\cdot12{,}7 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}'),
               rf"U &= \frac{{2q_p}}{{\phi R_n}} = \frac{{{fm(r['dem'], 0)}}}{{{fm(r['cap'], 0)}}} = \boxed{{{fm(r['dcr'], 3)}}}"),
-           'AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-3',
+           'AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-3',
            exp='La chapa del nervio, entre sus dos filetes, tiene que pasar la misma fuerza por corte.',
            fig=G_.nervio(n, None, None, metal=-1)))
     r = rn['nerv_cordon']
@@ -495,8 +495,8 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            fig=G_.nervio(n, None, None, qv=r['qv'], qm=r['qm'])))
     r = rn['nerv_corte_pared']
     A(paso('Pared del cordón junto al filete',
-           al(r"\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t = 0{,}75\cdot0{,}60\cdot310\cdot5{,}91 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}') + rf",\qquad U = \boxed{{{fm(r['dcr'], 3)}}}"),
-           'AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2',
+           al(r"\phi R_n &= \min(0{,}6F_y;\ 0{,}75\cdot0{,}6F_u)\,t = \min(132;\ 139{,}5)\cdot5{,}91 = " + qv(r['cap']).replace('N/mm', r'\mathrm{N/mm}') + r"\\ U &= \boxed{" + fm(r['dcr'], 3) + "}"),
+           'AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-2',
            exp='La pared del tubo recibe por corte la fuerza de cada filete.',
            fig=G_.pared(r['dem'] * n['Lz'] / 2)))
     r = rn['nerv_pared']
@@ -572,8 +572,8 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         if k == 'fil_UT':
             b = E['base_UT']['todas']
             A(paso('Metal base: alma de la testera junto al filete',
-                   al(r"\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t = 0{,}75\cdot0{,}60\cdot360\cdot15{,}9 = \boxed{" + fm(b['cap'], 0) + r"\,\mathrm{N/mm}},\qquad U = \boxed{" + fm(b['dcr'], 3) + "}"),
-                   'AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2; Supuesto S-UA5-05', 'El alma (15,9 mm) es la más delgada de las dos piezas unidas.'))
+                   al(r"\phi R_n &= \min(0{,}6F_y;\ 0{,}75\cdot0{,}6F_u)\,t = \min(141;\ 162)\cdot15{,}9 = \boxed{" + fm(b['cap'], 0) + r"\,\mathrm{N/mm}}\\ U &= \boxed{" + fm(b['dcr'], 3) + "}"),
+                   'AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-2; Supuesto S-UA5-05', 'El alma (15,9 mm) es la más delgada de las dos piezas unidas.'))
     if not K.CARTELAS:
         A(r"\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo NS-8, con las fuerzas de interfaz de su método.")
     A(r"""\tema{Geometría de los bulones}

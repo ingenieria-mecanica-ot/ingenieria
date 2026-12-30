@@ -998,7 +998,7 @@ R_n &= \min(0.6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0.6F_yA_{gv} + U_{bs}F_uA_{nt}) = 9
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
 \paso{Control ISO}{Tensión en la garganta contra la admisible ×$\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= 9.5\MPa\qquad \tau_{w,adm}\,\nu = 158.7\MPa\qquad U_{ISO} = \boxed{0.060}\ (n = 25.0)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.~10}
-\paso{Chapa junto al filete}{Rotura por corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.6\,F_u\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\qquad \text{DCR} = \frac{40}{1\,029} = \boxed{0.039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}
+\paso{Chapa junto al filete}{Corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,t_{\text{línea}} = \min(141;\ 162)\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\\ \text{DCR} &= \frac{40}{1\,029} = \boxed{0.039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3, J4-4}
 \chequeo{Filetes de HS a la columna}{44~kN a 60° de la luz}{40 N/mm}{916 N/mm}{0.04}{\okbox}
 \pasoesq{Fuerza por unidad de largo}{Método elástico del grupo de filetes (dos líneas de 740 mm, cara exterior de cada HS; largo total 1\,480 mm) con la fuerza y el momento trasladados a su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\mathbf{r}) &= \frac{\mathbf{F}}{L} + \boldsymbol{\omega}\times\mathbf{r},\qquad \textstyle\sum q\,ds = \mathbf{F},\ \sum \mathbf{r}\times q\,ds = \mathbf{M}_G\qquad q_{\max} = \boxed{40\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC Manual, parte 8 (método elástico)}{\begin{tikzpicture}[x=0.01333cm,y=0.01333cm,font=\scriptsize]
 \draw[thick,black] (159.00,0.00) -- (-58.30,0.00) -- (-71.00,12.70) -- (-71.00,300.00);
@@ -1034,7 +1034,7 @@ R_n &= \min(0.6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0.6F_yA_{gv} + U_{bs}F_uA_{nt}) = 9
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
 \paso{Control ISO}{Tensión en la garganta contra la admisible ×$\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= 9.5\MPa\qquad \tau_{w,adm}\,\nu = 158.7\MPa\qquad U_{ISO} = \boxed{0.060}\ (n = 25.0)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.~10}
-\paso{Chapa junto al filete}{Rotura por corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.6\,F_u\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\qquad \text{DCR} = \frac{40}{1\,029} = \boxed{0.039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}
+\paso{Chapa junto al filete}{Corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,t_{\text{línea}} = \min(141;\ 162)\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\\ \text{DCR} &= \frac{40}{1\,029} = \boxed{0.039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3, J4-4}
 \section{Propuestas}\label{sec:prop}
 La única verificación por encima de 1 es la separación máxima entre los dos grupos de bulones. La disposición del CAD se mantiene (Decisión interna D-131); la alternativa queda calculada.
 

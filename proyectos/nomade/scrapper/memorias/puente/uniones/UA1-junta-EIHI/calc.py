@@ -115,9 +115,9 @@ d.add(r"""\section{Normas y documentos}
     r'AISC 360-22 & J3.3 (t.J3.3M), J3.4, J3.5 (t.J3.4M), J3.6, J3.7 (t.J3.2), J3.8, J3.9 (t.J3.1M), J3.10, J3.11a, J4.1, J4.2, J4.3, J4.5 con F11.1, H2, J2.4 (t.J2.5) & Rige',
     r'ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16) & Cargas y control',
     r'IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas',
-    r'IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero'],
-    '@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}', 'Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.') + r"""
-\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+    r'IRAM-IAS U 500-2592:2005 & t.1: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero'],
+    '@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}', 'Normas aplicadas.') + r"""
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-CR46 (corridas V28) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
 \textbf{Interpretaciones (a aprobar).}
 \begin{enumerate}[nosep,leftmargin=1.6em]
@@ -465,7 +465,25 @@ for pl in ('EI', 'HI'):
 
 # --------------------------------------------------------------------- 8. supuestos
 import memfatiga                              # noqa: E402
-d.add(memfatiga.propuesta_neta('UA1', [('EI', 'EI (central)', tE), ('HI', 'HI (cada una)', tH)]))
+_J = json.load(open(AQUI.parents[1] / 'fatiga_uniones.json'))['UA1']
+
+
+def _boca(k, nom, t, tn):
+    """Caso 4.1 en la boca del larguero con chapa más gruesa: tensión inversa al espesor; con más de 13 mm la categoría baja a E' (C_f = 0,39)."""
+    r = _J[k]; fsr = 6900 * ((0.39 if tn > 13 else 1.1) / r['n']) ** 0.333
+    return rf"{nom} & {fm(t, 2)} & {fm(r['U'], 2)} / {fm(r['iso']['U'], 2)} & {fm(tn, 2)} & {fm(r['dS'] * t / tn / fsr, 2)} / {fm(r['iso']['U'] * t / tn, 2)}\\"
+
+
+d.add(memfatiga.propuesta_neta('UA1', [('EI', 'EI (central)', tE), ('HI', 'HI (cada una)', tH)], r"""
+En la boca de cada larguero terminan los filetes longitudinales y la chapa trabaja sola (caso 4.1). Por AISC, que rige, verifica; el control con ISO 5049-1 pasa de 1.
+
+\begin{table}[H]\centering\small\caption{Alternativa para la chapa en la boca del larguero. Usos a fatiga: AISC 360-22 / ISO 5049-1.}
+\begin{tabular}{@{}lcccc@{}}\toprule Pieza & Vigente [mm] & Uso & Alternativa [mm] & Uso con la alternativa\\\midrule
+""" + _boca('Chapa EI en la boca del larguero', 'EI (central)', tE, 22.2) + '\n' + _boca('Chapas HI en la boca del larguero', 'HI (cada una)', tH, 7.94) + r"""
+\bottomrule\end{tabular}\end{table}
+
+Una EI más gruesa obliga a separar las HI y a rehacer las ranuras del larguero.
+"""))
 d.add(r"""\section{Supuestos vigentes}\label{sec:sup}
 """ + tabla('ID & Dato & Valor adoptado & Impacto', [
     r'S-UA1-01 & Filetes de EI y HI en las ranuras del larguero (el STEP no tiene soldaduras) & Cateto 6\,mm; dos por ranura en EI, uno en la cara exterior de cada HI; L = 300\,mm; extensiones fuera del larguero sin contar & Filetes',

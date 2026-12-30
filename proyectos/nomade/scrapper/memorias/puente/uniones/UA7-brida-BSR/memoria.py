@@ -290,9 +290,9 @@ def b_chapas():
     s.append(paso('Tensiones principales en la punta de la base', al(rf"\sigma_1,\,\sigma_2 &= \frac{{\sigma}}{{2}} \pm \sqrt{{\left(\frac{{\sigma}}{{2}}\right)^2 + \tau^2}} = {fm(r['dem']/2 + math.hypot(r['dem']/2, r['tau']), 1)};\ {fm(r['dem']/2 - math.hypot(r['dem']/2, r['tau']), 1)}\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', 'Lectura del estado de tensión del punto más cargado; la resistencia se decide con la norma, en el paso anterior.', '% esq:mohr\n' + G_.mohr(r['dem'], r['tau'], ancho=4.8)))
     r = E['P4']
     s.append(chequeo('Pared del tubo a corte en la ranura', comb(r), f"$q = {fm(r['dem'], 0)}$ N/mm", f"$\\phi R_n = {fm(r['cap'], 0)}$ N/mm", r['dcr']))
-    s.append(paso('Rotura por corte de la pared a lo largo del filete', al(
-        rf"\phi R_n &= 0{{,}}75\cdot0{{,}}60\,F_u\,(0{{,}}93\,t) = 0{{,}}75\cdot0{{,}}60\cdot310\cdot{fm(B.K_T * K.T_TUBO, 3)} = \boxed{{{fm(r['cap'], 0)}\ \mathrm{{N/mm}}}}",
-        cierre(r, PHI['r'])), 'AISC 360-22 J4.2 (J4-4), B4.2',
+    s.append(paso('Corte de la pared a lo largo del filete', al(
+        rf"\phi R_n &= \min(0{{,}}6F_y;\ 0{{,}}75\cdot0{{,}}6F_u)\,(0{{,}}93\,t) = \min(132;\ 139{{,}}5)\cdot{fm(B.K_T * K.T_TUBO, 3)} = \boxed{{{fm(r['cap'], 0)}\ \mathrm{{N/mm}}}}",
+        cierre(r, PHI['r'])), 'AISC 360-22 J4.2 (J4-3, J4-4), B4.2',
         '$q$: mayor fuerza por unidad de largo de los filetes tubo--G1 (método elástico, chequeo de esos filetes); un filete por pared y por lado.', G_.pared(r['dem'])))
     r = E['P5']
     s.append(chequeo('Tubo ranurado a tracción', comb(r), f"$N_t = {kn(r['dem'], 2)}$ kN", f"$\\phi R_n = {kn(r['cap'])}$ kN", r['dcr']))
@@ -328,8 +328,8 @@ def b_filetes():
         if wid + 'b' in E:
             b = E[wid + 'b']
             s.append(paso('Metal base de G1 junto a los filetes', al(
-                rf"\phi R_n &= 0{{,}}75\cdot0{{,}}60\,F_u\,\frac{{t^{{G1}}}}{{2}} = 0{{,}}75\cdot0{{,}}60\cdot360\cdot\frac{{{fm(K.T_G1, 2)}}}{{2}} = \boxed{{{fm(b['cap'], 0)}\ \mathrm{{N/mm}}}}",
-                cierre(b, PHI['r'])), 'AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-3',
+                rf"\phi R_n &= \min(0{{,}}6F_y;\ 0{{,}}75\cdot0{{,}}6F_u)\,\frac{{t^{{G1}}}}{{2}} = \min(141;\ 162)\cdot\frac{{{fm(K.T_G1, 2)}}}{{2}} = \boxed{{{fm(b['cap'], 0)}\ \mathrm{{N/mm}}}}",
+                cierre(b, PHI['r'])), 'AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-3',
                 'Los dos filetes enfrentados se apoyan en la misma chapa: cada uno dispone de medio espesor.'))
         s.append(paso('Control ISO', al(
             rf"\tau_w &= \frac{{q}}{{a}} = {fm(r['tw'], 1)}\MPa;\quad \tau_{{w,adm}}\,\nu = {fm(r['iso'], 1)}\MPa;\quad U_{{ISO}} = \boxed{{{fm(r['Uiso'], 3)}}};\quad n = {fm(r['nu'] / r['Uiso'], 2)}"),
@@ -342,11 +342,11 @@ def b_iso():
     s = [chequeo('Control ISO: deslizamiento y tracción adicional', comb(r), f"$V/\\nu = {kn(r['V'], 2)}$ kN", f"$T_a = {kn(r['Ta'], 1)}$ kN", r['dcr'])]
     s.append(paso('Fuerza transmisible por rozamiento', al(
         rf"T_a &= \frac{{(F - N)\,\mu\,n}}{{\nu_T}} = \frac{{({kn(c['F_ISO'], 0)} - {kn(r['N'], 2)})\cdot0{{,}}3\cdot1}}{{{fm(c['NU_T'][r['caso']], 2)}}} = \boxed{{{kn(r['Ta'], 2)}\ \mathrm{{kN}}}};\quad U_T = \frac{{V/\nu}}{{T_a}} = {fm(r['us'], 3)}"),
-        'ISO 5049-1 §6.3.2, t.12, t.13, t.14', '$F$ = 155~kN (M20 10.9, t.14); superficies limpias (t.12); cargas sin $\\nu$, la seguridad la da $\\nu_T$.', G_.apriete(155, r['N'])))
+        'ISO 5049-1 §6.3.2, t.12, t.13, t.14', '$F$ = 155~kN (M20 10.9, t.14); superficies limpias (t.12); cargas sin $\\nu$, la seguridad la da $\\nu_T$.', G_.apriete(155, r['V'])))
     s.append(paso('Tracción adicional admisible', al(
         rf"N_a &= \frac{{0{{,}}12\,R_{{p0,2}}\,A_s}}{{\nu_a\,\varphi}} = \frac{{0{{,}}12\cdot900\cdot245}}{{{fm(r['nu'], 2)}\cdot{fm(G['PHI_ISO'], 3)}}} = {kn(r['Na'], 1)}\ \mathrm{{kN}};\quad U_N = \frac{{N/\nu}}{{N_a}} = {fm(r['un'], 3)}",
         rf"U &= \max(U_T;U_N) = \boxed{{{fm(r['dcr'], 3)}}}"),
-        'ISO 5049-1 §6.3.2, t.15', f"$\\varphi$ de t.15 con $l_g/d = {fm(G['LG'], 1)}/20$ (Interpretación I-UA7-9).", G_.bulon(r['N'] or None, r['V'], nom='bulon ISO')))
+        'ISO 5049-1 §6.3.2, t.15', f"$\\varphi$ de t.15 con $l_g/d = {fm(G['LG'], 1)}/20$ (Interpretación I-UA7-9).", G_.bulon(r['N'] or None, nom='bulon ISO')))
     return ''.join(s)
 
 
@@ -392,7 +392,7 @@ def main():
               'RISA-3D V28, siete posiciones del carro, contrapeso 35~kN', 'STEP 10.03 del 24 dic 2026',
               'memorias/puente/uniones/UA7-brida-BSR/calc.py',
               'S-UA7-1 (caña lisa del bulón), S-UA7-3 (ranura del tubo), '
-              'S-UA7-4 (filete base--testera), S-U08 (análisis directo).')
+              'S-UT-1 (filete base--testera), S-U08 (análisis directo).')
     # 1 objeto
     d.add(r"\section{Objeto, alcance y revisiones}" + r"""
 Se verifica la unión abulonada entre el refuerzo diagonal de extremo del puente (tubo 80$\times$80$\times$6.35, grupo «1\_Refuerzo Puente C80» del modelo) y la testera.
@@ -537,7 +537,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
 \begin{enumerate}[nosep]
 \item Confirmar el largo de rosca del bulón (S-UA7-1): con el vástago liso por debajo de la cara superior de UT el bulón no entra en la rosca.
 \item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
-\item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UA7-4).
+\item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UT-1).
 \end{enumerate}
 
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.

@@ -282,7 +282,7 @@ Estática (AISC 360-22): Par de HI solas (tramo libre): tracción y flexión & 0
 Estática (AISC 360-22): Larguero 120×120 en las ranuras: rotura neta & 0.66 & \cumple\\
 Estática (AISC 360-22): Filetes EI–larguero E & 0.32 & \cumple\\
 Estática (AISC 360-22): Filetes HI–larguero H & 0.32 & \cumple\\
-Fatiga (AISC 360-22, ap.~3): Chapa central EI, sección bruta & 0.38 & \cumple\\
+Fatiga (AISC 360-22, ap.~3): Chapa EI en la boca del larguero & 0.63 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -319,16 +319,16 @@ Rev. & Fecha & Alcance de la emisión\\\midrule
 \bottomrule\end{tabular}\end{table}
 \section{Normas y documentos}
 \begin{table}[H]\centering\small
-\caption{Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.}
+\caption{Normas aplicadas.}
 \begin{tabular}{@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}}\toprule
 Norma (edición) & Uso & Rol\\\midrule
 AISC 360-22 & J3.3 (t.J3.3M), J3.4, J3.5 (t.J3.4M), J3.6, J3.7 (t.J3.2), J3.8, J3.9 (t.J3.1M), J3.10, J3.11a, J4.1, J4.2, J4.3, J4.5 con F11.1, H2, J2.4 (t.J2.5) & Rige\\
 ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16) & Cargas y control\\
 IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas\\
-IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0.93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero\\
+IRAM-IAS U 500-2592:2005 & t.1: tubo TE-20; espesor de diseño $0.93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-CR46 (corridas V28) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
 \textbf{Interpretaciones (a aprobar).}
 \begin{enumerate}[nosep,leftmargin=1.6em]
@@ -1189,6 +1189,16 @@ EI (central) & 12.70 & 0.38 / 0.79 & 0.79 / 1.97 & 25.40 & 0.39 / 0.99\\
 HI (cada una) & 6.35 & 0.18 / 0.62 & 0.37 / 1.52 & 12.70 & 0.18 / 0.76\\
 \bottomrule\end{tabular}\end{table}
 
+En la boca de cada larguero terminan los filetes longitudinales y la chapa trabaja sola (caso 4.1). Por AISC, que rige, verifica; el control con ISO 5049-1 pasa de 1.
+
+\begin{table}[H]\centering\small\caption{Alternativa para la chapa en la boca del larguero. Usos a fatiga: AISC 360-22 / ISO 5049-1.}
+\begin{tabular}{@{}lcccc@{}}\toprule Pieza & Vigente [mm] & Uso & Alternativa [mm] & Uso con la alternativa\\\midrule
+EI (central) & 12.70 & 0.63 / 1.53 & 22.20 & 0.51 / 0.87\\
+HI (cada una) & 6.35 & 0.40 / 1.01 & 7.94 & 0.32 / 0.81\\
+\bottomrule\end{tabular}\end{table}
+
+Una EI más gruesa obliga a separar las HI y a rehacer las ranuras del larguero.
+
 \textbf{Recomendación.} Mantener los espesores vigentes. La condición es el apriete controlado de los bulones, que sostiene el rozamiento.
 \needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 \textbf{Criterios de cálculo}
@@ -1219,14 +1229,16 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \addplot[thick,dashdotted] coordinates {(50119,193.88) (56234,186.59) (63096,179.57) (70795,172.82) (79433,166.32) (89125,160.06) (100000,154.04) (112202,148.25) (125893,142.67) (141254,137.30) (158489,132.14) (177828,127.17) (199526,122.39) (223872,117.78) (251189,113.35) (281838,109.09) (316228,104.99) (354813,101.04) (398107,97.24) (446684,93.58) (501187,90.06) (562341,86.67) (630957,83.41) (707946,80.28) (794328,77.26) (891251,74.35) (1000000,71.55) (1122018,68.86) (1258925,66.27) (1412538,63.78) (1584893,61.38) (1778279,59.07) (1995262,56.85) (2238721,54.71) (2511886,52.65) (2818383,50.67) (3162278,48.77) (3548134,46.93) (3981072,45.17) (4466836,43.47) (5011872,41.83) (5623413,40.26) (6309573,38.75) (7079458,37.29) (7943282,35.89) (8912509,34.54) (10000000,33.24)}; \addlegendentry{Categoría E}
 \addplot[thick,densely dotted] coordinates {(50119,121.16) (56234,118.85) (63096,116.59) (70795,114.37) (79433,112.19) (89125,110.05) (100000,107.96) (112202,105.90) (125893,103.89) (141254,101.91) (158489,99.97) (177828,98.06) (199526,96.20) (223872,94.36) (251189,92.57) (281838,90.80) (316228,89.08) (354813,87.38) (398107,85.71) (446684,84.08) (501187,82.48) (562341,80.91) (630957,79.37) (707946,77.86) (794328,76.38) (891251,74.92) (1000000,73.49) (1122018,72.10) (1258925,70.72) (1412538,69.38) (1584893,68.05) (1778279,66.76) (1995262,65.49) (2238721,64.24) (2511886,63.02) (2818383,61.82) (3162278,60.64) (3548134,59.48) (3981072,58.35) (4466836,57.24) (5011872,56.15) (5623413,55.08) (6309573,55.00) (7079458,55.00) (7943282,55.00) (8912509,55.00) (10000000,55.00)}; \addlegendentry{Categoría F}
 \addplot[thick,loosely dashed] coordinates {(50119,137.27) (56234,132.11) (63096,127.14) (70795,122.36) (79433,117.75) (89125,113.32) (100000,109.06) (112202,104.96) (125893,101.01) (141254,97.21) (158489,93.56) (177828,90.04) (199526,86.65) (223872,83.39) (251189,80.26) (281838,77.24) (316228,74.33) (354813,71.54) (398107,68.85) (446684,66.26) (501187,63.76) (562341,61.37) (630957,59.06) (707946,56.84) (794328,54.70) (891251,52.64) (1000000,50.66) (1122018,48.76) (1258925,48.00) (1412538,48.00) (1584893,48.00) (1778279,48.00) (1995262,48.00) (2238721,48.00) (2511886,48.00) (2818383,48.00) (3162278,48.00) (3548134,48.00) (3981072,48.00) (4466836,48.00) (5011872,48.00) (5623413,48.00) (6309573,48.00) (7079458,48.00) (7943282,48.00) (8912509,48.00) (10000000,48.00)}; \addlegendentry{Categoría G}
-\addplot[only marks,mark=*,mark size=1.6pt,bad] coordinates {(1200000,5.00) (1200000,57.39) (105000,60.24) (105000,29.55) (105000,29.61) (105000,53.41)}; \addlegendentry{Puntos verificados}
+\addplot[only marks,mark=*,mark size=1.6pt,bad] coordinates {(1200000,5.00) (1200000,57.39) (105000,60.24) (105000,96.14) (105000,60.24) (105000,29.55) (105000,29.61) (105000,53.41)}; \addlegendentry{Puntos verificados}
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
 \caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Chapa central EI, sección bruta} & 2.1 & B & 57 & 15 & $1.2\cdot10^6$ & 149 & 0.38 & 0.79\\
+\textbf{Chapa EI en la boca del larguero} & 4.1 & E & 96 & 14 & $1.05\cdot10^5$ & 152 & 0.63 & 1.53\\
+Chapas HI en la boca del larguero & 4.1 & E & 60 & 8 & $1.05\cdot10^5$ & 152 & 0.40 & 1.01\\
+Chapa central EI, sección bruta & 2.1 & B & 57 & 15 & $1.2\cdot10^6$ & 149 & 0.38 & 0.79\\
 Larguero en la ranura, neta & 4.1 & E & 53 & 8 & $1.05\cdot10^5$ & 152 & 0.35 & 0.95\\
 Filetes tubo–HI, garganta & 8.2 & F & 30 & 4 & $1.05\cdot10^5$ & 107 & 0.28 & 0.41\\
 Filetes tubo–EI, garganta & 8.2 & F & 30 & 4 & $1.05\cdot10^5$ & 107 & 0.28 & 0.41\\
@@ -1238,6 +1250,29 @@ Chapas laterales HI, sección neta (control) & 1.5 & C & 89 & 12 & $1.05\cdot10^
 \par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.747 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Decisión interna D-133}\par
 En la sección neta, con toda la fuerza en la primera fila de bulones, la tensión máxima de servicio llegaría a 1.10 veces $0.66\,F_y$.\par
+\chequeo{Chapa EI en la boca del larguero}{instancia z+750}{$96.1\MPa$}{$151.6\MPa$}{0.63}{\okbox}
+\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 115.9\MPa,\quad f_{mín} = 19.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
+\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho (posición simétrica), LC~13; Derecha-Centro, LC~13.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 96.1\MPa,\quad f_{SR,quieto} = 14.0\MPa = 0.15\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\pasoesq{Rango admisible, categoría E (caso 4.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.05\cdot10^5}\right)^{0.333} = \boxed{151.6\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,1.47) -- (0.25,1.45) -- (0.30,1.42) -- (0.35,1.40) -- (0.40,1.37) -- (0.45,1.35) -- (0.50,1.32) -- (0.55,1.29) -- (0.60,1.27) -- (0.65,1.24) -- (0.70,1.22) -- (0.75,1.19) -- (0.80,1.17) -- (0.85,1.14) -- (0.90,1.11) -- (0.95,1.09) -- (1.00,1.06) -- (1.05,1.04) -- (1.10,1.01) -- (1.15,0.98) -- (1.20,0.96) -- (1.25,0.93) -- (1.30,0.91) -- (1.35,0.88) -- (1.40,0.86) -- (1.45,0.83) -- (1.50,0.80) -- (1.55,0.78) -- (1.60,0.75) -- (1.65,0.73) -- (1.70,0.70) -- (1.75,0.67) -- (1.80,0.65) -- (1.85,0.62) -- (1.90,0.60) -- (1.95,0.57) -- (2.00,0.55) -- (2.05,0.52) -- (2.10,0.49) -- (2.15,0.47) -- (2.20,0.44) -- (2.25,0.42) -- (2.30,0.39) -- (2.35,0.36) -- (2.40,0.34) -- (2.45,0.34) -- (2.50,0.34) -- (2.55,0.34) -- (2.60,0.34);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,1.82) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,1.82) {categoría E};
+\draw[very thin,dashed] (0.32,0.00) -- (0.32,1.41) -- (0.00,1.41);
+\draw[very thin,dashed,bad] (0.00,1.11) -- (0.32,1.11); \fill[bad] (0.32,1.11) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.41) {152};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,1.11) {96};
+\end{tikzpicture}}
+\paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{96.1}{151.6} = \boxed{0.63}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 75.9\MPa,\quad U_{ISO} = \frac{115.9}{75.9} = 1.53\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase B}
 \chequeo{Chapa central EI, sección bruta}{instancia z+750}{$57.4\MPa$}{$149.2\MPa$}{0.38}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 81.2\MPa,\quad f_{mín} = 23.8\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
 \paso{Rango y ciclos}{Estados: Derecha-Centro, LC~12; Izquierda, LC~10.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 57.4\MPa,\quad f_{SR,quieto} = 14.5\MPa = 0.25\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
@@ -1261,29 +1296,6 @@ En la sección neta, con toda la fuerza en la primera fila de bulones, la tensi�
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{57.4}{149.2} = \boxed{0.38}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
 \paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.17,\quad \sigma_D = 146.7\MPa,\quad U_{ISO} = \frac{115.9}{146.7} = 0.79\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
-\chequeo{Larguero en la ranura, neta}{instancia z+750}{$53.4\MPa$}{$151.6\MPa$}{0.35}{\okbox}
-\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 92.8\MPa,\quad f_{mín} = 39.4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho, LC~8; Izquierda, LC~17.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 53.4\MPa,\quad f_{SR,quieto} = 7.9\MPa = 0.15\,f_{SR}\ \Rightarrow\ n_{SR} = 1.05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\pasoesq{Rango admisible, categoría E (caso 4.1)}{Rango que la categoría admite para esa cantidad de ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} = 6900\left(\frac{1.10}{1.05\cdot10^5}\right)^{0.333} = \boxed{151.6\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}{% esq:fatiga
-\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
-\draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
-\draw[thick,black] (0.20,1.47) -- (0.25,1.45) -- (0.30,1.42) -- (0.35,1.40) -- (0.40,1.37) -- (0.45,1.35) -- (0.50,1.32) -- (0.55,1.29) -- (0.60,1.27) -- (0.65,1.24) -- (0.70,1.22) -- (0.75,1.19) -- (0.80,1.17) -- (0.85,1.14) -- (0.90,1.11) -- (0.95,1.09) -- (1.00,1.06) -- (1.05,1.04) -- (1.10,1.01) -- (1.15,0.98) -- (1.20,0.96) -- (1.25,0.93) -- (1.30,0.91) -- (1.35,0.88) -- (1.40,0.86) -- (1.45,0.83) -- (1.50,0.80) -- (1.55,0.78) -- (1.60,0.75) -- (1.65,0.73) -- (1.70,0.70) -- (1.75,0.67) -- (1.80,0.65) -- (1.85,0.62) -- (1.90,0.60) -- (1.95,0.57) -- (2.00,0.55) -- (2.05,0.52) -- (2.10,0.49) -- (2.15,0.47) -- (2.20,0.44) -- (2.25,0.42) -- (2.30,0.39) -- (2.35,0.36) -- (2.40,0.34) -- (2.45,0.34) -- (2.50,0.34) -- (2.55,0.34) -- (2.60,0.34);
-\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
-\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
-\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
-\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
-\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
-\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
-\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
-\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,1.82) {$S$ (MPa)};
-\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,1.82) {categoría E};
-\draw[very thin,dashed] (0.32,0.00) -- (0.32,1.41) -- (0.00,1.41);
-\draw[very thin,dashed,bad] (0.00,0.71) -- (0.32,0.71); \fill[bad] (0.32,0.71) circle (.045);
-\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.41) {152};
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.71) {53};
-\end{tikzpicture}}
-\paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{53.4}{151.6} = \boxed{0.35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.42,\quad \sigma_D = 97.9\MPa,\quad U_{ISO} = \frac{92.8}{97.9} = 0.95\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase B}
 \chequeo{Filetes tubo–HI, garganta}{instancia z+750}{$29.6\MPa$}{$107.1\MPa$}{0.28}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta en el mismo punto del filete: vector con sus tres componentes, del mismo método elástico que en la verificación a resistencia. El rango es el módulo de la diferencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec f &= \frac{\vec q}{\nu\,0.707\,w}\\[2pt]
 \vec f_1 &= (-17.9;\ -1.3;\ -0.4)\MPa,\quad \vec f_2 = (-45.2;\ 9.9;\ 1.8)\MPa\\[2pt]

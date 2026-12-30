@@ -270,8 +270,8 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Barrido de la rosca de la chapa R} & 0.77 & \cumple\\
-J1.4(b)(1): aplastamiento y desgarro del alma & 0.76 & \cumple\\
+\textbf{J1.4(b)(1): aplastamiento y desgarro del alma} & 0.76 & \cumple\\
+Barrido de la rosca de la chapa R & 0.73 & \cumple\\
 J1.4(b)(1): bloque de corte del alma & 0.70 & \cumple\\
 Aplastamiento y desgarro: chapa P & 0.49 & \cumple\\
 Contacto a tope: sección sin descompresión & 0.49 & \cumple\\
@@ -291,7 +291,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA4-1 (extremos del riel aserrados a escuadra), S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-8 a aprobar.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA4-1 (extremos del riel aserrados a escuadra), S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-9 a aprobar.\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -330,7 +330,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \item Esfuerzos del modelo estructural tal cual, en el extremo de la barra del riel que llega a la junta; cada chequeo con una sola combinación y posición del carro (la de mayor relación). \hfill\textit{Decisión interna D-46, D-68}
 \item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
 \item Rieles a tope, sin luz entre extremos (STEP: los dos terminan en el mismo plano). El contacto se garantiza en fabricación. \hfill\textit{Decisión interna D-14, D-116}
-\item Rosca: la ISO 7412:1984 (t.~1) da 36~mm de rosca para M20; en el M20$\times$50 quedan 14~mm de caña o menos contra 21.4~mm de largo apretado, así que la caña no hace tope en la chapa roscada. La tabla empieza en 55~mm de largo: el M20$\times$50 se pide como especial, con esa misma rosca. \hfill\textit{Norma; Decisión interna D-137}
+\item Rosca: la ISO 7412:1984 (t.~1) da 36~mm de rosca para M20; en el M20$\times$50 quedan 14~mm de caña o menos contra 20.0~mm de largo apretado, así que la caña no hace tope en la chapa roscada. La tabla empieza en 55~mm de largo: el M20$\times$50 se pide como especial, con esa misma rosca. \hfill\textit{Norma; Decisión interna D-137}
 \item Bulones M20$\times$50 10.9 ISO~7412 con arandela ISO~7416, pretensados a $T_p = 179$~kN (AISC 360-22 t.~J3.1M) con apriete controlado. \hfill\textit{Decisión interna D-114, D-126}
 \item Roscas: el barrido nunca se acepta; se verifica que el bulón rompa antes que la rosca de la chapa, con el área nominal. \hfill\textit{Decisión interna (criterio del subproyecto)}
 \end{enumerate}
@@ -392,8 +392,8 @@ La geometría sale del STEP del CAD (24 dic 2026), medida sobre los sólidos (\t
 \draw[chapa corte] (-35.0,-35.0) rectangle (-3.25,35.0);
 \draw[chapa corte inv] (3.25,-35.0) rectangle (12.78,35.0);
 \draw[sg/visible, fill=sgChapa!40] (-28.6,60.0) rectangle (28.6,117.15);
-\draw[bulon] (-31.85,-10) rectangle (12.78,10);
-\sgrosca{-31.85}{-5.25}{0}{10}{2.5}
+\draw[bulon] (-33.22,-10) rectangle (12.78,10);
+\sgrosca{-33.22}{-5.25}{0}{10}{2.5}
 \draw[arandela] (12.78,-18.5) rectangle (16.78,18.5);
 \draw[hex] (16.78,-17) rectangle (29.28,17);
 \node[rotulo pieza, anchor=east] at (-67.0,27.0) {BPJ-R};
@@ -414,7 +414,7 @@ La geometría sale del STEP del CAD (24 dic 2026), medida sobre los sólidos (\t
 \draw[ext] (60.0,62.0) -- (60.0,130.0); \draw[ext] (-60.0,62.0) -- (-60.0,130.0);
 \sgcotasimple{-60.0,126.0}{60.0,126.0}{120}
 \end{tikzpicture}
-\caption{Corte transversal por un bulón (CAD, mm). La chapa R va del lado interior, entre las alas; el bulón entra desde afuera, con arandela bajo la cabeza, atraviesa P y el alma y rosca en R; la punta queda 3.1~mm dentro de R. La unión no tiene soldaduras.}\label{fig:corte}\end{figure}
+\caption{Corte transversal por un bulón (CAD, mm). La chapa R va del lado interior, entre las alas; el bulón entra desde afuera, con arandela bajo la cabeza, atraviesa P y el alma y rosca en R; la punta queda 1.8~mm dentro de R. La unión no tiene soldaduras.}\label{fig:corte}\end{figure}
 \begin{table}[H]\centering\small
 \caption{Geometría y bulones.}
 \begin{tabular}{@{}p{2.6cm}p{5.2cm}p{4.2cm}p{3.3cm}@{}}\toprule
@@ -471,8 +471,8 @@ $U_0$, $n$ & --- & Uso sin $\phi$; factor de seguridad global limpio $\nu/U_0$ &
 \caption{Resumen estático. En J1.4(b) la combinación es la de $P_u$.}
 \begin{tabular}{@{}p{4.9cm}p{3.6cm}rrcc@{}}\toprule
 Verificación & Combinación & Demanda & Capacidad & DCR & Estado\\\midrule
-\textbf{Barrido de la rosca de la chapa R} & --- & 294.0 kN & 381.5 kN & 0.77 & \cumple\\
-J1.4(b)(1): aplastamiento y desgarro del alma & Centrado, LC 11 & 159.5 kN & 210.6 kN & 0.76 & \cumple\\
+\textbf{J1.4(b)(1): aplastamiento y desgarro del alma} & Centrado, LC 11 & 159.5 kN & 210.6 kN & 0.76 & \cumple\\
+Barrido de la rosca de la chapa R & --- & 294.0 kN & 403.6 kN & 0.73 & \cumple\\
 J1.4(b)(1): bloque de corte del alma & Centrado, LC 11 & 159.5 kN & 228.2 kN & 0.70 & \cumple\\
 Aplastamiento y desgarro: chapa P & Rueda Izq. - Centro Derecho, LC 12 & 36.6 kN & 74.1 kN & 0.49 & \cumple\\
 Contacto a tope: sección sin descompresión & Centrado, LC 66 & 34.6 MPa & 70.3 MPa & 0.49 & \cumple\\
@@ -523,7 +523,7 @@ Control ISO: rozamiento del bulón & 1.50 & --- & 0.382 & --- & 3.66\\
 Control ISO: tracción adicional del bulón & 1.33 & --- & 0.174 & --- & 7.64\\
 Control ISO: tensión de comparación en las chapas & 1.50 & --- & 0.458 & --- & 3.27\\
 \bottomrule\end{tabular}\end{table}
-La verificación que gobierna es \textbf{Barrido de la rosca de la chapa R}, con DCR 0.77. La unión verifica todos los modos de falla.\par
+La verificación que gobierna es \textbf{J1.4(b)(1): aplastamiento y desgarro del alma}, con DCR 0.76. La unión verifica todos los modos de falla.\par
 \needspace{14\baselineskip}
 \section{Demanda}\label{sec:dem}
 Los esfuerzos salen del reporte del modelo estructural: fuerzas del extremo J de las barras del riel que terminan en la junta (M641 en $z = -750$ y M643 en $z = +750$; ejes locales $x$ a lo largo del puente, $y$ vertical, $z$ lateral). Se recorren las 7 posiciones del carro, las dos barras y todas las combinaciones de la estática; cada chequeo informa la de mayor relación.
@@ -653,7 +653,7 @@ U = \frac{V_b}{\phi R_n} = \frac{36.56}{221.5} = \boxed{0.165}\end{aligned}$\par
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
@@ -709,7 +709,7 @@ U = \frac{T_b}{\phi R_n} = \frac{10.96}{183.8} = \boxed{0.060}\end{aligned}$\par
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
@@ -760,7 +760,7 @@ F'_{nt} = 1.3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt} \Rightarrow F'
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
@@ -1124,7 +1124,7 @@ U = \frac{122.7}{664.4} = \boxed{0.185}\end{aligned}$\par\vspace{2pt}}{AISC 360-
 \draw[thick,black] (95.00,0.00) circle (11.00);
 \draw[thick,black] (155.00,0.00) circle (11.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-4.00,0.00) -- (-40.00,0.00);
-\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (-42.00,6.00) {$36.8$ kN};
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (-42.00,6.00) {$122.7$ kN};
 \draw[very thick,bad] (46.00,5.50) -- (80.00,5.50);
 \draw[very thick,bad] (46.00,-5.50) -- (80.00,-5.50);
 \draw[very thick,bad] (106.00,5.50) -- (140.00,5.50);
@@ -1224,7 +1224,7 @@ V = H/2 = 3.19\kN,\quad M = HL/4 = 0.2010\kNm\end{aligned}$\par\vspace{2pt}}{AIS
 U_V = \frac{F_b}{\phi F_{nv}A_b n_s} = 0.024,\quad U_T = \frac{F_b}{\phi F_{nt}A_b} = \boxed{0.029}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7}
 \needspace{14\baselineskip}
 \subsection{Rosca de la chapa R}
-\chequeo{Barrido de la rosca de la chapa R}{Jerarquía (sin combinación)}{294.0 kN}{381.5 kN}{0.77}{\okbox}
+\chequeo{Barrido de la rosca de la chapa R}{Jerarquía (sin combinación)}{294.0 kN}{403.6 kN}{0.73}{\okbox}
 \pasoesq{Área de corte de la rosca interior}{En el diámetro nominal, el filete de la chapa ocupa 7/8 del paso (la cresta del bulón ocupa P/8).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{SN} = \pi d\,\tfrac{7}{8} = \pi\cdot20\cdot0.875 = \boxed{54.98\mmc/\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Supuesto S-UA4-3; Interpretación I-UA4-7}{\begin{tikzpicture}[x=0.03200cm,y=0.03200cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
 \draw[thick,black] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
@@ -1240,19 +1240,19 @@ U_V = \frac{F_b}{\phi F_{nv}A_b n_s} = 0.024,\quad U_T = \frac{F_b}{\phi F_{nt}A
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
-\draw[very thick,bad] (-31.85,10.00) -- (-3.25,10.00);
-\draw[very thick,bad] (-31.85,-10.00) -- (-3.25,-10.00);
-\draw[very thin,bad] (-23.85,10.00) -- (-43.00,56.00); \fill[bad] (-23.85,10.00) circle (0.78);
+\draw[very thick,bad] (-33.22,10.00) -- (-3.25,10.00);
+\draw[very thick,bad] (-33.22,-10.00) -- (-3.25,-10.00);
+\draw[very thin,bad] (-25.22,10.00) -- (-43.00,56.00); \fill[bad] (-25.22,10.00) circle (0.78);
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-44.25,56.00) {$L_e+2P$};
 \end{tikzpicture}}
-\paso{Largo de engrane}{La punta del M20$\times$50 queda dentro de R; se descuenta un paso de entrada y uno de punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_e = t^R - 3.15 - 2P = 31.75 - 3.15 - 2\cdot2.5 = \boxed{23.60\mm}\end{aligned}$\par\vspace{2pt}}{CAD; Supuesto S-UA4-4}
-\pasoesq{Resistencia al barrido y jerarquía}{El bulón, con su resistencia máxima, rompe antes que la rosca de la chapa: el barrido no es el modo de falla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{str} = 0.6F_u^R A_{SN} L_e = 0.6\cdot490\cdot54.98\cdot23.60 = \boxed{381.5\kN}\\[2pt]
-F_{bul} = A_s R_{m,\max} = 245\cdot1\,200 = 294.0\kN,\quad U = \frac{F_{bul}}{R_{str}} = \boxed{0.771}\\[2pt]
-\text{Apriete: } \frac{T_p}{\phi R_{str}} = \frac{179}{0.75\cdot381.5} = 0.626\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3}{\begin{tikzpicture}[x=0.03200cm,y=0.03200cm,font=\scriptsize]
+\paso{Largo de engrane}{La punta del M20$\times$50 queda dentro de R; se descuenta un paso de entrada y uno de punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_e = t^R - 1.78 - 2P = 31.75 - 1.78 - 2\cdot2.5 = \boxed{24.97\mm}\end{aligned}$\par\vspace{2pt}}{CAD; Supuesto S-UA4-4}
+\pasoesq{Resistencia al barrido y jerarquía}{El bulón, con su resistencia máxima, rompe antes que la rosca de la chapa: el barrido no es el modo de falla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{str} = 0.6F_u^R A_{SN} L_e = 0.6\cdot490\cdot54.98\cdot24.97 = \boxed{403.6\kN}\\[2pt]
+F_{bul} = A_s R_{m,\max} = 245\cdot1\,200 = 294.0\kN,\quad U = \frac{F_{bul}}{R_{str}} = \boxed{0.728}\\[2pt]
+\text{Apriete: } \frac{T_p}{\phi R_{str}} = \frac{179}{0.75\cdot403.6} = 0.591\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3}{\begin{tikzpicture}[x=0.03200cm,y=0.03200cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
 \draw[thick,black] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (3.25,10.00) -- (12.78,10.00) -- (12.78,35.00) -- (3.25,35.00) -- cycle;
@@ -1267,13 +1267,13 @@ F_{bul} = A_s R_{m,\max} = 245\cdot1\,200 = 294.0\kN,\quad U = \frac{F_{bul}}{R_
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
-\draw[very thick,bad] (-31.85,10.00) -- (-3.25,10.00);
-\draw[very thick,bad] (-31.85,-10.00) -- (-3.25,-10.00);
-\draw[very thin,bad] (-23.85,10.00) -- (-43.00,56.00); \fill[bad] (-23.85,10.00) circle (0.78);
+\draw[very thick,bad] (-33.22,10.00) -- (-3.25,10.00);
+\draw[very thick,bad] (-33.22,-10.00) -- (-3.25,-10.00);
+\draw[very thin,bad] (-25.22,10.00) -- (-43.00,56.00); \fill[bad] (-25.22,10.00) circle (0.78);
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-44.25,56.00) {$L_e+2P$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (29.28,0.00) -- (51.28,0.00);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (31.28,24.00) {$294.0$ kN};
@@ -1376,7 +1376,7 @@ T_b = k_V|V_z| + \frac{|T|}{n_b\,c_T} = 1.125\cdot5.50 + \frac{0.502\cdot10^3}{3
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (125.00,89.88) {60};
 \end{tikzpicture}}
 \pasoesq{Tracción adicional admisible}{Largo de apriete $l_g = t^P + t^w + t_{ar} = 20.0$~mm, $l_g/d = 1.00$, $\phi_{el} = 0.420$ (t.15).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_a = \frac{0.12R_{p0.2}A_s}{\nu_a\phi_{el}} = \frac{0.12\cdot900\cdot245}{1.33\cdot0.420} = \boxed{47.4\kN}\\[2pt]
-U = \frac{N_s}{N_a} = \frac{8.24}{47.4} = \boxed{0.174}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8}{\begin{tikzpicture}[x=0.03200cm,y=0.03200cm,font=\scriptsize]
+U = \frac{N_s}{N_a} = \frac{8.24}{47.4} = \boxed{0.174}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-9}{\begin{tikzpicture}[x=0.03200cm,y=0.03200cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
 \draw[thick,black] (-35.00,10.00) -- (-3.25,10.00) -- (-3.25,35.00) -- (-35.00,35.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (3.25,10.00) -- (12.78,10.00) -- (12.78,35.00) -- (3.25,35.00) -- cycle;
@@ -1391,7 +1391,7 @@ U = \frac{N_s}{N_a} = \frac{8.24}{47.4} = \boxed{0.174}\end{aligned}$\par\vspace
 \path[pattern={Lines[angle=-45,distance=2pt,line width=0.3pt]},pattern color=black!60] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thick,black] (-3.25,-52.00) -- (3.25,-52.00) -- (3.25,-10.00) -- (-3.25,-10.00) -- cycle;
 \draw[thin] (-5.25,-52.00) -- (-0.84,-52.00) -- (-0.32,-49.19) -- (0.32,-54.81) -- (0.84,-52.00) -- (5.25,-52.00);
-\draw[thick,black,fill=white] (-31.85,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-31.85,10.00) -- cycle;
+\draw[thick,black,fill=white] (-33.22,-10.00) -- (12.78,-10.00) -- (12.78,10.00) -- (-33.22,10.00) -- cycle;
 \draw[thick,black,fill=white] (12.78,-18.50) -- (16.78,-18.50) -- (16.78,18.50) -- (12.78,18.50) -- cycle;
 \draw[thick,black,fill=white] (16.78,-17.00) -- (29.28,-17.00) -- (29.28,17.00) -- (16.78,17.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-43.00,0.00) -- (36.78,0.00);
@@ -1560,7 +1560,7 @@ f_{máx} &= 5.4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4(b) y 
 \begin{tabular}{@{}lp{9.2cm}p{4.4cm}@{}}\toprule ID & Supuesto & Estado\\\midrule
 S-UA4-1 & Extremos de los rieles preparados por aserrado o fresado, a escuadra, en contacto pleno (AISC M2.6); debe figurar en el plano & A verificar\\
 S-UA4-2 & Superficies de rozamiento limpias de pintura, aceite y óxido suelto: clase A ($\mu = 0.30$, AISC J3.9) y «simplemente preparadas» (ISO t.~12) & A verificar\\
-S-UA4-3 & Perfil básico de la rosca métrica M20$\times$2.5 (filete interior de 7/8 del paso en el diámetro nominal); la norma de la rosca no se leyó & A verificar\\
+S-UA4-3 & Perfil básico de la rosca métrica M20$\times$2.5 (filete interior de 7/8 del paso en el diámetro nominal); falta cotejarlo con la norma de la rosca & A verificar\\
 S-UA4-4 & Rosca de R en todo su espesor, sin avellanado mayor que un paso (el STEP modela el agujero de mecha $\varnothing$17.5 pasante) & A verificar con el plano\\
 \bottomrule\end{tabular}\end{table}
 

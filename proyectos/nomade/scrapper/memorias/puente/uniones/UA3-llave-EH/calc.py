@@ -191,6 +191,9 @@ Iw = 2 * Lw ** 3 / 12                                             # dos filetes 
 Lwt = 2 * Lw
 
 
+CT = min(0.6 * FyT, 0.75 * 0.6 * FuT) * tT                         # J4-3 (φ = 1,00) y J4-4 (φ = 0,75), por mm de filete
+
+
 def filetes(pl, Fz, Fy):
     """Método elástico del grupo de 2 filetes paralelos de largo Lw en la cara del tubo (en el plano de la chapa)."""
     M = abs(Fy) * ECC[pl] + abs(Fz) * dyc
@@ -249,11 +252,13 @@ def chequeos(Fz, Fy, cs, fop):
         fw = V.filete(q, hw, cs, Fy_base=FyT)
         r['W' + pl] = (fw['dcr'], dict(q=q, qn=qn, qy=qy, M=Mw, fw=fw))
         r['W' + pl + 'iso'] = (fw['Uiso'], {})
-        r['T' + pl] = (q / (0.75 * 0.6 * FuT * tT), dict(q=q))        # pared del tubo junto al filete, J4-4
+        r['T' + pl] = (q / CT, dict(q=q))        # pared del tubo junto al filete, J4-3 y J4-4
         tp = tE if pl == 'E' else tH
         Fd = abs(Fz) if pl == 'E' else abs(Fz) / 2
         pw = V.placa_long(Fd, Btub, tT, FyT, tp, hP, fop, Fu=FuT, Fyp=FyP)
-        r['P' + pl] = (pw['dcr'], dict(pw=pw, Fd=Fd))
+        Md = M if pl == 'E' else M / 2                                # D-153: fuerza normal y momento en el plano de la chapa
+        Mn = tT ** 2 * FyT / 4 * pw['Qf'] * hP * (2 * Btub / hP + 4 * hP / (Btub - tp) + 8 * math.sqrt(Btub / (Btub - tp)))   # Manual AISC 15.ª, parte 9, ec. 9-32
+        r['P' + pl] = (pw['dcr'] + Md / Mn, dict(pw=pw, Fd=Fd, Md=Md, Mn=Mn))
     r['PU'] = (R / (0.75 * 0.6 * FuT * tT * 2 * hP), dict(R=R))
     return r
 
@@ -278,7 +283,7 @@ GEO = [('Agujero estándar M20 (t.J3.3M)', 22.0, dh, 'igual'),
        ('Distancia libre entre agujeros $\\ge d$ (J3.4)', d, s - dh, 'min'),
        ('Borde mínimo (t.J3.4M)', 26.0, min(eb_top, eb_bot, eE_z, eH_z), 'min'),
        ('Borde máximo E: $12t \\le 150$ (J3.6)', min(12 * tE, 150), min(eb_top, eb_bot, eE_z), 'max'),
-       ('Borde máximo H: $12t \\le 150$ (J3.6)', min(12 * tH, 150), min(eb_top, eb_bot, eH_z), 'max'),
+       ('Borde máximo H, al borde más cercano de las chapas en contacto: $12t \\le 150$ (J3.6)', min(12 * tH, 150), min(eb_top, eb_bot, eH_z), 'max'),
        ('Separación máxima $24t \\le 300$ (J3.6a)', min(24 * tH, 300), s, 'max')]
 GEO[1] = ('Separación mínima $2\\tfrac{2}{3}\\,d$ (J3.4)', 8 / 3 * d, s, 'min')
 GEO_DCR = max((req / prov if k == 'min' else prov / req) for _, req, prov, k in GEO if k != 'igual')
@@ -323,7 +328,7 @@ port.append(('Separaciones y bordes (AISC J3.3--J3.6)', GEO_DCR, kgov == 'GEO'))
 D.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control)',
           'Carga mínima de 44 kN, AISC 360-22 (comentario J1.1); Interpretación I-EH1',
           'STEP del 24 dic 2026', 'memorias/puente/uniones/UA3-llave-EH/calc.py',
-          'S-EH1 a S-EH3, S-U08, S-B01; interpretaciones I-EH1, I-EH4 e I-EH5 pendientes de aprobación.')
+          'S-EH1 a S-EH3, S-U08, S-B01; interpretaciones I-EH1, I-EH4, I-EH5 e I-EH6 pendientes de aprobación.')
 
 A = D.add
 # ------------------------------------------------------------ 1 objeto
@@ -345,6 +350,7 @@ A(r"""\section{Normas, criterios e interpretaciones}
 \begin{tabular}{@{}p{3.3cm}p{5.4cm}p{6.3cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & J1.1 (comentario), J2.2, J2.4, J3.1--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.5, D3 (t.D3.1), E3, K1.3 & Rige: resistencias (LRFD)\\
 AISC Design Guide 24 & t.~7-2 & Pared del tubo bajo chapa longitudinal (K1.3)\\
+Manual AISC, 15.ª ed. & parte 9, ec. 9-32 & Pared del tubo con momento (Decisión interna D-153)\\
 ISO 5049-1:1994 & §5.3, §6.1 (t.10), §6.3.1 (t.12--t.14), §6.3.2 & Control\\
 IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
@@ -352,7 +358,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \begin{enumerate}[nosep]
 \item AISC: 44~kN (nivel LRFD) contra $\phi R_n$, con el uso sin $\phi$ al lado. ISO: tensión con los 44~kN contra la resistencia sin dividir; en el deslizamiento, la fuerza dividida por $\nu=1{,}5$ (caso I). Factor de seguridad global limpio $n = R_n\,\nu / P$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item La dirección de la carga se recorre cada 5° entre la luz y la vertical; cada chequeo informa la más desfavorable y toma el sentido peor.
-\item La tensión propia de la columna, para la pared, es la mayor de las corridas V28 del modelo. \hfill\textit{Decisión interna D-129}
+\item La tensión propia de la columna, para la pared, es la mayor de las corridas V28 del modelo. \hfill\textit{Decisión interna D-CR46}
 \item Bulones M20 10.9 ISO 7412 con arandela ISO 7416, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
 \end{enumerate}
 \begin{table}[H]\centering\small\caption{Interpretaciones (todas pendientes de aprobación).}
@@ -360,6 +366,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 I-EH1 & El modelo estructural no une las columnas de las dos mitades: el puente se sostiene con el cordón inferior y el riel, y ninguna fuerza de análisis pasa por la llave. Sin carga de diseño definida se aplica la carga mínima de 44~kN en LRFD (AISC 360-22, comentario J1.1), en el baricentro de los bulones, en el plano de las chapas y en cualquier dirección.\\
 I-EH4 & Interacción lineal entre las dos direcciones de carga (bloque de corte, sección neta) y entre axial y flexión de la chapa en la cara del tubo.\\
 I-EH5 & Chapa comprimida en la cara del tubo con $K = 1{,}2$ (empotrada en la columna, giro impedido por la otra chapa en la línea de bulones, con desplazamiento lateral).\\
+I-EH6 & Borde máximo de J3.6: el borde más cercano se toma entre las dos chapas en contacto (E y H).\\
 \bottomrule\end{tabular}\end{table}
 """)
 # ------------------------------------------------------------ 3 datos de entrada: esquema
@@ -501,7 +508,7 @@ A(r"\section{Verificaciones}" + "\n")
 # B1 corte
 Fz, Fy, cs, R = Rg('B1'); fb = R / nb; nu = NU[cs]
 A(cab('B1', f'${kN(fb, 1)}$\\,kN', f'${kN(phi_v * Rnv_b, 1)}$\\,kN') +
-  paso('Resistencia de corte por bulón', 'Dos planos de corte, rosca no excluida (lado seguro: el largo de rosca no se midió).',
+  paso('Resistencia de corte por bulón', 'Dos planos de corte, rosca no excluida (lado seguro).',
        al(rf"A_b &= \frac{{\pi d^2}}{{4}} = {fm(Ab, 1)}\mmc",
           rf"\phi R_n &= \phi\,F_{{nv}}\,A_b\,n_s = 0{{,}}75\cdot{fm(Fnv, 0)}\cdot{fm(Ab, 1)}\cdot 2 = \boxed{{{kN(phi_v * Rnv_b)}\kN}}"),
        'AISC 360-22 J3-1, t.J3.2; D-93', G_.corte(fb)) +
@@ -592,18 +599,25 @@ for pl in ('E', 'H'):
       paso('Control ISO', 'Tensión en la garganta $\\times\\nu$ contra la admisible de la t.10 $\\times\\nu$, reducida por $F_y/235$ del tubo.',
            al(rf"U_{{ISO}} &= \boxed{{{fm(gi[3][k + 'iso'][0], 3)}}}\quad(n = {fm(NU['I'] / gi[3][k + 'iso'][0], 1)})"), f"ISO 5049-1 §6.1, t.10, {comb(gi)}"))
     k = 'T' + pl; g = GOV[k]
-    A(cab(k, f"${fm(g[3][k][1]['q'], 0)}$\\,N/mm", f"${fm(0.75 * 0.6 * FuT * tT, 0)}$\\,N/mm") +
-      paso('Rotura por corte de la pared junto al filete', 'La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.',
-           al(rf"\phi R_n &= 0{{,}}75\cdot0{{,}}60\,F_u\,t_d = 0{{,}}75\cdot0{{,}}6\cdot{fm(FuT, 0)}\cdot{fm(tT, 2)} = {fm(0.75 * 0.6 * FuT * tT, 0)}\ \mathrm{{N/mm}}\qquad\mathrm{{DCR}} = \boxed{{{fm(g[3][k][0], 3)}}}"),
-           'AISC 360-22 J4-4', G_.pared(pl, math.hypot(g[1], g[2]), True)))
+    A(cab(k, f"${fm(g[3][k][1]['q'], 0)}$\\,N/mm", f"${fm(CT, 0)}$\\,N/mm") +
+      paso('Corte de la pared junto al filete', 'La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.',
+           al(rf"\phi R_n &= \min(1{{,}}00\cdot0{{,}}60\,F_y;\ 0{{,}}75\cdot0{{,}}60\,F_u)\,t_d = \min({fm(.6 * FyT, 0)};\ {fm(.45 * FuT, 1)})\cdot{fm(tT, 2)} = {fm(CT, 0)}\ \mathrm{{N/mm}}",
+              rf"\mathrm{{DCR}} &= \frac{{q}}{{\phi R_n}} = \boxed{{{fm(g[3][k][0], 3)}}}"),
+           'AISC 360-22 J4-3 y J4-4', G_.pared(pl, math.hypot(g[1], g[2]), True)))
 for pl in ('E', 'H'):
     k = 'P' + pl; g = GOV[k]; pw = g[3][k][1]['pw']; Fd = g[3][k][1]['Fd']; tp = tE if pl == 'E' else tH
-    A(cab(k, f"${kN(Fd)}$\\,kN", f"${kN(pw['Rn'])}$\\,kN") +
+    Md, Mn = g[3][k][1]['Md'], g[3][k][1]['Mn']
+    A(cab(k, f"${kN(Fd)}$\\,kN; ${kN(Md / 1e3)}$\\,kN\\,m", f"${kN(pw['Rn'])}$\\,kN; ${kN(Mn / 1e3)}$\\,kN\\,m") +
       paso('Plastificación de la cara de la columna', 'Fuerza a lo largo de la luz, normal a la cara' + (', repartida en las dos chapas H.' if pl == 'H' else '.') + ' Se cuenta una sola pared aunque la chapa atraviesa la columna (lado seguro).',
            al(rf"Q_f &= {fm(pw['Qf'], 3)}\ (U = f_{{op}}/F_y = {fm(pw['U'], 3)})",
               rf"R_n &= \frac{{F_y t_d^2}}{{1-t_p/B}}\Big(\frac{{2N}}{{B}}+4\sqrt{{1-t_p/B}}\,Q_f\Big) = \boxed{{{kN(pw['Rn'])}\kN}}\quad(\phi = 1{{,}}00)",
-              rf"\mathrm{{DCR}} &= \boxed{{{fm(pw['dcr'], 3)}}}"),
-           'AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2', G_.pared(pl, abs(g[1]))))
+              rf"\frac{{F_z}}{{R_n}} &= {fm(pw['dcr'], 3)}"),
+           'AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2', G_.pared(pl, abs(g[1]))) +
+      paso('Momento de la chapa sobre la pared', 'La fuerza no llega centrada: su componente vertical, a la distancia de los bulones a la cara, da un momento en el plano de la chapa que la pared también toma.',
+           al(rf"M &= {fm(Md / 1e6, 2)}\kNm",
+              rf"M_n &= \frac{{F_y t_d^2}}{{4}}\,Q_f\,N\left(\frac{{2B}}{{N}}+\frac{{4N}}{{B-t_p}}+8\sqrt{{\frac{{B}}{{B-t_p}}}}\right) = \boxed{{{fm(Mn / 1e6, 2)}\kNm}}\quad(\phi = 1{{,}}00)",
+              rf"\mathrm{{DCR}} &= \frac{{F_z}}{{R_n}}+\frac{{M}}{{M_n}} = {fm(pw['dcr'], 3)}+{fm(Md / Mn, 3)} = \boxed{{{fm(g[3][k][0], 3)}}}"),
+           'Manual AISC 15.ª ed., parte 9, ec. 9-32; Decisión interna D-153'))
 k = 'PU'; g = GOV[k]
 A(cab(k, f"${kN(g[3][k][1]['R'])}$\\,kN", f"${kN(0.75 * 0.6 * FuT * tT * 2 * hP)}$\\,kN") +
   paso('Corte de la pared en los dos bordes de la ranura', f"El espesor de la chapa E supera el límite $F_u t_d/F_{{y,p}} = {fm(FuT * tT / FyP, 1)}$~mm de la t.7-2: se verifica el corte de la pared en los dos bordes de la ranura.",
@@ -611,7 +625,7 @@ A(cab(k, f"${kN(g[3][k][1]['R'])}$\\,kN", f"${kN(0.75 * 0.6 * FuT * tT * 2 * hP)
        'AISC 360-22 J4-4; DG 24 t.7-2', G_.pared('E', g[3][k][1]['R'], True)))
 # geometría
 A(chequeo('Separaciones y bordes', 'Geometría del CAD', '---', '---', GEO_DCR) + 
-  paso('Bordes que limitan', 'Del centro del agujero al borde de la chapa. El borde máximo de H es el que más cerca queda de su límite.',
+  paso('Bordes que limitan', 'Del centro del agujero al borde más cercano de las chapas en contacto.',
        al(rf"e_{{\min}} &= 26\mm \le {fm(min(eb_top, eE_z), 0)}\mm,\qquad e_{{\max}} = 12\,t = 12\cdot{fm(tH, 2)} = {fm(12 * tH, 1)}\mm \ge {fm(min(eb_top, eb_bot), 0)}\mm",
           rf"s_{{\min}} &= \tfrac83\,d = {fm(8 / 3 * d, 1)}\mm \le {fm(s, 0)}\mm\qquad \mathrm{{DCR}} = \frac{{{fm(8 / 3 * d, 1)}}}{{{fm(s, 0)}}} = \boxed{{{fm(8 / 3 * d / s, 2)}}}"),
        'AISC 360-22 J3.4, J3.5, J3.6', G_.bordes()) +
@@ -619,15 +633,18 @@ A(chequeo('Separaciones y bordes', 'Geometría del CAD', '---', '---', GEO_DCR) 
         [f"{a} & {fm(b, 1)} & {fm(c_, 1)} & {estado(1.0 if k_ == 'igual' else (b / c_ if k_ == 'min' else c_ / b))}" for a, b, c_, k_ in GEO],
         '@{}p{7cm}ccc@{}', 'AISC 360-22 J3.3--J3.6, t.J3.3M y t.J3.4M (bordes cortados; menor borde de cada chapa).'))
 
+A(r"""\textbf{Borde de H en los dos bulones centrales.} El borde más cercano del contacto es el de la chapa E, a """ + fm(eE_z, 0) + r"""~mm, y cumple. Medido solo sobre la chapa H, su borde libre queda a """ + fm(eH_z, 0) + r"""~mm, """ + fm(eH_z / (12 * tH), 2) + r""" veces los $12\,t$ de J3.6. Es un requisito de contacto contra la humedad y no cambia la resistencia. \hfill\textit{Interpretación I-EH6}
+""")
+
 # ------------------------------------------------------------ 8 supuestos y pendientes
 A(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\small\begin{tabular}{@{}p{2.2cm}p{8.4cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-EH1 & Luz de """ + fm(gap, 1) + r"""~mm a cada lado de E en el CAD: se supone que el apriete deja las chapas en contacto firme (AISC J3.11a). & a verificar en el armado\\
 S-EH2 & Filetes $z6$ de las chapas a la columna: ambas caras de E y cara exterior de cada H, en la cara de la columna hacia la junta, largo 250~mm. El CAD no tiene soldaduras. & a definir en el plano\\
 S-EH3 & Caras de contacto sin pintura ni aceite y cepilladas (AISC clase A, ISO t.12 superficies preparadas). & a definir en el plano\\
-S-U08 & Análisis directo de la AISC en el modelo, sin re-correr. & a verificar\\
+S-U08 & Análisis directo de la AISC en el modelo estructural. & a verificar\\
 S-B01 & Factor de par $K$ del lote para alcanzar $T_b = 179$~kN. & a verificar\\
-I-EH1, I-EH4, I-EH5 & Interpretaciones de la sección 2. & pendientes de aprobación\\
+I-EH1, I-EH4, I-EH5, I-EH6 & Interpretaciones de la sección 2. & pendientes de aprobación\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC Design Guide 24 (2010), \emph{Hollow Structural Section Connections}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 """)

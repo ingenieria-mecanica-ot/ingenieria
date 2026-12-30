@@ -429,7 +429,7 @@ IRAM-IAS U 500-42 / U 500-503:2012 & t.~1 / t.~1 & Placa F-24 (Decisión interna
 \begin{enumerate}[nosep,label=I-UA5-0\arabic*:,leftmargin=5.2em]
 \item Bulón ISO 10.9 en la AISC: fila «threaded parts» de la t.~J3.2 con $F_u=1000$~MPa (ISO 5049-1 t.~16, nota). La rosca cae en el plano de corte G--UT.
 \item Deslizamiento AISC (J3-4) con $D_u=1.13$ y $T_b=179$~kN (t.~J3.1M; Decisión interna D-126). El control ISO §6.3.2 conserva su fuerza de cálculo $F=155$~kN (t.~14): $T_a=(F-N_a)\mu n/\nu_T$.
-\item Barrido de la rosca de la base: rotura por corte (AISC J4.2, J4-4) en el cilindro de diámetro $d$, con el ancho de filete del perfil básico M20$\times$2,5. Se exige además que el barrido nominal supere la rotura del bulón ($A_s R_{m,\text{máx}}$).
+\item Barrido de la rosca de la base: rotura por corte (AISC J4.2, J4-4) en el cilindro de diámetro $d$, con el ancho de filete del perfil básico M20$\times$2.5. Se exige además que el barrido nominal supere la rotura del bulón ($A_s R_{m,\text{máx}}$).
 \item Largo apretado de la ISO §6.3.2: arandela más placa G (la rosca está en la base).
 \item Flexión de placas: franja en voladizo entre la línea de apoyo (cara del cordón, o filete de borde en la base) y los bulones exteriores, con ancho eficaz $B+2b$ en G y $4e$ por bulón en UT; donde una cartela cruza la línea se toma la sección T placa--cartela con $M=\phi F_y S$.
 \item Nervios G3: cada nervio toma toda la tracción de los bulones de su lado (camino único, sin descontar lo que lleva la placa). El momento llega a la pared del cordón como un par de fuerzas normales, una por cada mitad del borde soldado.
@@ -975,8 +975,8 @@ q_p &= \frac{F_z}{2L_p} + \frac{|M - F_z\,e_c|}{2\,L_p^2/6} = \boxed{401\,\mathr
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (10.00,-47.92) -- (60.00,-47.92);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (35.00,-46.77) {50};
 \end{tikzpicture}}
-\pasoesq{Metal base del nervio entre los dos filetes}{La chapa del nervio, entre sus dos filetes, tiene que pasar la misma fuerza por corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t^{G3} = 0.75\cdot0.60\cdot360\cdot12.7 = 2\,057\,\mathrm{N/mm}\\[2pt]
-U &= \frac{2q_p}{\phi R_n} = \frac{802}{2\,057} = \boxed{0.390}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-3}{% esq:dcl
+\pasoesq{Metal base del nervio entre los dos filetes}{La chapa del nervio, entre sus dos filetes, tiene que pasar la misma fuerza por corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,t^{G3} = \min(141;\ 162)\cdot12.7 = 2\,057\,\mathrm{N/mm}\\[2pt]
+U &= \frac{2q_p}{\phi R_n} = \frac{802}{2\,057} = \boxed{0.390}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-3}{% esq:dcl
 \begin{tikzpicture}[x=0.02609cm,y=0.02609cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.4pt,line width=0.3pt]},pattern color=black!60] (10.00,0.00) -- (60.00,0.00) -- (60.00,20.00) -- (20.00,120.00) -- (0.00,120.00) -- (0.00,10.00) -- cycle;
 \draw[thick,black] (10.00,0.00) -- (60.00,0.00) -- (60.00,20.00) -- (20.00,120.00) -- (0.00,120.00) -- (0.00,10.00) -- cycle;
@@ -1005,7 +1005,7 @@ q_c &= \sqrt{q_v^2+q_m^2} = \boxed{393\,\mathrm{N/mm}},\qquad U = \frac{393}{916
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-40.00,104.00) -- (-11.00,104.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-11.00,16.00) -- (-40.00,16.00);
 \end{tikzpicture}}
-\pasoesq{Pared del cordón junto al filete}{La pared del tubo recibe por corte la fuerza de cada filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t = 0.75\cdot0.60\cdot310\cdot5.91 = 824\,\mathrm{N/mm},\qquad U = \boxed{0.477}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2}{\begin{tikzpicture}[x=0.02316cm,y=0.02316cm,font=\scriptsize]
+\pasoesq{Pared del cordón junto al filete}{La pared del tubo recibe por corte la fuerza de cada filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,t = \min(132;\ 139.5)\cdot5.91 = 824\,\mathrm{N/mm}\\ U &= \boxed{0.477}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-2}{\begin{tikzpicture}[x=0.02316cm,y=0.02316cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-60.00,-60.00) -- (60.00,-60.00) -- (60.00,60.00) -- (-60.00,60.00) -- cycle;
 \draw[thick,black] (-60.00,-60.00) -- (60.00,-60.00) -- (60.00,60.00) -- (-60.00,60.00) -- cycle;
 \draw[thin,black,fill=white] (-54.00,-54.00) -- (54.00,-54.00) -- (54.00,54.00) -- (-54.00,54.00) -- cycle;
@@ -1266,7 +1266,7 @@ U &= \frac{q}{\phi R_n} = \boxed{0.181}\quad(\text{sin }\phi:\ 0.136)\\[2pt]
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-6.00,-17.68) -- (10.00,-17.68);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=8$};
 \end{tikzpicture}}
-\paso{Metal base: alma de la testera junto al filete}{El alma (15.9 mm) es la más delgada de las dos piezas unidas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t = 0.75\cdot0.60\cdot360\cdot15.9 = \boxed{2\,576\,\mathrm{N/mm}},\qquad U = \boxed{0.086}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2; Supuesto S-UA5-05}
+\paso{Metal base: alma de la testera junto al filete}{El alma (15.9 mm) es la más delgada de las dos piezas unidas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(0.6F_y;\ 0.75\cdot0.6F_u)\,t = \min(141;\ 162)\cdot15.9 = \boxed{2\,576\,\mathrm{N/mm}}\\ U &= \boxed{0.086}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-2; Supuesto S-UA5-05}
 \noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo NS-8, con las fuerzas de interfaz de su método.\tema{Geometría de los bulones}
 \begin{table}[H]\centering\footnotesize
 \begin{tabular}{@{}p{4.4cm}p{2.2cm}p{5cm}p{3.4cm}@{}}\toprule

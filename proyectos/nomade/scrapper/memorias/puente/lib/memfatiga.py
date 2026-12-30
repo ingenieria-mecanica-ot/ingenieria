@@ -59,7 +59,7 @@ def datos(nombre):
 
 def _n(r, fm): return r"1{,}05\cdot10^5" if r['n'] < 6e5 else r"1{,}2\cdot10^6"
 def _caso(k, r):
-    if r['cat'] == 'E' and ('Whitmore' in k or 'ranura' in k): return '4.1'
+    if r['cat'] == 'E' and ('Whitmore' in k or 'ranura' in k or 'boca' in k): return '4.1'
     if 'neta' in k and r['cat'] in 'BC': return '2.2' if r['cat'] == 'B' else '1.5'
     return CASO[r['cat']]
 def _est(q): return f"{q['pos'].title()}{' (posición simétrica)' if q['refl'] else ''}, LC~{q['lc']}"
@@ -236,7 +236,7 @@ if __name__ == '__main__':                                              # python
         for r in ex.map(uno, ps): print(*r)
 
 
-def propuesta_neta(uni, piezas):
+def propuesta_neta(uni, piezas, extra=''):
     """Sección «Propuestas» cuando el control a fatiga de la sección neta pasa de 1: espesor que lo llevaría a 1 (tensión proporcional a 1/t).
     piezas: [(clave sin ' neta', nombre, espesor de cada chapa en mm)]."""
     J = json.load(open(Path(__file__).resolve().parents[1] / 'fatiga_uniones.json'))[uni]
@@ -252,7 +252,7 @@ La unión trabaja por rozamiento: a fatiga rige la sección bruta, que verifica 
 \setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lccccc@{}}\toprule Pieza & Vigente [mm] & Bruta (rige) & Neta (control) & Alternativa [mm] & Neta con la alternativa\\\midrule
 """ + '\n'.join(fil) + r"""
 \bottomrule\end{tabular}\end{table}
-
+""" + extra + r"""
 \textbf{Recomendación.} Mantener los espesores vigentes. La condición es el apriete controlado de los bulones, que sostiene el rozamiento.
 """
 

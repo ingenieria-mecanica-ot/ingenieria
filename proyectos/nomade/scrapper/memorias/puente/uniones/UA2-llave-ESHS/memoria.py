@@ -448,9 +448,9 @@ for n_ in ('ES', 'HS'):
     A(paso('Control ISO', 'Tensión en la garganta contra la admisible ×$\\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).', al(
         rf"\tau_w &= {fm(g['tw'], 1)}\MPa\qquad \tau_{{w,adm}}\,\nu = {fm(g['iso'], 1)}\MPa\qquad U_{{ISO}} = \boxed{{{fm(g['Uiso'], 3)}}}\ (n = {fm(g['n'], 1)})"),
         'ISO 5049-1 §6.1, t.~10'))
-    A(paso('Chapa junto al filete', 'Rotura por corte de la chapa a lo largo de la línea del filete.', al(
-        rf"\phi R_n &= 0{{,}}75\cdot0{{,}}6\,F_u\,t_{{\text{{línea}}}} = {fm(gb['cap'], 0)}\,\mathrm{{N/mm}}\qquad \text{{DCR}} = \frac{{{fm(gb['dem'], 0)}}}{{{fm(gb['cap'], 0)}}} = \boxed{{{fm(gb['dcr'], 3)}}}"),
-        'AISC 360-22 J4-4'))
+    A(paso('Chapa junto al filete', 'Corte de la chapa a lo largo de la línea del filete.', al(
+        rf"\phi R_n &= \min(0{{,}}6F_y;\ 0{{,}}75\cdot0{{,}}6F_u)\,t_{{\text{{línea}}}} = \min(141;\ 162)\,t_{{\text{{línea}}}} = {fm(gb['cap'], 0)}\,\mathrm{{N/mm}}\\ \text{{DCR}} &= \frac{{{fm(gb['dem'], 0)}}}{{{fm(gb['cap'], 0)}}} = \boxed{{{fm(gb['dcr'], 3)}}}"),
+        'AISC 360-22 J4-3, J4-4'))
 
 # ======================================================================== 7. supuestos
 A(r"""\section{Propuestas}\label{sec:prop}

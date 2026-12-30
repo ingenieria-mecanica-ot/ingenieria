@@ -345,7 +345,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
     d.add(chequeo('B8 · Separación y distancias a borde', 'Geometría (CAD)', f"{fm(b8['e_req'],1)} mm", f"{fm(b8['e_min'],1)} mm", b8['dcr']))
     d.add(paso('Separación mínima', al(rf"s_{{\min}} &= 160\mm \ge 2\tfrac{{2}}{{3}}\,d = 53{{,}}3\mm;\quad s - d_h = 138\mm \ge d = 20\mm"), 'AISC 360-22 J3.4', 'Distancia entre centros de agujeros vecinos y material libre entre ellos.', fig=G_.separacion()))
     d.add(paso('Distancia mínima al borde', al(rf"e_{{\min}} &= {fm(b8['e_min'],1)}\mm \ge 26\mm \Rightarrow U = 26/{fm(b8['e_min'],1)} = \boxed{{{fm(b8['dcr'],3)}}}"),
-               'AISC 360-22 J3.5, t.J3.4M', 'El mínimo está en las esquinas redondeadas (R\\,31,75): agujero a 2,5~mm del centro del radio.', fig=G_.borde(g['E_MIN'], g['E_MIN'] - 11, 0)))
+               'AISC 360-22 J3.5, t.J3.4M', 'El mínimo está en las esquinas redondeadas (R\\,31.75): agujero a 2,5~mm del centro del radio.', fig=G_.borde(g['E_MIN'], g['E_MIN'] - 11, 0)))
     d.add(paso('Distancia máxima al borde', al(r"e &= 30\mm \le \min(12\,t;\ 150) = 150\mm"), 'AISC 360-22 J3.6', 'Límite para que las chapas queden en contacto y no entre humedad.'))
     # R1
     d.add(chequeo('R1 · Barrido de rosca de BS-UT: jerarquía', 'Geometría y materiales', f"{kN(g['R_bulon'])} kN", f"{kN(g['R_barrido_nom']['M20x45'])} kN", g['R1']['dcr']))
@@ -401,8 +401,8 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
                                                 rf"U &= q/\phi R_n = {fm(r['q'],0)}/{fm(r['phiRn'],0)} = \boxed{{{fm(r['dcr'],3)}}}"),
                    'AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)', f'Cateto {h} mm ({Lt}); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).', fig=G_.filete(h)))
         mb = E['M' + cid[1]]
-        d.add(paso('Metal base junto al filete', al(rf"\phi R_n &= 0{{,}}75\cdot0{{,}}60\,F_u\,t_e = 0{{,}}75\cdot0{{,}}60\cdot360\cdot{'15{,}9' if cid == 'W1' else '6{,}35'} = \boxed{{{fm(mb['cap'],0)}\ \mathrm{{N/mm}}}},\quad U = \boxed{{{fm(mb['dcr'],3)}}}"),
-                   'AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3',
+        d.add(paso('Metal base junto al filete', al(rf"\phi R_n &= \min(0{{,}}6F_y;\ 0{{,}}75\cdot0{{,}}6F_u)\,t_e = \min(141;\ 162)\cdot{'15{,}9' if cid == 'W1' else '6{,}35'} = \boxed{{{fm(mb['cap'],0)}\ \mathrm{{N/mm}}}}\\ U &= \boxed{{{fm(mb['dcr'],3)}}}"),
+                   'AISC 360-22 J4.2 (J4-3, J4-4); Manual AISC parte 9, ec. 9-2 y 9-3',
                    '$t_e$: espesor de la tapa de la testera (un solo filete).' if cid == 'W1' else '$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.'))
         d.add(paso('Control ISO', al(rf"\tau_w &= q/a = {fm(r['tw'],1)}\MPa,\quad \tau_{{w,adm}}\,\nu = {fm(r['iso'],1)}\MPa,\quad U_{{ISO}} = \boxed{{{fm(r['Uiso'],3)}}},\quad n = {fm(r['n'],2)}"),
                    f"ISO 5049-1 §6.1 t.10, caso {r['caso']}", 'Tensión $\\times\\nu$ contra el admisible $\\times\\nu$.'))

@@ -284,10 +284,10 @@ Sección neta de E en los agujeros (AISC J4.1(b), J4.2(b)) & 0.16 & \cumple\\
 Sección neta de H en los agujeros (AISC J4.1(b), J4.2(b)) & 0.16 & \cumple\\
 Filetes de E a la columna (AISC J2.4) & 0.26 & \cumple\\
 Filetes de H a la columna (AISC J2.4) & 0.20 & \cumple\\
-Pared de la columna junto a los filetes de E (AISC J4.2(b)) & 0.29 & \cumple\\
-Pared de la columna junto a los filetes de H (AISC J4.2(b)) & 0.22 & \cumple\\
-Pared de la columna bajo E (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0.49 & \cumple\\
-Pared de la columna bajo H (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0.26 & \cumple\\
+Pared de la columna junto a los filetes de E (AISC J4.2(b)) & 0.31 & \cumple\\
+Pared de la columna junto a los filetes de H (AISC J4.2(b)) & 0.23 & \cumple\\
+Pared de la columna bajo E (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0.63 & \cumple\\
+Pared de la columna bajo H (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0.31 & \cumple\\
 Punzonamiento de la pared de la columna (AISC J4.2(b)) & 0.11 & \cumple\\
 \textbf{Separaciones y bordes (AISC J3.3--J3.6)} & 0.95 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
@@ -301,7 +301,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-EH1 a S-EH3, S-U08, S-B01; interpretaciones I-EH1, I-EH4 e I-EH5 pendientes de aprobación.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-EH1 a S-EH3, S-U08, S-B01; interpretaciones I-EH1, I-EH4, I-EH5 e I-EH6 pendientes de aprobación.\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -325,6 +325,7 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 \begin{tabular}{@{}p{3.3cm}p{5.4cm}p{6.3cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & J1.1 (comentario), J2.2, J2.4, J3.1--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.5, D3 (t.D3.1), E3, K1.3 & Rige: resistencias (LRFD)\\
 AISC Design Guide 24 & t.~7-2 & Pared del tubo bajo chapa longitudinal (K1.3)\\
+Manual AISC, 15.ª ed. & parte 9, ec. 9-32 & Pared del tubo con momento (Decisión interna D-153)\\
 ISO 5049-1:1994 & §5.3, §6.1 (t.10), §6.3.1 (t.12--t.14), §6.3.2 & Control\\
 IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
@@ -332,7 +333,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \begin{enumerate}[nosep]
 \item AISC: 44~kN (nivel LRFD) contra $\phi R_n$, con el uso sin $\phi$ al lado. ISO: tensión con los 44~kN contra la resistencia sin dividir; en el deslizamiento, la fuerza dividida por $\nu=1.5$ (caso I). Factor de seguridad global limpio $n = R_n\,\nu / P$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item La dirección de la carga se recorre cada 5° entre la luz y la vertical; cada chequeo informa la más desfavorable y toma el sentido peor.
-\item La tensión propia de la columna, para la pared, es la mayor de las corridas V28 del modelo. \hfill\textit{Decisión interna D-129}
+\item La tensión propia de la columna, para la pared, es la mayor de las corridas V28 del modelo. \hfill\textit{Decisión interna D-CR46}
 \item Bulones M20 10.9 ISO 7412 con arandela ISO 7416, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
 \end{enumerate}
 \begin{table}[H]\centering\small\caption{Interpretaciones (todas pendientes de aprobación).}
@@ -340,6 +341,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 I-EH1 & El modelo estructural no une las columnas de las dos mitades: el puente se sostiene con el cordón inferior y el riel, y ninguna fuerza de análisis pasa por la llave. Sin carga de diseño definida se aplica la carga mínima de 44~kN en LRFD (AISC 360-22, comentario J1.1), en el baricentro de los bulones, en el plano de las chapas y en cualquier dirección.\\
 I-EH4 & Interacción lineal entre las dos direcciones de carga (bloque de corte, sección neta) y entre axial y flexión de la chapa en la cara del tubo.\\
 I-EH5 & Chapa comprimida en la cara del tubo con $K = 1.2$ (empotrada en la columna, giro impedido por la otra chapa en la línea de bulones, con desplazamiento lateral).\\
+I-EH6 & Borde máximo de J3.6: el borde más cercano se toma entre las dos chapas en contacto (E y H).\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
 La geometría sale del STEP del CAD (24 dic 2026): contornos, agujeros y cajas de las piezas medidos sobre el sólido. Cotas desde los bordes de cada pieza.
@@ -453,14 +455,14 @@ Sección neta de E en los agujeros & 60° & 0.162 & \cumple\\
 Sección neta de H en los agujeros & 60° & 0.162 & \cumple\\
 Filetes de E a la columna & 65° & 0.260 & \cumple\\
 Filetes de H a la columna & 60° & 0.199 & \cumple\\
-Pared de la columna junto a los filetes de E & 65° & 0.289 & \cumple\\
-Pared de la columna junto a los filetes de H & 60° & 0.221 & \cumple\\
-Pared de la columna bajo E (líneas de fluencia) & 0° & 0.491 & \cumple\\
-Pared de la columna bajo H (líneas de fluencia) & 0° & 0.264 & \cumple\\
+Pared de la columna junto a los filetes de E & 65° & 0.305 & \cumple\\
+Pared de la columna junto a los filetes de H & 60° & 0.234 & \cumple\\
+Pared de la columna bajo E (líneas de fluencia) & 35° & 0.633 & \cumple\\
+Pared de la columna bajo H (líneas de fluencia) & 25° & 0.307 & \cumple\\
 Punzonamiento de la pared de la columna & 0° & 0.107 & \cumple\\
 \textbf{Separaciones y bordes} & geometría & \textbf{0.952} & \cumple\\
 \bottomrule\end{tabular}\end{table}
-\textbf{Lectura.} La llave verifica en todos los modos. La mayor relación de resistencia es 0.49 (pared de la columna bajo E (líneas de fluencia)); las separaciones y bordes cumplen.
+\textbf{Lectura.} La llave verifica en todos los modos. La mayor relación de resistencia es 0.63 (pared de la columna bajo E (líneas de fluencia)); las separaciones y bordes cumplen.
 \section{Demanda}
 \tema{Qué da el modelo estructural}
 En el modelo (RISA-3D V28) las columnas de las dos mitades, barras M2 y M14 en $x=-63$ y M629 y M631 en $x=+63$, no están unidas entre sí. Por el corte $x=0$ de cada reticulado solo pasan el cordón inferior y el riel. La llave no recibe fuerza de análisis.
@@ -506,7 +508,7 @@ En el modelo (RISA-3D V28) las columnas de las dos mitades, barras M2 y M14 en $
 E queda centrada entre las dos H: la carga en el plano no tracciona los bulones ($T_u = 0$).
 \section{Verificaciones}
 \chequeo{Corte de los bulones}{44~kN a 0° de la luz}{$11.0$\,kN}{$221.5$\,kN}{0.05}{\okbox}
-\pasoesq{Resistencia de corte por bulón}{Dos planos de corte, rosca no excluida (lado seguro: el largo de rosca no se midió).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_b &= \frac{\pi d^2}{4} = 314.2\mmc\\[2pt]
+\pasoesq{Resistencia de corte por bulón}{Dos planos de corte, rosca no excluida (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_b &= \frac{\pi d^2}{4} = 314.2\mmc\\[2pt]
 \phi R_n &= \phi\,F_{nv}\,A_b\,n_s = 0.75\cdot470\cdot314.2\cdot 2 = \boxed{221.5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; D-93}{\begin{tikzpicture}[x=0.03871cm,y=0.03871cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.2pt,line width=0.3pt]},pattern color=black!60] (-6.40,10.00) -- (6.40,10.00) -- (6.40,38.00) -- (-6.40,38.00) -- cycle;
 \draw[thick,black] (-6.40,10.00) -- (6.40,10.00) -- (6.40,38.00) -- (-6.40,38.00) -- cycle;
@@ -958,8 +960,9 @@ q &= \sqrt{q_\perp^2+q_\parallel^2} = \boxed{238\ \mathrm{N/mm}}\end{aligned}$\p
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
 \paso{Control ISO}{Tensión en la garganta $\times\nu$ contra la admisible de la t.10 $\times\nu$, reducida por $F_y/235$ del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{ISO} &= \boxed{0.354}\quad(n = 4.2)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.10, 44~kN a 65° de la luz}
-\chequeo{Pared de la columna junto a los filetes de E}{44~kN a 65° de la luz}{$238$\,N/mm}{$824$\,N/mm}{0.29}{\okbox}
-\pasoesq{Rotura por corte de la pared junto al filete}{La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_d = 0.75\cdot0.6\cdot310\cdot5.91 = 824\ \mathrm{N/mm}\qquad\mathrm{DCR} = \boxed{0.289}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
+\chequeo{Pared de la columna junto a los filetes de E}{44~kN a 65° de la luz}{$238$\,N/mm}{$780$\,N/mm}{0.31}{\okbox}
+\pasoesq{Corte de la pared junto al filete}{La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(1.00\cdot0.60\,F_y;\ 0.75\cdot0.60\,F_u)\,t_d = \min(132;\ 139.5)\cdot5.91 = 780\ \mathrm{N/mm}\\[2pt]
+\mathrm{DCR} &= \frac{q}{\phi R_n} = \boxed{0.305}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3 y J4-4}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \draw[thick,black] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (-48.00,33.65) -- (0.00,33.65) -- (0.00,40.00) -- (-48.00,40.00) -- cycle;
@@ -1013,8 +1016,9 @@ q &= \sqrt{q_\perp^2+q_\parallel^2} = \boxed{182\ \mathrm{N/mm}}\end{aligned}$\p
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (2.00,-17.18) {$z=6$};
 \end{tikzpicture}}
 \paso{Control ISO}{Tensión en la garganta $\times\nu$ contra la admisible de la t.10 $\times\nu$, reducida por $F_y/235$ del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{ISO} &= \boxed{0.271}\quad(n = 5.5)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.10, 44~kN a 60° de la luz}
-\chequeo{Pared de la columna junto a los filetes de H}{44~kN a 60° de la luz}{$182$\,N/mm}{$824$\,N/mm}{0.22}{\okbox}
-\pasoesq{Rotura por corte de la pared junto al filete}{La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_d = 0.75\cdot0.6\cdot310\cdot5.91 = 824\ \mathrm{N/mm}\qquad\mathrm{DCR} = \boxed{0.221}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
+\chequeo{Pared de la columna junto a los filetes de H}{44~kN a 60° de la luz}{$182$\,N/mm}{$780$\,N/mm}{0.23}{\okbox}
+\pasoesq{Corte de la pared junto al filete}{La pared de la columna recibe la fuerza de cada filete a lo largo de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(1.00\cdot0.60\,F_y;\ 0.75\cdot0.60\,F_u)\,t_d = \min(132;\ 139.5)\cdot5.91 = 780\ \mathrm{N/mm}\\[2pt]
+\mathrm{DCR} &= \frac{q}{\phi R_n} = \boxed{0.234}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3 y J4-4}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \draw[thick,black] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (-48.00,33.65) -- (0.00,33.65) -- (0.00,40.00) -- (-48.00,40.00) -- cycle;
@@ -1037,10 +1041,10 @@ q &= \sqrt{q_\perp^2+q_\parallel^2} = \boxed{182\ \mathrm{N/mm}}\end{aligned}$\p
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-65.81,-40.00) -- (-65.81,40.00);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-67.00,0.00) {80};
 \end{tikzpicture}}
-\chequeo{Pared de la columna bajo E (líneas de fluencia)}{44~kN a 0° de la luz}{$44.0$\,kN}{$89.6$\,kN}{0.49}{\okbox}
+\chequeo{Pared de la columna bajo E (líneas de fluencia)}{44~kN a 35° de la luz}{$36.0$\,kN; $2.6$\,kN\,m}{$89.6$\,kN; $11.3$\,kN\,m}{0.63}{\okbox}
 \pasoesq{Plastificación de la cara de la columna}{Fuerza a lo largo de la luz, normal a la cara. Se cuenta una sola pared aunque la chapa atraviesa la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q_f &= 0.974\ (U = f_{op}/F_y = 0.081)\\[2pt]
 R_n &= \frac{F_y t_d^2}{1-t_p/B}\Big(\frac{2N}{B}+4\sqrt{1-t_p/B}\,Q_f\Big) = \boxed{89.6\kN}\quad(\phi = 1.00)\\[2pt]
-\mathrm{DCR} &= \boxed{0.491}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
+\frac{F_z}{R_n} &= 0.402\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \draw[thick,black] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (-48.00,33.65) -- (0.00,33.65) -- (0.00,40.00) -- (-48.00,40.00) -- cycle;
@@ -1060,15 +1064,18 @@ R_n &= \frac{F_y t_d^2}{1-t_p/B}\Big(\frac{2N}{B}+4\sqrt{1-t_p/B}\,Q_f\Big) = \b
 \draw[thick,black,fill=blue!75!black] (3.17,-8.35) circle (1.80);
 \draw[thick,black,fill=blue!75!black] (3.17,-37.00) circle (1.80);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (78.00,0.00) -- (112.00,0.00);
-\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (116.00,0.00) {$44.0$ kN};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (116.00,0.00) {$36.0$ kN};
 \draw[very thin,black!65] (-49.98,-40.00) -- (-67.79,-40.00) (-49.98,40.00) -- (-67.79,40.00);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-65.81,-40.00) -- (-65.81,40.00);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-67.00,0.00) {80};
 \end{tikzpicture}}
-\chequeo{Pared de la columna bajo H (líneas de fluencia)}{44~kN a 0° de la luz}{$22.0$\,kN}{$83.2$\,kN}{0.26}{\okbox}
+\paso{Momento de la chapa sobre la pared}{La fuerza no llega centrada: su componente vertical, a la distancia de los bulones a la cara, da un momento en el plano de la chapa que la pared también toma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= 2.61\kNm\\[2pt]
+M_n &= \frac{F_y t_d^2}{4}\,Q_f\,N\left(\frac{2B}{N}+\frac{4N}{B-t_p}+8\sqrt{\frac{B}{B-t_p}}\right) = \boxed{11.31\kNm}\quad(\phi = 1.00)\\[2pt]
+\mathrm{DCR} &= \frac{F_z}{R_n}+\frac{M}{M_n} = 0.402+0.231 = \boxed{0.633}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª ed., parte 9, ec. 9-32; Decisión interna D-153}
+\chequeo{Pared de la columna bajo H (líneas de fluencia)}{44~kN a 25° de la luz}{$19.9$\,kN; $0.7$\,kN\,m}{$83.2$\,kN; $10.5$\,kN\,m}{0.31}{\okbox}
 \pasoesq{Plastificación de la cara de la columna}{Fuerza a lo largo de la luz, normal a la cara, repartida en las dos chapas H. Se cuenta una sola pared aunque la chapa atraviesa la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q_f &= 0.974\ (U = f_{op}/F_y = 0.081)\\[2pt]
 R_n &= \frac{F_y t_d^2}{1-t_p/B}\Big(\frac{2N}{B}+4\sqrt{1-t_p/B}\,Q_f\Big) = \boxed{83.2\kN}\quad(\phi = 1.00)\\[2pt]
-\mathrm{DCR} &= \boxed{0.264}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
+\frac{F_z}{R_n} &= 0.240\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3, K1-3; DG 24 t.7-2; Comm. K2.2}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \draw[thick,black] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (-48.00,33.65) -- (0.00,33.65) -- (0.00,40.00) -- (-48.00,40.00) -- cycle;
@@ -1090,11 +1097,14 @@ R_n &= \frac{F_y t_d^2}{1-t_p/B}\Big(\frac{2N}{B}+4\sqrt{1-t_p/B}\,Q_f\Big) = \b
 \draw[thick,black,fill=blue!75!black] (3.17,-15.70) circle (1.80);
 \draw[thick,black,fill=blue!75!black] (3.17,-37.00) circle (1.80);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (78.00,0.00) -- (112.00,0.00);
-\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (116.00,0.00) {$44.0$ kN};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (116.00,0.00) {$39.9$ kN};
 \draw[very thin,black!65] (-49.98,-40.00) -- (-67.79,-40.00) (-49.98,40.00) -- (-67.79,40.00);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-65.81,-40.00) -- (-65.81,40.00);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-67.00,0.00) {80};
 \end{tikzpicture}}
+\paso{Momento de la chapa sobre la pared}{La fuerza no llega centrada: su componente vertical, a la distancia de los bulones a la cara, da un momento en el plano de la chapa que la pared también toma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= 0.71\kNm\\[2pt]
+M_n &= \frac{F_y t_d^2}{4}\,Q_f\,N\left(\frac{2B}{N}+\frac{4N}{B-t_p}+8\sqrt{\frac{B}{B-t_p}}\right) = \boxed{10.53\kNm}\quad(\phi = 1.00)\\[2pt]
+\mathrm{DCR} &= \frac{F_z}{R_n}+\frac{M}{M_n} = 0.240+0.067 = \boxed{0.307}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª ed., parte 9, ec. 9-32; Decisión interna D-153}
 \chequeo{Punzonamiento de la pared de la columna}{44~kN a 0° de la luz}{$44.0$\,kN}{$411.9$\,kN}{0.11}{\okbox}
 \pasoesq{Corte de la pared en los dos bordes de la ranura}{El espesor de la chapa E supera el límite $F_u t_d/F_{y,p} = 7.8$~mm de la t.7-2: se verifica el corte de la pared en los dos bordes de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0.75\cdot0.60\,F_u\,t_d\cdot 2N = 411.9\kN\qquad\mathrm{DCR} = \frac{R}{\phi R_n} = \boxed{0.107}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; DG 24 t.7-2}{\begin{tikzpicture}[x=0.02526cm,y=0.02526cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-40.00) -- (6.35,-40.00) -- (6.35,40.00) -- (0.00,40.00) -- cycle;
@@ -1118,7 +1128,7 @@ R_n &= \frac{F_y t_d^2}{1-t_p/B}\Big(\frac{2N}{B}+4\sqrt{1-t_p/B}\,Q_f\Big) = \b
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-67.00,0.00) {80};
 \end{tikzpicture}}
 \chequeo{Separaciones y bordes}{Geometría del CAD}{---}{---}{0.95}{\okbox}
-\pasoesq{Bordes que limitan}{Del centro del agujero al borde de la chapa. El borde máximo de H es el que más cerca queda de su límite.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 26\mm \le 35\mm,\qquad e_{\max} = 12\,t = 12\cdot6.35 = 76.2\mm \ge 35\mm\\[2pt]
+\pasoesq{Bordes que limitan}{Del centro del agujero al borde más cercano de las chapas en contacto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 26\mm \le 35\mm,\qquad e_{\max} = 12\,t = 12\cdot6.35 = 76.2\mm \ge 35\mm\\[2pt]
 s_{\min} &= \tfrac83\,d = 53.3\mm \le 56\mm\qquad \mathrm{DCR} = \frac{53.3}{56} = \boxed{0.95}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4, J3.5, J3.6}{\begin{tikzpicture}[x=0.01250cm,y=0.01250cm,font=\scriptsize]
 \draw[thick,black] (-79.00,0.00) -- (38.30,0.00) -- (51.00,12.70) -- (51.00,237.30) -- (38.30,250.00) -- (-79.00,250.00);
 \draw[thin,black] (-79.00,-28.00) -- (-79.00,278.00);
@@ -1151,9 +1161,10 @@ Separación mínima $2\tfrac{2}{3}\,d$ (J3.4) & 53.3 & 56.0 & \cumple\\
 Distancia libre entre agujeros $\ge d$ (J3.4) & 20.0 & 34.0 & \cumple\\
 Borde mínimo (t.J3.4M) & 26.0 & 35.0 & \cumple\\
 Borde máximo E: $12t \le 150$ (J3.6) & 150.0 & 35.0 & \cumple\\
-Borde máximo H: $12t \le 150$ (J3.6) & 76.2 & 35.0 & \cumple\\
+Borde máximo H, al borde más cercano de las chapas en contacto: $12t \le 150$ (J3.6) & 76.2 & 35.0 & \cumple\\
 Separación máxima $24t \le 300$ (J3.6a) & 152.4 & 56.0 & \cumple\\
 \bottomrule\end{tabular}\end{table}
+\textbf{Borde de H en los dos bulones centrales.} El borde más cercano del contacto es el de la chapa E, a 35~mm, y cumple. Medido solo sobre la chapa H, su borde libre queda a 87~mm, 1.14 veces los $12\,t$ de J3.6. Es un requisito de contacto contra la humedad y no cambia la resistencia. \hfill\textit{Interpretación I-EH6}
 \needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 Por el modelo estructural no pasa ninguna fuerza por esta unión: no hay rango de tensión cíclico que verificar (AISC 360-22, apéndice 3, 3.1). La carga mínima usada en la verificación a resistencia es estática.
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
@@ -1161,9 +1172,9 @@ Por el modelo estructural no pasa ninguna fuerza por esta unión: no hay rango d
 S-EH1 & Luz de 1.0~mm a cada lado de E en el CAD: se supone que el apriete deja las chapas en contacto firme (AISC J3.11a). & a verificar en el armado\\
 S-EH2 & Filetes $z6$ de las chapas a la columna: ambas caras de E y cara exterior de cada H, en la cara de la columna hacia la junta, largo 250~mm. El CAD no tiene soldaduras. & a definir en el plano\\
 S-EH3 & Caras de contacto sin pintura ni aceite y cepilladas (AISC clase A, ISO t.12 superficies preparadas). & a definir en el plano\\
-S-U08 & Análisis directo de la AISC en el modelo, sin re-correr. & a verificar\\
+S-U08 & Análisis directo de la AISC en el modelo estructural. & a verificar\\
 S-B01 & Factor de par $K$ del lote para alcanzar $T_b = 179$~kN. & a verificar\\
-I-EH1, I-EH4, I-EH5 & Interpretaciones de la sección 2. & pendientes de aprobación\\
+I-EH1, I-EH4, I-EH5, I-EH6 & Interpretaciones de la sección 2. & pendientes de aprobación\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC Design Guide 24 (2010), \emph{Hollow Structural Section Connections}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 

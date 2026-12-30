@@ -45,6 +45,7 @@ def figuras_j(T):
     s = C.s_b; h = C.hp / 2; r = C.dhP / 2; a = C.Lp / 2; TP = T * C.tP / C.SUMT
     bs = [((s[0], 0), (a, 0)), ((s[0], r), (s[0], h))]
     return {'Corte del bulón': lambda: G_.tirante(T, nom='J14 bulones'), 'Aplastamiento y desgarro del alma': lambda: G_.alma(T, [((x - r, g * r * .5), (x - r - (13 if i == 0 else 27), g * r * .5)) for i, x in enumerate(s) for g in (1, -1)], 'alma desgarro'),
+            'Aplastamiento y desgarro de la chapa R': lambda: G_.tirante(T - TP, [((x + r, g * r * .5), (x + r + (30 if i == 2 else 34), g * r * .5)) for i, x in enumerate(s) for g in (1, -1)], 'chapa R desgarro'),
             'Aplastamiento y desgarro de la chapa': lambda: G_.tirante(TP, [((x + r, g * r * .5), (x + r + (30 if i == 2 else 34), g * r * .5)) for i, x in enumerate(s) for g in (1, -1)], 'chapa desgarro'),
             'Tracción de la chapa': lambda: G_.tirante(TP, [((s[0], -h), (s[0], -r)), ((s[0], r), (s[0], h))], 'chapa neta'), 'Bloque de corte de la chapa': lambda: G_.tirante(TP, bs, 'chapa bloque'),
             'Bloque de corte del alma': lambda: G_.alma(T, [((0, g * r), (s[-1] + r, g * r)) for g in (1, -1)], 'alma bloque'),
@@ -163,7 +164,7 @@ def escribir(L):
     port += [('Control ISO 5049-1 (máximo)', max(f[4] for f in iso), False)]
     sup = ('S-UA4-1 (extremos del riel aserrados a escuadra), '
            'S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), '
-           'S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-8 a aprobar.')
+           'S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-9 a aprobar.')
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
               'RISA-3D V28, siete posiciones del carro, contrapeso 35~kN; barras M641 y M643', 'STEP 10.03 del 24 dic 2026',
               'puente/uniones/UA4-empalme-BPJ/calc.py', sup)
@@ -204,7 +205,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \item Esfuerzos del modelo estructural tal cual, en el extremo de la barra del riel que llega a la junta; cada chequeo con una sola combinación y posición del carro (la de mayor relación). \hfill\textit{Decisión interna D-46, D-68}
 \item Corridas V28 del modelo, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-CR46}
 \item Rieles a tope, sin luz entre extremos (STEP: los dos terminan en el mismo plano). El contacto se garantiza en fabricación. \hfill\textit{Decisión interna D-14, D-116}
-\item Rosca: la ISO 7412:1984 (t.~1) da 36~mm de rosca para M20; en el M20$\times$50 quedan 14~mm de caña o menos contra 21,4~mm de largo apretado, así que la caña no hace tope en la chapa roscada. La tabla empieza en 55~mm de largo: el M20$\times$50 se pide como especial, con esa misma rosca. \hfill\textit{Norma; Decisión interna D-137}
+\item Rosca: la ISO 7412:1984 (t.~1) da 36~mm de rosca para M20; en el M20$\times$50 quedan 14~mm de caña o menos contra 20.0~mm de largo apretado, así que la caña no hace tope en la chapa roscada. La tabla empieza en 55~mm de largo: el M20$\times$50 se pide como especial, con esa misma rosca. \hfill\textit{Norma; Decisión interna D-137}
 \item Bulones M20$\times$50 10.9 ISO~7412 con arandela ISO~7416, pretensados a $T_p = 179$~kN (AISC 360-22 t.~J3.1M) con apriete controlado. \hfill\textit{Decisión interna D-114, D-126}
 \item Roscas: el barrido nunca se acepta; se verifica que el bulón rompa antes que la rosca de la chapa, con el área nominal. \hfill\textit{Decisión interna (criterio del subproyecto)}
 \end{enumerate}
@@ -391,7 +392,7 @@ No es un caso de diseño: los rieles van a tope (Decisión interna D-14) y la ex
 \begin{tabular}{@{}lp{9.2cm}p{4.4cm}@{}}\toprule ID & Supuesto & Estado\\\midrule
 S-UA4-1 & Extremos de los rieles preparados por aserrado o fresado, a escuadra, en contacto pleno (AISC M2.6); debe figurar en el plano & A verificar\\
 S-UA4-2 & Superficies de rozamiento limpias de pintura, aceite y óxido suelto: clase A ($\mu = 0{,}30$, AISC J3.9) y «simplemente preparadas» (ISO t.~12) & A verificar\\
-S-UA4-3 & Perfil básico de la rosca métrica M20$\times$2,5 (filete interior de 7/8 del paso en el diámetro nominal); la norma de la rosca no se leyó & A verificar\\
+S-UA4-3 & Perfil básico de la rosca métrica M20$\times$2,5 (filete interior de 7/8 del paso en el diámetro nominal); falta cotejarlo con la norma de la rosca & A verificar\\
 S-UA4-4 & Rosca de R en todo su espesor, sin avellanado mayor que un paso (el STEP modela el agujero de mecha $\varnothing$17,5 pasante) & A verificar con el plano\\
 \bottomrule\end{tabular}\end{table}
 """)

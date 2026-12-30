@@ -239,7 +239,7 @@ for s in ORDEN:
             ref, ex = f"AISC 360-22 H1.1 ({r['ec']})", 'El torsor no llega al 20 \\% de su resistencia: no entra en la interacción (H3.2).'
         d.add(paso('Interacción', al(eq0, eq, fin), ref, ex + ajuste))
     else:
-        d.add(paso('Capacidades del modelo', al(
+        d.add(r'\pagebreak' + paso('Capacidades del modelo', al(
             rf"P_c &= {fm(r['Pc'], 1)}\kN,\qquad M_{{cy}} = {fm(r['Mny'], 2)}\kNm,\qquad M_{{cz}} = {fm(r['Mnz'], 2)}\kNm"),
             'Modelo estructural (verificador AISC 360-22, con $\\phi$)', 'Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 235~MPa.'))
         d.add(paso('Interacción', al(

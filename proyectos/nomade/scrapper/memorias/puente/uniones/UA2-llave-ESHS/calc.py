@@ -272,7 +272,7 @@ def chequeos(dm, s, caso):
         R[f'filete_{n}'] = dict(f, Lw=Lw)
         # metal base de la chapa junto al filete (J4.2 b): q por línea contra 0,75·0,6·Fu·t (HS: una línea por chapa;
         # ES: dos líneas sobre la misma chapa)
-        cap = 0.75 * 0.6 * FU * (ES['t'] / 2 if n == 'ES' else HS['t'])
+        cap = B.corte(B.FY_F24, FU) * (ES['t'] / 2 if n == 'ES' else HS['t'])
         R[f'base_{n}'] = dict(dcr=qm / cap, dem=qm, cap=cap)
     return R
 

@@ -78,12 +78,12 @@ def cuerpo_libre(q, ancho=8.6):
     e.fle((-1.1 * u, 0), (-.08 * u, 0)).tex(-1.15 * u, 0, f"${q['N1']:.1f}$ kN", 'east', R).fle((L + 1.1 * u, 0), (L + .08 * u, 0)).tex(L + 1.15 * u, 0, f"${q['N5']:.1f}$ kN", 'west', R)
     for x, F, an, s in ((0, q['F1'], 'north east', -1), (L, q['F5'], 'north west', 1), (q['xn'], q['R'], 'north east', -1)):
         a, b = (x, -.95 * u), (x, -h - o); e.fle(*((a, b) if F > 0 else (b, a))).tex(x + s * .08 * u, -.6 * u, f'${abs(F):.1f}$ kN', an, R)
-    e.fle((q['xw'], 1.0 * u), (q['xw'], h + o)).tex(q['xw'] - .08 * u, .8 * u, f"$P={q['P']:.1f}$ kN", 'east', R)
+    e.fle((q['xw'], 1.0 * u), (q['xw'], h + o)).tex(q['xw'] + .08 * u, .85 * u, f"$P={q['P']:.1f}$ kN", 'west', R)
     e.mom(q['xn'], 0, .3 * u, *((50, 130) if q['Mn'] > 0 else (130, 50))).tex(q['xn'], .36 * u, f"${abs(q['Mn']):.2f}$ kN·m", 'south', R)
     for x, M, s in ((0, q['M1'], -1), (L, -q['M5'], 1)):      # M > 0: antihorario
         e.tex(x + s * .12 * u, .36 * u, f'${abs(M):.2f}$ kN·m', 'south ' + ('east' if s < 0 else 'west'), R)
         a = (-60, 60) if s > 0 else (120, 240); e.mom(x, 0, .34 * u, *(a if M > 0 else a[::-1]))
     e.cota((0, -h), (q['xn'], -h), f"{q['xn']:.0f}", -1.25).cota((q['xn'], -h), (q['xw'], -h), f"{q['xw'] - q['xn']:.0f}", -1.25).cota((q['xw'], -h), (L, -h), f"{L - q['xw']:.0f}", -1.25)
     for i in range(9): e.fle((L * (i + .5) / 9, h + .26 * u), (L * (i + .5) / 9, h + .03 * u), c=Z, e='very thin')
-    e.linea((0, h + .26 * u), (L, h + .26 * u), e='very thin', c=Z).tex(L * .2, h + .28 * u, f"$w={q['w']:.2f}$ kN/m", 'south', Z)
+    e.linea((0, h + .26 * u), (L, h + .26 * u), e='very thin', c=Z).tex(0, .62 * u, f"$w={q['w']:.2f}$ kN/m", 'south west', Z)
     return '% esq:dcl\n' + e.out()

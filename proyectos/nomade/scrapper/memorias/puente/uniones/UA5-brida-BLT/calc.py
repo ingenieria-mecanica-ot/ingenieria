@@ -313,10 +313,10 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
         assert NV['H'] * NV['Lz'] / NV['t'] ** 2 <= 0.08 * 200e3 / FY_G                                  # F11.2(a): sin pandeo lateral
         usec = max(r['M'] / Mnr, r['Fz'] / Vnr)
         kp = T_CORD ** 2 * B.FY_TUBO / 4 * r['pared']['Qf']; Lz = NV['Lz']                               # D-153: Manual AISC 15.ª, parte 9, ec. 9-32
-        Mnp = kp * Lz * (2 * BT / Lz + 4 * Lz / (BT - NV['t']) + 8 * (BT / (BT - NV['t'])) ** .5); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        Mnp = kp * Lz * (2 * BT / Lz + 4 * Lz / (BT - NV['t']) + 8 * (BT / (BT - NV['t'])) ** .5); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = B.corte(B.FY_TUBO, B.FU_TUBO) * T_CORD
         for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
                      ('nerv_sec', dict(dcr=usec, dem=r['M'], cap=Mnr, Vn=Vnr, sig=sn_, tau=ta)),
-                     ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
+                     ('nerv_metal', dict(dcr=2 * r['qp'] / (B.corte(FY_G, 360.0) * NV['t']), dem=2 * r['qp'], cap=B.corte(FY_G, 360.0) * NV['t'])),
                      ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
                      ('nerv_pared', dict(dcr=r['M'] / Mnp, dem=r['M'], cap=Mnp, Qf=r['pared']['Qf'], fo=fo))):
             if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])
@@ -341,7 +341,7 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
         r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc, punto=tuple(float(x) for x in a_ + u * (b_ - a_)), fuerza=float(np.linalg.norm(FF)), momento=float(np.linalg.norm(Mc)))
         out[nom] = r
         if nom == 'fil_UT':   # metal base: alma de la testera, el espesor menor (J4.2(b); Manual parte 9, ec. 9-2)
-            cb = 0.75 * 0.60 * FU_G * T_ALMA
+            cb = B.corte(FY_G, FU_G) * T_ALMA
             out['base_UT'] = dict(dcr=qm[k] / cb, dem=qm[k], cap=cb)
     out['_fp'] = fp
     return out
