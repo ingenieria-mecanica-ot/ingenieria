@@ -50,3 +50,25 @@ PRELIMINAR, sin revisión independiente. Cabezal Ø200: medidas interpoladas (S-
 - **Solo una testera es motriz,** con las dos ruedas (D-TR60). Las tablas de FORVIS dibujan un motor por testera.
 - **Falta en los casos 1 y 2:** fatiga, soldadura de la placa frontal, garra antivuelco (queda pegada a la junta) y espacio libre para el motor.
 - **Recomendación:** seguir con la propia; si se compra, el caso 2. Falta el precio para la comparación económica.
+
+## 6. Oferta EISA, presupuesto 9836 (30 dic 2026)
+Evaluación preliminar. El diseño propio sigue como está (Fede, 30 dic, 14:28 ART). Fuentes: presupuesto 9836, manual de testeras y kit de punteras de EISA, y plano de la puntera L250-1.1.
+
+| Dato | Carro | 4 punteras L250-110 (US$ 4 850 + IVA) | 2 testeras G250-25 (US$ 6 840 + IVA) |
+|---|---|---|---|
+| Transmisión | Reductor cerrado de eje hueco | Piñón abierto: dientes tallados en la rueda | Piñón abierto (la «G» del código, manual pág. 3) |
+| Potencia por motor | Pide 1.198 kW con η 0.7 (memoria de potencia) | 1.1 kW: 1.09 | 0.75 kW: 1.60 |
+| Freno | Obligatorio (D-TR21); 414 N·m por rueda Ø200 | No figura | No figura |
+| Rueda | Ø200, garganta 65, 262 BHN | Ø250 × 80, SAE 1045, dureza sin dato | Igual |
+| Juego sobre la barra de 57.15 | 7.85 | 22.85, si los 80 son la garganta | Igual |
+| Entre ruedas | 2500 | Lo da la viga nuestra | 2500, leído del código |
+
+- **Rueda, CMAA 70 4.13.3, clase F:** 49.6 kN de servicio, Pe 71.9 kN con Cs = 1. A 200 BHN, 0.68 con Ø250 y 0.78 con Ø220. El plano acota Ø250 y dibuja otro círculo de unos 220: falta saber cuál es la banda.
+- **Altura:** la cara de las bridas sube entre 81 y 96 mm respecto de hoy (272.95 sobre el riel), con placa de 28.575 encima.
+- **Punteras:** la unión con la viga queda a x = 1050 y choca con la brida de la diagonal (993 a 1213). La punta queda en 1550, más el tope de goma; hoy, 1459.
+- **η 0.95** en lugar de 0.7: 1.1 kW daría 0.80 y 0.75 kW, 1.18.
+- **Alternativa en su catálogo:** serie europea UL, eje hueco, rueda 42CrMo/4140 y rodamientos oscilantes. Para Ø200 a 20 m/min admite 58.8 kN (P22) y 61.2 kN (P30); es para riel ferroviario y grupo M5.
+- **A pedir:** UL Ø200, 2500 entre ruedas, garganta 65 para barra de 57.15, 2 motores de 1.5 kW con freno en la misma testera, protección para arena, carga por rueda, dureza, horas de vida y plano con cotas.
+- **No comparado:** costo contra el diseño propio, que no está cotizado.
+
+BR1-UT2: los agujeros Ø28 quedan como están (Fede, 30 dic: «por ahora queda todo como hicimos hasta ahora»).
