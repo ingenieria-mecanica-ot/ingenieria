@@ -287,7 +287,7 @@ def b_chapas():
         rf"U &= \max\left(\frac{{\sigma}}{{0{{,}}9F_y}};\ \frac{{\tau}}{{1{{,}}0\cdot0{{,}}6F_y}}\right) = \boxed{{{fm(r['dcr'], 3)}}};\quad n = {fm(nlimpio(r, PHI['y']), 1)}"),
         'AISC 360-22 J4.1 (J4-1), J4.2 (J4-3); Interpretación I-UA7-8',
         f"Sección $144{{,}}8\\times{fm(K.T_G1, 2)}$~mm sin las N1 (lado seguro); se suman los máximos de cada término.", G_.base_g1(abs(r['F'][1]), abs(r['F'][2]), abs(Mb[0]))))
-    s.append(paso('Tensiones principales en la punta de la base', al(rf"\sigma_{{1,2}} &= \frac{{\sigma}}{{2}} \pm \sqrt{{\left(\frac{{\sigma}}{{2}}\right)^2 + \tau^2}} = {fm(r['dem']/2 + math.hypot(r['dem']/2, r['tau']), 1)};\ {fm(r['dem']/2 - math.hypot(r['dem']/2, r['tau']), 1)}\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', 'Lectura del estado de tensión del punto más cargado; la resistencia se decide con la norma, en el paso anterior.', '% esq:mohr\n' + G_.mohr(r['dem'], r['tau'], ancho=4.8)))
+    s.append(paso('Tensiones principales en la punta de la base', al(rf"\sigma_1,\,\sigma_2 &= \frac{{\sigma}}{{2}} \pm \sqrt{{\left(\frac{{\sigma}}{{2}}\right)^2 + \tau^2}} = {fm(r['dem']/2 + math.hypot(r['dem']/2, r['tau']), 1)};\ {fm(r['dem']/2 - math.hypot(r['dem']/2, r['tau']), 1)}\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', 'Lectura del estado de tensión del punto más cargado; la resistencia se decide con la norma, en el paso anterior.', '% esq:mohr\n' + G_.mohr(r['dem'], r['tau'], ancho=4.8)))
     r = E['P4']
     s.append(chequeo('Pared del tubo a corte en la ranura', comb(r), f"$q = {fm(r['dem'], 0)}$ N/mm", f"$\\phi R_n = {fm(r['cap'], 0)}$ N/mm", r['dcr']))
     s.append(paso('Rotura por corte de la pared a lo largo del filete', al(

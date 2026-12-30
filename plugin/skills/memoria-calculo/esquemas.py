@@ -137,7 +137,7 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None):
         e.tex(a - .1 * u, y + (up + dn) / 2, f'${nom}$ ({un})', 'east').tex(b + .05 * u, y, '0', 'west', 'black!60')
         vis = []; rot = P if len(P) <= 8 else [P[0], P[-1], max(P, key=lambda p: abs(p[1]))]          # curva con muchos puntos: extremos y máximo
         for x, v in sorted(rot, key=lambda p: -abs(p[1])):
-            if abs(v) > .05 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
+            if abs(v) > .12 * m and all(abs(v - w) > .02 * m and (abs(x - z) * e.k > 1.1 or v * w < 0) for z, w in vis):
                 vis.append((x, v)); d = 2 if abs(v) < 10 else 1 if abs(v) < 100 else 0
                 medio = x not in (a, b) and any(abs(x - z) < 1e-9 for z, _ in marcas)          # la línea de la sección marcada no cruza el rótulo
                 e.tex(x + (.04 * u if x == a or medio else -.04 * u if x == b else 0), y + v / m * H + (.04 if v > 0 else -.04) * u, f'${v:.{d}f}$', ('south' if v > 0 else 'north') + (' west' if x == a or medio else ' east' if x == b else ''), R if abs(v) == m else N)

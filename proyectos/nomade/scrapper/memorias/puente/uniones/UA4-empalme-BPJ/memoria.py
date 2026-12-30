@@ -371,7 +371,7 @@ Los esfuerzos salen del reporte del modelo estructural: fuerzas del extremo J de
         A(pasos(o['pasos'], figuras(o, v['r'])))
         if k == 'iso_ch':
             s, tau = o['s'], o['tau']; m = math.hypot(s / 2, tau)
-            A(paso('Tensiones principales en la esquina de la chapa', al(f"\\sigma_{{1,2}} = \\frac{{\\sigma}}{{2}} \\pm \\sqrt{{\\left(\\frac{{\\sigma}}{{2}}\\right)^2 + \\tau^2}} = {fm(s / 2 + m, 1)};\\ {fm(s / 2 - m, 1)}\\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', 'Lectura del estado de tensión del punto más cargado.', G_.mohr(s, tau, ancho=4.8)))
+            A(paso('Tensiones principales en la esquina de la chapa', al(f"\\sigma_1,\,\sigma_2 = \\frac{{\\sigma}}{{2}} \\pm \\sqrt{{\\left(\\frac{{\\sigma}}{{2}}\\right)^2 + \\tau^2}} = {fm(s / 2 + m, 1)};\\ {fm(s / 2 - m, 1)}\\MPa"), 'Shigley, 11.ª ed. SI, ec. 3-13', 'Lectura del estado de tensión del punto más cargado.', G_.mohr(s, tau, ancho=4.8)))
     # control sin contacto
     A(r"""\section{Control informativo: riel sin contacto}
 No es un caso de diseño: los rieles van a tope (Decisión interna D-14) y la exigencia de robustez de la norma para una junta a tope es J1.4(b), ya verificada. Se informa qué pasaría si toda la compresión del riel pasara por los bulones de un lado, con la combinación de mayor $N$.

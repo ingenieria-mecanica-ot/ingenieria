@@ -4,7 +4,7 @@ import math
 import numpy as np
 import calc as K
 from esquemas import E, R, Z, N, mohr, diagramas
-from dibujos_u import kn, registrar, filete
+from dibujos_u import kn, registrar, filete, corte_doble, desgarro
 
 Y0 = 165.; HT = K.H_CH; F5 = [y - Y0 for y in K.FILAS[:5]]; FT = [y - Y0 for y in K.FILAS]
 P0 = lambda c: [(z, y - Y0) for y, z in c['cont']]
@@ -62,31 +62,6 @@ def seccion(sg, M, ancho=4.6):
     for s in (1, -1): e.macizo([(0, 0), (-s * 190, s * h), (0, s * h)], R if s > 0 else Z, .18).linea((0, 0), (-s * 190, s * h), (0, s * h), e='semithick', c=R if s > 0 else Z)
     e.tex(-190, h + 20, rf'${sg:.1f}$ MPa', 'south', R).mom(400, 0, 110, -80, 80).tex(530, 0, rf'${M / 1e6:.2f}$', 'west', R)
     return '% esq:tensiones\n' + e.cota((260, -h), (260, h), '740', -.5).out()
-
-
-def corte_doble(V, ancho=4.8, planos=True, T=None):
-    """Corte por un bulón: ES entre las dos HS."""
-    e = E(ancho, -62, 62, 'corte doble'); a, b = 6.4, 13.7
-    for s in (1, -1):
-        y0, y1 = sorted((s * 10, s * 38)); e.rer(-a, y0, a, y1, paso=2.2)
-        for g in (1, -1): x0, x1 = sorted((g * (a + .9), g * b)); e.rer(x0, y0, x1, y1, paso=2.2, ang=-45)
-    e.rec(-b, -10, b, 10, f='fill=white')
-    for g in (1, -1): e.rec(*sorted((g * b, g * (b + 4)))[:1], -18.5, max(g * b, g * (b + 4)), 18.5, f='fill=white').rec(min(g * (b + 4), g * (b + 16)), -16, max(g * (b + 4), g * (b + 16)), 16, f='fill=white')
-    if planos:
-        for g in (1, -1): e.linea((g * (a + .45), -10), (g * (a + .45), 10), e='very thick', c=R)
-    else:
-        for g in (1, -1): e.linea((g * (a + .45), 10), (g * (a + .45), 38), e='very thick', c=R).linea((g * (a + .45), -10), (g * (a + .45), -38), e='very thick', c=R).fle((g * 54, 0), (g * (b + 17), 0), c=Z)
-        e.tex(34, 7, T, 'south west', Z)
-    e.fle((0, 64), (0, 40)).tex(3, 56, f'${kn(V)}$ kN', 'west', R)
-    for g in (1, -1): e.fle((g * 10.4, -60), (g * 10.4, -40), c=Z)
-    return e.tex(-14, -52, 'HS', 'east').tex(3, 45, 'ES', 'west') .out() if planos else e.out()
-
-
-def desgarro(lc, V, ancho=4.0):
-    e = E(ancho, -62, 62, 'desgarro llave'); b = lc + 11
-    e.linea((-45, -b), (45, -b)).zig((-45, -b), (-45, 26)).zig((45, -b), (45, 26)).zig((-45, 26), (45, 26)).cir(0, 0, 11)
-    e.linea((-11, 0), (-11, -b), e='thin', c=R).linea((11, 0), (11, -b), e='thin', c=R).fle((0, 20), (0, -10)).tex(4, 17, f'${kn(V)}$ kN', 'west', R)
-    return e.cota((14, -11), (14, -b), f'$l_c={lc:.0f}$', .5, c=R).out()
 
 
 def bloque(g, ancho=3.8):

@@ -75,3 +75,28 @@ def chapa(L, h, N_, V_, M_, smax, nom, ancho=4.8):
     e.tex(-.48 * L, -a - .05 * L, f'${s0 + s1:.1f}$ MPa', 'north', Z)
     e.tex(0, .1 * H, f'$M={M_ / 1e6:.2f}$ kN·m', 'south', R)
     return '% esq:tensiones\n' + e.out()
+
+
+def corte_doble(V, ancho=4.8, planos=True, T=None, na=('ES', 'HS')):
+    """Corte por un bulón: una chapa entre otras dos (na: nombres de la central y de las laterales)."""
+    e = E(ancho, -62, 62, 'corte doble'); a, b = 6.4, 13.7
+    for s in (1, -1):
+        y0, y1 = sorted((s * 10, s * 38)); e.rer(-a, y0, a, y1, paso=2.2)
+        for g in (1, -1): x0, x1 = sorted((g * (a + .9), g * b)); e.rer(x0, y0, x1, y1, paso=2.2, ang=-45)
+    e.rec(-b, -10, b, 10, f='fill=white')
+    for g in (1, -1): e.rec(*sorted((g * b, g * (b + 4)))[:1], -18.5, max(g * b, g * (b + 4)), 18.5, f='fill=white').rec(min(g * (b + 4), g * (b + 16)), -16, max(g * (b + 4), g * (b + 16)), 16, f='fill=white')
+    if planos:
+        for g in (1, -1): e.linea((g * (a + .45), -10), (g * (a + .45), 10), e='very thick', c=R)
+    else:
+        for g in (1, -1): e.linea((g * (a + .45), 10), (g * (a + .45), 38), e='very thick', c=R).linea((g * (a + .45), -10), (g * (a + .45), -38), e='very thick', c=R).fle((g * 54, 0), (g * (b + 17), 0), c=Z)
+        e.tex(34, 7, T, 'south west', Z)
+    e.fle((0, 64), (0, 40)).tex(3, 56, f'${kn(V)}$ kN', 'west', R)
+    for g in (1, -1): e.fle((g * 10.4, -60), (g * 10.4, -40), c=Z)
+    return e.tex(-14, -52, na[1], 'east').tex(3, 45, na[0], 'west') .out() if planos else e.out()
+
+
+def desgarro(lc, V, ancho=4.0):
+    e = E(ancho, -62, 62, 'desgarro llave'); b = lc + 11
+    e.linea((-45, -b), (45, -b)).zig((-45, -b), (-45, 26)).zig((45, -b), (45, 26)).zig((-45, 26), (45, 26)).cir(0, 0, 11)
+    e.linea((-11, 0), (-11, -b), e='thin', c=R).linea((11, 0), (11, -b), e='thin', c=R).fle((0, 20), (0, -10)).tex(4, 17, f'${kn(V)}$ kN', 'west', R)
+    return e.cota((45, -11), (45, -b), f'$l_c={lc:.0f}$', .35, c=R).out()

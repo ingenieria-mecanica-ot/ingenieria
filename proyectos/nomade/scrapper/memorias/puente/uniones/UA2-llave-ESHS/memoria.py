@@ -86,7 +86,7 @@ A = d.add
 
 # ======================================================================== 1. objeto
 A(r"""\section{Objeto, alcance y revisiones}
-Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de las dos mitades del puente en la unión central (UA-2). Hay dos llaves iguales, una por reticulado ($z=\pm750$ en el modelo estructural).
+Se verifica la llave superior que une las columnas 80$\times$80$\times$6.35 de las dos mitades del puente en la unión central (UA-2). Hay dos llaves iguales, una por reticulado ($z=\pm750$ en el modelo estructural).
 
 \begin{itemize}[nosep]
 \item La llave es una horquilla: la chapa ES (½″) sale de la columna de la mitad E y entra entre las dos chapas HS (2 × ¼″) que salen de la columna de la mitad H.
