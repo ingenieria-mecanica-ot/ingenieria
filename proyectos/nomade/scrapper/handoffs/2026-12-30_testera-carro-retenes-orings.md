@@ -17,3 +17,13 @@
 2. Revisar el criterio C-5 en las memorias de potencia, rueda-riel y sujeción de la barra del carro: cuenta la oblicuidad dos veces.
 3. La memoria 4 (garra) cita la U 500-42 para el F-36 con 345: corregir la cita a la U 500-503 en su próxima revisión.
 4. Lista «Por definir» del artefacto. Shigley informa 0.99 bajo la rueda y 0.97 en el chavetero del reductor, con la mayor oblicuidad en todas las vueltas; con la carga normal, 1.06 y 1.17.
+
+## Control del CAD de SolidWorks contra el cálculo (30 dic, tarde)
+
+**Resultado: la testera de `V_Actual` coincide con el cálculo.** STEP «Pistones - cilindros a 539» de G:, MD5 `1bb2b43afd377290a98dba9ee5d5cc87`. El de 639 no se leyó. Scripts en `cad-testera-propia/control-cad/`.
+
+- **Piezas propias:** cantidad, posición y forma iguales en las dos testeras. Las diferencias son los grabados del código, los radios de esquina, los radios de 1.5 del eje y los chaflanes de CQ2, de las chavetas y de las bocas de los retenes, todos pedidos en `LEEME.md`.
+- **Comerciales:** 10 retenes, 4 camisas, 8 O-rings, 8 rodamientos y 64 M12×40. Los 10 retenes tienen el labio con resorte hacia afuera del rodamiento.
+- **Choques:** ninguno real, tampoco con la estructura del carro. Aparecen solo roscas, el O-ring sin aplastar (552 mm³), la camisa y los ajustes sin juego.
+- **TRAMPA:** la intersección de OpenCascade da 0 cuando dos cilindros comparten eje y costura. Hay que correr una de las piezas 0.01 a 0.02 mm en los dos sentidos y tomar el menor valor.
+- **BR1-UT2 (placa de la diagonal soldada a la testera, 4 en el carro):** tiene dos agujeros Ø28 que eran el acceso a los bulones del bloque de rueda comprado, que ya no existe. En el STEP propio, además, quedaron del lado equivocado en `x < 0`. Sin ellos, la placa es idéntica a la BR1-UT1. Propuesta a Fede: sacarlos y usar una sola pieza, 8 iguales. Abierto.
