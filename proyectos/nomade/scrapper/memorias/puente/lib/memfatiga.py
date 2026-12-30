@@ -120,18 +120,15 @@ def _tension(r, fm):
 
 
 def _curvas(R, fm):
-    """Diagrama rango–ciclos (ap. 3) con los puntos verificados."""
-    X = lambda n: (math.log10(n) - 4.7) * 5.2; Y = lambda s: (math.log10(max(s, 5)) - math.log10(5)) * 3.0; cs = [c for c in ('B', 'C', 'E', 'F', 'G') if any(r['cat'] == c or (c == 'C' and r['cat'] == 'C2') for r in R.values())]
-    o = [r"\begin{figure}[H]\centering\begin{tikzpicture}[font=\scriptsize]", rf"\draw[black!40] ({X(5e4):.2f},0) rectangle ({X(1e7):.2f},{Y(600):.2f});"]
-    for n, l in ((1e5, '10^5'), (1e6, '10^6'), (1e7, '10^7')): o.append(rf"\draw[black!15] ({X(n):.2f},0)--({X(n):.2f},{Y(600):.2f}); \node[below] at ({X(n):.2f},0) {{${l}$}};")
-    for s in (5, 10, 20, 50, 100, 200, 500): o.append(rf"\draw[black!15] ({X(5e4):.2f},{Y(s):.2f})--({X(1e7):.2f},{Y(s):.2f}); \node[left] at ({X(5e4):.2f},{Y(s):.2f}) {{{s}}};")
-    prev = []
-    for c in cs:
-        o.append(r"\draw[thick,black!75] plot coordinates {" + ' '.join(f"({X(10 ** (4.7 + i * .05)):.3f},{Y(F.fsr(c, 10 ** (4.7 + i * .05))[0]):.3f})" for i in range(47)) + '};')
-        y = Y(F.fsr(c, 1e7)[0]); y += .28 if any(abs(y - z) < .25 for z in prev) else 0; prev.append(y); o.append(rf"\node[right] at ({X(1e7):.2f},{y:.2f}) {{{c}}};")
-    for r in R.values(): o.append(rf"\fill[red!75!black] ({X(r['n']):.2f},{Y(r['dS']):.2f}) circle (1.3pt);")
-    o.append(rf"\node[below=9pt] at ({X(7e5):.2f},0) {{Ciclos $n_{{SR}}$}}; \node[rotate=90] at ({X(5e4) - .95:.2f},{Y(55):.2f}) {{Rango de tensión [MPa]}};")
-    return '\n'.join(o) + "\n\\end{tikzpicture}\n\\caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación.}\\end{figure}\n"
+    """Diagrama rango–ciclos (ap. 3) con los puntos verificados, en pgfplots: una línea y una marca de leyenda por categoría."""
+    est = {'B': 'solid', 'C': 'densely dashed', 'E': 'dashdotted', 'F': 'densely dotted', 'G': 'loosely dashed'}
+    cs = [c for c in est if any(r['cat'] == c or (c == 'C' and r['cat'] == 'C2') for r in R.values())]; q = [10 ** (4.7 + i * .05) for i in range(47)]
+    o = [r"\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[width=0.74\linewidth,height=7.2cm,xmode=log,ymode=log,xmin=5e4,xmax=1e7,ymin=5,ymax=600,"
+         r"ytick={5,10,20,50,100,200,500},yticklabels={5,10,20,50,100,200,500},grid=major,grid style={black!12},tick label style={font=\small},label style={font=\small},"
+         r"xlabel={Ciclos $n_{SR}$},ylabel={Rango de tensión (MPa)},legend style={at={(1.03,1)},anchor=north west,draw=none,font=\small,cells={anchor=west}}]"]
+    for c in cs: o.append(rf"\addplot[thick,{est[c]}] coordinates {{" + ' '.join(f"({n:.0f},{F.fsr(c, n)[0]:.2f})" for n in q) + rf"}}; \addlegendentry{{Categoría {c}}}")
+    o.append(r"\addplot[only marks,mark=*,mark size=1.6pt,bad] coordinates {" + ' '.join(f"({r['n']:.0f},{max(r['dS'], 5):.2f})" for r in R.values()) + r"}; \addlegendentry{Puntos verificados}")
+    return '\n'.join(o) + "\n\\end{axis}\\end{tikzpicture}\n\\caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\\end{figure}\n"
 
 
 def sensibilidad(nombre, fm):
@@ -146,7 +143,7 @@ def sensibilidad(nombre, fm):
 def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
     ctl = {k: r for k, r in R.items() if r.get('control')}; R = {k: r for k, r in R.items() if k not in ctl}
     L = sorted(R.items(), key=lambda z: -z[1]['U']) + sorted(((k + ' (control)', r) for k, r in ctl.items()), key=lambda z: -z[1]['U'])
-    s = r"""\section{Verificación a fatiga}\label{sec:fat}
+    s = r"""\needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
 \item Rige AISC 360-22, apéndice 3; ISO 5049-1 §7 va como control. \hfill\textit{Decisión interna D-122}
@@ -185,7 +182,7 @@ def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
 
 RAIZ = r"""\item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
 """
-SIN = r"""\section{Verificación a fatiga}\label{sec:fat}
+SIN = r"""\needspace{24\baselineskip}\section{Verificación a fatiga}\label{sec:fat}
 Por el modelo estructural no pasa ninguna fuerza por esta unión: no hay rango de tensión cíclico que verificar (AISC 360-22, apéndice 3, 3.1). La carga mínima usada en la verificación a resistencia es estática.
 """
 

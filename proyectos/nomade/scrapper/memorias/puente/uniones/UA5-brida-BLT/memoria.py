@@ -335,8 +335,8 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 
 """)
     Fb = t_rec['Fb']
-    A(tabla(r'Barra & $F_X$ & $F_Y$ & $F_Z$', [f"{n_} & {kn1(Fb[k][0])} & {kn1(Fb[k][1])} & {kn1(Fb[k][2])}" for n_, k in (('Cordón inferior', 'cordon'), ('Diagonal Pratt', 'pratt'), ('Cruz de piso', 'cruz'))]
-            + [r'\midrule \textbf{Suma} $\mathbf{F}$ & ' + ' & '.join(kn1(x) for x in F)], '@{}lrrr@{}', 'Fuerza de cada barra sobre la brida (kN, ejes del modelo) en ' + comb(t_rec) + r'. $X$: eje del puente; $Y$: vertical; $Z$: lateral. Origen: Modelo estructural.'))
+    A(tabla(r'Barra & $F_X$ & $F_Y$ & $F_Z$', [f"{n_} & {'$'+kn1(Fb[k][0])+'$'} & {'$'+kn1(Fb[k][1])+'$'} & {'$'+kn1(Fb[k][2])+'$'}" for n_, k in (('Cordón inferior', 'cordon'), ('Diagonal Pratt', 'pratt'), ('Cruz de piso', 'cruz'))]
+            + [r'\midrule \textbf{Suma} $\mathbf{F}$ & ' + ' & '.join('$'+kn1(x)+'$' for x in F)], '@{}lrrr@{}', 'Fuerza de cada barra sobre la brida (kN, ejes del modelo) en ' + comb(t_rec) + r'. $X$: eje del puente; $Y$: vertical; $Z$: lateral. Origen: Modelo estructural.'))
     rx, ry, rz = 172.75, None, None
     A(paso('Fuerza normal y cortes en la placa G', al(rf"N &= |F_X| = \boxed{{{kN(fp['N'])}}}\quad\text{{(separa la placa de la base)}}", rf"V_u &= F_Z = \boxed{{{kN(fp['Vt'][0])}}},\qquad V_v = F_Y = \boxed{{{kN(fp['Vt'][1])}}}"),
            'Equilibrio; Modelo estructural', 'La fuerza de las tres barras se separa en la dirección perpendicular a la placa y en las dos del plano de la placa.'))
@@ -357,7 +357,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            'Supuesto S-UA5-04', r'La suma de tracciones de los bulones, menos el empuje de la base en las dos filas comprimidas, tiene que dar la fuerza de las barras. $y_v$ e $y_u$ son las distancias a la fila comprimida.'))
 
     # ================================================================ 6. verificaciones
-    A(r"\section{Verificaciones de resistencia}")
+    A(r"\needspace{22\baselineskip}\section{Verificaciones de resistencia}")
     pu = np.array([p[0] for p in Gm['pernos']]); pv = np.array([p[1] for p in Gm['pernos']])
     i = t_rec['i']; T = np.array(fp['T']); Vb = np.array(fp['V'])
     nu = NU[t_rec['caso']]
@@ -371,7 +371,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            al(r"T_i &= \frac{N}{8} + \frac{|M_u|\,y_{v,i}}{\sum y_v^2} + \frac{|M_v|\,y_{u,i}}{\sum y_u^2}",
               rf"T_{{{i+1}}} &= \frac{{{fm(fp['N']/1e3,2)}}}{{8}} \\ &\quad + \frac{{{fm(abs(fp['Mloc'][1])/1e6,3)}\cdot10^3\cdot{fm(yv[i],1)}}}{{{fm((yv**2).sum(),0)}}} \\ &\quad + \frac{{{fm(abs(fp['Mloc'][2])/1e6,3)}\cdot10^3\cdot{fm(yu[i],1)}}}{{{fm((yu**2).sum(),0)}}} = \boxed{{{kN(T[i],2)}}}"),
            'Supuesto S-UA5-04', 'Distancias medidas desde la fila extrema comprimida en cada dirección.',
-           fig=pictograma_pernos(T, Vb, i)))
+           fig=G_.tracciones(Gm['pernos'], T, i, 5.4)))
     A(paso('Resistencia a tracción',
            al(r"\phi R_n &= \phi\,F_{nt}\,A_b = 0{,}75\cdot750\cdot314{,}2 = \boxed{" + kN(phiRnt) + "}",
               rf"U &= \frac{{T_i}}{{\phi R_n}} = \boxed{{{fm(t_rec['dcr'],3)}}}\quad(\text{{sin }}\phi:\ {fm(t_rec['dcr']*K.PHI,3)}),\qquad n = \frac{{R_n}}{{T_i/\nu}} = {fm(phiRnt/K.PHI/(T[i]/nu),1)}"),
@@ -458,10 +458,10 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
               r"M_f &= \boxed{" + kNm(rf_['dem'], 3) + "}", capeq,
               rf"U &= \frac{{M_f}}{{\phi M_n}} = \boxed{{{fm(rf_['dcr'],3)}}}\quad(\text{{sin }}\phi:\ {fm(rf_['dcr']*0.9,3)}),\qquad n = {fm(NU[rf_['caso']]/(rf_['dcr']*0.9),2)}"),
            'AISC 360-22 F11 (F11-1: $Z=1{,}5\\,S$); I-UA5-05; Supuesto S-UA5-04',
-           fig=G_.linea_flex(Gm['pernos'], lin, rf_['beff'], rf_['bmax']), exp='Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\\prime}$: AISC DG 24, notación de la palanca.'))
+           fig=G_.linea_flex(Gm['pernos'], lin, rf_['beff'], rf_['bmax'], rf_['ini']), exp='Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\\prime}$: AISC DG 24, notación de la palanca.'))
     sgp = rf_['sig'][lin]; bp = rf_['bmax'] - 10; Vf = rf_['dem'] / bp
-    A(paso('Diagramas de la franja', al(rf"V &= \textstyle\sum T_i = \frac{{M_f}}{{b'}} = \frac{{{fm(rf_['dem']/1e3, 0)}}}{{{fm(bp, 0)}}} = {kN(Vf)},\qquad M_{{máx}} = M_f = {kNm(rf_['dem'], 3)}"), 'Cuerpo libre de la franja',
-           'La franja es una ménsula empotrada en la cara del cordón. Los bulones de la franja están a la misma distancia de la cara del tubo. El corte es constante entre ellos y el empotramiento; el momento crece hasta la cara del tubo.', fig=G_.voladizo(Vf, bp, rf_['dem'], 4.8)))
+    A(paso('Diagramas de la franja', al(rf"|V| &= \textstyle\sum T_i = \frac{{M_f}}{{b'}} = \frac{{{fm(rf_['dem']/1e3, 0)}}}{{{fm(bp, 0)}}} = {kN(Vf)},\qquad M_{{máx}} = M_f = {kNm(rf_['dem'], 3)}"), 'Cuerpo libre de la franja',
+           'La franja es una ménsula empotrada en la cara del cordón. Los bulones de la franja están a la misma distancia de la cara del tubo. El corte es constante entre ellos y el empotramiento; el momento crece hasta la cara del tubo. Signos: $dM/dx = V$.', fig=G_.voladizo(Vf, bp, rf_['dem'], 4.8)))
     A(paso('Tensión en el espesor de la placa', al(rf"\sigma &= \frac{{6\,M_f}}{{b_{{ef}}\,(t^G)^2}} = \frac{{6\cdot{fm(rf_['dem']/1e3, 0)}\cdot10^3}}{{{fm(rf_['beff'], 0)}\cdot12.7^2}} = \boxed{{{fm(sgp, 1)}\MPa}}"), 'Resistencia de materiales',
            'Tensión en la cara de la placa con reparto elástico (izquierda). La norma admite llegar al reparto plástico (derecha), que es el que usa la resistencia de arriba.', fig=G_.espesor(sgp, 235)))
     rn = {k: E[k]['todas'] for k in ('nerv_placa', 'nerv_metal', 'nerv_cordon', 'nerv_corte_pared', 'nerv_pared')}
@@ -510,8 +510,8 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            fig=G_.pared(r['dem'] / (n['Lz'] / 2))))
     r = E['nerv_sec']['todas']; s_, ta = r['sig'], r['tau']; W_ = n['t'] * n['Lz']**2 / 6; Aw = n['t'] * n['Lz']; c_, rad, ang = principales(s_, ta)
     A(ch(f"Nervio G3 {LN[r['linea']]}: sección junto al cordón", comb(r), kNm(r['dem'], 3), kNm(r['cap'], 3), r['dcr']))
-    A(paso('Diagramas del nervio', al(rf"V &= F_z = {kN(r['Fz'])},\qquad M = {kNm(r['Mn'], 3)}"), 'Cuerpo libre del nervio', 'El nervio trabaja como una ménsula empotrada en el cordón: los bulones tiran a la distancia media $M/F_z$ de la cara del tubo.',
-           fig=G_.voladizo(r['Fz'], r['Mn'] / r['Fz'], r['Mn'], 5.0)))
+    A(paso('Diagramas del nervio', al(rf"|V| &= F_z = {kN(r['Fz'])},\qquad M = {kNm(r['Mn'], 3)}"), 'Cuerpo libre del nervio', 'El nervio trabaja como una ménsula empotrada en el cordón: los bulones tiran a la distancia media $M/F_z$ de la cara del tubo. Signos: $dM/dx = V$.',
+           fig=G_.voladizo(r['Fz'], r['Mn'] / r['Fz'], r['Mn'], 5.0, 'cordón', 'placa G', 'nervio')))
     A(paso('Tensiones en los puntos de la sección', al(rf"\sigma_A &= \frac{{M}}{{t\,L_z^2/6}} = \frac{{{fm(r['Mn']/1e6, 3)}\cdot10^6}}{{{fm(W_, 0)}}} = \boxed{{{fm(s_, 1)}\MPa}}", rf"\tau &= \frac{{F_z}}{{t\,L_z}} = \frac{{{fm(r['Fz']/1e3, 1)}\cdot10^3}}{{{fm(Aw, 0)}}} = \boxed{{{fm(ta, 1)}\MPa}}"),
            'Resistencia de materiales; $L_z=110$ mm, $t=12.7$ mm', 'Sección pegada al cordón, con reparto elástico. En los extremos A y B la flexión es máxima, con signo contrario; el corte se toma parejo en todo el largo, y se suma en A del lado seguro.', fig=G_.seccion_nervio(s_, ta)))
     A(paso('Tensiones principales en A', al(rf"\sigma_1,\ \sigma_2 &= \frac{{\sigma_A}}{{2}} \pm \sqrt{{\left(\frac{{\sigma_A}}{{2}}\right)^2+\tau^2}} = {fm(c_, 1)} \pm {fm(rad, 1)}", rf"\sigma_1 &= \boxed{{{fm(c_+rad, 1)}\MPa}},\quad \sigma_2 = {fm(c_-rad, 1)}\MPa", rf"\tau_{{máx}} &= {fm(rad, 1)}\MPa,\qquad \theta = {fm(ang, 1)}^\circ"),
@@ -527,7 +527,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
               r"\phi M_n &= 0{,}90\,F_y^{UT}\frac{b_{ef}(t^{UT})^2}{4} = 0{,}90\cdot345\cdot\frac{" + fm(ru['beff'], 0) + r"\cdot31{,}75^2}{4} = " + kNm(ru['cap'], 2) + rf",\qquad U = \boxed{{{fm(ru['dcr'],3)}}}"),
            'AISC 360-22 F11; I-UA5-05',
            exp='La base trabaja en voladizo entre su filete contra la testera y la primera fila de bulones.',
-           fig=G_.voladizo(ru['dem'] / ru['e'], ru['e'], ru['dem'], 4.6)))
+           fig=G_.voladizo(ru['dem'] / ru['e'], ru['e'], ru['dem'], 4.6, 'filete')))
     # barrido
     rb = E['barrido']['todas']
     A(ch('Base UT: barrido de la rosca', comb(rb), kN(rb['dem']), kN(rb['cap']), rb['dcr']))

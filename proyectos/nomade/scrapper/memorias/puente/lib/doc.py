@@ -151,7 +151,10 @@ def compilar_tex(doc, carpeta, nombre):
     err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
     if not err:
         mal, avi = control_memoria.control_archivo(carpeta / f'{nombre}.tex'); print(f'{nombre}: ' + (f'NO CUMPLE la forma ({len(mal)})' if mal else 'cumple la forma'), *mal[:12], *avi[:3], sep='\n   ')
-    if esquemas.AVISOS: print('   rótulos a revisar:', esquemas.AVISOS[:12])
+    pisa = [x for x in esquemas.AVISOS if x[2] == 'pisa']; sobre, lam = esquemas.control_imagen() if esquemas.FIGS else ([], None)
+    print(f'   esquemas: {len(esquemas.FIGS)} dibujos; rótulos sobre líneas: {sobre or "ninguno"}; rótulos encimados: {pisa or "ninguno"}; lámina: {lam}/ctl_b.pdf')
+    if pisa or sobre: err = err + [f'esquemas con rótulos superpuestos: {len(pisa) + len(sobre)}']
+    esquemas.FIGS.clear(); esquemas.AVISOS.clear()
     for ext in ('aux', 'log', 'out', 'toc'):
         (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
     return rc.returncode, err

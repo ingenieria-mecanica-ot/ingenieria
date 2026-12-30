@@ -205,7 +205,7 @@ def flex_G(T):
         bm = float(b[m].max())
         beff = min(L, 2 * bm * lej.sum(), float(np.ptp(otra[lej])) + 2 * bm)
         c1 = (EJE_V if nom in ('adentro', 'afuera') else 0.0); f0, f1 = c1 - BT / 2, c1 + BT / 2       # la línea no pasa del largo de la cara del cordón
-        med = float(otra[lej].mean()); beff = min(beff, max(0.0, min(med + beff / 2, f1) - max(med - beff / 2, f0)))
+        med = float(otra[lej].mean()); ini = max(med - beff / 2, f0); beff = min(beff, max(0.0, min(med + beff / 2, f1) - ini))
         if nom in RIB:
             S = modulo(beff, G['tG'], RIB[nom][1], 12.7)
             cap = 0.9 * FY_G * S; tipo = 'nervio'
@@ -215,7 +215,7 @@ def flex_G(T):
         dcr = Mf / cap
         todas[nom] = Mf / cap * 0.9 * FY_G * (1 if tipo == 'nervio' else 1.5)      # tensión elástica M/S, para fatiga
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
+            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, ini=float(ini), bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
     best['sig'] = todas
     return best
 

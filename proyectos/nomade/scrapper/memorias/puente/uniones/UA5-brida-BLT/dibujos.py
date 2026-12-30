@@ -23,7 +23,9 @@ def tracciones(P, T, i, ancho=5.0):
     e = frente(P, ancho, 'tracciones', m=25)
     for k, (u, v) in enumerate(P):
         c = R if k == i else N
-        e.cir(u, v, 11, f=f'fill={c}!{40 if k == i else 0}', c=c).tex(u, v - 13 if v < 0 else v + 13, kn(T[k]), 'north' if v < 0 else 'south', c, f=True, libre=True)
+        e.cir(u, v, 11, f=f'fill={c}!{40 if k == i else 0}', c=c)
+        if abs(u) < BC: e.tex(u, v + (13 if v < 0 else -13), kn(T[k]), 'south' if v < 0 else 'north', c)        # fila de afuera: rótulo hacia adentro, lejos del borde
+        else: e.tex(u, v - 13 if v < 0 else v + 13, kn(T[k]), 'north' if v < 0 else 'south', c)
     return e.out()
 
 
@@ -34,8 +36,8 @@ def giro(P, N_, Mu, dv, ancho=5.0, T=None):
     e.linea((0, EV + BC), (75, EV + BC)).linea((0, EV - BC), (75, EV - BC)).zig((75, EV - BC), (75, EV + BC))
     e.linea((-60, piv), (-60, -piv), e='very thin', c=Z); tm = {v: sum(t for (_, w), t in zip(P, T) if w == v) for v in vs}; tx = max(tm.values())   # tracción real de cada fila, con N incluida
     for v in vs: x = 80 * tm[v] / tx; e.eje((-55, v), (12, v)); (x > 2 and e.fle((-60, v), (-60 - x, v), c=Z))
-    e.fle((-85, piv), (-48, piv), '$C_u$', Z).fle((80, EV), (135, EV), f'').tex(138, EV, f'$N={kn(N_)}$ kN', 'west', R)
-    e.mom(100, EV, 62, 50 * g, -50 * g, '', R).tex(118, EV + 62, f'$|M_u|={abs(Mu) / 1e6:.2f}$ kN·m', 'south', R).tex(-100, -piv + 6 * g, '$T_i$', 'south' if g > 0 else 'north', Z)
+    e.fle((-90, piv - 18 * g), (-48, piv - 18 * g), '$C_u$', Z).fle((80, EV), (185, EV)).tex(190, EV, f'$N={kn(N_)}$ kN', 'west', R)
+    e.mom(100, EV, 62, 50 * g, -50 * g, '', R).tex(150, EV + 62, f'$|M_u|={abs(Mu) / 1e6:.2f}$ kN·m', 'south', R).tex(-100, -piv + 6 * g, '$T_i$', 'south' if g > 0 else 'north', Z)
     e.cota((0, piv), (0, -piv), f'{2 * abs(piv):.0f}', -.55 if g > 0 else .55)
     return e.out()
 
@@ -46,12 +48,12 @@ def bulon(T=None, V=None, lg=False, area=None, ancho=4.4, rosca=False, nom='bulo
     e.rer(-50, 0, -10, 12.7, paso=2.4).rer(10, 0, 50, 12.7, paso=2.4).rer(-50, -31.75, -10, 0, ang=-45, paso=2.4).rer(10, -31.75, 50, 0, ang=-45, paso=2.4)
     e.rec(-18.5, 12.7, 18.5, 16.8, e='thin').rec(-16, 16.8, 16, 29.3).rec(-10, -28.2, 10, 16.8, f='fill=white')
     for y in range(-27, 0, 3): e.linea((-10, y), (-8, y + 1.5), (-10, y + 3), e='very thin').linea((10, y), (8, y + 1.5), (10, y + 3), e='very thin')
-    e.eje((0, -40), (0, 38)).tex(52, 6, 'G', 'west').tex(52, -16, 'UT', 'west')
-    if T: e.fle((0, 31), (0, 60), f'$T={kn(T)}$ kN', a_='west') if False else e.fle((0, 30), (0, 56)).tex(4, 50, f'$T={kn(T)}$ kN', 'west', R)
-    if V: e.fle((-62, 6.3), (-51, 6.3)).tex(-60, 18, f'$V={kn(V)}$ kN', 'west', R).fle((62, -24), (51, -24))
+    e.eje((0, -40), (0, 38)).tex(52, 6, 'G', 'west').tex(52, -11, 'UT', 'west')
+    if T: e.fle((0, 30), (0, 56)).tex(4, 50, f'$T={kn(T)}$ kN', 'west', R)
+    if V: e.fle((-62, 6.3), (-51, 6.3)).tex(-64, 6.3, f'$V={kn(V)}$ kN', 'east', R).fle((62, -26), (51, -26))
     if lg: e.cota((-18.5, 0), (-18.5, 16.8), '$l_g=16.8$', .75, c=R, lado='b')
     if area: e.linea((-12, 0), (12, 0), e='very thick', c=R).ref((8, 0), (30, 40), area, c=R)
-    if rosca: e.linea((-10, -27.7), (-10, -4), e='very thick', c=R).linea((10, -27.7), (10, -4), e='very thick', c=R).cota((-10, -27.7), (-10, -4.4), rosca, 1.1, c=R)
+    if rosca: e.linea((-10, -27.7), (-10, -4), e='very thick', c=R).linea((10, -27.7), (10, -4), e='very thick', c=R).cota((-50, -27.7), (-50, -4.4), rosca, .3, c=R)
     return e.out()
 
 
@@ -66,7 +68,7 @@ def corte(P, Vu, Vv, i, Vt, ancho=5.0):
 def apriete(Tb, V, ancho=4.4):
     """Rozamiento: el pretensado aprieta las dos chapas y la fuerza tira en el plano."""
     e = E(ancho, -75, 75, 'apriete'); e.rer(-45, 0, 45, 12.7).rer(-45, -31.75, 45, 0, ang=-45)
-    e.fle((0, 40), (0, 14), f'$T_b={Tb:.0f}$ kN', Z).fle((0, -58), (0, -33), c=Z).fle((-70, 6.3), (-47, 6.3)).tex(-72, 18, f'$V={kn(V)}$ kN', 'west', R)
+    e.fle((0, 40), (0, 14), f'$T_b={Tb:.0f}$ kN', Z).fle((0, -58), (0, -33), c=Z).fle((-70, 6.3), (-47, 6.3)).tex(-72, 6.3, f'$V={kn(V)}$ kN', 'east', R)
     e.linea((-45, 0), (45, 0), e='very thick', c=R).ref((38, 0), (52, -14), r'$\mu$', c=R); return e.out()
 
 
@@ -80,15 +82,14 @@ def borde(P, i, lc, d, ancho=4.0):
 
 def seccion_g(P, Vt, ancho=4.6):
     """Sección bruta de la placa G que toma el corte."""
-    e = frente(P, ancho, 'seccion', m=30); e.linea((U0 - 12, 40), (U1 + 12, 40), e='very thick', c=R).cota((U0, V0), (U1, V0), '300', -.35).fle((-105, -20), (-105, -20 + (45 if Vt[1] > 0 else -45)), f'').tex(-100, -45, f'${kn(math.hypot(*Vt), 1)}$', 'west', R, f=True, libre=True)
+    e = frente(P, ancho, 'seccion', m=30); e.linea((U0 - 12, 40), (U1 + 12, 40), e='very thick', c=R).cota((U0, V0), (U1, V0), '300', -.35).fle((U1 + 14, 25 if Vt[1] < 0 else -20), (U1 + 14, -20 if Vt[1] < 0 else 25)).tex(U1 + 20, 2, f'${kn(math.hypot(*Vt), 1)}$ kN', 'west', R)
     return e.out()
 
 
-def linea_flex(P, lin, beff, bmax, ancho=4.8):
+def linea_flex(P, lin, beff, bmax, ini, ancho=4.8):
     """Franja de la placa G fuera de la cara del cordón, con su ancho eficaz."""
     e = frente(P, ancho, 'linea', m=45); h = lin in ('abajo', 'arriba'); s = -1 if lin in ('abajo', 'afuera') else 1; c = (EV + s * BC) if h else s * BC
-    fila = [p for p in P if abs((p[1] if h else p[0]) - c - s * bmax) < .5]; m = float(np.mean([p[0] if h else p[1] for p in fila]))
-    a, b = m - beff / 2, m + beff / 2; f = V0 if lin == 'abajo' else V1 if lin == 'arriba' else U0 if lin == 'afuera' else U1
+    a, b = ini, ini + beff; f = V0 if lin == 'abajo' else V1 if lin == 'arriba' else U0 if lin == 'afuera' else U1
     q = [(a, c), (b, c), (b, f), (a, f)] if h else [(c, a), (c, b), (f, b), (f, a)]
     e.macizo(q, R, .18).linea(q[0], q[1], e='very thick', c=R)
     if h: e.cota((a, f), (b, f), f'$b_{{ef}}={beff:.0f}$', -.35 if s < 0 else .35, c=R)
@@ -96,18 +97,18 @@ def linea_flex(P, lin, beff, bmax, ancho=4.8):
     return e.out()
 
 
-def voladizo(T, b, M, ancho=5.2):
-    """Franja en voladizo desde la cara del cordón: carga, corte y momento."""
-    c = [(0, 0), (0, T / 1e3), (b, T / 1e3), (b, 0)]; m = [(0, 0), (0, M / 1e6), (b, 0)]
-    return diagramas([('corte', 'kN', c), ('flector', 'kN·m', m)], ancho, 'voladizo', [(0, 'cara'), (b, 'bulones')])
+def voladizo(T, b, M, ancho=5.2, apoyo='cara del cordón', carga='bulones', pieza='franja'):
+    """Ménsula desde la cara del cordón: carga, corte y momento. Convención: dM/dx = V, con la carga hacia arriba en la punta."""
+    v = [(0, 0), (0, -T / 1e3), (b, -T / 1e3), (b, 0)]; m = [(0, 0), (0, M / 1e6), (b, 0)]
+    return diagramas([('V', 'kN', v), ('M', 'kN·m', m)], ancho, 'voladizo', [(0, apoyo), (b, carga)], dict(apoyo='izq', cargas=[(b, f'${kn(T)}$ kN', 1)], nombre=pieza))
 
 
-def espesor(sig, fy, ancho=4.4):
-    """Distribución elástica y plástica de la tensión en el espesor."""
-    e = E(ancho, -75, 75, 'espesor'); e.rer(-52, -20, -36, 20, paso=2.4)
-    e.linea((-14, -26), (-14, 26), e='thin').macizo([(-14, 0), (-14, 20), (14, 20)], R, .2).macizo([(-14, 0), (-14, -20), (-42 + 0, -20)] if False else [(-14, 0), (-14, -20), (-30, -20)], Z, .2).linea((-30, -20), (14, 20), c=R)
-    e.tex(-14, 27, f'${sig:.0f}$ MPa', 'south', R).tex(-12, -28, 'elástica', 'north')
-    e.linea((44, -26), (44, 26), e='thin').macizo([(44, 0), (44, 20), (66, 20), (66, 0)], R, .2).macizo([(44, 0), (44, -20), (24, -20), (24, 0)], Z, .2).tex(58, 21, f'$F_y={fy:.0f}$', 'south').tex(46, -28, 'plástica', 'north').cota((-52, -20), (-52, 20), '12.7', .3)
+def espesor(sig, fy, ancho=5.0):
+    """Distribución de la tensión en el espesor: elástica (la que hay) y plástica (la que resiste)."""
+    e = E(ancho, -78, 132, 'espesor'); e.rer(-66, -20, -50, 20, paso=2.4).cota((-66, -20), (-66, 20), '12.7', .3)
+    e.macizo([(0, 0), (0, 20), (28, 20)], R, .2).macizo([(0, 0), (0, -20), (-28, -20)], Z, .2).linea((0, 20), (28, 20), (-28, -20), (0, -20), e='semithick').linea((0, -23), (0, 23), e='thin')
+    e.macizo([(92, 0), (92, 20), (120, 20), (120, 0)], R, .2).macizo([(92, 0), (92, -20), (64, -20), (64, 0)], Z, .2).linea((92, 20), (120, 20), (120, 0), (64, 0), (64, -20), (92, -20), e='semithick').linea((92, -23), (92, 23), e='thin')
+    e.tex(16, 24, f'${sig:.0f}$ MPa', 'south', R).tex(106, 24, f'$F_y={fy:.0f}$ MPa', 'south', R).tex(0, -27, 'elástica', 'north').tex(92, -27, 'plástica', 'north')
     return '% esq:tensiones\n' + e.out()
 
 
