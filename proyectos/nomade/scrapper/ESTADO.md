@@ -18,7 +18,7 @@
 | Uso | Corrida | Dónde |
 |---|---|---|
 | Puente completo | **V27** (29 dic, D-156): V26 con el carro igual a la V18 (travesaño, 50×50 de 4.75 mm, G5 y G6 articuladas de costado). El puente no cambia: usos dentro de ±0.02. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v27/RESULTADOS.md` |
-| Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V26** (D-TR70). Con V27 la reacción máxima en rueda pasa de 149.2 a 149.3 kN | V26 en `RISA\_Archivo\V26` |
+| Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V28 Pistón** (30 dic), con la testera propia del carro | `memorias/_cargas-v28/` |
 | Carro del redler solo | **V18 Articulada**, variante pistones (29 dic, D-156); la rígida es control. La variante con tensores quedó descartada por ahora (D-CR35); su última corrida propia es la V16. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
    Pendiente: reemitir las memorias del puente con V27 y las del carro con V18. Largueros del carro (M490): 0.85 con pistones.
@@ -49,9 +49,9 @@
 ## 3. Testera y traslación del puente
 
 - **Definido:** testera comercial de 80 t; 4 ruedas SAE 1045 con banda Ø250; 4 motores TEM de 7,5 HP con caja 1:30, variador y encoder, sin freno mecánico (D-TR21). Todo comprado. El puente avanza mientras el redler excava (D-TR22).
-- **Rueda sobre el riel A75** (`rueda-riel-puente/rev-7`): carga máxima 0.74; desgaste 0.96 con Rm 570 MPa. Verifica los 5 años (D-TR70).
-- **Motores** (`motores-traslacion-puente/rev-3`): par 0.43 y adherencia 0.56.
-- **Tope de fin de vía** (`topes-fin-via-puente/rev-3`): 46.6 kN, uso 0.98.
+- **Rueda sobre el riel A75** (`rueda-riel-puente/rev-8`): carga máxima 0.75; desgaste 0.97 con Rm 570 MPa. Verifica los 5 años. Presión de Hertz 676 MPa (informativo).
+- **Motores** (`motores-traslacion-puente/rev-4`): par 0.43 y adherencia 0.56.
+- **Tope de fin de vía** (`topes-fin-via-puente/rev-4`): 46.9 kN, uso 0.98.
 - **Distancia entre ruedas:** 2594 mm, como el CAD (D-TR67). Ya está así en la V26.
 - **Garra antivuelco:** eliminada (D-TR68).
 - **Falta:** confirmar el modelo del reductor con la foto de la chapa (S-M05).
@@ -59,17 +59,17 @@
 ## 4. Vía del puente (piso)
 
 - **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
-- **Vía** (`via-puente/rev-7`): con durmiente cada 350 mm, tosca 0.91 y riel 0.87; cada 300 mm, 0.82 y 0.84. El empuje lateral sobre el durmiente queda fuera de la memoria.
+- **Vía** (`via-puente/rev-8`): con durmiente cada 350 mm, tosca 0.92 y riel 0.88; cada 300 mm, 0.82 y 0.84. El empuje lateral sobre el durmiente queda fuera de la memoria. La memoria usa el modelo de vía de D-TR8; falta decidir si se rehace con una cuenta cerrada.
 - **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
 
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
-- **Desactualizadas (Fede, 29 dic):** las memorias de garra, motores y rueda–riel del carro no corresponden a la testera propia; hay que rehacerlas, junto con la del tope de fin de carrera. Hay un aviso en la carpeta de PDF de `10.04-Carro Redler`, que se saca al rehacerlas.
-- **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0.57 y desgaste 0.68. Alternativa FORVIS: 0.45 y 0.53. **Las ruedas Demag salen del diseño (D-RG7).** Desde el 28 dic la testera se diseña completa en el departamento (D-CR24): cabezal integrado, rueda Ø200, chaveta (D-CR25). Memoria `memorias/testera-carro/rev-0/`, **el PDF tiene errores, se rehace**. Montaje del motor: B descartada (D-CR27); propuesta vigente, F2T3 de eje hueco con brida y 4 bujes de goma, y conjunto de rueda que entra armado por abajo (`handoffs/2026-12-28_testera-carro-brida-y-bujes.md`). Espera el visto bueno de Fede.
-- **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0.75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0.49.
-- **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0.78. **Garra antivuelco** (`garra-carro/rev-0`): 0.59.
-- **Motores** (`potencia-traslacion-carro/rev-0`): 2 motorreductores Lentax F2T3 de 1,5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Par 0.80 y adherencia 0.37 (al excavar).
+- **Memorias rehechas el 30 dic** con la testera propia, el KL2 y RISA V28, en el formato con esquemas: rueda–riel, motores, sujeción de la barra, topes de ⅝″ y tope de fin de carrera. La garra se verifica en `testera-carro`; `garra-carro/rev-0` queda retirada.
+- **Rueda propia Ø200, 262 BHN** (`rueda-riel-carro/rev-6`): CMAA 70 0.78; control FEM 0.77. Presión de Hertz 593 MPa: la barra de SAE 1045 se marca antes que la rueda (informativo).
+- **Sujeción de la barra** (`sujecion-barra-carro/rev-1`): tope-grapa con 3 M12, uso 0.75. Topes ⅝″ (`topes-barra-rodadura/rev-3`): 0.61.
+- **Tope de fin de carrera** (`tope-fin-carro/rev-1`): 0.79; la rueda queda 221 mm antes del final de la barra.
+- **Motores** (`potencia-traslacion-carro/rev-1`): 2 motorreductores Lentax KL2 de 1.5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Potencia 0.80, par 0.61 y adherencia 0.36 (al excavar).
 - **Falta:** fijación de la garra a la testera (S-042). Con la testera propia terminada hay que rehacer también la memoria rueda–riel (hoy con rueda Demag), la de motores (hoy con F2T3; Fede sigue con el KL2) y la posición de la rueda en el tope de fin de carrera. La barra la agujerea el taller (S-SB01, cerrado).
 
 ## 6. Carro del redler y contrapeso
