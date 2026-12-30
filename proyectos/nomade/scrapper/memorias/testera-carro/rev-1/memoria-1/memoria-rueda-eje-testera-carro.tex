@@ -257,7 +257,7 @@ Verificación & DCR & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & \cumple\\
 \textbf{Extracción de la rueda: tracción de los 4 M10} & 0.79 & \cumple\\
 Eje: resistencia con la rueda patinando & 0.76 & \cumple\\
-Eje: resistencia con el mayor empuje & 0.75 & \cumple\\
+Eje: resistencia con el par y el empuje de cada rueda & 0.75 & \cumple\\
 Eje: control en el escalón Ø60 a Ø50 & 0.75 & \cumple\\
 Eje: control en el chavetero del reductor & 0.78 & \cumple\\
 Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & \cumple\\
@@ -495,7 +495,7 @@ Cubo de la rueda: calado con la interferencia máxima & 0.54 & 2.8 & \cumple\\
 Rueda: flexión de la pestaña por el empuje lateral & 0.37 & -- & \cumple\\
 Extracción de la rueda: barrido de la rosca en el cubo & 0.23 & 5.8 & \cumple\\
 Eje: resistencia con la rueda patinando & 0.76 & 6.6 & \cumple\\
-Eje: resistencia con el mayor empuje & 0.75 & 6.6 & \cumple\\
+Eje: resistencia con el par y el empuje de cada rueda & 0.75 & 6.6 & \cumple\\
 Eje: torsión más corte con la rueda patinando & 0.69 & 7.3 & \cumple\\
 Eje: fatiga bajo la rueda & 0.68 & -- & \cumple\\
 Eje: fatiga en el hombro del rodamiento & 0.55 & -- & \cumple\\
@@ -556,7 +556,7 @@ Centrado & 8 & M508 & 1.50 & 68.28 & 6.77 & 3.99 & punta del eje\\
 \subsection{Fuerzas del motorreductor sobre el eje}
 El KL2 se toma del eje, por su eje hueco, y del soporte abulonado al cajón. Al quedar tomado en dos lugares, el soporte y el eje se empujan entre sí cuando la rueda se carga, y esa fuerza no sale de la estática. El KL2 además va apretado al eje por la arandela de la punta, y una parte del empuje lateral pasa por él al soporte. Todo se calcula en la memoria del soporte, con las rigideces de las piezas. En esta memoria se usan cotas superiores de esos resultados, sin $\nu$:
 \begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule Qué recibe el eje & Calculado & Cota usada\\\midrule
-Fuerza $S$, rueda patinando (kN) & 9.37 & 9.40\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.887 & 0.92\\ Momento $M_r$ en el rodamiento del motor, con el mayor empuje (kN·m) & 0.886 & 0.90\\ Momento $M_m$ en la cara del eje hueco, con el mayor empuje (kN·m) & 0.926 & 0.94\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.745 & el calculado\\\bottomrule\end{tabular}\end{center}
+Fuerza $S$, rueda patinando, caso I (kN) & 9.37 & 9.40\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.887 & 0.92\\ Momento $M_r$ en el rodamiento del motor, casos I y II, par de placa (kN·m) & 0.886 & 0.90\\ Momento $M_m$ en la cara del eje hueco, casos I y II, par de placa (kN·m) & 0.926 & 0.94\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.745 & el calculado\\\bottomrule\end{tabular}\end{center}
 \subsection{Pares}
 \pasoesq{Par de placa}{Par que entrega el motor a su potencia nominal, ya reducido, sin descontar pérdidas; el catálogo da 414. Se usa a fatiga y para la vida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=9550\,\frac{P}{n_m}\,i\\[2pt]
 T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=\boxed{434\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1410 rpm y reducción 42.72, Lentax 723, pág. 20}{\begin{tikzpicture}[x=0.02280cm,y=0.02280cm,font=\scriptsize]
@@ -1377,7 +1377,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=west,bad,inner sep=1.2pt,rotulo] at (14.63,38.00) {$r=1.5$};
 \end{tikzpicture}}
 \chequeo{Eje: resistencia con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$129.64\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.76}{\okbox}
-\pasoesq{Flexión y torsión en la punta}{La punta de Ø50 es la sección más chica y lleva todo el par. $M_{pt}$ es la cota del momento con la rueda patinando, con el empuje que acompaña a ese caso. El mayor empuje se controla aparte, con el par de su propia rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\,M_{pt}}{\pi d^3}=\frac{32\cdot920.0\cdot10^3}{\pi\cdot50^3}=75.0\,\mathrm{MPa}\\[2pt]
+\pasoesq{Flexión y torsión en la punta}{La punta de Ø50 es la sección más chica y lleva todo el par. $M_{pt}$ es la cota del momento con la rueda patinando, con el empuje que acompaña a ese caso. Las combinaciones de vuelco se controlan aparte, cada una con el par y el empuje de su propia rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\,M_{pt}}{\pi d^3}=\frac{32\cdot920.0\cdot10^3}{\pi\cdot50^3}=75.0\,\mathrm{MPa}\\[2pt]
 \tau=\frac{16\,T_r}{\pi d^3}=\frac{16\cdot1\,499\cdot10^3}{\pi\cdot50^3}=61.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
 % esq:tensiones
 \begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
@@ -1429,7 +1429,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \draw[very thin,black] (37.48,0.00) -- (37.48,-71.65);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (37.48,-74.52) {$\tau_{max}=72$};
 \end{tikzpicture}}
-\chequeo{Eje: resistencia con el mayor empuje}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$128.12\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.75}{\okbox}
+\chequeo{Eje: resistencia con el par y el empuje de cada rueda}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$128.12\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.75}{\okbox}
 \pasoesq{Par que hace patinar a esa rueda}{Se probaron las ruedas con motor de más carga y de más empuje, también las de vuelco, cada una con su par y su empuje. Esta es la que más tensión da.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_h=\mu\,\frac N\nu\,\frac D2=0.25\cdot59.95\cdot100=\boxed{1\,499\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 91, rueda M508}{\begin{tikzpicture}[x=0.01900cm,y=0.01900cm,font=\scriptsize]
 \draw[thick,black] (0.00,0.00) circle (100.00);
 \draw[thin,black] (0.00,0.00) circle (114.00);

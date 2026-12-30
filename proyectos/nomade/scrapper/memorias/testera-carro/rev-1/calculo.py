@@ -198,10 +198,10 @@ def rincon(x):                                                      # MPa: rango
 RC = max((rincon(t.XF + 2 + .05 * i_) for i_ in range(501)), key=lambda q: q.S); XRC = RC.x; SR = RC.S      # el peor punto del arco, recorrido cada 0.05 mm
 v('Cajón', 'Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga (cat. C)', SR, fsr('C'), 'MPa')
 def rosca12(x, dy, H):                                              # rango en la pared en las roscas M12 del alojamiento. A 80 o menos de la rueda la flexión hacia afuera la comparte el cuerpo del alojamiento (caño 160/140 x 42.9)
-    q = rincon(x); u_ = t.X0 - x; tw = t.T_LAT; hn_ = q.hn - 24.; ci = 2 * sqrt(max(70.**2 - u_**2, 0.)); ca = max(2 * sqrt(max(80.**2 - u_**2, 0.)) - ci, 0.); Ip, Ib, Ia = hn_ * tw**3 / 12, (q.cb - ci) * 12.**3 / 12, ca * 42.9**3 / 12
+    q = rincon(x); u_ = t.X0 - x; tw = t.T_LAT; hn_ = q.hn - 24.; ci = 2 * sqrt(max(70.**2 - u_**2, 0.)); ca = max(2 * sqrt(max(80.**2 - u_**2, 0.)) - ci, 0.); Ip, Ib, Ia = hn_ * tw**3 / 12, (q.cb - ci - 27.) * 12.**3 / 12, ca * 42.9**3 / 12
     A = q.A - 48 * tw; I = q.I - sum(2 * tw * 12 * (82 + s_ * dy - q.y)**2 for s_ in (1, -1)); yb = max(q.y - 82 + dy, 82 + dy - q.y) + 6; m_ = 2 * H * 1e3 * ra * (x - t.XL)
     s = (dN / 1.5 * 1e3 / A, q.M * yb / I, 2 * HL * u_ / 166 * 1e3 / (q.Al - 24 * tw), m_ * Ip / (Ip + Ib + Ia) * 6 / (hn_ * tw**2))
-    return types.SimpleNamespace(x=x, S=sum(s), s=s, A=A, y=q.y, I=I, yb=yb, M=q.M, hn=hn_, Ip=Ip, Ib=Ib, Ia=Ia, ca=ca, cb=q.cb - ci, m=m_, Al=q.Al - 24 * tw)
+    return types.SimpleNamespace(x=x, S=sum(s), s=s, A=A, y=q.y, I=I, yb=yb, M=q.M, hn=hn_, Ip=Ip, Ib=Ib, Ia=Ia, ca=ca, cb=q.cb - ci - 27., m=m_, Al=q.Al - 24 * tw)
 RM = max((rosca12(t.X0 - 93 * cos(a), 93 * sin(a), HL) for a in (pi / 8, 3 * pi / 8)), key=lambda q: q.S); RMC = max(rosca12(t.X0 - 93 * cos(a), 93 * sin(a), HS).S for a in (pi / 8, 3 * pi / 8))
 v('Cajón', 'Pared en las roscas M12 del alojamiento, sección neta: fatiga (cat. D)', RM.S, fsr('D'), 'MPa'); v('Cajón', 'Pared en las roscas M12: control con la mayor oblicuidad (cat. D)', RMC, fsr('D'), 'MPa')
 Np = PW / 2 * (dN / 1.5 * 1e3 / A_ + Mx * (y0 - 110) / I_ + SHX); Mp_ = Mx * t.T_LAT * 220**3 / 12 / I_; Lp = t.XE - t.XL

@@ -37,6 +37,8 @@ DCR es la demanda dividida por la capacidad. FS es el factor de seguridad global
         f = [r[1] for r in c.R if r[0] in grupos and r[1] not in s.U and not r[1].startswith(tuple(menos) or '\0')]; assert not f, f
     def emite(s, carpeta, nombre, vals, rige, script, sup, nmax=12, rev='0', fecha='29 de diciembre de 2026'):
         top = sorted(sorted(range(len(s.C)), key=lambda i: -s.C[i][1])[:nmax]); po = portada([s.C[i] for i in top], top.index(s.g), rige, 'memorias/testera-carro/rev-1/' + script.replace('_', r'\_'), sup)
+        for x in getattr(s, 'pend', ()):                            # verificación que espera una decisión: no se informa como cumplida
+            i = po.index(x); j = po.index(r'\cumple', i); po = po[:j] + 'Pendiente' + po[j + 7:]; k = [q for q, y in enumerate(s.T) if r'\chequeo{' + x in y]; assert len(k) == 1; s.T[k[0]] = s.T[k[0]].replace(r'\okbox', r'{\scriptsize\bfseries PENDIENTE}', 1)
         rc, err, ovf = documento(H / carpeta, nombre, dict(rev=rev, fecha=fecha, **vals), po, ('\n%% contenido: ' + s.cont + '\n' if s.cont else '') + ''.join(s.T))
         print('pdflatex', rc, err[:3], 'overfull', ovf, len(s.C), s.C[s.g]); s.F.control()
 REV = r"""\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}

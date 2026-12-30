@@ -255,7 +255,7 @@
 Verificación & DCR & Estado\\\midrule
 Fuerza a lo largo del eje hueco del KL2 & 0.58 & \cumple\\
 Fuerza sobre el eje hueco del KL2 & 0.50 & \cumple\\
-Bulones de las patas: fatiga & 0.49 & \cumple\\
+Bulones de las patas: fatiga & 0.49 & Pendiente\\
 Chapa horizontal con sus nervios: flexión & 0.53 & \cumple\\
 Donde termina el cordón del nervio: fatiga & 0.42 & \cumple\\
 \textbf{Chapa entre patas y nervios: flexión} & 0.76 & \cumple\\
@@ -447,13 +447,13 @@ $S$, $F_{SR}$ & Rango de tensión en servicio y rango admisible & MPa & Norma: A
 $n_{SR}$ & Ciclos de fatiga: $1.2\cdot10^6$ & -- & Decisión interna D-CR18\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{longtable}\end{center}
 \section{Resumen de verificaciones}
-Las 30 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: chapa entre patas y nervios: flexión.
+De las 30 verificaciones, 29 cumplen y una queda pendiente: la fatiga de los bulones de las patas. Con la rigidez de la junta (Shigley) el uso es 0.49 y cumple; con la regla de AISC al pie de la letra es 1.02 y no cumple. La regla que decide es el Supuesto S-CR71, y hasta definirla esta memoria no habilita a fabricar el soporte. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: chapa entre patas y nervios: flexión.
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}rrccc@{}}\toprule Verificación & Estado de carga que gobierna & Demanda & Capacidad & DCR & FS & Estado\\\midrule\endhead
 Fuerza a lo largo del eje hueco del KL2 & Mayor empuje de los casos I y II, sin $\nu$ & $4.37\,\mathrm{kN}$ & $7.52\,\mathrm{kN}$ & 0.58 & -- & \cumple\\
 Fuerza sobre el eje hueco del KL2 & Rueda patinando, sin $\nu$ & $9.37\,\mathrm{kN}$ & $18.80\,\mathrm{kN}$ & 0.50 & -- & \cumple\\
 Bulones de las patas: tracción & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $18.08\,\mathrm{kN}$ & $90.48\,\mathrm{kN}$ & 0.20 & 8.0 & \cumple\\
 Patas: que no se separen de la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $18.08\,\mathrm{kN}$ & $91.00\,\mathrm{kN}$ & 0.20 & -- & \cumple\\
-Bulones de las patas: fatiga & Rango de servicio, sin $\nu$ & $8.25\,\mathrm{MPa}$ & $16.84\,\mathrm{MPa}$ & 0.49 & -- & \cumple\\
+Bulones de las patas: fatiga & Rango de servicio, sin $\nu$ & $8.25\,\mathrm{MPa}$ & $16.84\,\mathrm{MPa}$ & 0.49 & -- & Pendiente\\
 Patas: deslizamiento sobre la chapa & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $6.37\,\mathrm{kN}$ & $23.26\,\mathrm{kN}$ & 0.27 & 5.2 & \cumple\\
 Chapa horizontal con sus nervios: flexión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $111.44\,\mathrm{MPa}$ & $211.50\,\mathrm{MPa}$ & 0.53 & 2.5 & \cumple\\
 Chapa horizontal con sus nervios: torsión & Caso III: peso con 1.50 y par con la rueda patinando con 1.20 & $3.92\,\mathrm{MPa}$ & $126.90\,\mathrm{MPa}$ & 0.03 & 43.1 & \cumple\\
@@ -911,7 +911,7 @@ T+Q=11.63\cdot 1.55=\boxed{18.08\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Ta
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (131.85,170.80) {165};
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (-35.00,-8.00) {cara vertical};
 \end{tikzpicture}}
-\chequeo{Bulones de las patas: fatiga}{Rango de servicio, sin $\nu$}{$8.25\,\mathrm{MPa}$}{$16.84\,\mathrm{MPa}$}{0.49}{\okbox}
+\chequeo{Bulones de las patas: fatiga}{Rango de servicio, sin $\nu$}{$8.25\,\mathrm{MPa}$}{$16.84\,\mathrm{MPa}$}{0.49}{{\scriptsize\bfseries PENDIENTE}}
 \pasoesq{Tracción que va y viene}{En cada ciclo el tiro va de cero a este valor. La parte del ciclo que comprime la pata pasa por contacto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\frac{F_y}{2}\pm\frac{M_z}{b_x}=\frac{2.84}{2}+\frac{0.345}{0.150}=3.72\,\mathrm{kN}\\[2pt]
 T=\frac{R}{2}+\frac{|M_x^{m}|}{b_z}=\frac{3.72}{2}+\frac{0.510}{0.165}=\boxed{4.95\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, en servicio, con el peso y la luz de armado}{\begin{tikzpicture}[x=0.01350cm,y=0.01350cm,font=\scriptsize]
 \draw[thick,black] (-170.00,12.70) -- (100.00,12.70) -- (100.00,280.80) -- (-170.00,280.80) -- cycle;

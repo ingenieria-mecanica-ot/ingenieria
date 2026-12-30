@@ -304,7 +304,9 @@ y0 = (2112 * 110 + 1143 * 223.175 - 1143 * ub * 3.175) / A_; I_ = 9.6 * 220**3 /
 def sa(y): return (dN * 1e3 / A_ + mo * 1e6 * abs(y - y0) / I_ + sl_) * 220 / 184
 ysa = max((-55 - g.YI, 55 - g.YI), key=sa); ban('Alma en los agujeros Ø18: fatiga', 'Alma en los agujeros Ø18, toda', CI, sa(ysa))
 P('Rango de tensión', al(r"S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}", r"S=\left[\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A_, 0) + r"}+\frac{" + fm(mo, 2) + r"\cdot10^6\cdot" + fm(abs(ysa - y0), 1) + "}{" + fm(I_ / 1e6, 2) + r"\cdot10^6}+" + fm(sl_, 1) + r"\right]\cdot1.196=" + box(sa(ysa), 'MPa', 1)), 'Norma: AISC 360-22, tabla A-3.1, categoría D', r'Sección del cajón a 140\,mm del eje de la rueda, con toda la fuerza en el alma. De la memoria del cajón salen $\Delta N=' + fm(dN, 2) + r'$ y $\Delta V=' + fm(dV, 2) + r'$\,kN y $S_L=' + fm(sl_, 1) + r'$\,MPa, la tensión por el empuje lateral. El par varía $2\,T_p$ entre arranque y frenado; se cuenta doble, $4\,T_p$, porque entra entero por un alma. El baricentro está a ' + fm(y0, 1) + r'\,mm del borde de abajo.')
-M.T[IR] = M.resumen()
+M.pend = ['Bulones de las patas: fatiga']; M.T[IR] = M.resumen(); vieja = f'Las {len(M.C)} verificaciones cumplen.'; assert vieja in M.T[IR]
+M.T[IR] = M.T[IR].replace(vieja, f'De las {len(M.C)} verificaciones, {len(M.C) - 1} cumplen y una queda pendiente: la fatiga de los bulones de las patas. Con la rigidez de la junta (Shigley) el uso es {fm(c.SGP / (c.SGA / 2), 2)} y cumple; con la regla de AISC al pie de la letra es {fm(c.SGL / 48, 2)} y no cumple. La regla que decide es el Supuesto S-CR71, y hasta definirla esta memoria no habilita a fabricar el soporte.')
+i_ = M.T[IR].index('Bulones de las patas: fatiga'); j_ = M.T[IR].index(r'\cumple', i_); M.T[IR] = M.T[IR][:j_] + 'Pendiente' + M.T[IR][j_ + len(r'\cumple'):]
 t(r"""\section{Exigencias de fabricación y montaje}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule N.º & Exigencia & Cómo se controla\\\midrule
 1 & Luz de hasta 0.03\,mm entre el soporte y sus suplementos & Sonda al montar, con el carro sobre sus cuatro ruedas\\
