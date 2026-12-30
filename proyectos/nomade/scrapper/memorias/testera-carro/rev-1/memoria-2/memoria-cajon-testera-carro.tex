@@ -253,18 +253,18 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Cajón junto a la rueda: axial, flexión y par del motor & 0.63 & \cumple\\
-Tapa en el extremo de la brida de la columna: fatiga & 0.44 & \cumple\\
-Alma donde empieza la pared: fatiga & 0.41 & \cumple\\
-\textbf{Alma donde termina el fondo: fatiga} & 0.75 & \cumple\\
-Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.41 & \cumple\\
-Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.72 & \cumple\\
-Cordones que le entregan la fuerza a la pared: fatiga & 0.40 & \cumple\\
+Cajón junto a la rueda: axial, flexión y par del motor & 0.70 & \cumple\\
+Tapa en el extremo de la brida de la columna: fatiga & 0.52 & \cumple\\
+Alma donde empieza la pared: fatiga & 0.62 & \cumple\\
+Alma donde termina el fondo: fatiga & 0.71 & \cumple\\
+Fondo–alma bajo la pared, filete de 4: fatiga & 0.54 & \cumple\\
+Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.70 & \cumple\\
+\textbf{Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga} & 0.78 & \cumple\\
+Cordones que le entregan la fuerza a la pared: fatiga & 0.67 & \cumple\\
 Tapa de cabecera: golpe contra el tope & 0.61 & \cumple\\
-Pared–alma: fatiga de la garganta & 0.52 & \cumple\\
+Pared–alma: fatiga de la garganta & 0.56 & \cumple\\
 Rosca M16 en la base: barrido & 0.66 & \cumple\\
-Fondo en el extremo de la base: fatiga & 0.44 & \cumple\\
-Fondo en el agujero alargado, sección neta: fatiga & 0.40 & \cumple\\
+Fondo en el extremo de la base: fatiga & 0.52 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -293,7 +293,7 @@ ISO 5049-1 & Cargas, casos y factor $\nu$: 1.50 caso I, 1.33 caso II, 1.20 caso 
 AISC 360-22 (LRFD) & Resistencia, con la carga multiplicada por $\nu$; fatiga por el apéndice 3, sin $\nu$\\
 IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $F_u=490$\,MPa, de 16 a 40\,mm)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
-\item \textbf{Esfuerzos} (Decisión interna D-CR46): RISA V20 del carro para el cajón y las barras que llegan; RISA V28 del puente para las cargas de rueda. Se usan como salen del reporte. En la traslación se suma al empuje de RISA el que produce el giro del carro, porque los dos motores están en un mismo riel (criterio C-5 de la memoria de potencia de traslación, Decisión interna D-TR22). Queda del lado seguro.
+\item \textbf{Esfuerzos} (Decisión interna D-CR46): RISA V20 del carro para el cajón y las barras que llegan; RISA V28 del puente para las cargas de rueda. Se usan como salen del reporte. Al empuje lateral de RISA se suma el que produce el giro del carro, y se cuenta el de las dos ruedas de un mismo eje en una sola pestaña. El criterio está en la memoria de la rueda y el eje, sección 4.1.
 \item \textbf{Rango de fatiga} (Decisión interna D-CR18): diferencia entre la mayor y la menor carga de las combinaciones del caso I, servicio normal sin viento, dividida por $\nu$. En la rueda se toma la de una misma rueda en las siete posiciones del carro, porque cada punto del cajón solo recibe la carga de su rueda. El empuje lateral cambia de sentido: su rango es el doble. Los tres rangos se suman como si ocurrieran a la vez. Rige la rueda motriz, que suma el par del motor. La oblicuidad y el vaciado del carro se comprueban aparte, en la sección 6.3.
 \item \textbf{Punta del fondo} (Interpretación): el fondo es más ancho que el alma y no lleva cordón que cruce su punta. Se clasifica como la cubreplaca del caso 3.7 de la tabla A-3.1, categoría E$'$.
 \item \textbf{Cateto mínimo.} La chapa de 6.35 es de 1/4 de pulgada. En la tabla J2.4 de AISC 360-22 entra en la primera fila, «hasta 1/4 de pulgada inclusive», con cateto mínimo de 3 (Interpretación).
@@ -325,50 +325,50 @@ $A$, $I$ & Área e inercia del cajón: tapa, dos almas y fondo & 4\,398\,mm², 3
 $y_g$ & Altura del centro de la sección sobre el fondo & 110.0\,mm & CAD\\
 $\Delta N$ & Rango de la fuerza axial del cajón, sin $\nu$ & 6.89\,kN & RISA V20\\
 $\Delta V$ & Rango de la carga de una rueda, sin $\nu$ & 9.14\,kN & RISA V28\\
-$H_m$ & Empuje lateral de la rueda motriz en el caso I, sin $\nu$ & 1.95\,kN & RISA V28\\
-$H_s$ & Mayor empuje lateral de cualquier rueda, casos I y II, sin $\nu$; se usa en la flexión de la pared & 8.12\,kN & RISA V28\\
+$H_m$ & Empuje lateral de la rueda motriz en el caso I, sin $\nu$ & 5.24\,kN & RISA V28\\
+$H_s$ & Mayor empuje lateral de cualquier rueda, casos I y II, sin $\nu$; se usa en la flexión de la pared & 8.41\,kN & RISA V28\\
 $T_p$ & Par de placa del motorreductor en la rueda & 434\,N·m & Lentax 723\\
-$R$ & Reacción mayor del rodamiento sobre la pared & 61.09\,kN & Memoria de la rueda\\
+$R$ & Reacción mayor del rodamiento sobre la pared & 65.40\,kN & Memoria de la rueda\\
 $w$ & Cateto de un filete & mm & CAD\\
 $x$ & Distancia al centro de la testera; la rueda está en 1250 & mm & CAD\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 34 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: alma donde termina el fondo: fatiga.
+Las 34 verificaciones cumplen. El límite adoptado para diseño nuevo es un DCR de 0.80. Gobierna: rincón R25 amolado de la pared: cajón más empuje lateral, fatiga.
 \begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
-Cajón junto a la rueda: axial, flexión y par del motor & 0.63 & 2.7 & \cumple\\
-Almas: corte con la torsión del empuje lateral & 0.23 & 7.3 & \cumple\\
+Cajón junto a la rueda: axial, flexión y par del motor & 0.70 & 2.4 & \cumple\\
+Almas: corte con la torsión del empuje lateral & 0.27 & 6.2 & \cumple\\
 Alma bajo la brida de la diagonal: fluencia local & 0.16 & 9.2 & \cumple\\
 Alma bajo la brida de la diagonal: abolladura local & 0.13 & 15.5 & \cumple\\
-Tapa en el extremo de la brida de la columna: fatiga & 0.44 & -- & \cumple\\
-Tapa en el extremo de adentro de la brida de la diagonal: fatiga & 0.38 & -- & \cumple\\
-Tapa en el extremo de afuera de la brida de la diagonal: fatiga & 0.15 & -- & \cumple\\
-Extremo de la pared lateral: fatiga & 0.25 & -- & \cumple\\
-Alma donde empieza la pared: fatiga & 0.41 & -- & \cumple\\
-\textbf{Alma donde termina el fondo: fatiga} & 0.75 & -- & \cumple\\
-Fondo–alma bajo la pared, filete de 4: fatiga & 0.36 & -- & \cumple\\
-Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.41 & -- & \cumple\\
-Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.72 & -- & \cumple\\
-Cordones que le entregan la fuerza a la pared: fatiga & 0.40 & -- & \cumple\\
+Tapa en el extremo de la brida de la columna: fatiga & 0.52 & -- & \cumple\\
+Tapa en el extremo de adentro de la brida de la diagonal: fatiga & 0.47 & -- & \cumple\\
+Tapa en el extremo de afuera de la brida de la diagonal: fatiga & 0.22 & -- & \cumple\\
+Extremo de la pared lateral: fatiga & 0.40 & -- & \cumple\\
+Alma donde empieza la pared: fatiga & 0.62 & -- & \cumple\\
+Alma donde termina el fondo: fatiga & 0.71 & -- & \cumple\\
+Fondo–alma bajo la pared, filete de 4: fatiga & 0.54 & -- & \cumple\\
+Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.70 & -- & \cumple\\
+\textbf{Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga} & 0.78 & -- & \cumple\\
+Cordones que le entregan la fuerza a la pared: fatiga & 0.67 & -- & \cumple\\
 Brida de la diagonal de 28.6: flexión entre almas & 0.22 & 7.6 & \cumple\\
 Tapa de cabecera: golpe contra el tope & 0.61 & 2.2 & \cumple\\
-Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia & 0.26 & 7.8 & \cumple\\
-Pared–alma: fatiga de la garganta & 0.52 & -- & \cumple\\
-Pared–alma: fatiga del alma & 0.23 & -- & \cumple\\
+Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia & 0.28 & 7.3 & \cumple\\
+Pared–alma: fatiga de la garganta & 0.56 & -- & \cumple\\
+Pared–alma: fatiga del alma & 0.25 & -- & \cumple\\
 Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia & 0.30 & 6.7 & \cumple\\
 Alma–tapa superior: fatiga de la garganta & 0.16 & -- & \cumple\\
 Brida de la diagonal–tapa, contorno, filete de 5: resistencia & 0.24 & 8.3 & \cumple\\
-Pared–alma, extremo de adentro, filete de 4: apoyo del empuje lateral & 0.04 & 43.2 & \cumple\\
-Pared–tapa superior, filete de 6: empuje lateral & 0.05 & 38.4 & \cumple\\
+Pared–alma, extremo de adentro, filete de 4: apoyo del empuje lateral & 0.04 & 41.7 & \cumple\\
+Pared–tapa superior, filete de 6: empuje lateral & 0.05 & 37.1 & \cumple\\
 Base–tapa superior, filete de 4: resistencia & 0.24 & 8.5 & \cumple\\
 Base–fondo, filete de 4: resistencia & 0.23 & 8.6 & \cumple\\
 Base–fondo: fatiga de la garganta & 0.36 & -- & \cumple\\
 Bulones M16 8.8: tracción con corte & 0.13 & 15.7 & \cumple\\
 Rosca M16 en la base: barrido & 0.66 & 2.0 & \cumple\\
 Base de 22.23: flexión entre tapa y fondo & 0.11 & 14.8 & \cumple\\
-Fondo en el extremo de la base: fatiga & 0.44 & -- & \cumple\\
+Fondo en el extremo de la base: fatiga & 0.52 & -- & \cumple\\
 Fondo–platina del diafragma, filete de 4: resistencia & 0.04 & 55.7 & \cumple\\
 Fondo–platina: fatiga de la garganta & 0.04 & -- & \cumple\\
-Fondo en el agujero alargado, sección neta: fatiga & 0.40 & -- & \cumple\\
+Fondo en el agujero alargado, sección neta: fatiga & 0.48 & -- & \cumple\\
 \bottomrule\end{longtable}\end{center}
 FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
 \section{Demanda: de dónde sale cada fuerza}
@@ -386,11 +386,11 @@ La rueda empuja hacia arriba en la punta del cajón. La diagonal y la columna lo
 \draw[blue,thick,-stealth] (840,60) -- (680,60) node[left] {$N$}; \draw[blue,thick,-stealth] (835,190) -- (835,30) node[midway,left] {$V$}; \draw[blue,thick,-stealth] (800,-40) arc (220:140:230); \node[blue] at (715,215) {$M$};
 \end{tikzpicture}\\{\small\itshape Lo que queda a la derecha del corte. En azul, las fuerzas internas: son las que la otra parte le hace a esta para que quede en equilibrio.}\end{center}
 \paso{Rango axial}{Diferencia entre las combinaciones de servicio en un mismo extremo del cajón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N=\frac{N_{max}-N_{min}}{\nu}=\frac{10.33}{1.50}=\boxed{6.89\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V20, barras M2 y M4, combinaciones del caso I}
-\paso{Rango de la carga de rueda}{Es la rueda que más varía. Las conducidas varían 5.8\,kN y no llevan par, pero su empuje lateral es mayor, 3.78\,kN: en la punta del fondo dan 29.1\,MPa contra 35.5 de la motriz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta V=47.24-38.10=\boxed{9.14\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, rueda M508, siete posiciones, caso I, sin $\nu$}
+\paso{Rango de la carga de rueda}{Es la rueda que más varía. Las conducidas varían 5.8\,kN y no llevan par, pero su empuje lateral es mayor, 5.24\,kN. Donde termina el fondo se comparan las cuatro ruedas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta V=47.24-38.10=\boxed{9.14\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, rueda M508, siete posiciones, caso I, sin $\nu$}
 \paso{Rango de tensión en una sección}{$2\,T_p$ es el rango del par entre arranque y frenado. Se duplica porque entra por un alma sola. $\Delta M_{RISA}$ es el momento del modelo en la sección; entre la rueda y la diagonal vale cero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S(x,y)=\frac{\Delta N}{A}+\frac{\left[\Delta V\,(1250-x)+4\,T_p+\Delta M_{RISA}\right]\,|y-y_g|}{I}+S_L\end{aligned}$\par\vspace{2pt}}{Resistencia de materiales; AISC 360-22, apéndice 3 §3.1}
-\paso{Vuelco del empuje lateral en el tramo sin fondo}{El empuje entra en el riel y, sin fondo, solo la tapa lo toma: hay $e=241$\,mm de altura entre los dos. Ese momento sube un alma y baja la otra con una fuerza $V_H$. Actúa en los últimos 100\,mm del cajón, de la rueda a la punta del fondo. Con el fondo la sección es cerrada y lo lleva a corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_H=\frac{H_m\,e}{166}=\frac{1.95\cdot241}{166}=\boxed{2.83\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Vuelco del empuje lateral en el tramo sin fondo}{El empuje entra en el riel y, sin fondo, solo la tapa lo toma: hay $e=241$\,mm de altura entre los dos. Ese momento sube un alma y baja la otra con una fuerza $V_H$. Actúa en los últimos 100\,mm del cajón, de la rueda a la punta del fondo. Con el fondo la sección es cerrada y lo lleva a corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_H=\frac{H_m\,e}{166}=\frac{5.24\cdot241}{166}=\boxed{7.61\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Tensión por el empuje lateral}{El primer término es la flexión horizontal. Crece desde la rueda hasta el eje de la brida de la diagonal y de ahí hacia adentro se cuenta con ese máximo. El segundo es el vuelco: $b$ es la distancia de la rueda a la sección, hasta 100, y vale cero más adentro del diafragma de $x=1068$; $y_m$ es la distancia del centro al borde más lejano. Donde termina el fondo, $I_h$ e $I$ se toman sin él.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_L=\frac{2\,H_m\,(1250-x)\cdot90}{I_h}+\frac{4\,V_H\,b\,y_m}{I}\,,\quad I_h=2\cdot220\cdot4.8\cdot83^2+2\,\frac{6.35\cdot180^3}{12}=20.7\cdot10^6\,\mathrm{mm^4}\\[2pt]
-S_L(1103)=\frac{2\cdot1\,949\cdot146.7\cdot90}{20.7\cdot10^6}=\boxed{2.5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Resistencia de materiales}
+S_L(1103)=\frac{2\cdot5\,238\cdot146.7\cdot90}{20.7\cdot10^6}=\boxed{6.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Resistencia de materiales}
 \subsection{Rangos admisibles de fatiga}
 Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
 \paso{Categorías por tensión normal}{La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}\\[2pt]
@@ -400,64 +400,67 @@ Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos 
 \text{E'}:\;6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3}=\boxed{47.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1}
 \paso{Garganta de un filete, categoría F}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
 \section{Cajón}
-\chequeo{Cajón junto a la rueda: axial, flexión y par del motor}{Rueda: RISA V28, Izquierda, combinación 44. Cajón: RISA V20, I-1a}{$132.97\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.63}{\okbox}
-\paso{Momentos de la rueda en la brida de la diagonal}{Carga y empuje de la misma rueda en la misma combinación, la que más exige al cajón. $M_V$ es el vuelco del empuje en el tramo sin fondo, con $e=241$. Los esfuerzos propios del cajón son los mayores de RISA V20.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=V\,(1250-1103)=53.39\cdot0.147=\boxed{7.83\,\mathrm{kN\cdot m}}\\[2pt]
-M_L=H\,(1250-1103)=10.51\cdot0.147=\boxed{1.54\,\mathrm{kN\cdot m}}\,,\quad M_V=\frac{2\,H\,e}{166}\cdot0.100=\boxed{3.05\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Cajón junto a la rueda: axial, flexión y par del motor}{Rueda: RISA V28, Izquierda, combinación 97. Cajón: RISA V20, I-1a}{$147.07\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Momentos de la rueda en la brida de la diagonal}{Carga y empuje de la misma rueda en la misma combinación, la que más exige al cajón. $M_V$ es el vuelco del empuje en el tramo sin fondo, con $e=241$. Los esfuerzos propios del cajón son los mayores de RISA V20.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=V\,(1250-1103)=63.22\cdot0.147=\boxed{9.27\,\mathrm{kN\cdot m}}\\[2pt]
+M_L=H\,(1250-1103)=11.18\cdot0.147=\boxed{1.64\,\mathrm{kN\cdot m}}\,,\quad M_V=\frac{2\,H\,e}{166}\cdot0.100=\boxed{3.25\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Tensión}{Sección de dos almas y tapa, sin contar el fondo. $M_o$ y $M_h$ son los momentos de RISA y $T_r$ el par con la rueda patinando.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac NA+\frac{M_r+M_V+M_o+T_r}{W_v}+\frac{M_h+M_L}{W_h}\\[2pt]
-\sigma=\frac{49\,487}{3\,255}+\frac{(7.83+3.05+0.36+1.77)\cdot10^6}{120\,351}+\frac{(0.33+1.54)\cdot10^6}{197\,514}=\boxed{132.8\,\mathrm{MPa}}\\[2pt]
+\sigma=\frac{49\,487}{3\,255}+\frac{(9.27+3.25+0.36+1.77)\cdot10^6}{120\,351}+\frac{(0.33+1.64)\cdot10^6}{197\,514}=\boxed{146.9\,\mathrm{MPa}}\\[2pt]
 \phi F_y=0.90\cdot235=211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F y H1, suma elástica}
-\chequeo{Almas: corte con la torsión del empuje lateral}{RISA V28, Izquierda, combinación 44, rueda M508}{$29.01\,\mathrm{MPa}$}{$126.90\,\mathrm{MPa}$}{0.23}{\okbox}
-\paso{Tensión de corte}{$h/t=46$ es menor que $1.10\sqrt{5E/F_y}=72$: $C_{v2}=1$. $T=H\cdot0.128$: el empuje entra en el riel, 128 por debajo del centro del cajón. $A_m$ es el área que encierran las líneas medias.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{V}{2\,h\,t}+\frac{T}{2\,A_m\,t}=\frac{53\,387}{2\cdot220\cdot4.8}+\frac{1.35\cdot10^6}{2\cdot166\cdot226\cdot4.8}=\boxed{29.0\,\mathrm{MPa}}\\[2pt]
+\chequeo{Almas: corte con la torsión del empuje lateral}{RISA V28, Izquierda, combinación 97, rueda M508}{$33.90\,\mathrm{MPa}$}{$126.90\,\mathrm{MPa}$}{0.27}{\okbox}
+\paso{Tensión de corte}{$h/t=46$ es menor que $1.10\sqrt{5E/F_y}=72$: $C_{v2}=1$. $T=H\cdot0.128$: el empuje entra en el riel, 128 por debajo del centro del cajón. $A_m$ es el área que encierran las líneas medias.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{V}{2\,h\,t}+\frac{T}{2\,A_m\,t}=\frac{63\,222}{2\cdot220\cdot4.8}+\frac{1.43\cdot10^6}{2\cdot166\cdot226\cdot4.8}=\boxed{33.9\,\mathrm{MPa}}\\[2pt]
 \phi\tau_n=0.90\cdot0.6\,F_y\,C_{v2}=126.9\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, G4, ec. G4-1}
 \chequeo{Alma bajo la brida de la diagonal: fluencia local}{RISA V20, diagonales M169 a M172}{$183.51\,\mathrm{N/mm}$}{$1\,128.00\,\mathrm{N/mm}$}{0.16}{\okbox}
 \paso{Resistencia por milímetro}{La demanda, 183.5\,N/mm, es la mayor fuerza de la brida sobre cada alma, con sus momentos; se deduce en la sección de cordones. No se cuenta la difusión $5k$. Si se descuenta el tramo de brida que cae sobre el agujero Ø236, de 1132 a 1213, quedan 139 de los 220\,mm y el DCR llega a 0.26.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{\phi R_n}{l_b}=1.0\,F_y\,t\,\frac{5k+l_b}{l_b}\ge1.0\cdot235\cdot4.8=\boxed{1\,128\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J10.2, ec. J10-2}
 \chequeo{Alma bajo la brida de la diagonal: abolladura local}{RISA V20, diagonales M169 a M172}{$183.51\,\mathrm{N/mm}$}{$1\,419.06\,\mathrm{N/mm}$}{0.13}{\okbox}
 \paso{Resistencia por milímetro}{$t_w=4.8$, $t_f=6.35$, $l_b=220$, $d=232.7$ y $Q_f=1$. La brida está a más de $d/2$ de la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{\phi R_n}{l_b}=\frac{0.75\cdot0.80\,t_w^2}{l_b}\left[1+3\,\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1.5}\right]\sqrt{\frac{E\,F_y\,t_f}{t_w}}=\boxed{1\,419\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J10.3, ec. J10-4}
-\chequeo{Tapa en el extremo de la brida de la columna: fatiga}{Rango de servicio, sin $\nu$}{$20.65\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.44}{\okbox}
-\paso{Rango de tensión}{La brida de 28.6 termina de golpe sobre la tapa, en $x=722.5$. El momento de la rueda se toma en la diagonal, donde es máximo, y se le suma $\Delta M_{RISA}=2.32$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}+2.5=\boxed{20.6\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
-\chequeo{Tapa en el extremo de adentro de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$18.00\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.38}{\okbox}
-\paso{Rango de tensión}{En $x=993$. Los dos agujeros Ø18 de la garra están casi en la misma sección: se descuentan de la inercia con el factor 0.980. $\Delta M_{RISA}=1.37$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+1.37)\cdot10^6\cdot116.3}{0.980\cdot 37.80\cdot10^6}+2.5=\boxed{18.0\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
-\chequeo{Tapa en el extremo de afuera de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$7.20\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.15}{\okbox}
-\paso{Rango de tensión}{La rueda está a 37\,mm de ese extremo. Acá el par entra repartido en las dos almas, por la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(0.34+0.87)\cdot10^6\cdot116.3}{37.80\cdot10^6}+1.9=\boxed{7.2\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
-\chequeo{Extremo de la pared lateral: fatiga}{Rango de servicio, sin $\nu$}{$17.01\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.25}{\okbox}
-\paso{Rango de tensión}{Donde empieza la chapa de 19.05, en el fondo. El momento se toma en el eje de la brida de la diagonal, donde es máximo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74)\cdot10^6\cdot116.3}{37.80\cdot10^6}+6.0=\boxed{17.0\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\chequeo{Tapa en el extremo de la brida de la columna: fatiga}{Rango de servicio, sin $\nu$}{$24.84\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.52}{\okbox}
+\paso{Rango de tensión}{La brida de 28.6 termina de golpe sobre la tapa, en $x=722.5$. El momento de la rueda se toma en la diagonal, donde es máximo, y se le suma $\Delta M_{RISA}=2.32$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}+6.7=\boxed{24.8\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Tapa en el extremo de adentro de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$22.19\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.47}{\okbox}
+\paso{Rango de tensión}{En $x=993$. Los dos agujeros Ø18 de la garra están casi en la misma sección: se descuentan de la inercia con el factor 0.980. $\Delta M_{RISA}=1.37$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+1.37)\cdot10^6\cdot116.3}{0.980\cdot 37.80\cdot10^6}+6.7=\boxed{22.2\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Tapa en el extremo de afuera de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$10.43\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.22}{\okbox}
+\paso{Rango de tensión}{La rueda está a 37\,mm de ese extremo. Acá el par entra repartido en las dos almas, por la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(0.34+0.87)\cdot10^6\cdot116.3}{37.80\cdot10^6}+5.2=\boxed{10.4\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Extremo de la pared lateral: fatiga}{Rango de servicio, sin $\nu$}{$27.08\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.40}{\okbox}
+\paso{Rango de tensión}{Donde empieza la chapa de 19.05, en el fondo. El momento se toma en el eje de la brida de la diagonal, donde es máximo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74)\cdot10^6\cdot116.3}{37.80\cdot10^6}+16.0=\boxed{27.1\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
 \subsection{Primer extremo: toda la fuerza en el alma}
 El fondo termina en $x=1150$ y la pared empieza en $x=1068$. En esos 82\,mm el fondo le entrega su fuerza al alma. En esta sección la pared se cuenta en cero.
 
 \paso{Parte del fondo que trabaja donde empieza la pared}{$l$ es el largo de los dos cordones hasta la punta del fondo y $b$ su ancho.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{3\,l^2}{3\,l^2+b^2}\left(1-\frac{\bar x}{l}\right)=\frac{3\cdot82^2}{3\cdot82^2+180^2}\left(1-\frac{2.4}{82}\right)=\boxed{0.372\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla D3.1, caso 4; Interpretación}
-\chequeo{Alma donde empieza la pared: fatiga}{Rango de servicio, sin $\nu$}{$27.19\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.41}{\okbox}
-\paso{Rango de tensión}{Sección con la parte $U$ del fondo. Se mira el borde inferior del alma. $A=3\,681$\,mm², $y_g=132.1$\,mm, $I=26.82\cdot10^6$\,mm$^4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{3\,681}+\frac{(1.66+1.74)\cdot10^6\cdot132.1}{26.82\cdot10^6}+8.6=\boxed{27.2\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
-\chequeo{Alma donde termina el fondo: fatiga}{Rango de servicio, sin $\nu$}{$35.54\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.75}{\okbox}
-\paso{Rango de tensión}{Sección de dos almas y tapa, sin fondo. Se mira el borde inferior del alma. $A=3\,255$\,mm², $y_g=149.7$\,mm, $I=18.02\cdot10^6$\,mm$^4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{3\,255}+\frac{(0.91+1.74)\cdot10^6\cdot149.7}{18.02\cdot10^6}+11.4=\boxed{35.5\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
-\chequeo{Fondo–alma bajo la pared, filete de 4: fatiga}{Rango de servicio, sin $\nu$}{$25.33\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.36}{\okbox}
-\paso{Fuerza que entrega el fondo}{$S_f$ es el rango en el medio del fondo, en la misma sección.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_f=S_f\,b\,t\,U=27.6\cdot180\cdot6.35\cdot0.372\cdot10^{-3}=\boxed{11.75\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{F_f}{2\,l\cdot0.707\,w}=\frac{11\,748}{2\cdot82\cdot0.707\cdot4}=\boxed{25.3\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
-\chequeo{Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga}{Rango de servicio, sin $\nu$}{$28.89\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.41}{\okbox}
-\paso{Fuerzas que pasan del alma a cada pared}{Hasta donde empieza el agujero de Ø236 la pared no tomó nada. La flexión horizontal del empuje lateral llega como una cupla entre las dos almas, separadas 166. Toda la fuerza pasa por media vuelta de filete de 4.5 y por el filete de 6 contra la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_1=\frac{\Delta N}{2}+\frac{2\,H_m\cdot118}{166}=6.22\,\mathrm{kN}\,,\quad V_1=\frac{\Delta V}{2}+2\,V_H=10.23\,\mathrm{kN}\\[2pt]
-M_1=V_1\cdot118+2\,T_p=10.23\cdot0.118+0.87=\boxed{2.08\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática, sección en $x=1132$}
-\paso{Rango en la garganta más cargada}{$A_w=2\,176$\,mm² es el área de gargantas y $J_w$ su momento polar. $M$ se lleva al baricentro del grupo. El máximo sale de recorrer 600 puntos del cordón en el script.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_1}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_1}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{28.9\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
+\chequeo{Alma donde empieza la pared: fatiga}{Rango de servicio, sin $\nu$}{$41.68\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.62}{\okbox}
+\paso{Rango de tensión}{Sección con la parte $U$ del fondo. Se mira el borde inferior del alma. $A=3\,681$\,mm², $y_g=132.1$\,mm, $I=26.82\cdot10^6$\,mm$^4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{3\,681}+\frac{(1.66+1.74)\cdot10^6\cdot132.1}{26.82\cdot10^6}+23.1=\boxed{41.7\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\chequeo{Alma donde termina el fondo: fatiga}{Rango de servicio, sin $\nu$}{$33.53\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.71}{\okbox}
+\paso{Tensión en el borde de abajo del alma, por estado}{Sección de dos almas y tapa, sin fondo: $A=3\,255$\,mm², $y_g=149.7$\,mm, $I=18.02\cdot10^6$\,mm$^4$. $V$ es la carga de rueda, $T$ el par, entero en un alma, y $H$ el empuje con su signo. El vuelco del empuje ($k_W$) y su flexión horizontal ($k_H$) tienen signos opuestos en ese borde.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=k_V\,V+k_T\,T+(k_W-k_H)\,H\\[2pt]
+k_V=0.831\,\tfrac{\mathrm{MPa}}{\mathrm{kN}}\,,\quad k_T=16.6\,\tfrac{\mathrm{MPa}}{\mathrm{kN\cdot m}}\,,\quad k_W=2.415\,,\quad k_H=0.471\,\tfrac{\mathrm{MPa}}{\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Resistencia de materiales}
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule Estado de la rueda M508 & $V$ (kN) & $H$ (kN) & $T$ (kN·m) & $\sigma$ (MPa)\\\midrule Más traccionado, combinación 8 & 47.04 & 5.24 & 0.24 & 53.3\\ Menos traccionado, combinación 15 & 38.47 & -1.47 & -0.43 & 21.9\\ \bottomrule\end{tabular}\end{center}
+\paso{Rango de tensión}{Se comparan todos los estados del caso I de las siete posiciones, en las cuatro ruedas y en las dos almas. El par del motor y el empuje de la excavación no actúan a la vez: el carro excava frenado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\sigma_{max}-\sigma_{min}+\frac{\Delta N}{A}=53.3-21.9+2.1=\boxed{33.5\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Fondo–alma bajo la pared, filete de 4: fatiga}{Rango de servicio, sin $\nu$}{$38.63\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.54}{\okbox}
+\paso{Fuerza que entrega el fondo}{$S_f$ es el rango en el medio del fondo, en la misma sección.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_f=S_f\,b\,t\,U=42.1\cdot180\cdot6.35\cdot0.372\cdot10^{-3}=\boxed{17.91\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{F_f}{2\,l\cdot0.707\,w}=\frac{17\,914}{2\cdot82\cdot0.707\cdot4}=\boxed{38.6\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga}{Rango de servicio, sin $\nu$}{$49.74\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Fuerzas que pasan del alma a cada pared}{Hasta donde empieza el agujero de Ø236 la pared no tomó nada. La flexión horizontal del empuje lateral llega como una cupla entre las dos almas, separadas 166. Toda la fuerza pasa por media vuelta de filete de 4.5 y por el filete de 6 contra la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_1=\frac{\Delta N}{2}+\frac{2\,H_m\cdot118}{166}=10.89\,\mathrm{kN}\,,\quad V_1=\frac{\Delta V}{2}+2\,V_H=19.79\,\mathrm{kN}\\[2pt]
+M_1=V_1\cdot118+2\,T_p=19.79\cdot0.118+0.87=\boxed{3.20\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática, sección en $x=1132$}
+\paso{Rango en la garganta más cargada}{$A_w=2\,176$\,mm² es el área de gargantas y $J_w$ su momento polar. $M$ se lleva al baricentro del grupo. El máximo sale de recorrer 600 puntos del cordón en el script.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_1}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_1}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{49.7\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
 \subsection{Segundo extremo: la pared toma toda su parte}
 \paso{Sección completa junto al rincón de la pared}{Dos almas con el agujero de Ø236 descontado, dos paredes de 19.05 y la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_c=9\,857\,\mathrm{mm^2}\,,\quad y_c=123.1\,\mathrm{mm}\,,\quad I_c=50.17\cdot10^6\,\mathrm{mm^4}\\[2pt]
-M_x=(\Delta V+4\,V_H)\,(1250-1177)+4\,T_p=1.49+1.74=\boxed{3.23\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{CAD y estática, $x=1177$}
-\chequeo{Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga}{Rango de servicio, sin $\nu$}{$76.95\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.72}{\okbox}
-\paso{Axial por la flexión horizontal del cajón}{El empuje lateral llega a esta sección como una cupla entre los dos lados del cajón, separados 166. $A_l$ es un alma descontada más una pared.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_L=\frac{2\,H_m\,(1250-1177)/166}{A_l}=\frac{1\,714}{4\,357}=\boxed{0.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\paso{Flexión hacia afuera en el rincón}{$s_1=182$ y $s_2=190$ son las distancias de la rueda al diafragma y a la cabecera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,118\cdot 55.7}{220\cdot19.05^2/6}=\boxed{67.9\,\mathrm{MPa}}\\[2pt]
+M_x=(\Delta V+4\,V_H)\,(1250-1177)+4\,T_p=2.89+1.74=\boxed{4.63\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{CAD y estática, $x=1177$}
+\chequeo{Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga}{Rango de servicio, sin $\nu$}{$83.44\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.78}{\okbox}
+\paso{Axial por la flexión horizontal del cajón}{El empuje lateral llega a esta sección como una cupla entre los dos lados del cajón, separados 166. $A_l$ es un alma descontada más una pared.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_L=\frac{2\,H_m\,(1250-1177)/166}{A_l}=\frac{4\,607}{4\,357}=\boxed{1.1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Flexión hacia afuera en el rincón}{$s_1=182$ y $s_2=190$ son las distancias de la rueda al diafragma y a la cabecera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,405\cdot 55.7}{220\cdot19.05^2/6}=\boxed{70.3\,\mathrm{MPa}}\\[2pt]
 m=\frac{s_2}{s_1+s_2}\,(1177-1068)=\frac{190}{372}\cdot109=55.7\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
-\paso{Rango de tensión}{$S_H$ es la flexión de la pared fuera de su plano. El empuje lateral de servicio, $H_s=8.12$\,kN, cambia de sentido y el rango es el doble. El momento se reparte entre el diafragma y la cabecera (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A_c}+\frac{M_x\,y_c}{I_c}+S_L+S_H=0.7+7.9+0.4+67.9=\boxed{76.9\,\mathrm{MPa}}\le F_{SR}=106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
-\chequeo{Cordones que le entregan la fuerza a la pared: fatiga}{Rango de servicio, sin $\nu$}{$28.81\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.40}{\okbox}
-\paso{Parte de la pared}{$A_p/2=19.05\cdot220$ e $I_p$ son los de una pared. $V_p$ es el corte $\Delta V+4V_H$ repartido por el área que lo toma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_p=\frac{A_p}{2}\left[\frac{\Delta N}{A_c}+\frac{M_x\,(y_c-110)}{I_c}+S_L\right]=8.12\,\mathrm{kN}\\[2pt]
-M_p=M_x\frac{I_p}{I_c}=1.09\,\mathrm{kN\cdot m}\,,\quad V_p=9.84\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Reparto por rigidez de la sección}
-\paso{Rango en la garganta más cargada}{Tres cordones: vertical de 4.5 en 220, tapa de 6 en 109 y fondo de 5 en 82. $A_w=1\,452$\,mm², $J_w=13.21\cdot10^6$\,mm$^4$ y $M=2.02$\,kN·m en el baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_p}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_p}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{28.8\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
+\paso{Rango de tensión}{$S_H$ es la flexión de la pared fuera de su plano. El empuje lateral de servicio, $H_s=8.41$\,kN, cambia de sentido y el rango es el doble. El momento se reparte entre el diafragma y la cabecera (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A_c}+\frac{M_x\,y_c}{I_c}+S_L+S_H=0.7+11.4+1.1+70.3=\boxed{83.4\,\mathrm{MPa}}\le F_{SR}=106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Cordones que le entregan la fuerza a la pared: fatiga}{Rango de servicio, sin $\nu$}{$47.87\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.67}{\okbox}
+\paso{Parte de la pared}{$A_p/2=19.05\cdot220$ e $I_p$ son los de una pared. $V_p$ es el corte $\Delta V+4V_H$ repartido por el área que lo toma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_p=\frac{A_p}{2}\left[\frac{\Delta N}{A_c}+\frac{M_x\,(y_c-110)}{I_c}+S_L\right]=12.43\,\mathrm{kN}\\[2pt]
+M_p=M_x\frac{I_p}{I_c}=1.56\,\mathrm{kN\cdot m}\,,\quad V_p=19.03\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Reparto por rigidez de la sección}
+\paso{Rango en la garganta más cargada}{Tres cordones: vertical de 4.5 en 220, tapa de 6 en 109 y fondo de 5 en 82. $A_w=1\,452$\,mm², $J_w=13.21\cdot10^6$\,mm$^4$ y $M=3.31$\,kN·m en el baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_p}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_p}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{47.9\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
 \subsection{Traslación con oblicuidad en la punta del fondo}
 Es la sección que gobierna. La verificación a fatiga usa las cargas principales, caso I (ISO 5049-1, §7.1). Además se controla la oblicuidad del carro, que es del caso II: el carro avanza cruzado y las ruedas empujan el riel de costado. Se suma el daño de cada tipo de ciclo y la suma no debe pasar de 1.
 
 \paso{Cantidad de movimientos}{Arranques del carro en toda la vida. Se supone lo peor: todos los movimientos con la oblicuidad máxima y con el sentido invertido respecto del anterior.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n_{mov}=\boxed{1.15\,\mathrm{}}\cdot10^6\end{aligned}$\par\vspace{2pt}}{Simulación de la operación con los requisitos de servicio (Decisión interna D-TR9)}
-\paso{Empuje lateral de una rueda}{$\Sigma F_x$ y $\Sigma N$ son la fuerza a lo largo del riel y la carga de las dos ruedas del riel sin motores; 0.03 es la resistencia a rodar. Esa fuerza gira el carro y la toman las pestañas: 1.5\,m es la trocha y 2.5\,m la distancia entre ruedas. En el sentido contrario, con la combinación 124, $H=1.62+4.75=6.37$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_g=\left|\Sigma F_x+0.03\,\Sigma N\right|\frac{1.5}{2.5}=4.86\,\mathrm{kN}\,,\quad H=H_{RISA}+H_g=2.38+4.86=\boxed{7.24\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, combinación 44; criterio C-5 (Decisión interna D-TR22)}
-\paso{Inversión del empuje: un ciclo cada dos movimientos}{La rueda pasa de empujar 6.37\,kN hacia un lado (combinación 124) a 7.24\,kN hacia el otro (combinación 44), en la misma posición del puente. Incluye el par del motor y el cambio de fuerza en el larguero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_1=56.4\,\mathrm{MPa}\;\Rightarrow\;n_{adm}=\frac{0.39}{(56.4/6900)^3}=0.714\cdot10^6\,,\quad D_1=\frac{0.575}{0.714}=\boxed{0.81\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso II-2; AISC 360-22, ec. A-3-1M, categoría E$'$}
-\paso{Arranque y frenado: un ciclo por movimiento}{El par cambia de sentido y el empuje varía 1.69\,kN sin invertirse.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_2=19.4\,\mathrm{MPa}\;\Rightarrow\;D_2=\frac{1.15}{17.6}=\boxed{0.07\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso II-2}
-\paso{Excavación: un ciclo por movimiento}{Entre dos movimientos el carro excava quieto y la carga de la rueda sube.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_3=9.2\,\mathrm{MPa}\;\Rightarrow\;D_3=\frac{1.15}{165}=\boxed{0.01\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso I}
-\paso{Daño total}{El límite de la suma de daño es 1. El 0.80 de los diseños nuevos se aplica al caso I, que es el que exige la norma y da 0.75. Este control es adicional y ya supone la oblicuidad máxima en todos los movimientos. Condición: la oblicuidad mantiene su sentido dentro de cada movimiento, como en las combinaciones de RISA.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D=D_1+D_2+D_3=\boxed{0.88\,\mathrm{}}\le 1\end{aligned}$\par\vspace{2pt}}{Suma de daño lineal}
-\paso{Vaciar y llenar el carro}{La carga de la rueda baja hasta 32.35\,kN con el carro sin material: $\Delta V=14.89$ y $\Delta N=11.07$\,kN. Con la vida que queda entran 76 vaciados por cada hora de traslación (2\,856\,h, Decisión interna D-TR70).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=41.6\,\mathrm{MPa}\;\Rightarrow\;n_{adm}=1.78\cdot10^6\,,\quad(1-0.88)\,n_{adm}=\boxed{0.22\,\mathrm{}}\cdot10^6\ \text{ciclos}\end{aligned}$\par\vspace{2pt}}{RISA V20, combinación S2 (pesos)}
+\paso{Empuje lateral de una rueda}{$\Sigma F_x$ y $\Sigma N$ son la fuerza a lo largo del riel y la carga de las dos ruedas del riel sin motores; 0.03 es la resistencia a rodar. Esa fuerza gira el carro y la toman las pestañas: 1.5\,m es la trocha y 2.5\,m la distancia entre ruedas. En el sentido contrario, con la combinación 123, $H=1.77+4.14=5.92$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_g=\left|\Sigma F_x+0.03\,\Sigma N\right|\frac{1.5}{2.5}=2.41\,\mathrm{kN}\,,\quad H=H_{RISA}+H_g=2.18+2.41=\boxed{4.59\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, combinación 121; criterio C-5 (Decisión interna D-TR22)}
+\paso{Inversión del empuje: un ciclo cada dos movimientos}{La rueda pasa de empujar 5.92\,kN hacia un lado (combinación 123) a 4.59\,kN hacia el otro (combinación 121), en la misma posición del puente. Incluye el par del motor y el cambio de fuerza en el larguero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_1=47.6\,\mathrm{MPa}\;\Rightarrow\;n_{adm}=\frac{0.39}{(47.6/6900)^3}=1.191\cdot10^6\,,\quad D_1=\frac{0.575}{1.191}=\boxed{0.48\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso II-2; AISC 360-22, ec. A-3-1M, categoría E$'$}
+\paso{Arranque y frenado: un ciclo por movimiento}{El par cambia de sentido y el empuje varía 1.20\,kN sin invertirse.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_2=17.9\,\mathrm{MPa}\;\Rightarrow\;D_2=\frac{1.15}{22.2}=\boxed{0.05\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso II-2}
+\paso{Excavación: un ciclo por movimiento}{Entre dos movimientos el carro excava quieto y la carga de la rueda sube.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_3=9.9\,\mathrm{MPa}\;\Rightarrow\;D_3=\frac{1.15}{134}=\boxed{0.01\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{RISA V28, caso I}
+\paso{Daño total}{El límite de la suma de daño es 1. El 0.80 de los diseños nuevos se aplica al caso I, que es el que exige la norma y da 0.71. Este control es adicional y ya supone la oblicuidad máxima en todos los movimientos. Condición: la oblicuidad mantiene su sentido dentro de cada movimiento, como en las combinaciones de RISA.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D=D_1+D_2+D_3=\boxed{0.54\,\mathrm{}}\le 1\end{aligned}$\par\vspace{2pt}}{Suma de daño lineal}
+\paso{Vaciar y llenar el carro}{La carga de la rueda baja hasta 32.35\,kN con el carro sin material: $\Delta V=14.89$ y $\Delta N=11.07$\,kN. Con la vida que queda entran 91 vaciados por cada hora de traslación (2\,856\,h, Decisión interna D-TR70).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=60.8\,\mathrm{MPa}\;\Rightarrow\;n_{adm}=0.57\cdot10^6\,,\quad(1-0.54)\,n_{adm}=\boxed{0.26\,\mathrm{}}\cdot10^6\ \text{ciclos}\end{aligned}$\par\vspace{2pt}}{RISA V20, combinación S2 (pesos)}
 \clearpage\subsection{Brida de la diagonal y tapa de cabecera}
 \chequeo{Brida de la diagonal de 28.6: flexión entre almas}{RISA V20, diagonales M169 a M172}{$13.85\,\mathrm{kN\cdot mm/mm}$}{$63.49\,\mathrm{kN\cdot mm/mm}$}{0.22}{\okbox}
 \paso{Momento por milímetro de largo}{La cartela de la diagonal apoya en el centro y las almas están a 83 de cada lado. $q$ es la fuerza por milímetro con su momento, en 220 de largo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}m_u=\frac{q\,b}{4}=\frac{333.8\cdot166}{4}\cdot10^{-3}=\boxed{13.85\,\mathrm{kN\cdot mm/mm}}\\[2pt]
@@ -472,22 +475,22 @@ Cada filete se controla en su garganta y en las dos piezas que une. El electrodo
 \text{alma de 4.8, F-24}:\;0.75\cdot0.6\cdot360\cdot4.8=778\ \mathrm{N/mm}\\[2pt]
 \text{tapa o fondo de 6.35, F-24}:\;0.75\cdot0.6\cdot360\cdot6.35=1\,029\ \mathrm{N/mm}\\[2pt]
 \text{pared de 19.05, F-36}:\;0.75\cdot0.6\cdot490\cdot19.05=4\,201\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4, ec. J2-3 y J4.2, ec. J4-4}
-\chequeo{Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia}{RISA V28, Izquierda, combinación 12, rueda M508}{$176.76\,\mathrm{N/mm}$}{$687.20\,\mathrm{N/mm}$}{0.26}{\okbox}
-\paso{Fuerza por milímetro}{Solo trabaja la media vuelta de arriba. Se cuenta con Ø220, menor que el real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{R}{\pi\,d/2}=\frac{61\,085}{\pi\cdot220/2}=\boxed{176.8\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\chequeo{Pared–alma: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$37.04\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.52}{\okbox}
-\paso{Rango en la garganta}{Se cuenta la reacción mayor completa, como si la rueda se descargara del todo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{0.707\,w}=\frac{117.8}{0.707\cdot4.5}=\boxed{37.0\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
-\chequeo{Pared–alma: fatiga del alma}{Rango de servicio, sin $\nu$}{$24.55\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.23}{\okbox}
-\paso{Rango en el alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{t}=\frac{117.8}{4.8}=\boxed{24.6\,\mathrm{MPa}}\le106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia}{RISA V28, Izquierda, combinación 8, rueda M508}{$189.24\,\mathrm{N/mm}$}{$687.20\,\mathrm{N/mm}$}{0.28}{\okbox}
+\paso{Fuerza por milímetro}{Solo trabaja la media vuelta de arriba. Se cuenta con Ø220, menor que el real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{R}{\pi\,d/2}=\frac{65\,398}{\pi\cdot220/2}=\boxed{189.2\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Pared–alma: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$39.65\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.56}{\okbox}
+\paso{Rango en la garganta}{Se cuenta la reacción mayor completa, como si la rueda se descargara del todo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{0.707\,w}=\frac{126.2}{0.707\cdot4.5}=\boxed{39.7\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Pared–alma: fatiga del alma}{Rango de servicio, sin $\nu$}{$26.28\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.25}{\okbox}
+\paso{Rango en el alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{t}=\frac{126.2}{4.8}=\boxed{26.3\,\mathrm{MPa}}\le106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
 \chequeo{Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia}{RISA V20, diagonal M170, combinación I-1d}{$183.51\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.30}{\okbox}
 \paso{Fuerza por milímetro}{Dos cordones de $l=220$ separados $b=166$. $N=70.13$\,kN, $M_z=0.116$, $M_y=0.379$ y $T=0.204$\,kN·m, $V=0.43$\,kN. Las cuatro partes se suman como si fueran paralelas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{N}{2\,l}+\frac{3\,M_z}{l^2}+\frac{M_y+T}{b\,l}+\frac{V}{2\,l}=159.4+7.2+16.0+1.0=\boxed{183.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \chequeo{Alma–tapa superior: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$11.45\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.16}{\okbox}
 \paso{Rango en la garganta}{$q_r$ sale de la misma expresión, con el rango de cada esfuerzo entre las combinaciones del caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q_r/\nu}{0.707\,w}=\frac{48.6/1.50}{0.707\cdot4}=\boxed{11.5\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
 \chequeo{Brida de la diagonal–tapa, contorno, filete de 5: resistencia}{RISA V20, diagonal M170, combinación I-1d}{$183.51\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.24}{\okbox}
 \paso{Fuerza por milímetro}{Se usa la misma fuerza por milímetro, contada solo en los dos lados de 220.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\boxed{183.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Verificación anterior}
-\chequeo{Pared–alma, extremo de adentro, filete de 4: apoyo del empuje lateral}{RISA V28, Izquierda, combinación 123, rueda M510}{$25.07\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.04}{\okbox}
-\paso{Fuerza por milímetro}{Parte del empuje lateral que la pared le deja al diafragma de $x=1068$. Se cuenta un solo filete de 4 en los 220 de alto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{H\,\alpha}{h}=\frac{10\,797\cdot 0.511}{220}=\boxed{25.1\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
-\chequeo{Pared–tapa superior, filete de 6: empuje lateral}{RISA V28, Izquierda, combinación 123, rueda M510}{$35.22\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.05}{\okbox}
-\paso{Fuerza por milímetro}{Parte del empuje lateral que va hacia la cabecera, tomada en 150 de largo. La capacidad se cuenta con un cateto de 5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{H\,\beta}{l}=\frac{10\,797\cdot 0.489}{150}=\boxed{35.2\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
+\chequeo{Pared–alma, extremo de adentro, filete de 4: apoyo del empuje lateral}{RISA V28, Izquierda, combinación 97, rueda M508}{$25.95\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.04}{\okbox}
+\paso{Fuerza por milímetro}{Parte del empuje lateral que la pared le deja al diafragma de $x=1068$. Se cuenta un solo filete de 4 en los 220 de alto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{H\,\alpha}{h}=\frac{11\,179\cdot 0.511}{220}=\boxed{26.0\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
+\chequeo{Pared–tapa superior, filete de 6: empuje lateral}{RISA V28, Izquierda, combinación 97, rueda M508}{$36.46\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.05}{\okbox}
+\paso{Fuerza por milímetro}{Parte del empuje lateral que va hacia la cabecera, tomada en 150 de largo. La capacidad se cuenta con un cateto de 5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{H\,\beta}{l}=\frac{11\,179\cdot 0.489}{150}=\boxed{36.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
 \section{Base del larguero, testera conducida}
 El larguero se abulona con 4 M16 a una base de 22.23 soldada entre la tapa y el fondo. La base no se suelda al alma, así que la fuerza va a la tapa y al fondo.
 \begin{center}\includegraphics[width=0.92\linewidth]{base-roscada.pdf}\\{\small\itshape Base roscada del larguero. Cotas en milímetros, del CAD.}\end{center}
@@ -510,8 +513,8 @@ M_h=M_y+V_z\,e=1.316+3.94\cdot 0.0858=1.654\,\mathrm{kN\cdot m}\end{aligned}$\pa
 \chequeo{Base de 22.23: flexión entre tapa y fondo}{RISA V20, larguero M120, combinación III-5a}{$0.81\,\mathrm{kN\cdot m}$}{$7.21\,\mathrm{kN\cdot m}$}{0.11}{\okbox}
 \paso{Momento y resistencia}{Viga apoyada en la tapa y en el fondo, con la fila de dos bulones de arriba. Se descuentan los dos agujeros.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=2\,T_u\,\frac{a_1\,a_2}{h}=2\cdot11.50\cdot\frac{44\cdot176}{220}\cdot10^{-3}=\boxed{0.81\,\mathrm{kN\cdot m}}\\[2pt]
 \phi M_n=0.9\cdot345\cdot\frac{(220-32)\cdot22.23^2}{4}\cdot10^{-6}=\boxed{7.21\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
-\chequeo{Fondo en el extremo de la base: fatiga}{Rango de servicio, sin $\nu$}{$20.65\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.44}{\okbox}
-\paso{Rango de tensión}{En $x=722.5$, igual que la tapa en el extremo de la brida de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}+2.5=\boxed{20.6\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Fondo en el extremo de la base: fatiga}{Rango de servicio, sin $\nu$}{$24.84\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.52}{\okbox}
+\paso{Rango de tensión}{En $x=722.5$, igual que la tapa en el extremo de la brida de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.34+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}+6.7=\boxed{24.8\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
 \subsection{Diafragma de la columna}
 El par que la base le mete a la tapa y al fondo pasa a las almas por un diafragma interior, en $x=612.5$. El diafragma se suelda al fondo desde afuera, por un agujero alargado de $42\times20$ sobre una platina.
 \begin{center}\includegraphics[width=0.5\linewidth]{diafragma.pdf}\\{\small\itshape Diafragma con su platina. Cotas en milímetros, del CAD.}\end{center}
@@ -519,8 +522,8 @@ El par que la base le mete a la tapa y al fondo pasa a las almas por un diafragm
 \paso{Fuerza por milímetro}{La mitad del tiro pasa por el diafragma y la otra mitad ya está en las almas. $p=2\cdot22+20\,\pi$ es el contorno del agujero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{M_v}{2\,h\,p}=\frac{1\,031}{2\cdot0.220\cdot106.8}=\boxed{21.9\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Flujo de corte en sección cerrada (Bredt)}
 \chequeo{Fondo–platina: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$2.56\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.04}{\okbox}
 \paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q_r/\nu}{0.707\,w}=\frac{10.9/1.50}{0.707\cdot4}=\boxed{2.6\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
-\chequeo{Fondo en el agujero alargado, sección neta: fatiga}{Rango de servicio, sin $\nu$}{$26.93\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.40}{\okbox}
-\paso{Rango en la sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_{fondo}\,\frac{b}{b-42}=20.6\cdot\frac{180}{138}=\boxed{26.9\,\mathrm{MPa}}\le67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\chequeo{Fondo en el agujero alargado, sección neta: fatiga}{Rango de servicio, sin $\nu$}{$32.40\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.48}{\okbox}
+\paso{Rango en la sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_{fondo}\,\frac{b}{b-42}=24.8\cdot\frac{180}{138}=\boxed{32.4\,\mathrm{MPa}}\le67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\\bottomrule\end{tabularx}\end{center}

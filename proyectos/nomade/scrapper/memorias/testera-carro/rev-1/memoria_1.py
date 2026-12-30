@@ -5,6 +5,7 @@ from math import pi, sqrt, hypot
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[1] / '_formatoC'))
 with contextlib.redirect_stdout(io.StringIO()): import calculo as c
+import equilibrio as eq
 from fc import fm, paso, chequeo, al, portada, documento
 n, nt, t, OUT = c.n, c.nt, c.t, H / 'memoria-1'
 X = r'\cdot '
@@ -26,12 +27,12 @@ TX, CHQ, FSG = [], [], []; P = lambda *a, **k: TX.append(paso(*a, **k))
 # --- demanda
 L, SO, MRR = n.L, nt.RS + nt.RA, nt.MR
 MOV = nt.MB                                                       # kN·m, cota
-gN, gR, gH = n.gN, n.gR, n.gH; e2 = n.e2[2]; FT = n.FT_; (zm, rm, km), (zp, rp, kp_) = (max(c.AX2, key=lambda v: v[1][i]) for i in (1, 2)); z0 = max(n.F, key=lambda z: z['R'] + 3 * z['H'])
+gN, gR, gH = n.gN, n.gR, n.gH; e2 = n.e2[2]; FT = n.FT_; (zm, rm, km), (zp, rp, kp_) = (max(c.AX2, key=lambda v: v[1][i]) for i in (1, 2)); z0 = max(n.F, key=lambda z: (z['R'] + 3 * z['H']) / z['nu'])
 fcub, frod, fcam, fpun = (FT[k][2] for k in ('cubo', 'rodamiento', 'cambio', 'punta'))
 CASOS = {}
-for f, uso in ((gN, 'rueda'), (gR, 'pared'), (gH, 'empuje lateral'), (e2, 'par con la rueda patinando'), (fcub, 'eje y carga estática'), (zm, 'vida, rodamiento del motor'), (zp, 'vida, rodamiento de la punta'), (fpun, 'punta del eje')):
+for f, uso in ((gN, 'rueda'), (gR, 'pared'), (gH, 'empuje lateral'), (e2, 'par con la rueda patinando'), (fcub, 'eje'), (z0, 'carga estática'), (zm, 'vida, rodamiento del motor'), (zp, 'vida, rodamiento de la punta'), (fpun, 'punta del eje')):
     CASOS.setdefault((f['p'], f['lc'], f['m']), (f, []))[1].append(uso)
-assert all((z['p'], z['lc'], z['m']) == (fcub['p'], fcub['lc'], fcub['m']) for z in (z0, frod))
+assert all((z['p'], z['lc'], z['m']) == (fcub['p'], fcub['lc'], fcub['m']) for z in (frod,))
 def reac(f, nu, T):
     N, Hh, Lx = f['N'] / nu, f['H'] / nu, max(f['Lo'] / nu, 2 * T / 200)
     k = f['nu'] / nu; V = N / 2 + Hh * 100 / L + k * (SO + MRR * 1e3 / L) if f['mot'] else N / 2 + Hh * 100 / L
@@ -41,7 +42,7 @@ TX.append(r"""\section{Objeto, alcance y revisiones}
 Se verifica el conjunto de rueda de la testera del carro del redler: rueda Ø200, eje, rodamientos, chavetas, alojamientos y paredes del cajón que los reciben. Son cuatro conjuntos por carro. Dos llevan motorreductor (ruedas M508 y M511) y dos son conducidos.
 
 Fuera del alcance: el cajón, la garra antivuelco y el soporte del motorreductor, que tienen memoria propia; el riel y su viga.
-\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -95,9 +96,11 @@ TX.append(r"""\section{Demanda: de dónde sale cada fuerza}
 \subsection{Fuerzas en la rueda}
 Las fuerzas son las del modelo estructural del puente completo, RISA V28 con pistones, en las siete posiciones del carro. Se toman del vínculo que representa cada rueda (M508 a M511), sin superponer posiciones. Los valores incluyen $\nu$ y cada verificación usa una sola combinación. 
 
-En los casos de traslación del carro se suma a $H$ un empuje de guiado. Los motores están sobre un solo riel ($z=+750$) y arrastran al otro. Esa fuerza, a 1.5\,m, tiende a girar el carro, y las ruedas lo frenan con un par separado 2.5\,m:
-\[H_g=\left|F_{x,2}\pm0.03\,N_2\right|\,\frac{1.5}{2.5}\]
-$F_{x,2}$ y $N_2$ son la suma de las dos ruedas del riel sin motores, y 0.03 es la resistencia a la rodadura de ISO 5049-1. La columna $H$ ya lo incluye.
+El empuje lateral $H$ se arma con dos partes. La primera es la fuerza de RISA a través del riel: la de la propia rueda o la suma de las dos ruedas del mismo eje, la que sea mayor. Se cuenta así porque puede tocar el riel una sola pestaña, y el rozamiento de la otra rueda no se descuenta.
+
+La segunda sale del giro del carro. La fuerza a lo largo del riel sin motores, $F_{x,2}$, actúa a 1.5\,m del riel que frena o empuja y tiende a girar el carro. Las ruedas lo frenan con un par separado 2.5\,m:
+\[H_g=\left(\left|F_{x,2}-F_{ob}\right|+0.03\,N_2\right)\frac{1.5}{2.5}\]
+$F_{x,2}$ y $N_2$ son la suma de las dos ruedas del riel sin motores. $F_{ob}$ es lo que la oblicuidad pone en $F_{x,2}$: se descuenta porque RISA ya la aplica también como empuje lateral. El término 0.03 es la resistencia a la rodadura de ISO 5049-1 y vale solo con el carro en marcha. $H_g$ se suma en todas las combinaciones, también con el carro quieto y el redler excavando. La columna $H$ ya lo incluye.
 
 Las combinaciones 69 a 93 son las de vuelco: llevan $\nu$ en las cargas que vuelcan y 1.00 en los pesos. En la tabla figuran con $\nu=1.00$. Se incluyen aunque no son de resistencia, porque dan la rueda más cargada y con ella el mayor par antes de patinar.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l c c c c c c X@{}}\toprule Posición & Comb. & Rueda & $\nu$ & $N$ (kN) & $H$ (kN) & $F_x$ RISA (kN) & Gobierna\\\midrule
@@ -111,6 +114,22 @@ TX.append(r"\subsection{Pares}" + "\n")
 P('Par de placa', al(r"T_p=9550\,\frac{P}{n_m}\,i", r"T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=" + box(n.T_PLACA, r'N\cdot m', 0)), 'Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1410 rpm y reducción 42.72, Lentax 723, pág. 20', 'Par que entrega el motor a su potencia nominal, ya reducido, sin descontar pérdidas; el catálogo da 414. Se usa a fatiga y para la vida.')
 g_ = n.gT
 P('Par con la rueda patinando', al(r"T_r=\mu\,N\,\frac{D}{2}", r"T_r=0.25\cdot" + fm(g_['N'], 2) + X + "100=" + box(n.T_PAT, r'N\cdot m', 0)), 'ISO 5049-1, 3.3.4 ($\\mu=0.25$); ' + cb(g_), 'Ningún par mayor puede pasar por la rueda, porque patina. Se usa a resistencia.')
+_, elc, _, eN, eH, es, eam, eap, ered, evp, evm = eq.out[0][:11]
+TX.append(r"\subsection{Equilibrio del eje con su rueda}" + "\n" + r"""El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fuerzas que recibe, en valores de servicio, y se controla que cierren. En rojo, lo que empuja: el riel ($N$, $H$) y el motorreductor. En azul, lo que sostiene: los dos rodamientos y, a lo largo del eje, el soporte del motor.
+\begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
+\fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5); \fill[gray!30] (-28,-50) rectangle (28,50); \draw (-28,-50) rectangle (28,50); \draw[dash pattern=on 6pt off 2pt on 1pt off 2pt] (-104,0) -- (300,0);
+\draw[red,thick,-stealth] (0,-88) -- (0,-52) node[at start,below] {$N$}; \draw[red,thick,-stealth] (-70,-50) -- (-30,-50) node[at start,left] {$H$};
+\draw[red,thick,-stealth] (190,46) -- (190,7) node[at start,above] {$S$}; \draw[red,thick,stealth-] (225,-20) arc (-60:60:22) node[above] {$M_S$};
+\draw[blue,thick,-stealth] (-71,52) -- (-71,10) node[at start,above] {$V_1$ punta}; \draw[blue,thick,-stealth] (71,52) -- (71,10) node[at start,above] {$V_2$ motor};
+\draw[blue,thick,-stealth] (-56,-18) -- (-88,-18) node[at end,left] {$A_1$}; \draw[blue,thick,-stealth] (86,-18) -- (54,-18) node[at start,right] {$A_2$}; \draw[blue,thick,-stealth] (330,0) -- (294,0) node[at start,right] {$F_z$ soporte};
+\draw[|<->|] (-71,-112) -- node[below] {$L=""" + fm(L, 1) + r"""$} (71,-112); \draw[|<->|] (40,-50) -- node[right] {100} (40,-9);
+\end{tikzpicture}\\{\small\itshape Con las dos flechas de cada rodamiento se lee lo que el rodamiento le hace al eje.}\end{center}
+""")
+P('A lo largo del eje', al(r"H=F_z+A_1+A_2\,:\quad " + fm(eH, 2) + r"\approx" + fm(es, 2) + "+" + fm(eap, 2) + "+" + fm(eam, 2) + r"\,\mathrm{kN}"), 'Estática; RISA V28, combinación ' + str(elc), 'Es la fila de la tabla en la que el soporte recibe más. El reparto entre los tres sale de sus rigideces, en la memoria del soporte.')
+P('En vertical', al(r"N=V_1+V_2+S\,:\quad " + fm(eN, 2) + r"\approx" + fm(evp, 2) + "+" + fm(evm, 2) + "+" + fm(-ered, 2) + r"\,\mathrm{kN}"), 'Estática', '$S$ es lo que el motorreductor carga hacia abajo sobre el eje.')
+MSe = eH * .1 + (evp - evm) * L / 2e3
+P('Momento respecto del centro de la rueda', al(r"H\cdot0.100+(V_1-V_2)\,\frac L2=M_S\,:\quad " + fm(eH * .1, 3) + ('+' if evp > evm else '-') + fm(abs(evp - evm) * L / 2e3, 3) + "=" + fm(MSe, 3) + r"\,\mathrm{kN\cdot m}"), 'Estática', '$M_S$ es el momento del motorreductor, con $S$ llevada al centro de la rueda. Su valor propio, por la memoria del soporte, es el mismo: la diferencia es menor que 0.03.')
+TX.append(r"\begin{center}\small\begin{tabular}{@{}lccccccccc@{}}\toprule Caso y armado & Comb. & $N$ & $H$ & $F_z$ & $A_2$ motor & $A_1$ punta & $S$ & $V_1$ & $V_2$\\\midrule" + "\n" + ''.join(f"{o[0]}, {o[2]} & {o[1]} & " + ' & '.join(fm(x, 2) for x in (o[3], o[4], o[5], o[6], o[7], -o[8], o[9], o[10])) + r"\\" + "\n" for o in eq.out) + r"\bottomrule\end{tabular}\end{center}" + "\nFuerzas en kN, sin $\\nu$. El empuje nunca llega entero al soporte: se reparte entre los dos rodamientos y el soporte.\n")
 TX.append(r"\subsection{Reacciones y momentos en el eje}" + "\n" + r"""El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerzas de afuera; en azul, las reacciones.
 \begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
 \fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5);
@@ -220,7 +239,9 @@ for tit, cl, d, h, l, ref, exp in (('Chaveta de la rueda, 22 × 14 × 60', 'Chav
 
 # --- rodamientos
 kv = c.kv; TX.append(r"""\section{Rodamientos}
-Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 6 M12 se aprietan a 20\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
+\textbf{Disposición de los rodamientos.} El catálogo SKF \emph{Rodamientos} (págs. 70 a 78) describe tres: fijo y libre, ajustada, en la que cada rodamiento frena un sentido, y flotante. Se adopta que los dos sujeten el eje, como en la ajustada, que SKF indica para ejes cortos y con rodamientos de contacto angular o de rodillos cónicos. Para los oscilantes SKF indica las otras dos. No se usan porque el motorreductor, abulonado al cajón, también sujeta al eje: todo lo que el eje se corre lo empuja contra el soporte, que no lo resiste a fatiga (1.07 y 1.38 veces lo admisible). A cambio, la distancia entre los dos rodamientos se ajusta en el armado.
+
+Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 8 M12 se aprietan a 15\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
 """)
 def det(z, i, k):                                                  # caso que da la carga equivalente mayor de reparte
     o = []
@@ -242,8 +263,8 @@ for i, z, k, cl_, nom, lado in ((1, zm, km, 'Rodamiento 22216 del lado del motor
 AR = pi / 4 * (80**2 - 76.5**2)
 ban('Anillo de retención: ranura del eje', 'Anillo de retención', cb(gH), HM_ * 1e3 / AR)
 P('Presión en la ranura', al(r"\sigma=\frac{H}{\frac{\pi}{4}\,(80^2-76.5^2)}=\frac{" + fm(HM_ * 1e3, 0) + "}{" + fm(AR, 0) + "}=" + box(HM_ * 1e3 / AR, 'MPa', 1) + r"\le0.5\,S_y=300\,\mathrm{MPa}"), 'Shigley 11.ª, capítulo 3; apoyo del anillo en un solo lado', 'Se cuenta que un solo rodamiento toma todo el empuje lateral y lo pasa al eje por el anillo de Ø80 × 2.5.')
-ban('Rodamientos: carga estática', 'Rodamiento 22216: carga', cb(z0) + ', con $\\nu$')
-N, Hh, Lx, V, R0, _ = reac(z0, 1., z0['T']); P0 = R0 + 3 * Hh
+ban('Rodamientos: carga estática', 'Rodamiento 22216: carga', cb(z0) + ', sin $\\nu$')
+N, Hh, Lx, V, R0, _ = reac(z0, z0['nu'], z0['T'] / z0['nu']); P0 = R0 + 3 * Hh
 P('Carga estática y reserva', al(r"P_0=R+Y_0\,H=" + fm(R0, 2) + r"+3.0\cdot" + fm(Hh, 2) + "=" + box(P0, 'kN'), r"s_0=\frac{C_0}{P_0}=\frac{275}{" + fm(P0, 2) + "}=" + fm(275 / P0, 2) + r"\ge3"), 'NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50', 'Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.'); fila('Rodamiento 22216: carga', P0); USA.pop()
 
 ban('Arandela de la punta del eje: flexión', 'Arandela de la punta', 'Montaje a 30\\,N·m más empuje con 1.33', fs=(1, .9))

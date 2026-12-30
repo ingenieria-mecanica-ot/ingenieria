@@ -254,17 +254,17 @@
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & \cumple\\
-\textbf{Extracción de la rueda: tracción de los 4 M10} & 0.79 & \cumple\\
-Eje: resistencia con la rueda patinando & 0.72 & \cumple\\
-Eje: torsión más corte con la rueda patinando & 0.71 & \cumple\\
+Extracción de la rueda: tracción de los 4 M10 & 0.79 & \cumple\\
+Eje: resistencia con la rueda patinando & 0.76 & \cumple\\
 Eje: control en el escalón Ø60 a Ø50 & 0.81 & \cumple\\
 Eje: control en el chavetero del reductor & 0.84 & \cumple\\
 Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & \cumple\\
 Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & \cumple\\
-Pared: flexión del puente sobre el agujero & 0.74 & \cumple\\
-Pared: control con la oblicuidad invertida en cada movimiento & 0.69 & \cumple\\
-Bulones M12: control con la mayor oblicuidad en cada movimiento & 0.85 & \cumple\\
-Tapas: flexión por el apriete y el empuje & 0.71 & \cumple\\
+Rodamiento del lado del motor: vida de 40 000 h & 0.71 & \cumple\\
+\textbf{Pared: flexión del puente sobre el agujero} & 0.79 & \cumple\\
+Pared: fatiga al pie del cordón con el alma & 0.72 & \cumple\\
+Pared: control con la oblicuidad invertida en cada movimiento & 0.73 & \cumple\\
+Tapas: flexión por el apriete y el empuje & 0.72 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -285,7 +285,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica el conjunto de rueda de la testera del carro del redler: rueda Ø200, eje, rodamientos, chavetas, alojamientos y paredes del cajón que los reciben. Son cuatro conjuntos por carro. Dos llevan motorreductor (ruedas M508 y M511) y dos son conducidos.
 
 Fuera del alcance: el cajón, la garra antivuelco y el soporte del motorreductor, que tienen memoria propia; el riel y su viga.
-\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -332,77 +332,99 @@ $n$ & Giro de la rueda a 20\,m/min & 31.83\,rpm & Decisión interna D-43\\
 $K_t$, $K_{ts}$ & Factores de forma a flexión y a torsión & sección 7 & Peterson\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 41 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: extracción de la rueda: tracción de los 4 M10.
+Las 41 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: pared: flexión del puente sobre el agujero.
 \begin{center}\small\begin{tabular}{@{}p{10.0cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & -- & \cumple\\
 Cubo de la rueda: calado con la interferencia máxima & 0.54 & 2.8 & \cumple\\
-\textbf{Extracción de la rueda: tracción de los 4 M10} & 0.79 & 1.7 & \cumple\\
-Rueda: flexión de la pestaña por el empuje lateral & 0.36 & -- & \cumple\\
+Extracción de la rueda: tracción de los 4 M10 & 0.79 & 1.7 & \cumple\\
+Rueda: flexión de la pestaña por el empuje lateral & 0.37 & -- & \cumple\\
 Extracción de la rueda: barrido de la rosca en el cubo & 0.23 & 5.8 & \cumple\\
-Eje: resistencia con la rueda patinando & 0.72 & 6.9 & \cumple\\
-Eje: resistencia con el mayor empuje & 0.65 & 7.7 & \cumple\\
+Eje: resistencia con la rueda patinando & 0.76 & 6.6 & \cumple\\
+Eje: resistencia con el mayor empuje & 0.70 & 7.2 & \cumple\\
 Eje: torsión más corte con la rueda patinando & 0.71 & 7.1 & \cumple\\
-Eje: fatiga bajo la rueda & 0.62 & -- & \cumple\\
-Eje: fatiga en el hombro del rodamiento & 0.56 & -- & \cumple\\
-Eje: fatiga en el escalón Ø60 a Ø50 & 0.53 & -- & \cumple\\
+Eje: fatiga bajo la rueda & 0.70 & -- & \cumple\\
+Eje: fatiga en el hombro del rodamiento & 0.58 & -- & \cumple\\
+Eje: fatiga en el escalón Ø60 a Ø50 & 0.65 & -- & \cumple\\
 Eje: control en el escalón Ø60 a Ø50 & 0.81 & -- & \cumple\\
-Eje: fatiga en el chavetero del reductor & 0.59 & -- & \cumple\\
+Eje: fatiga en el chavetero del reductor & 0.70 & -- & \cumple\\
 Eje: control en el chavetero del reductor & 0.84 & -- & \cumple\\
 Eje: fatiga de torsión más corte & 0.50 & -- & \cumple\\
 Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & 1.9 & \cumple\\
 Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & 2.1 & \cumple\\
-Rodamiento del lado del motor: vida de 40 000 h & 0.63 & -- & \cumple\\
-Rodamiento de la punta: vida de 40 000 h & 0.63 & -- & \cumple\\
-Anillo de retención: ranura del eje & 0.08 & -- & \cumple\\
-Rodamientos: carga estática & 0.32 & -- & \cumple\\
+Rodamiento del lado del motor: vida de 40 000 h & 0.71 & -- & \cumple\\
+Rodamiento de la punta: vida de 40 000 h & 0.67 & -- & \cumple\\
+Anillo de retención: ranura del eje & 0.09 & -- & \cumple\\
+Rodamientos: carga estática & 0.30 & -- & \cumple\\
 Arandela de la punta del eje: flexión & 0.63 & 1.8 & \cumple\\
 Tornillo de la punta del eje: tracción & 0.23 & 5.7 & \cumple\\
-Tornillo de la punta del eje: barrido de rosca & 0.04 & 32.0 & \cumple\\
-Pared: flexión del puente sobre el agujero & 0.74 & 2.3 & \cumple\\
-Pared: aplastamiento bajo la espiga & 0.07 & 30.5 & \cumple\\
-Pared: desgarro sobre el agujero & 0.19 & 10.6 & \cumple\\
-Pared: flexión hacia afuera por el empuje lateral & 0.06 & 24.2 & \cumple\\
-Pared: fatiga al pie del cordón con el alma & 0.67 & -- & \cumple\\
-Pared: control con la oblicuidad invertida en cada movimiento & 0.69 & -- & \cumple\\
-Bulones M12 del alojamiento: tracción & 0.10 & 18.0 & \cumple\\
-Bulones M8 de la cabecera: deslizamiento & 0.56 & 2.4 & \cumple\\
+Tornillo de la punta del eje: barrido de rosca & 0.04 & 32.1 & \cumple\\
+\textbf{Pared: flexión del puente sobre el agujero} & 0.79 & 2.1 & \cumple\\
+Pared: aplastamiento bajo la espiga & 0.07 & 28.5 & \cumple\\
+Pared: desgarro sobre el agujero & 0.20 & 9.9 & \cumple\\
+Pared: flexión hacia afuera por el empuje lateral & 0.06 & 23.4 & \cumple\\
+Pared: fatiga al pie del cordón con el alma & 0.72 & -- & \cumple\\
+Pared: control con la oblicuidad invertida en cada movimiento & 0.73 & -- & \cumple\\
+Bulones M12 del alojamiento: tracción & 0.08 & 22.4 & \cumple\\
+Bulones M8 de la cabecera: deslizamiento & 0.58 & 2.3 & \cumple\\
 Bulones M8 de la cabecera: barrido de rosca en el canto & 0.27 & 4.9 & \cumple\\
-Bulones M12: apriete, vuelco y empuje & 0.41 & 4.4 & \cumple\\
-Bulones M12: barrido de rosca en la pared & 0.24 & 7.5 & \cumple\\
-Aro del rodamiento: apriete mínimo & 0.22 & 6.2 & \cumple\\
+Bulones M12: apriete, vuelco y empuje & 0.31 & 5.7 & \cumple\\
+Bulones M12: barrido de rosca en la pared & 0.18 & 9.8 & \cumple\\
+Aro del rodamiento: apriete mínimo & 0.22 & 5.9 & \cumple\\
 Bulones M12: junta sin separación & 0.52 & 1.9 & \cumple\\
-Bulones M12: fatiga & 0.51 & 2.9 & \cumple\\
-Bulones M12: control con la mayor oblicuidad en cada movimiento & 0.85 & 1.2 & \cumple\\
-Alojamiento: resalte del rodamiento & 0.67 & 2.2 & \cumple\\
-Tapas: flexión por el apriete y el empuje & 0.71 & 2.1 & \cumple\\
+Bulones M12: fatiga & 0.70 & 2.1 & \cumple\\
+Bulones M12: control con la mayor oblicuidad en cada movimiento & 0.64 & 1.6 & \cumple\\
+Alojamiento: resalte del rodamiento & 0.68 & 2.2 & \cumple\\
+Tapas: flexión por el apriete y el empuje & 0.72 & 2.0 & \cumple\\
 \bottomrule\end{tabular}\end{center}
 FS es el factor de seguridad global: la resistencia del material sin reducir, dividida por el esfuerzo sin $\nu$. En las filas de AISC vale $\nu/(\phi\,\mathrm{DCR})$. En el eje se mide contra la rotura y en las chavetas y el cubo, contra la fluencia. En fatiga, vida y presión de la rueda no se define.
 \section{Demanda: de dónde sale cada fuerza}
 \subsection{Fuerzas en la rueda}
 Las fuerzas son las del modelo estructural del puente completo, RISA V28 con pistones, en las siete posiciones del carro. Se toman del vínculo que representa cada rueda (M508 a M511), sin superponer posiciones. Los valores incluyen $\nu$ y cada verificación usa una sola combinación. 
 
-En los casos de traslación del carro se suma a $H$ un empuje de guiado. Los motores están sobre un solo riel ($z=+750$) y arrastran al otro. Esa fuerza, a 1.5\,m, tiende a girar el carro, y las ruedas lo frenan con un par separado 2.5\,m:
-\[H_g=\left|F_{x,2}\pm0.03\,N_2\right|\,\frac{1.5}{2.5}\]
-$F_{x,2}$ y $N_2$ son la suma de las dos ruedas del riel sin motores, y 0.03 es la resistencia a la rodadura de ISO 5049-1. La columna $H$ ya lo incluye.
+El empuje lateral $H$ se arma con dos partes. La primera es la fuerza de RISA a través del riel: la de la propia rueda o la suma de las dos ruedas del mismo eje, la que sea mayor. Se cuenta así porque puede tocar el riel una sola pestaña, y el rozamiento de la otra rueda no se descuenta.
+
+La segunda sale del giro del carro. La fuerza a lo largo del riel sin motores, $F_{x,2}$, actúa a 1.5\,m del riel que frena o empuja y tiende a girar el carro. Las ruedas lo frenan con un par separado 2.5\,m:
+\[H_g=\left(\left|F_{x,2}-F_{ob}\right|+0.03\,N_2\right)\frac{1.5}{2.5}\]
+$F_{x,2}$ y $N_2$ son la suma de las dos ruedas del riel sin motores. $F_{ob}$ es lo que la oblicuidad pone en $F_{x,2}$: se descuenta porque RISA ya la aplica también como empuje lateral. El término 0.03 es la resistencia a la rodadura de ISO 5049-1 y vale solo con el carro en marcha. $H_g$ se suma en todas las combinaciones, también con el carro quieto y el redler excavando. La columna $H$ ya lo incluye.
 
 Las combinaciones 69 a 93 son las de vuelco: llevan $\nu$ en las cargas que vuelcan y 1.00 en los pesos. En la tabla figuran con $\nu=1.00$. Se incluyen aunque no son de resistencia, porque dan la rueda más cargada y con ella el mayor par antes de patinar.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l c c c c c c X@{}}\toprule Posición & Comb. & Rueda & $\nu$ & $N$ (kN) & $H$ (kN) & $F_x$ RISA (kN) & Gobierna\\\midrule
-Izquierda & 118 & M508 & 1.33 & 65.99 & 1.49 & 1.22 & rueda\\
-Izquierda & 12 & M508 & 1.50 & 70.86 & 1.55 & 1.25 & pared\\
-Izquierda & 123 & M510 & 1.33 & 18.06 & 10.80 & 0.00 & empuje lateral, vida, rodamiento del motor, vida, rodamiento de la punta\\
-Izquierda & 91 & M508 & 1.00 & 59.95 & 1.83 & 1.05 & par con la rueda patinando\\
-Izquierda & 44 & M508 & 1.33 & 53.39 & 10.51 & 8.04 & eje y carga estática\\
-Centrado & 8 & M508 & 1.50 & 68.28 & 1.41 & 3.99 & punta del eje\\
+Izquierda & 118 & M508 & 1.33 & 65.99 & 4.36 & 1.22 & rueda\\
+Izquierda & 8 & M508 & 1.50 & 70.56 & 7.86 & 2.59 & pared\\
+Izquierda & 97 & M508 & 1.33 & 63.22 & 11.18 & 5.63 & empuje lateral, eje, vida, rodamiento del motor, vida, rodamiento de la punta\\
+Izquierda & 91 & M508 & 1.00 & 59.95 & 7.50 & 1.05 & par con la rueda patinando\\
+Izquierda & 77 & M508 & 1.00 & 51.91 & 10.72 & 5.58 & carga estática\\
+Centrado & 8 & M508 & 1.50 & 68.28 & 6.77 & 3.99 & punta del eje\\
 \bottomrule\end{tabularx}\end{center}
 \subsection{Fuerzas del motorreductor sobre el eje}
 El KL2 se toma del eje, por su eje hueco, y del soporte abulonado al cajón. Al quedar tomado en dos lugares, el soporte y el eje se empujan entre sí cuando la rueda se carga, y esa fuerza no sale de la estática. El KL2 además va apretado al eje por la arandela de la punta, y una parte del empuje lateral pasa por él al soporte. Todo se calcula en la memoria del soporte, con las rigideces de las piezas. En esta memoria se usan cotas superiores de esos resultados, sin $\nu$:
 \begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule Qué recibe el eje & Calculado & Cota usada\\\midrule
-Fuerza $S$, rueda patinando (kN) & 10.98 & 12.00\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.753 & 0.76\\ Momento $M_r$ en el rodamiento del motor, con el mayor empuje (kN·m) & 0.549 & 0.55\\ Momento $M_m$ en la cara del eje hueco, con el mayor empuje (kN·m) & 1.026 & 1.03\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.630 & el calculado\\\bottomrule\end{tabular}\end{center}
+Fuerza $S$, rueda patinando (kN) & 11.47 & 12.00\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.915 & 0.92\\ Momento $M_r$ en el rodamiento del motor, con el mayor empuje (kN·m) & 0.545 & 0.55\\ Momento $M_m$ en la cara del eje hueco, con el mayor empuje (kN·m) & 1.019 & 1.03\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.809 & el calculado\\\bottomrule\end{tabular}\end{center}
 \subsection{Pares}
 \paso{Par de placa}{Par que entrega el motor a su potencia nominal, ya reducido, sin descontar pérdidas; el catálogo da 414. Se usa a fatiga y para la vida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=9550\,\frac{P}{n_m}\,i\\[2pt]
 T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=\boxed{434\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1410 rpm y reducción 42.72, Lentax 723, pág. 20}
 \paso{Par con la rueda patinando}{Ningún par mayor puede pasar por la rueda, porque patina. Se usa a resistencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_r=\mu\,N\,\frac{D}{2}\\[2pt]
 T_r=0.25\cdot59.95\cdot 100=\boxed{1\,499\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 91, rueda M508}
+\subsection{Equilibrio del eje con su rueda}
+El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fuerzas que recibe, en valores de servicio, y se controla que cierren. En rojo, lo que empuja: el riel ($N$, $H$) y el motorreductor. En azul, lo que sostiene: los dos rodamientos y, a lo largo del eje, el soporte del motor.
+\begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
+\fill[gray!18] (-90,-8) rectangle (90,8); \draw (-90,-8) rectangle (90,8); \draw (90,-5) rectangle (290,5); \fill[gray!30] (-28,-50) rectangle (28,50); \draw (-28,-50) rectangle (28,50); \draw[dash pattern=on 6pt off 2pt on 1pt off 2pt] (-104,0) -- (300,0);
+\draw[red,thick,-stealth] (0,-88) -- (0,-52) node[at start,below] {$N$}; \draw[red,thick,-stealth] (-70,-50) -- (-30,-50) node[at start,left] {$H$};
+\draw[red,thick,-stealth] (190,46) -- (190,7) node[at start,above] {$S$}; \draw[red,thick,stealth-] (225,-20) arc (-60:60:22) node[above] {$M_S$};
+\draw[blue,thick,-stealth] (-71,52) -- (-71,10) node[at start,above] {$V_1$ punta}; \draw[blue,thick,-stealth] (71,52) -- (71,10) node[at start,above] {$V_2$ motor};
+\draw[blue,thick,-stealth] (-56,-18) -- (-88,-18) node[at end,left] {$A_1$}; \draw[blue,thick,-stealth] (86,-18) -- (54,-18) node[at start,right] {$A_2$}; \draw[blue,thick,-stealth] (330,0) -- (294,0) node[at start,right] {$F_z$ soporte};
+\draw[|<->|] (-71,-112) -- node[below] {$L=139.8$} (71,-112); \draw[|<->|] (40,-50) -- node[right] {100} (40,-9);
+\end{tikzpicture}\\{\small\itshape Con las dos flechas de cada rodamiento se lee lo que el rodamiento le hace al eje.}\end{center}
+\paso{A lo largo del eje}{Es la fila de la tabla en la que el soporte recibe más. El reparto entre los tres sale de sus rigideces, en la memoria del soporte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F_z+A_1+A_2\,:\quad 8.41\approx3.41+1.66+3.34\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática; RISA V28, combinación 97}
+\paso{En vertical}{$S$ es lo que el motorreductor carga hacia abajo sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N=V_1+V_2+S\,:\quad 47.54\approx23.02+21.26+3.26\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Momento respecto del centro de la rueda}{$M_S$ es el momento del motorreductor, con $S$ llevada al centro de la rueda. Su valor propio, por la memoria del soporte, es el mismo: la diferencia es menor que 0.03.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H\cdot0.100+(V_1-V_2)\,\frac L2=M_S\,:\quad 0.841+0.123=0.964\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática}
+\begin{center}\small\begin{tabular}{@{}lccccccccc@{}}\toprule Caso y armado & Comb. & $N$ & $H$ & $F_z$ & $A_2$ motor & $A_1$ punta & $S$ & $V_1$ & $V_2$\\\midrule
+II, más al soporte & 97 & 47.54 & 8.41 & 3.41 & 3.34 & 1.66 & 3.26 & 23.02 & 21.26\\
+II, más a un rodamiento & 97 & 47.54 & 8.41 & 1.07 & 5.65 & 1.69 & -4.13 & 18.78 & 32.89\\
+I, más al soporte & 8 & 47.04 & 5.24 & 2.39 & 2.95 & -0.10 & 3.92 & 24.25 & 18.87\\
+I, más a un rodamiento & 8 & 47.04 & 5.24 & 0.17 & 5.04 & 0.03 & -3.55 & 20.11 & 30.48\\
+\bottomrule\end{tabular}\end{center}
+Fuerzas en kN, sin $\nu$. El empuje nunca llega entero al soporte: se reparte entre los dos rodamientos y el soporte.
 \subsection{Reacciones y momentos en el eje}
 El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerzas de afuera; en azul, las reacciones.
 \begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]
@@ -412,11 +434,11 @@ El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerz
 \draw[blue,thick,-stealth] (-71,-42) -- (-71,-9) node[at start,left] {$R_1$ punta}; \draw[blue,thick,-stealth] (71,-42) -- (71,-9) node[at start,right] {$R_2$ motor};
 \draw[|<->|] (-71,-74) -- node[below] {$L=139.8$} (71,-74);
 \end{tikzpicture}\end{center}
-\paso{Reacción mayor en el rodamiento del lado del motor, para la pared}{Momentos respecto del otro rodamiento. $S$ y $M_r$ están sin $\nu$, así que se multiplican por él. $F_x=2T/D=\mu N=17.72$\,kN, con el par que hace patinar a esta rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac N2+\frac{H\,D/2}{L}+\nu\,S+\nu\,\frac{M_r}{L}\right]^2+\left(\frac{F_x}{2}\right)^2}\\[2pt]
-R=\sqrt{\left[35.43+1.11+18.00+5.90\right]^2+8.86^2}=\boxed{61.09\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, con $\nu$; RISA V28, Izquierda, pistones, combinación 12, rueda M508}
-\paso{Reacción de servicio en el rodamiento del lado del motor}{Con $N/\nu=40.14$, $H/\nu=7.90$ y $F_x/\nu=6.05$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_s=\sqrt{\left[20.07+5.65+12.00+3.93\right]^2+3.02^2}=\boxed{41.77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, sin $\nu$; RISA V28, Izquierda, pistones, combinación 44, rueda M508}
+\paso{Reacción mayor en el rodamiento del lado del motor, para la pared}{Momentos respecto del otro rodamiento. $S$ y $M_r$ están sin $\nu$, así que se multiplican por él. $F_x=2T/D=\mu N=17.64$\,kN, con el par que hace patinar a esta rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac N2+\frac{H\,D/2}{L}+\nu\,S+\nu\,\frac{M_r}{L}\right]^2+\left(\frac{F_x}{2}\right)^2}\\[2pt]
+R=\sqrt{\left[35.28+5.62+18.00+5.90\right]^2+8.82^2}=\boxed{65.40\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, con $\nu$; RISA V28, Izquierda, pistones, combinación 8, rueda M508}
+\paso{Reacción de servicio en el rodamiento del lado del motor}{Con $N/\nu=47.54$, $H/\nu=8.41$ y $F_x/\nu=4.34$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_s=\sqrt{\left[23.77+6.01+12.00+3.93\right]^2+2.17^2}=\boxed{45.77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, sin $\nu$; RISA V28, Izquierda, pistones, combinación 97, rueda M508}
 \paso{Momento en el eje bajo la rueda}{Cada término es el momento en el centro de la rueda. Se suman con el mismo sentido, que es lo más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c=\frac{\sqrt{N^2+F_x^2}\;L}{4}+\frac{H\,D}{4}+\frac{M_m}{2}\\[2pt]
-M_c=\left(\frac{40.59\cdot 139.8}{4}+\frac{7.90\cdot200}{4}+\frac{1\,030}{2}\right)10^{-3}=\boxed{2.329\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Viga simplemente apoyada; RISA V28, Izquierda, pistones, combinación 44, rueda M508}
+M_c=\left(\frac{47.73\cdot 139.8}{4}+\frac{8.41\cdot200}{4}+\frac{1\,030}{2}\right)10^{-3}=\boxed{2.604\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Viga simplemente apoyada; RISA V28, Izquierda, pistones, combinación 97, rueda M508}
 \section{Rueda}
 \begin{center}\includegraphics[width=0.82\linewidth]{rueda.pdf}\\{\small\itshape Rueda. Cotas en milímetros, del CAD.}\end{center}
 \chequeo{Rueda: presión sobre el riel y vida}{RISA V28, Izquierda, pistones, combinación 118, rueda M508}{$72.02\,\mathrm{kN}$}{$91.93\,\mathrm{kN}$}{0.78}{\okbox}
@@ -436,8 +458,8 @@ p=\frac{200\,000\cdot0.059}{2\cdot85}\left(1-\frac{85^2}{130^2}\right)=\boxed{39
 \paso{Fuerza para sacar la rueda}{Rozamiento en todo el largo del cubo con la interferencia máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_e=f\,p\,\pi\,d\,l\\[2pt]
 F_e=0.15\cdot39.7\cdot \pi\cdot85\cdot70\cdot10^{-3}=\boxed{111.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 7-48; $f=0.15$, Supuesto S-CR64}
 \paso{Resistencia de los cuatro bulones}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=4\cdot0.75\,F_{nt}\,A_b=4\cdot0.75\cdot600\cdot78.5\cdot10^{-3}=\boxed{141.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1}
-\chequeo{Rueda: flexión de la pestaña por el empuje lateral}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$60.88\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.36}{\okbox}
-\paso{Tensión en la raíz de la pestaña}{Pestaña de altura $h=14$ y espesor $t=20$. Se cuenta un ancho de dos veces la altura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(H/\nu)\,h}{2h\,t^2}=\frac{6\cdot8\,118\cdot14}{28\cdot20^2}=\boxed{60.9\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Voladizo; admisible de la CMAA 70-2015, 4.11.4.1}
+\chequeo{Rueda: flexión de la pestaña por el empuje lateral}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$63.04\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.37}{\okbox}
+\paso{Tensión en la raíz de la pestaña}{Pestaña de altura $h=14$ y espesor $t=20$. Se cuenta un ancho de dos veces la altura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(H/\nu)\,h}{2h\,t^2}=\frac{6\cdot8\,405\cdot14}{28\cdot20^2}=\boxed{63.0\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Voladizo; admisible de la CMAA 70-2015, 4.11.4.1}
 \chequeo{Extracción de la rueda: barrido de la rosca en el cubo}{Desarme}{$111.42\,\mathrm{kN}$}{$484.90\,\mathrm{kN}$}{0.23}{\okbox}
 \paso{Resistencia de la rosca}{Corte del cubo en el diámetro de la rosca, con 20\,mm roscados. Se cuenta con $F_u=490$\,MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=4\cdot0.75\cdot0.6\,F_u\,(0.875\,\pi\,d\,l_e)\\[2pt]
 \phi R_n=4\cdot0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot10\cdot20\cdot10^{-3}=\boxed{484.9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
@@ -452,36 +474,36 @@ Escalón Ø60 a Ø50 & 50 & 2.28 & 1.76 & Peterson, gráficos 3.10 y 3.12, radio
 Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Peterson, gráficos 5.1 y 5.2\\\bottomrule\end{tabularx}\end{center}
 \paso{Factor de forma del escalón Ø60 a Ø50, a flexión}{Se muestra este escalón como ejemplo. $C_1$ a $C_4$ son los polinomios del gráfico para $t/r$ entre 2 y 20.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_t=C_1+C_2\left(\frac{2t}{D}\right)+C_3\left(\frac{2t}{D}\right)^2+C_4\left(\frac{2t}{D}\right)^3\\[2pt]
 \frac tr=\frac{5}{1.5}=3.33,\quad\frac{2t}{D}=\frac{10}{60}=0.167\;\Rightarrow\;K_t=\boxed{2.28\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{Peterson 3.ª, gráfico 3.10; radio 1.5, Supuesto S-CR48}
-\chequeo{Eje: resistencia con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$122.56\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.72}{\okbox}
-\paso{Flexión y torsión en la punta}{La punta de Ø50 es la sección más chica y lleva todo el par. $M_{pt}$ es la cota del momento con la rueda patinando, con el empuje que acompaña a ese caso. El mayor empuje se controla aparte, con el par de su propia rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\,M_{pt}}{\pi d^3}=\frac{32\cdot760.0\cdot10^3}{\pi\cdot50^3}=61.9\,\mathrm{MPa}\\[2pt]
+\chequeo{Eje: resistencia con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$129.64\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.76}{\okbox}
+\paso{Flexión y torsión en la punta}{La punta de Ø50 es la sección más chica y lleva todo el par. $M_{pt}$ es la cota del momento con la rueda patinando, con el empuje que acompaña a ese caso. El mayor empuje se controla aparte, con el par de su propia rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\,M_{pt}}{\pi d^3}=\frac{32\cdot920.0\cdot10^3}{\pi\cdot50^3}=75.0\,\mathrm{MPa}\\[2pt]
 \tau=\frac{16\,T_r}{\pi d^3}=\frac{16\cdot1\,499\cdot10^3}{\pi\cdot50^3}=61.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
-\paso{Tensión combinada}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\sqrt{61.9^2+3\cdot61.1^2}=\boxed{122.6\,\mathrm{MPa}}\le\frac{S_u}{5}=\frac{850}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}
-\chequeo{Eje: resistencia con el mayor empuje}{Mayor de los casos I y II, sin $\nu$, punta de Ø50}{$109.82\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.65}{\okbox}
-\paso{Par que hace patinar a esa rueda}{La rueda con más empuje no es la más cargada, así que patina con menos par.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_h=\mu\,\frac N\nu\,\frac D2=0.25\cdot40.14\cdot100=\boxed{1\,004\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 44, rueda M508}
-\paso{Flexión, torsión y tensión combinada}{Con el momento $M_m$, que es el del mayor empuje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1\,030.0\cdot10^3}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\quad\tau=\frac{16\cdot1\,004\cdot10^3}{\pi\cdot50^3}=40.9\,\mathrm{MPa}\\[2pt]
-\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\boxed{109.8\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}
+\paso{Tensión combinada}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\sqrt{75.0^2+3\cdot61.1^2}=\boxed{129.6\,\mathrm{MPa}}\le\frac{S_u}{5}=\frac{850}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}
+\chequeo{Eje: resistencia con el mayor empuje}{Mayor de los casos I y II, sin $\nu$, punta de Ø50}{$118.65\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Par que hace patinar a esa rueda}{La rueda con más empuje no es la más cargada, así que patina con menos par.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_h=\mu\,\frac N\nu\,\frac D2=0.25\cdot47.54\cdot100=\boxed{1\,188\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 97, rueda M508}
+\paso{Flexión, torsión y tensión combinada}{Con el momento $M_m$, que es el del mayor empuje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1\,030.0\cdot10^3}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\quad\tau=\frac{16\cdot1\,188\cdot10^3}{\pi\cdot50^3}=48.4\,\mathrm{MPa}\\[2pt]
+\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\boxed{118.6\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}
 \chequeo{Eje: torsión más corte con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$69.21\,\mathrm{MPa}$}{$98.15\,\mathrm{MPa}$}{0.71}{\okbox}
 \paso{Corte transversal y suma}{El corte transversal se suma a la torsión en el eje neutro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_V=1.33\,\frac{S}{A}=1.33\cdot\frac{12\,000}{1\,963}=8.1\,\mathrm{MPa}\\[2pt]
 \tau+\tau_V=61.1+8.1=\boxed{69.2\,\mathrm{MPa}}\le\frac{S_u}{5\sqrt3}=98.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (d) y (e)}
-\chequeo{Eje: fatiga bajo la rueda}{RISA V28, Izquierda, pistones, combinación 44, rueda M508, sin $\nu$}{$152.59\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.62}{\okbox}
-\paso{Tensiones en Ø85}{Momento $M_c$ de la sección 5.4 y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot2.329\cdot10^6}{\pi\cdot85^3}=38.6\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot85^3}=3.6\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
-\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 38.6)^2+3\,(3.90\cdot 3.6)^2}=\boxed{152.6\,\mathrm{MPa}}\\[2pt]
+\chequeo{Eje: fatiga bajo la rueda}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$170.16\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Tensiones en Ø85}{Momento $M_c$ de la sección 5.4 y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot2.604\cdot10^6}{\pi\cdot85^3}=43.2\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot85^3}=3.6\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
+\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 43.2)^2+3\,(3.90\cdot 3.6)^2}=\boxed{170.2\,\mathrm{MPa}}\\[2pt]
 \frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}
-\chequeo{Eje: fatiga en el hombro del rodamiento}{RISA V28, Izquierda, pistones, combinación 44, rueda M508, sin $\nu$}{$136.53\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.56}{\okbox}
-\paso{Tensiones en Ø80}{El hombro está a 16.5\,mm del centro del rodamiento: $M=R_s\cdot16.5+M_m=(41.77\cdot16.5+1\,030)\,10^{-3}=1.719$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.719\cdot10^6}{\pi\cdot80^3}=34.2\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot80^3}=4.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
-\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 34.2)^2+3\,(3.90\cdot 4.3)^2}=\boxed{136.5\,\mathrm{MPa}}\\[2pt]
+\chequeo{Eje: fatiga en el hombro del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$141.54\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.58}{\okbox}
+\paso{Tensiones en Ø80}{El hombro está a 16.5\,mm del centro del rodamiento: $M=R_s\cdot16.5+M_m=(45.77\cdot16.5+1\,030)\,10^{-3}=1.785$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.785\cdot10^6}{\pi\cdot80^3}=35.5\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot80^3}=4.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
+\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 35.5)^2+3\,(3.90\cdot 4.3)^2}=\boxed{141.5\,\mathrm{MPa}}\\[2pt]
 \frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}
-\chequeo{Eje: fatiga en el escalón Ø60 a Ø50}{Empuje del caso I, sin $\nu$}{$128.82\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.53}{\okbox}
-\paso{Tensiones en Ø50}{Momento del motorreductor con el empuje del caso I y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.630\cdot10^6}{\pi\cdot50^3}=51.4\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
-\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 51.4)^2+3\,(1.76\cdot 17.7)^2}=\boxed{128.8\,\mathrm{MPa}}\\[2pt]
+\chequeo{Eje: fatiga en el escalón Ø60 a Ø50}{Empuje del caso I, sin $\nu$}{$159.48\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.65}{\okbox}
+\paso{Tensiones en Ø50}{Momento del motorreductor con el empuje del caso I y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.809\cdot10^6}{\pi\cdot50^3}=65.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
+\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 65.9)^2+3\,(1.76\cdot 17.7)^2}=\boxed{159.5\,\mathrm{MPa}}\\[2pt]
 \frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}
 \chequeo{Eje: control en el escalón Ø60 a Ø50}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$198.64\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.81}{\okbox}
 \paso{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.030\cdot10^6}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
 \paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 83.9)^2+3\,(1.76\cdot 17.7)^2}=\boxed{198.6\,\mathrm{MPa}}\\[2pt]
 \frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}
-\chequeo{Eje: fatiga en el chavetero del reductor}{Empuje del caso I, sin $\nu$}{$145.63\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.59}{\okbox}
-\paso{Tensiones en Ø50}{Se cuenta el momento entero de la cara del eje hueco, aunque baja hacia la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.630\cdot10^6}{\pi\cdot50^3}=51.4\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
-\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 51.4)^2+3\,(3.00\cdot 17.7)^2}=\boxed{145.6\,\mathrm{MPa}}\\[2pt]
+\chequeo{Eje: fatiga en el chavetero del reductor}{Empuje del caso I, sin $\nu$}{$171.62\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Tensiones en Ø50}{Se cuenta el momento entero de la cara del eje hueco, aunque baja hacia la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.809\cdot10^6}{\pi\cdot50^3}=65.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
+\paso{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 65.9)^2+3\,(3.00\cdot 17.7)^2}=\boxed{171.6\,\mathrm{MPa}}\\[2pt]
 \frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}
 \chequeo{Eje: control en el chavetero del reductor}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$206.25\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.84}{\okbox}
 \paso{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.030\cdot10^6}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}
@@ -493,12 +515,12 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 Las seis secciones cumplen los cuatro controles de la CMAA, contados con la mayor oblicuidad en todas las vueltas. Las dos últimas columnas son el factor de seguridad según Shigley, con 99.9\,\% de confiabilidad (Decisión interna D-CR50). Son informativas: la referencia es 2.0 a fatiga y 1.5 a fluencia.
 \begin{center}\small\begin{tabular}{@{}l cccc c cc@{}}\toprule & \multicolumn{4}{c}{DCR con la CMAA 70} && \multicolumn{2}{c}{Factor con Shigley}\\\cmidrule{2-5}\cmidrule{7-8}
 Sección & Combinada & Tors.+corte & Fat. comb. & Fat. tors. && Fatiga & Fluencia\\\midrule
-Bajo la rueda & 0.30 & 0.27 & 0.62 & 0.42 && 1.11 & 3.02\\
-Escalón Ø85 a Ø80 & 0.21 & 0.17 & 0.26 & 0.20 && 2.96 & 8.73\\
-Collar & 0.23 & 0.24 & 0.35 & 0.22 && 2.17 & 7.31\\
-Hombro del rodamiento & 0.24 & 0.32 & 0.56 & 0.48 && 1.25 & 3.80\\
-Chavetero del reductor & 0.72 & 0.71 & 0.84 & 0.50 && 0.97 & 1.90\\
-Escalón de la punta & 0.72 & 0.71 & 0.81 & 0.35 && 1.01 & 2.75\\
+Bajo la rueda & 0.33 & 0.27 & 0.70 & 0.42 && 0.99 & 2.74\\
+Escalón Ø85 a Ø80 & 0.23 & 0.17 & 0.28 & 0.20 && 2.68 & 7.79\\
+Collar & 0.25 & 0.24 & 0.37 & 0.22 && 2.05 & 6.48\\
+Hombro del rodamiento & 0.26 & 0.32 & 0.58 & 0.48 && 1.21 & 3.42\\
+Chavetero del reductor & 0.76 & 0.71 & 0.84 & 0.50 && 0.97 & 1.84\\
+Escalón de la punta & 0.76 & 0.71 & 0.81 & 0.35 && 1.01 & 2.56\\
 \bottomrule\end{tabular}\end{center}
 El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supone que la carga mayor actúa en todas las vueltas y que la torsión se invierte, condición más severa que la real. En ninguna sección baja de 1.
 \needspace{16\baselineskip}\section{Chavetas}
@@ -511,83 +533,85 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 \paso{Corte de la chaveta}{DCR 0.26. No gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot1\,499\cdot10^3}{50\cdot 14\cdot 100}=\boxed{42.8\,\mathrm{MPa}}\le\frac{0.577\,S_y}{1.5}=165.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
 \paso{Apoyo del lado del eje}{DCR 0.49. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{50\cdot (5.5-1.2)\cdot 100}=\boxed{139.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48}
 \section{Rodamientos}
-Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 6 M12 se aprietan a 20\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
-\chequeo{Rodamiento del lado del motor: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 123, rueda M510, sin $\nu$}{$165.42\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.63}{\okbox}
-\paso{Carga radial}{$R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}\right]^2+R_x^2}\\[2pt]
-R=\sqrt{\left[6.79+5.81\right]^2+0.00^2}=\boxed{12.60\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\paso{Empuje que toma}{Reparto del empuje entre los dos rodamientos. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.12\,\mathrm{kN}\;\Rightarrow\;A=\boxed{7.96\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}
-\paso{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.63>e=0.22\\[2pt]
-P=0.67\,R+Y_2\,A=0.67\cdot12.60+4.6\cdot7.96=\boxed{45.05\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}
-\paso{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 190\,003\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=45.05\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{165.4\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}
-\chequeo{Rodamiento de la punta: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 123, rueda M510, sin $\nu$}{$165.42\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.63}{\okbox}
-\paso{Carga radial}{$R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}\right]^2+R_x^2}\\[2pt]
-R=\sqrt{\left[6.79+5.81\right]^2+0.00^2}=\boxed{12.60\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\paso{Empuje que toma}{Reparto del empuje entre los dos rodamientos. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.12\,\mathrm{kN}\;\Rightarrow\;A=\boxed{7.96\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}
-\paso{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.63>e=0.22\\[2pt]
-P=0.67\,R+Y_2\,A=0.67\cdot12.60+4.6\cdot7.96=\boxed{45.05\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}
-\paso{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 190\,003\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=45.05\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{165.4\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}
-\chequeo{Anillo de retención: ranura del eje}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$25.10\,\mathrm{MPa}$}{$300.00\,\mathrm{MPa}$}{0.08}{\okbox}
-\paso{Presión en la ranura}{Se cuenta que un solo rodamiento toma todo el empuje lateral y lo pasa al eje por el anillo de Ø80 × 2.5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{H}{\frac{\pi}{4}\,(80^2-76.5^2)}=\frac{10\,797}{430}=\boxed{25.1\,\mathrm{MPa}}\le0.5\,S_y=300\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, capítulo 3; apoyo del anillo en un solo lado}
-\chequeo{Rodamientos: carga estática}{RISA V28, Izquierda, pistones, combinación 44, rueda M508, con $\nu$}{$87.33\,\mathrm{kN}$}{$275.00\,\mathrm{kN}$}{0.32}{\okbox}
-\paso{Carga estática y reserva}{Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_0=R+Y_0\,H=55.80+3.0\cdot10.51=\boxed{87.33\,\mathrm{kN}}\\[2pt]
-s_0=\frac{C_0}{P_0}=\frac{275}{87.33}=3.15\ge3\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50}
-\chequeo{Arandela de la punta del eje: flexión}{Montaje a 30\,N·m más empuje con 1.33}{$21.04\,\mathrm{kN}$}{$33.22\,\mathrm{kN}$}{0.63}{\okbox}
-\paso{Fuerza en la arandela}{Tornillo M16 × 50 clase 8.8 con fijador de rosca. Se adopta $K=0.12$, cota baja: con más rozamiento la fuerza es menor. El empuje se suma entero al apriete, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{T}{K\,d}+1.33\,F_z=\frac{30}{0.12\cdot16}+1.33\cdot4.07=\boxed{21.04\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27; $F_z$, memoria del soporte}
+\textbf{Disposición de los rodamientos.} El catálogo SKF \emph{Rodamientos} (págs. 70 a 78) describe tres: fijo y libre, ajustada, en la que cada rodamiento frena un sentido, y flotante. Se adopta que los dos sujeten el eje, como en la ajustada, que SKF indica para ejes cortos y con rodamientos de contacto angular o de rodillos cónicos. Para los oscilantes SKF indica las otras dos. No se usan porque el motorreductor, abulonado al cajón, también sujeta al eje: todo lo que el eje se corre lo empuja contra el soporte, que no lo resiste a fatiga (1.07 y 1.38 veces lo admisible). A cambio, la distancia entre los dos rodamientos se ajusta en el armado.
+
+Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 8 M12 se aprietan a 15\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
+\chequeo{Rodamiento del lado del motor: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$186.21\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.71}{\okbox}
+\paso{Carga radial}{$R_r$ es lo que el motorreductor suma o resta a este rodamiento, con su fuerza, su momento y el empuje que recibe el soporte (memoria del soporte). $R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}+R_r\right]^2+R_x^2}\\[2pt]
+R=\sqrt{\left[23.77+6.01+3.11\right]^2+4.80^2}=\boxed{33.20\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.07\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.65\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}
+\paso{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
+P=R+Y_3\,A=33.20+3.1\cdot5.65=\boxed{50.71\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}
+\paso{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 128\,046\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=50.71\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{186.2\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}
+\chequeo{Rodamiento de la punta: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$176.71\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.67}{\okbox}
+\paso{Carga radial}{$R_r$ es lo que el motorreductor suma o resta a este rodamiento, con su fuerza, su momento y el empuje que recibe el soporte (memoria del soporte). $R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}+R_r\right]^2+R_x^2}\\[2pt]
+R=\sqrt{\left[23.77+6.01+1.47\right]^2+2.31^2}=\boxed{31.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.16\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.43\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}
+\paso{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
+P=R+Y_3\,A=31.30+3.1\cdot5.43=\boxed{48.12\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}
+\paso{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 152\,471\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=48.12\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{176.7\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}
+\chequeo{Anillo de retención: ranura del eje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$25.99\,\mathrm{MPa}$}{$300.00\,\mathrm{MPa}$}{0.09}{\okbox}
+\paso{Presión en la ranura}{Se cuenta que un solo rodamiento toma todo el empuje lateral y lo pasa al eje por el anillo de Ø80 × 2.5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{H}{\frac{\pi}{4}\,(80^2-76.5^2)}=\frac{11\,179}{430}=\boxed{26.0\,\mathrm{MPa}}\le0.5\,S_y=300\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, capítulo 3; apoyo del anillo en un solo lado}
+\chequeo{Rodamientos: carga estática}{RISA V28, Izquierda, pistones, combinación 77, rueda M508, sin $\nu$}{$82.13\,\mathrm{kN}$}{$275.00\,\mathrm{kN}$}{0.30}{\okbox}
+\paso{Carga estática y reserva}{Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_0=R+Y_0\,H=49.98+3.0\cdot10.72=\boxed{82.13\,\mathrm{kN}}\\[2pt]
+s_0=\frac{C_0}{P_0}=\frac{275}{82.13}=3.35\ge3\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50}
+\chequeo{Arandela de la punta del eje: flexión}{Montaje a 30\,N·m más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$33.22\,\mathrm{kN}$}{0.63}{\okbox}
+\paso{Fuerza en la arandela}{Tornillo M16 × 50 clase 8.8 con fijador de rosca. Se adopta $K=0.12$, cota baja: con más rozamiento la fuerza es menor. El empuje se suma entero al apriete, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{T}{K\,d}+1.33\,F_z=\frac{30}{0.12\cdot16}+1.33\cdot4.03=\boxed{20.99\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27; $F_z$, memoria del soporte}
 \paso{Resistencia}{Arandela Ø70 × 10 de F-24, agujero Ø17, apoyada en su borde exterior $r_e=35$. La cabeza se cuenta en el borde del agujero, $r_c=r_i=8.5$, que es lo más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi F_n=0.9\cdot2\pi\,\frac{F_y\,t^2}{4}\,\frac{r_e-r_i}{r_e-r_c}=0.9\cdot2\pi\cdot\frac{235\cdot10^2}{4}\cdot10^{-3}=\boxed{33.22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Trabajos virtuales, mecanismo plástico de placa anular}
-\chequeo{Tornillo de la punta del eje: tracción}{Montaje más empuje con 1.33}{$21.04\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.23}{\okbox}
+\chequeo{Tornillo de la punta del eje: tracción}{Montaje más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.23}{\okbox}
 \paso{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot600\cdot201.1\cdot10^{-3}=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, tabla J3.2}
-\chequeo{Tornillo de la punta del eje: barrido de rosca}{Montaje más empuje con 1.33}{$21.04\,\mathrm{kN}$}{$504.70\,\mathrm{kN}$}{0.04}{\okbox}
+\chequeo{Tornillo de la punta del eje: barrido de rosca}{Montaje más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$504.70\,\mathrm{kN}$}{0.04}{\okbox}
 \paso{Resistencia de la rosca del eje}{Quedan 30\,mm de rosca dentro del eje: 50 menos 10 de arandela y 10 de retiro de la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot0.6\cdot850\cdot0.875\,\pi\cdot16\cdot30\cdot10^{-3}=\boxed{504.7\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
 \section{Alojamiento y pared del cajón}
-El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 6 M12. La fuerza vertical pasa por apoyo de la espiga; los bulones toman el vuelco y el empuje lateral. En el plano, la pared se cuenta con 12.7\,mm de espesor, porque el resto queda para la rosca y el asiento.
+El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 8 M12. La fuerza vertical pasa por apoyo de la espiga; los bulones toman el vuelco y el empuje lateral. En el plano, la pared se cuenta con 12.7\,mm de espesor, porque el resto queda para la rosca y el asiento.
 \begin{center}\includegraphics[width=0.92\linewidth]{pared-lateral.pdf}\\{\small\itshape Pared lateral. Cotas en milímetros, del CAD.}\end{center}
-\chequeo{Pared: flexión del puente sobre el agujero}{RISA V28, Izquierda, pistones, combinación 12, rueda M508}{$2.44\,\mathrm{kN\cdot m}$}{$3.32\,\mathrm{kN\cdot m}$}{0.74}{\okbox}
-\paso{Momento y resistencia}{El material que queda arriba del agujero, de $h=138-80=58$\,mm, trabaja como viga apoyada en sus costados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{R\,d}{4}=\frac{61.09\cdot0.160}{4}=\boxed{2.44\,\mathrm{kN\cdot m}}\\[2pt]
+\chequeo{Pared: flexión del puente sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$2.62\,\mathrm{kN\cdot m}$}{$3.32\,\mathrm{kN\cdot m}$}{0.79}{\okbox}
+\paso{Momento y resistencia}{El material que queda arriba del agujero, de $h=138-80=58$\,mm, trabaja como viga apoyada en sus costados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{R\,d}{4}=\frac{65.40\cdot0.160}{4}=\boxed{2.62\,\mathrm{kN\cdot m}}\\[2pt]
 \phi M_n=0.9\,F_y\,\frac{t\,h^2}{4}=0.9\cdot345\cdot\frac{12.7\cdot58^2}{4}\cdot10^{-6}=\boxed{3.32\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
-\chequeo{Pared: aplastamiento bajo la espiga}{RISA V28, Izquierda, pistones, combinación 12, rueda M508}{$61.09\,\mathrm{kN}$}{$931.50\,\mathrm{kN}$}{0.07}{\okbox}
+\chequeo{Pared: aplastamiento bajo la espiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$65.40\,\mathrm{kN}$}{$931.50\,\mathrm{kN}$}{0.07}{\okbox}
 \paso{Resistencia de contacto}{Contacto de la espiga de Ø160 en un largo de 12.5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.8\,F_y\,d\,l=0.75\cdot1.8\cdot345\cdot160\cdot12.5\cdot10^{-3}=\boxed{931.5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J7, ec. J7-1}
-\chequeo{Pared: desgarro sobre el agujero}{RISA V28, Izquierda, pistones, combinación 12, rueda M508}{$61.09\,\mathrm{kN}$}{$324.84\,\mathrm{kN}$}{0.19}{\okbox}
+\chequeo{Pared: desgarro sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$65.40\,\mathrm{kN}$}{$324.84\,\mathrm{kN}$}{0.20}{\okbox}
 \paso{Resistencia al desgarro}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot58\cdot12.7\cdot490\cdot10^{-3}=\boxed{324.8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}
-\chequeo{Pared: flexión hacia afuera por el empuje lateral}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$0.42\,\mathrm{kN\cdot m}$}{$6.85\,\mathrm{kN\cdot m}$}{0.06}{\okbox}
-\paso{Momento junto al alojamiento}{$H=10.80$\,kN. El alojamiento de Ø222 es rígido. La pared trabaja a sus costados como una placa apoyada en el diafragma ($s_1=182$) y en la cabecera ($s_2=190$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=H\,\frac{s_1}{s_1+s_2}\,(s_2-111)=10.80\cdot\frac{182}{372}\,(190-111)\cdot10^{-3}=\boxed{0.42\,\mathrm{kN\cdot m}}\\[2pt]
+\chequeo{Pared: flexión hacia afuera por el empuje lateral}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$0.43\,\mathrm{kN\cdot m}$}{$6.85\,\mathrm{kN\cdot m}$}{0.06}{\okbox}
+\paso{Momento junto al alojamiento}{$H=11.18$\,kN. El alojamiento de Ø222 es rígido. La pared trabaja a sus costados como una placa apoyada en el diafragma ($s_1=182$) y en la cabecera ($s_2=190$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=H\,\frac{s_1}{s_1+s_2}\,(s_2-111)=11.18\cdot\frac{182}{372}\,(190-111)\cdot10^{-3}=\boxed{0.43\,\mathrm{kN\cdot m}}\\[2pt]
 \phi M_n=0.9\,F_y\,\frac{h\,t^2}{4}=0.9\cdot345\cdot\frac{243\cdot19.05^2}{4}\cdot10^{-6}=\boxed{6.85\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11; Supuesto S-CR49}
-\chequeo{Pared: fatiga al pie del cordón con el alma}{Empuje lateral invertido y rango del cajón, sin $\nu$}{$45.09\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.67}{\okbox}
-\paso{Rango de tensión}{El empuje de servicio, $H_s=8.12$\,kN, cambia de sentido: el rango es el doble. $m$ es el brazo hasta el pie del cordón de Ø236. $S_C$ es el rango que traen a ese punto el cajón y el soporte del motorreductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,118\cdot 37.43}{243\cdot19.05^2/6}=41.3\,\mathrm{MPa}\\[2pt]
-S=S_H+S_C=41.3+3.7=\boxed{45.1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática; $S_C$ de las memorias del cajón y del soporte}
+\chequeo{Pared: fatiga al pie del cordón con el alma}{Empuje lateral invertido y rango del cajón, sin $\nu$}{$48.36\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.72}{\okbox}
+\paso{Rango de tensión}{El empuje de servicio, $H_s=8.41$\,kN, cambia de sentido: el rango es el doble. $m$ es el brazo hasta el pie del cordón de Ø236. $S_C$ es el rango que traen a ese punto el cajón y el soporte del motorreductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,405\cdot 37.43}{243\cdot19.05^2/6}=42.8\,\mathrm{MPa}\\[2pt]
+S=S_H+S_C=42.8+5.5=\boxed{48.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática; $S_C$ de las memorias del cajón y del soporte}
 \paso{Rango admisible}{$1.2\cdot10^6$ ciclos, Decisión interna D-CR18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\ge F_{TH}=31\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}
-\paso{Rueda motriz, caso I}{En las ruedas con motor el empuje se reparte: $S_A$ es lo que da el rodamiento y $S_S$, lo que dobla la pared el soporte del motorreductor. Es menor que en la rueda sin motor, que gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_A+S_S+S_C=5.2+6.4+3.7=\boxed{15.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}
-\chequeo{Pared: control con la oblicuidad invertida en cada movimiento}{Rueda con motor, sin $\nu$}{$59.14\,\mathrm{MPa}$}{$85.66\,\mathrm{MPa}$}{0.69}{\okbox}
-\paso{Rango de tensión}{$\Delta A$ y $\Delta M$ son los rangos del empuje del rodamiento y del momento del soporte al invertir la oblicuidad. El momento se va hacia los dos apoyos de la pared, el diafragma y la cabecera; como viga apoyada, la parte mayor es $\beta_v=190/372$. $b=243$ es el alto de la pared (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_A=S_H\,\frac{\Delta A}{2\,H_s}=41.3\cdot\frac{7.41}{2\cdot8.12}=18.9\,\mathrm{MPa}\\[2pt]
-S_S=\frac{6\,\beta_v\,\Delta M}{b\,t^2}=\frac{6\cdot0.511\cdot1\,051\cdot10^3}{243\cdot19.05^2}=36.5\,\mathrm{MPa}\\[2pt]
-S=S_A+S_S+S_C=\boxed{59.1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}
+\paso{Rueda motriz, caso I}{En las ruedas con motor el empuje se reparte: $S_A$ es lo que da el rodamiento y $S_S$, lo que dobla la pared el soporte del motorreductor. Es menor que en la rueda sin motor, que gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_A+S_S+S_C=13.1+13.6+5.5=\boxed{32.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}
+\chequeo{Pared: control con la oblicuidad invertida en cada movimiento}{Rueda con motor, sin $\nu$}{$62.56\,\mathrm{MPa}$}{$85.66\,\mathrm{MPa}$}{0.73}{\okbox}
+\paso{Rango de tensión}{$\Delta A$ y $\Delta M$ son los rangos del empuje del rodamiento y del momento del soporte al invertir la oblicuidad. El momento se va hacia los dos apoyos de la pared, el diafragma y la cabecera; como viga apoyada, la parte mayor es $\beta_v=190/372$. $b=243$ es el alto de la pared (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_A=S_H\,\frac{\Delta A}{2\,H_s}=42.8\cdot\frac{8.19}{2\cdot8.41}=20.8\,\mathrm{MPa}\\[2pt]
+S_S=\frac{6\,\beta_v\,\Delta M}{b\,t^2}=\frac{6\cdot0.511\cdot1\,041\cdot10^3}{243\cdot19.05^2}=36.2\,\mathrm{MPa}\\[2pt]
+S=S_A+S_S+S_C=\boxed{62.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}
 \paso{Rango admisible}{La norma de cargas cuenta la fatiga con el caso I. Este control agrega la oblicuidad del caso II en $0.575\cdot10^6$ movimientos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{1.1}{0.575\cdot10^6}\right)^{1/3}=\boxed{85.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}
-\chequeo{Bulones M12 del alojamiento: tracción}{RISA V28, Izquierda, pistones, combinación 44, rueda M508}{$5.01\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.10}{\okbox}
-\paso{Tracción en el bulón más cargado}{$M_v=R\cdot7.55=55.80\cdot7.55\cdot10^{-3}$\,kN·m, porque el rodamiento está a 7.55 del medio de la pared. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Seis bulones en un círculo de radio 93. El rodamiento es oscilante y no transmite momento: el vuelco $H\cdot100$ de la rueda llega como fuerza radial y ya está en $R$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac{M_v+M_e}{3\,r}=\frac{0.421+0.977}{3\cdot0.093}=\boxed{5.01\,\mathrm{kN}}\\[2pt]
+\chequeo{Bulones M12 del alojamiento: tracción}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$4.04\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.08}{\okbox}
+\paso{Tracción en el bulón más cargado}{$M_v=R\cdot7.55=61.31\cdot7.55\cdot10^{-3}$\,kN·m, porque el rodamiento está a 7.55 del medio de la pared. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Ocho bulones en un círculo de radio 93, girados 22.5° para que ninguno caiga contra el borde de abajo de la pared. El rodamiento es oscilante y no transmite momento: el vuelco $H\cdot100$ de la rueda llega como fuerza radial y ya está en $R$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac{M_v+M_e}{4\,r}=\frac{0.463+1.039}{4\cdot0.093}=\boxed{4.04\,\mathrm{kN}}\\[2pt]
 \phi R_n=0.75\cdot600\cdot\frac{\pi\cdot12^2}{4}\cdot10^{-3}=\boxed{50.89\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1}
-\chequeo{Bulones M8 de la cabecera: deslizamiento}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$4.05\,\mathrm{kN}$}{$7.21\,\mathrm{kN}$}{0.56}{\okbox}
-\paso{Fuerza en el bulón más cargado}{$\beta=s_1/(s_1+s_2)=0.489$ es la parte del empuje que llega a la cabecera, $e=138$ su altura y $\rho=129.5$\,mm el radio de los cuatro bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\frac{H\,\beta}{2}+\frac{H\,\beta\,e}{4\,\rho}=2.64+1.41=\boxed{4.05\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Bulones M8 de la cabecera: deslizamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$4.19\,\mathrm{kN}$}{$7.21\,\mathrm{kN}$}{0.58}{\okbox}
+\paso{Fuerza en el bulón más cargado}{$\beta=s_1/(s_1+s_2)=0.489$ es la parte del empuje que llega a la cabecera, $e=138$ su altura y $\rho=129.5$\,mm el radio de los cuatro bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\frac{H\,\beta}{2}+\frac{H\,\beta\,e}{4\,\rho}=2.73+1.46=\boxed{4.19\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Resistencia al deslizamiento}{$T_b=0.7\,F_u\,A_s=0.7\cdot830\cdot36.6\cdot10^{-3}$\,kN es el pretensado. La tabla J3.1M empieza en M12: se aplica su misma regla, 0.7 de la rotura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1.00\,\mu\,D_u\,h_f\,T_b\,n_s=0.30\cdot1.13\cdot1.0\cdot21.26\cdot1=\boxed{7.21\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, superficie clase A}
 \chequeo{Bulones M8 de la cabecera: barrido de rosca en el canto}{Montaje, con el pretensado}{$21.26\,\mathrm{kN}$}{$77.58\,\mathrm{kN}$}{0.27}{\okbox}
 \paso{Resistencia de la rosca}{Roscados en el canto de la pared. Se cuentan 16 de los 25\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot8\cdot16\cdot10^{-3}=\boxed{77.6\,\mathrm{kN}}\ge T_b=21.26\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
-\chequeo{Bulones M12: apriete, vuelco y empuje}{RISA V28, Izquierda, pistones, combinación 44, rueda M508}{$20.65\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.41}{\okbox}
-\paso{Precarga con 20\,N·m}{La tapa aprieta el aro exterior y su brida no apoya. La mayor precarga carga la tapa y el resalte; la menor es la que mantiene apretada la junta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{i,max}=\frac{T}{K\,d}=\frac{20}{0.12\cdot12}=13.89\,\mathrm{kN}\\[2pt]
-F_{i,min}=\frac{20}{0.20\cdot12}=\boxed{8.33\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27 y tabla 8-15}
-\paso{Fuerza en el bulón más cargado}{$T_u$ es la tracción por vuelco del chequeo anterior. Se suman enteras, sin descontar lo que la precarga alivia. Resistencia: $\phi R_n=50.89$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_{12}=F_{i,max}+T_u+\frac H6=13.89+5.01+1.75=\boxed{20.65\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\chequeo{Bulones M12: barrido de rosca en la pared}{RISA V28, Izquierda, pistones, combinación 44, rueda M508}{$20.65\,\mathrm{kN}$}{$87.28\,\mathrm{kN}$}{0.24}{\okbox}
+\chequeo{Bulones M12: apriete, vuelco y empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$15.85\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.31}{\okbox}
+\paso{Precarga con 15\,N·m}{La tapa aprieta el aro exterior y su brida no apoya. La mayor precarga carga la tapa y el resalte; la menor es la que mantiene apretada la junta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{i,max}=\frac{T}{K\,d}=\frac{15}{0.12\cdot12}=10.42\,\mathrm{kN}\\[2pt]
+F_{i,min}=\frac{15}{0.20\cdot12}=\boxed{6.25\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27 y tabla 8-15}
+\paso{Fuerza en el bulón más cargado}{$T_u$ es la tracción por vuelco del chequeo anterior. Se suman enteras, sin descontar lo que la precarga alivia. Resistencia: $\phi R_n=50.89$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_{12}=F_{i,max}+T_u+\frac H8=10.42+4.04+1.40=\boxed{15.85\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Bulones M12: barrido de rosca en la pared}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$15.85\,\mathrm{kN}$}{$87.28\,\mathrm{kN}$}{0.18}{\okbox}
 \paso{Resistencia de la rosca}{La rosca está en la pared de 19.05. Se cuentan 12\,mm roscados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot12\cdot12\cdot10^{-3}=\boxed{87.3\,\mathrm{kN}}\ge T_{12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
-\chequeo{Aro del rodamiento: apriete mínimo}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$10.80\,\mathrm{kN}$}{$50.00\,\mathrm{kN}$}{0.22}{\okbox}
-\paso{Apriete mínimo}{Con la menor precarga, el empuje lateral no despega la tapa del aro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H\le6\,F_{i,min}\quad10.80\le\boxed{50.00\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
-\chequeo{Bulones M12: junta sin separación}{RISA V28, Izquierda, pistones, combinación 123, rueda M510, sin $\nu$}{$4.32\,\mathrm{kN}$}{$8.33\,\mathrm{kN}$}{0.52}{\okbox}
-\paso{Fuerza en el bulón más cargado, en servicio}{$A=7.96$\,kN es el empuje que toma ese rodamiento, de la sección 9, y $R=12.6$\,kN su carga radial.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_s=\frac{M_v+M_e}{3\,r}+\frac{A}{6}=2.99+1.33=\boxed{4.32\,\mathrm{kN}}\le F_{i,min}=8.33\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática}
-\chequeo{Bulones M12: fatiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M509, sin $\nu$}{$24.62\,\mathrm{MPa}$}{$48.00\,\mathrm{MPa}$}{0.51}{\okbox}
-\paso{Rango de tensión}{La junta no lleva la precarga de la tabla J3.1M: toda la carga se le asigna al bulón. Empuje del caso I, todo en un rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{M_v+M_e}{3\,r}+\frac{H}{6}=2.07\,\mathrm{kN}\,,\qquad A_t=\frac{\pi}{4}(d-0.9382\,p)^2=\frac{\pi}{4}(12-0.9382\cdot1.75)^2=84.3\,\mathrm{mm^2}\\[2pt]
-S=\frac{P}{A_t}=\boxed{24.6\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3},\,48\right)=48.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, 3.4(b), ec. A-3-1M y A-3-7M; tabla A-3.1, caso 8.5}
-\chequeo{Bulones M12: control con la mayor oblicuidad en cada movimiento}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$51.25\,\mathrm{MPa}$}{$60.62\,\mathrm{MPa}$}{0.85}{\okbox}
-\paso{Rango y capacidad}{No lo pide la norma de cargas. Tampoco se cuenta la precarga, que mantiene cerrada la junta y baja el rango real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{P_s}{A_t}=\frac{4\,319}{84.3}=\boxed{51.2\,\mathrm{MPa}}\,,\qquad F_{SR}=6900\left(\frac{0.39}{0.575\cdot10^6}\right)^{1/3}=\boxed{60.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3}
-\chequeo{Alojamiento: resalte del rodamiento}{RISA V28, Izquierda, pistones, combinación 44, rueda M508}{$141.28\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.67}{\okbox}
-\paso{Flexión del resalte}{El aro exterior empuja en Ø134 contra un resalte de 10 de espesor. Los seis bulones se cuentan como el más cargado. Se cuenta con la fluencia del F-24.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(6\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{6\cdot6\cdot20\,651\cdot8}{\pi\cdot134\cdot10^2}=\boxed{141.3\,\mathrm{MPa}}\le0.9\cdot235=211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, módulo elástico}
-\chequeo{Tapas: flexión por el apriete y el empuje}{RISA V28, Izquierda, pistones, combinación 44, rueda M508}{$219.12\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.71}{\okbox}
-\paso{Flexión del aro de 12}{El rodamiento empuja la tapa en Ø134 y los bulones la toman en Ø186: brazo 26. Los seis bulones se cuentan como el más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(6\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{4\cdot6\cdot20\,651\cdot26}{\pi\cdot130\cdot12^2}=\boxed{219.1\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}
+\chequeo{Aro del rodamiento: apriete mínimo}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$11.18\,\mathrm{kN}$}{$50.00\,\mathrm{kN}$}{0.22}{\okbox}
+\paso{Apriete mínimo}{Con la menor precarga, el empuje lateral no despega la tapa del aro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H\le8\,F_{i,min}\quad11.18\le\boxed{50.00\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Bulones M12: junta sin separación}{RISA V28, Izquierda, pistones, combinación 97, rueda M509, sin $\nu$}{$3.26\,\mathrm{kN}$}{$6.25\,\mathrm{kN}$}{0.52}{\okbox}
+\paso{Fuerza en el bulón más cargado, en servicio}{$A=8.13$\,kN es el empuje que toma ese rodamiento, de la sección 9, y $R=10.3$\,kN su carga radial.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_s=\frac{M_v+M_e}{4\,r}+\frac{A}{8}=2.24+1.02=\boxed{3.26\,\mathrm{kN}}\le F_{i,min}=6.25\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Bulones M12: fatiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508, sin $\nu$}{$33.80\,\mathrm{MPa}$}{$48.00\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Rango de tensión}{La junta no lleva la precarga de la tabla J3.1M: toda la carga se le asigna al bulón. Empuje del caso I, todo en un rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{M_v+M_e}{4\,r}+\frac{H}{8}=2.85\,\mathrm{kN}\,,\qquad A_t=\frac{\pi}{4}(d-0.9382\,p)^2=\frac{\pi}{4}(12-0.9382\cdot1.75)^2=84.3\,\mathrm{mm^2}\\[2pt]
+S=\frac{P}{A_t}=\boxed{33.8\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3},\,48\right)=48.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, 3.4(b), ec. A-3-1M y A-3-7M; tabla A-3.1, caso 8.5}
+\chequeo{Bulones M12: control con la mayor oblicuidad en cada movimiento}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$38.64\,\mathrm{MPa}$}{$60.62\,\mathrm{MPa}$}{0.64}{\okbox}
+\paso{Rango y capacidad}{No lo pide la norma de cargas. Tampoco se cuenta la precarga, que mantiene cerrada la junta y baja el rango real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{P_s}{A_t}=\frac{3\,256}{84.3}=\boxed{38.6\,\mathrm{MPa}}\,,\qquad F_{SR}=6900\left(\frac{0.39}{0.575\cdot10^6}\right)^{1/3}=\boxed{60.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3}
+\chequeo{Alojamiento: resalte del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$144.60\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.68}{\okbox}
+\paso{Flexión del resalte}{El aro exterior empuja en Ø134 contra un resalte de 10 de espesor. Los ocho bulones se cuentan como el más cargado. Se cuenta con la fluencia del F-24.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{6\cdot8\cdot15\,852\cdot8}{\pi\cdot134\cdot10^2}=\boxed{144.6\,\mathrm{MPa}}\le0.9\cdot235=211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, módulo elástico}
+\chequeo{Tapas: flexión por el apriete y el empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$224.26\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.72}{\okbox}
+\paso{Flexión del aro de 12}{El rodamiento empuja la tapa en Ø134 y los bulones la toman en Ø186: brazo 26. Los ocho bulones se cuentan como el más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{4\cdot8\cdot15\,852\cdot26}{\pi\cdot130\cdot12^2}=\boxed{224.3\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR26 & Clase de servicio F de la CMAA 70 & Confirmar el régimen real; es la clase más exigente\\
@@ -601,7 +625,7 @@ S-CR67 & Diferencia de hasta $\pm0.10$\,mm entre los dos rodamientos, con la dil
 S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se calienta el cubo\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
 \item \textbf{Ciclos de fatiga:} $1.2\cdot10^6$ es la extensión al carro del valor del puente (D-CR18), a confirmar.
-\item \textbf{Anillo de retención de Ø80:} la compra pide una carga axial admisible de 10.8\,kN o más, con $\nu$ incluido.
+\item \textbf{Anillo de retención de Ø80:} la compra pide una carga axial admisible de 11.2\,kN o más, con $\nu$ incluido.
 \item \textbf{Velocidad:} la vida vale con el variador limitado a 20\,m/min (48\,Hz). A 50\,Hz el carro va a 20.7\,m/min y el DCR del rodamiento del lado del motor sube un 1\,\%.
 \item \textbf{Grasa:} falta elegirla y calcular la relación de viscosidad $\kappa$ a 32\,rpm. La vida calculada supone lubricación limpia.
 \item \textbf{Tolerancia de largo} del casquillo que ajusta el anillo Seeger del rodamiento de la punta: se define en el plano.
