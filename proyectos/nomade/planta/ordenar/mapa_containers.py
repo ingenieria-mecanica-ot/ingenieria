@@ -1,0 +1,19 @@
+"""Containers de control y de ventilación, diseño nuestro: 10.10.01 y 10.10.02 (Fede, 30 dic 2026). Lo que ningún conjunto ni plano usa queda en el origen y se lista."""
+import os
+ORIGEN = r"C:\ingenieria\planta-20261230\origen\Containers"
+SAL = r"C:\ingenieria\planta-20261230\salida\10.10 - Containers"
+C, V, X = "10.10.01 - Container control", "10.10.02 - Container ventilación", "10.10.03 - Piezas comunes"
+N = {
+    r"Control\Container control.SLDASM": rf"{C}\10.10.01 - Container control", r"Control\Container 40ft High Cube 2.SLDPRT": rf"{C}\10.10.01.01 - Container 40 ft", r"Control\Container 40ft High Cube 2.SLDDRW": rf"{C}\10.10.01.01 - Container 40 ft", r"Control\Rieles y luces2.SLDASM": rf"{C}\10.10.01.02 - Rieles y luces",
+    r"Ventilación\Container ventilación.SLDASM": rf"{V}\10.10.02 - Container ventilación", r"Ventilación\Container 40ft High Cube.SLDPRT": rf"{V}\10.10.02.01 - Container 40 ft", r"Ventilación\Rieles y luces.SLDASM": rf"{V}\10.10.02.02 - Rieles y luces",
+    r"Ventilación\Extractores con estructuras.SLDASM": rf"{V}\10.10.02.03 - Extractores con estructuras", r"Ventilación\Soporte extractores.SLDPRT": rf"{V}\10.10.02.04 - Soporte de extractores", r"Ventilación\Marco extractores.SLDPRT": rf"{V}\10.10.02.05 - Marco de extractores", r"Ventilación\Ventilaciones Extractores.SLDPRT": rf"{V}\10.10.02.06 - Ventilaciones de extractores",
+    r"Ventilación\Tapa de extractores con bisagras.SLDASM": rf"{V}\10.10.02.07 - Tapa de extractores con bisagras", r"Ventilación\Tapas extractores.SLDPRT": rf"{V}\10.10.02.08 - Tapa de extractores", r"Ventilación\Marco Infladores.SLDPRT": rf"{V}\10.10.02.09 - Marco de infladores", r"Ventilación\Brida adaptacion\Adaptador.SLDPRT": rf"{V}\10.10.02.10 - Adaptador",
+    r"Ventilación\Caja de tomas ventilación.SLDASM": rf"{V}\10.10.02.11 - Caja de tomas", r"Ventilación\Container ventilación 1.SLDDRW": rf"{V}\10.10.02 - Container ventilación - plano 1", r"Ventilación\Container ventilación 2.SLDDRW": rf"{V}\10.10.02 - Container ventilación - plano 2", r"Ventilación\Container Ventilación.SLDDRW": rf"{V}\10.10.02 - Container ventilación", r"Ventilación\Brida adaptacion\Adaptador.SLDDRW": rf"{V}\10.10.02.10 - Adaptador",
+    r"Ventilación\Soporte extractores.SLDDRW": rf"{V}\10.10.02.04 - Soporte de extractores", r"Ventilación\Soporte extractores 2.SLDDRW": rf"{V}\10.10.02.04 - Soporte de extractores - plano 2",
+    r"Ventilación\Rampa container.SLDPRT": rf"{X}\10.10.03.01 - Rampa", r"Eslingas_contenedor.SLDPRT": rf"{X}\10.10.03.02 - Eslingas largas", r"Eslingas_corta_contenedor.SLDPRT": rf"{X}\10.10.03.03 - Eslingas cortas",
+    r"Control\Tableros Genrod 1800x900x600 x3.SLDPRT": r"Comerciales\Tableros Genrod 1800x900x600 (juego de 3)", r"Ventilación\10855A44_Heavy Duty Hinge without Holes.SLDPRT": r"Comerciales\Bisagra McMaster 10855A44", r"Ventilación\1612K212_Ceiling and Wall Strip Light with Built-in LED Bulb.SLDPRT": r"Comerciales\Luminaria LED McMaster 1612K212",
+    **{rf"Ventilación\{a}.SLDPRT": rf"Comerciales\{b}" for a, b in (("Air damper JNATF-400_345", "Persiana JNATF-400"), ("Bandeja Portacables 200x50 Corta", "Bandeja portacables 200x50 - corta"), ("Bandeja Portacables 200x50 Larga", "Bandeja portacables 200x50 - larga"), ("Bandeja Portacables 200x50", "Bandeja portacables 200x50"), ("Caja electrica chica", "Caja eléctrica chica"), ("Caja electrica grande", "Caja eléctrica grande"),
+       ("Extractor Airtec Evo Cono", "Extractor Airtec Evo Cono"), ("Inflador Centrifugo Herrametal", "Inflador centrífugo Herrametal"), ("Puerta Cortafuego 2100x2050", "Puerta cortafuego 2100x2050"), ("Toma3P+N+T", "Toma 3P+N+T"))}}
+MAPA = {os.path.join(ORIGEN, a): os.path.join(SAL, b + os.path.splitext(a)[1]) for a, b in N.items()}
+MAT = [(r"Eslingas|Luminaria|Caja eléctrica|Toma 3P|Extractor Airtec", None), (r"", "Plain Carbon Steel")]
+LIGERA = r"\\Comerciales\\(Bisagra|Luminaria|Toma|Caja eléctrica)|Eslingas|Bandeja portacables|Rieles y luces|Caja de tomas"

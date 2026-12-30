@@ -1,5 +1,5 @@
 ﻿nombre_en_STEP;archivo_nuevo;material
-Elevador - Ensamble - 3ero;10.08 - Elevador.SLDASM;
+Elevador - Ensamble - 3ero;10.08 - Elevador a Cangilones.SLDASM;
 Base_Predeterminado<Como mecanizada>;10.08.01 - Estructura\10.08.01.01 - Base.SLDPRT;Plain Carbon Steel
 Capota mandio;10.08.01 - Estructura\10.08.01.02 - Capota cabezal motriz.SLDPRT;Plain Carbon Steel
 Chute EG a CT - R1_Predeterminado<Como mecanizada>;10.08.01 - Estructura\10.08.01.03 - Descarga a la cinta.SLDPRT;Plain Carbon Steel
@@ -30,14 +30,14 @@ EL - Tambor tensor - CTO Rolo;10.08.03 - Cabezal tensor\10.08.03.16 - Tambor ten
 EL - Tambor tensor - CTO;10.08.03 - Cabezal tensor\10.08.03.17 - Tambor tensor.SLDASM;
 banda y cangilon;10.08.04 - Banda y cangilones\10.08.04 - Banda y cangilones.SLDASM;
 CANGILON METALICO;10.08.04 - Banda y cangilones\10.08.04.01 - Cangilón metálico.SLDPRT;Plain Carbon Steel
-esquema tambores y banda;10.08.04 - Banda y cangilones\10.08.04.02 - Banda (esquema).SLDPRT;
+esquema tambores y banda;10.08.04 - Banda y cangilones\10.08.04.02 - Banda (esquema).SLDPRT;Rubber
 Acople BR 110 30hp;Comerciales\Acople BR 110.SLDPRT;
 plain washer grade a_din_Washer DIN 125 - A 25;Comerciales\DIN 125 - A 25.SLDPRT;Plain Carbon Steel
-unidades_conica_de_fijacion_tlk_130_110x155;Comerciales\Fijación cónica TLK 130 110x155.SLDPRT;Plain Carbon Steel
+unidades_conica_de_fijacion_tlk_130_110x155;Comerciales\Fijación cónica TLK 130 110x155 - Elevador.SLDPRT;Plain Carbon Steel
 hex nut gradec_din_Hexagon Nut ISO 4034 - M24 - N;Comerciales\ISO 4034 - M24.SLDPRT;Plain Carbon Steel
 WEG 30HP M1.stp;Comerciales\Motorreductor WEG 30 HP M1.SLDPRT;
-SNL 524-620_b;Comerciales\SKF SNL 524 - base.SLDPRT;
-M20x110-20x110_001;Comerciales\SKF SNL 524 - bulón M20x110.SLDPRT;Plain Carbon Steel
-M10_eyebolt;Comerciales\SKF SNL 524 - cáncamo M10.SLDPRT;Plain Carbon Steel
-SNL 524-620_c;Comerciales\SKF SNL 524 - tapa.SLDPRT;
-SKF_SNL 524-620;Comerciales\SKF SNL 524.SLDASM;
+SKF_SNL 524-620;Comerciales\SKF SNL 524 - Elevador.SLDASM;
+SNL 524-620_b;Comerciales\SKF SNL 524 - base - Elevador.SLDPRT;Gray Cast Iron
+M20x110-20x110_001;Comerciales\SKF SNL 524 - bulón M20x110 - Elevador.SLDPRT;Plain Carbon Steel
+M10_eyebolt;Comerciales\SKF SNL 524 - cáncamo M10 - Elevador.SLDPRT;Plain Carbon Steel
+SNL 524-620_c;Comerciales\SKF SNL 524 - tapa - Elevador.SLDPRT;Gray Cast Iron

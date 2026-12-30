@@ -1,0 +1,242 @@
+﻿nombre_en_STEP;archivo_nuevo;material
+REV K - BASE EC1050;..\..\guiones\(nivel sin función propia: se aplana);
+CT Puente - Mod ajuste con estaciones;..\..\guiones\(nivel sin función propia: se aplana);
+REV K - Cinta puente conjunto;..\..\guiones\(nivel sin función propia: se aplana);
+CT Puente + Anclajes R01 (B852mm);10.07.01 - CT Puente.SLDASM;
+REV K - Marco lateral der - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.01 - Marco lateral derecho - 01.SLDPRT;Plain Carbon Steel
+REV K - Marco lateral der - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.02 - Marco lateral derecho - 02.SLDPRT;Plain Carbon Steel
+REV K - Marco lateral - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.03 - Marco lateral - 01.SLDPRT;Plain Carbon Steel
+REV K - Marco lateral - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.04 - Marco lateral - 02.SLDPRT;Plain Carbon Steel
+REV K - Marco lateral - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.05 - Marco lateral - 03.SLDPRT;Plain Carbon Steel
+REV K - Montante - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.06 - Montante.SLDPRT;Plain Carbon Steel
+REV K - Diagonal 1 - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.07 - Diagonal 1.SLDPRT;Plain Carbon Steel
+REV K - Diagonal 2 - 800x6000X3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.08 - Diagonal 2.SLDPRT;Plain Carbon Steel
+REV K - Diagonal 3 - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.09 - Diagonal 3.SLDPRT;Plain Carbon Steel
+REV K - Diagonal 4 - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.10 - Diagonal 4.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal 1 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.11 - Placa nodal 1.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal 2 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.12 - Placa nodal 2.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal 3 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.13 - Placa nodal 3.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal 5 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.14 - Placa nodal 5.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat 1 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.15 - Placa nodal lateral 1.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat 2 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.16 - Placa nodal lateral 2.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat 3 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.17 - Placa nodal lateral 3.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat 4 - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.18 - Placa nodal lateral 4.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat Aj 1;10.07.01.01 - Módulos reticulados\10.07.01.01.19 - Placa nodal lateral de ajuste 1.SLDPRT;Plain Carbon Steel
+REV K - Placa nodal lat Aj 2;10.07.01.01 - Módulos reticulados\10.07.01.01.20 - Placa nodal lateral de ajuste 2.SLDPRT;Plain Carbon Steel
+AC - Platina empalme 2-800x2000;10.07.01.01 - Módulos reticulados\10.07.01.01.21 - Platina de empalme 2 - 2 m.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme 2-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.22 - Platina de empalme 2 - 01.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme 2-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.23 - Platina de empalme 2 - 02.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme 2-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.24 - Platina de empalme 2 - 03.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme 2-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.25 - Platina de empalme 2 - 04.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.26 - Platina de empalme 1 - 01.SLDPRT;Plain Carbon Steel
+REV K - Platina empalme-800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.27 - Platina de empalme 1 - 02.SLDPRT;Plain Carbon Steel
+REV K - Separador 1inf - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.28 - Separador inferior 1.SLDPRT;Plain Carbon Steel
+REV K - Separador 1 - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.29 - Separador 1.SLDPRT;Plain Carbon Steel
+REV K - Separador 2 - 800x6000x3_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.30 - Separador 2.SLDPRT;Plain Carbon Steel
+REV K - modulo ret quiebre_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.31 - Módulo de quiebre.SLDPRT;Plain Carbon Steel
+REV KMod tensor - 3500_Predeterminado<Como mecanizada>;10.07.01.01 - Módulos reticulados\10.07.01.01.32 - Módulo tensor - 3.5 m.SLDPRT;Plain Carbon Steel
+REV K - Lateral derecho - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.33 - Lateral derecho 6 m.SLDASM;
+REV K - Lateral derecho - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.34 - Lateral derecho 6 m - variante 2.SLDASM;
+REV K - Lateral - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.35 - Lateral 6 m.SLDASM;
+REV K - Lateral - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.36 - Lateral 6 m - variante 2.SLDASM;
+REV K - Lateral - 800x6000x3;10.07.01.01 - Módulos reticulados\10.07.01.01.37 - Lateral 6 m - variante 3.SLDASM;
+REV K - MOD_STD_800x6000x3_sin estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.38 - Módulo 6 m.SLDASM;
+REV K - MOD_STD_800x6000x3_sin estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.39 - Módulo 6 m - variante 2.SLDASM;
+REV K - MOD_STD_800x6000x3_sin estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.40 - Módulo 6 m - variante 3.SLDASM;
+REV K - Modulo ret 6m con estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.41 - Módulo 6 m con estaciones.SLDASM;
+REV K - Modulo ret 6m con estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.42 - Módulo 6 m con estaciones - variante 2.SLDASM;
+REV K - Modulo ret 6m con estaciones;10.07.01.01 - Módulos reticulados\10.07.01.01.43 - Módulo 6 m con estaciones - variante 3.SLDASM;
+REV K - ESTACION STD 30° AB 800 Ø89 Ø25 TM;10.07.01.02 - Estación portante\10.07.01.02 - Estación portante.SLDASM;
+REV K - ANGULO BASE AB800_Predeterminado<Como mecanizada>;10.07.01.02 - Estación portante\10.07.01.02.01 - Ángulo base.SLDPRT;Plain Carbon Steel
+REV K - APOYO BASE_Predeterminado<Como mecanizada>;10.07.01.02 - Estación portante\10.07.01.02.02 - Apoyo base.SLDPRT;Plain Carbon Steel
+REV K - SOPORTE CENTRAL Ø25- 30°;10.07.01.02 - Estación portante\10.07.01.02.03 - Soporte central 30°.SLDPRT;Plain Carbon Steel
+REV K - SOPORTE LATERAL Ø25- 30°;10.07.01.02 - Estación portante\10.07.01.02.04 - Soporte lateral 30°.SLDPRT;Plain Carbon Steel
+REV K - Refuerzo lateral R01;10.07.01.02 - Estación portante\10.07.01.02.05 - Refuerzo lateral.SLDPRT;Plain Carbon Steel
+REV K - Seguro lateral exterior Ø25;10.07.01.02 - Estación portante\10.07.01.02.06 - Seguro lateral exterior.SLDPRT;Plain Carbon Steel
+REV K - Caño Ø88,9 x 286;10.07.01.02 - Estación portante\10.07.01.02.07 - Rodillo de carga - Caño Ø88.9x286.SLDPRT;Plain Carbon Steel
+REV K - Eje Ø25 x 320;10.07.01.02 - Estación portante\10.07.01.02.08 - Rodillo de carga - Eje Ø25x320.SLDPRT;Plain Carbon Steel
+REV K - GUARDAPOLVO EJE Ø25 TAPA METALICA - R01;10.07.01.02 - Estación portante\10.07.01.02.09 - Guardapolvo eje Ø25 - R01.SLDPRT;Plain Carbon Steel
+REV K - GUARDAPOLVO EJE Ø25 TAPA METALICA;10.07.01.02 - Estación portante\10.07.01.02.10 - Guardapolvo eje Ø25.SLDPRT;Plain Carbon Steel
+REV K - Tapa metalica Ø84xØ25 - R01;10.07.01.02 - Estación portante\10.07.01.02.11 - Tapa metálica Ø84xØ25 - R01.SLDPRT;Plain Carbon Steel
+REV K - Tapa metalica Ø84xØ25;10.07.01.02 - Estación portante\10.07.01.02.12 - Tapa metálica Ø84xØ25.SLDPRT;Plain Carbon Steel
+REV K - 4362000;10.07.01.02 - Estación portante\10.07.01.02.13 - 4362000 (origen a confirmar).SLDPRT;
+REV K - AB800 - Ø88,9 x Ø25 CTO;10.07.01.02 - Estación portante\10.07.01.02.14 - Rodillo de carga.SLDASM;
+REV K - AB 800 30deg - Estructura R01 Ø25;10.07.01.02 - Estación portante\10.07.01.02.15 - Estructura 30°.SLDASM;
+REV K - Rod Ret STD AB800 Ø127 Ø25 - cto;10.07.01.03 - Rodillo de retorno\10.07.01.03 - Rodillo de retorno.SLDASM;
+REV K - Sop retorno reticulado;10.07.01.03 - Rodillo de retorno\10.07.01.03.01 - Soporte de retorno.SLDPRT;Plain Carbon Steel
+REV K - Rod Ret STD AB800 Ø127 Ø25 - Caño;10.07.01.03 - Rodillo de retorno\10.07.01.03.02 - Rodillo de retorno - Caño Ø127.SLDPRT;Plain Carbon Steel
+REV K - Rod Ret STD AB800 Ø127 Ø25 - Eje;10.07.01.03 - Rodillo de retorno\10.07.01.03.03 - Rodillo de retorno - Eje.SLDPRT;Plain Carbon Steel
+REV K - Rod Ret STD AB800 Ø127 Ø25 - Tapa;10.07.01.03 - Rodillo de retorno\10.07.01.03.04 - Rodillo de retorno - Tapa.SLDPRT;Plain Carbon Steel
+REV K - cab Mando ret 20hp cto;10.07.01.04 - Cabezal motriz\10.07.01.04 - Cabezal motriz.SLDASM;
+REV K - est cab mando bast ret mando Ø100_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.01 - Estructura cabezal motriz.SLDPRT;Plain Carbon Steel
+REV K - Cab mando - poncho UPN motores;10.07.01.04 - Cabezal motriz\10.07.01.04.02 - Poncho UPN motores.SLDPRT;Plain Carbon Steel
+REV K - Travesño UPNs_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.03 - Travesaño UPN.SLDPRT;Plain Carbon Steel
+REV K - UPN 100 - eje 100_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.04 - UPN 100 soporte motores.SLDPRT;Plain Carbon Steel
+REV K - Placa mov cajas Ø114;10.07.01.04 - Cabezal motriz\10.07.01.04.05 - Placa móvil de cajas Ø114.SLDPRT;Plain Carbon Steel
+REV K - Escuadra refuerzo cab mando 20hp;10.07.01.04 - Cabezal motriz\10.07.01.04.06 - Escuadra de refuerzo.SLDPRT;Plain Carbon Steel
+REV K - varilla alineacion;10.07.01.04 - Cabezal motriz\10.07.01.04.07 - Varilla de alineación.SLDPRT;Plain Carbon Steel
+REV K - Plegado sop motor Puente;10.07.01.04 - Cabezal motriz\10.07.01.04.08 - Soporte motor plegado.SLDPRT;Plain Carbon Steel
+Cobertor mando ret 20hp_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.09 - Cobertor motriz.SLDPRT;Plain Carbon Steel
+SimetríaCobertor acople GUMMI_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.10 - Cobertor acople simétrico.SLDPRT;Plain Carbon Steel
+Cobertor acople GUMMI_Predeterminado<Como mecanizada>;10.07.01.04 - Cabezal motriz\10.07.01.04.11 - Cobertor acople.SLDPRT;Plain Carbon Steel
+REV K - Tambor de mando eje 100 - Caño;10.07.01.04 - Cabezal motriz\10.07.01.04.12 - Tambor motriz - Caño.SLDPRT;Plain Carbon Steel
+REV K - Tambor de mando eje 100 - Platina + maza;10.07.01.04 - Cabezal motriz\10.07.01.04.13 - Tambor motriz - Platina y maza.SLDPRT;Plain Carbon Steel
+REV K - Tambor de mando eje 100 - eje;10.07.01.04 - Cabezal motriz\10.07.01.04.14 - Tambor motriz - Eje Ø100.SLDPRT;Plain Carbon Steel
+REV K - Tambor de mando eje 100 - Rolo;10.07.01.04 - Cabezal motriz\10.07.01.04.15 - Tambor motriz - Rolo.SLDASM;
+REV K - Tambor de mando eje 100 - CTO;10.07.01.04 - Cabezal motriz\10.07.01.04.16 - Tambor motriz.SLDASM;
+REV K - cab tensor bast ret cto;10.07.01.05 - Cabezal tensor\10.07.01.05 - Cabezal tensor.SLDASM;
+REV K - est cab tensor bast ret_Predeterminado<Como mecanizada>;10.07.01.05 - Cabezal tensor\10.07.01.05.01 - Estructura cabezal tensor.SLDPRT;Plain Carbon Steel
+REV K - Cobertor tensor bast simple_Predeterminado<Como mecanizada>;10.07.01.05 - Cabezal tensor\10.07.01.05.02 - Cobertor tensor.SLDPRT;Plain Carbon Steel
+REV K - varilla tensor;10.07.01.05 - Cabezal tensor\10.07.01.05.03 - Varilla tensora.SLDPRT;Plain Carbon Steel
+REV K - Placa mov cajas Ø100;10.07.01.05 - Cabezal tensor\10.07.01.05.04 - Placa móvil de cajas Ø100.SLDPRT;Plain Carbon Steel
+REV K - Tambor de tensor - Eje;10.07.01.05 - Cabezal tensor\10.07.01.05.05 - Tambor tensor - Eje.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor -  caño;10.07.01.05 - Cabezal tensor\10.07.01.05.06 - Tambor tensor - Caño.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor -  plat lat;10.07.01.05 - Cabezal tensor\10.07.01.05.07 - Tambor tensor - Platina lateral.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor - plat central;10.07.01.05 - Cabezal tensor\10.07.01.05.08 - Tambor tensor - Platina central.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor - Cono;10.07.01.05 - Cabezal tensor\10.07.01.05.09 - Tambor tensor - Cono.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor - Maza ;10.07.01.05 - Cabezal tensor\10.07.01.05.10 - Tambor tensor - Maza.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor - Planchuela;10.07.01.05 - Cabezal tensor\10.07.01.05.11 - Tambor tensor - Planchuela.SLDPRT;Plain Carbon Steel
+REV K - Tambor tensor -  CTO;10.07.01.05 - Cabezal tensor\10.07.01.05.12 - Tambor tensor.SLDASM;
+REV K - Inicio -Encausador de carga conjunto CT 3;10.07.01.06 - Encauzador de carga\10.07.01.06 - Encauzador de carga.SLDASM;
+REV K - Inicio -Encausador de carga CT3_Predeterminado<Como mecanizada>;10.07.01.06 - Encauzador de carga\10.07.01.06.01 - Encauzador CT 3.SLDPRT;Plain Carbon Steel
+REV K - Inicio -Goma lateral;10.07.01.06 - Encauzador de carga\10.07.01.06.02 - Goma lateral.SLDPRT;Rubber
+REV K - Inicio -Goma posterior;10.07.01.06 - Encauzador de carga\10.07.01.06.03 - Goma posterior.SLDPRT;Rubber
+REV K - Inicio -Planchuela apriete post;10.07.01.06 - Encauzador de carga\10.07.01.06.04 - Planchuela de apriete posterior.SLDPRT;Plain Carbon Steel
+REV K - Inicio -Planchuela apriete;10.07.01.06 - Encauzador de carga\10.07.01.06.05 - Planchuela de apriete.SLDPRT;Plain Carbon Steel
+REV KCama de rodillos - CTO;10.07.01.07 - Tripper\10.07.01.07 - Tripper.SLDASM;
+REV KBase mesa rodillos_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.01 - Base mesa de rodillos.SLDPRT;Plain Carbon Steel
+Tripper - L Travesaño_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.02 - Travesaño L.SLDPRT;Plain Carbon Steel
+REV K - Caño Ø88,9 x 1300 - R01;10.07.01.07 - Tripper\10.07.01.07.03 - Rodillo - Caño Ø88.9x1300.SLDPRT;Plain Carbon Steel
+REV K - Eje Ø25 x 1300 - R01;10.07.01.07 - Tripper\10.07.01.07.04 - Rodillo - Eje Ø25x1300.SLDPRT;Plain Carbon Steel
+Rueda Guia - Buje exterior;10.07.01.07 - Tripper\10.07.01.07.05 - Rueda guía - Buje exterior.SLDPRT;Plain Carbon Steel
+Rueda Guia - Buje interior;10.07.01.07 - Tripper\10.07.01.07.06 - Rueda guía - Buje interior.SLDPRT;Plain Carbon Steel
+Rueda Guia - Macizo;10.07.01.07 - Tripper\10.07.01.07.07 - Rueda guía - Macizo.SLDPRT;Plain Carbon Steel
+Rueda Guia - Tapa;10.07.01.07 - Tripper\10.07.01.07.08 - Rueda guía - Tapa.SLDPRT;Plain Carbon Steel
+TRIPPER - Eje ruedas;10.07.01.07 - Tripper\10.07.01.07.09 - Rueda guía - Eje.SLDPRT;Plain Carbon Steel
+TRIPER - DEF PLanchuela 1_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.10 - Deflector - Planchuela 1.SLDPRT;Plain Carbon Steel
+TRIPER - DEF PLanchuela 2_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.11 - Deflector - Planchuela 2.SLDPRT;Plain Carbon Steel
+TRIPER- Base motorred;10.07.01.07 - Tripper\10.07.01.07.12 - Base motorreductor.SLDPRT;Plain Carbon Steel
+TRIPPER- Soporte motorreductor_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.13 - Soporte motorreductor.SLDPRT;Plain Carbon Steel
+TRIPPER - Agarre cadena;10.07.01.07 - Tripper\10.07.01.07.14 - Agarre de cadena.SLDPRT;Plain Carbon Steel
+TRIPPER - Agarre reja_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.15 - Agarre de reja.SLDPRT;Plain Carbon Steel
+TRIPPER - Base sop reja_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.16 - Base soporte de reja.SLDPRT;Plain Carbon Steel
+TRIPPER - Desviadores UHMW;10.07.01.07 - Tripper\10.07.01.07.17 - Desviadores UHMW.SLDPRT;
+TRIPPER - Est sop deflectores_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.18 - Estructura de deflectores.SLDPRT;Plain Carbon Steel
+TRIPPER - Placa tensado cadena;10.07.01.07 - Tripper\10.07.01.07.19 - Placa de tensado de cadena.SLDPRT;Plain Carbon Steel
+TRIPPER - Plegado lateral ciego;10.07.01.07 - Tripper\10.07.01.07.20 - Lateral ciego.SLDPRT;Plain Carbon Steel
+TRIPPER - Plegado lateral tolvin;10.07.01.07 - Tripper\10.07.01.07.21 - Lateral de tolvín.SLDPRT;Plain Carbon Steel
+TRIPPER - Reja cubre_ajuste<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.22 - Reja cubre de ajuste.SLDPRT;Plain Carbon Steel
+TRIPPER - Reja cubre_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.23 - Reja cubre.SLDPRT;Plain Carbon Steel
+TRIPPER - Soporte cadena;10.07.01.07 - Tripper\10.07.01.07.24 - Soporte de cadena.SLDPRT;Plain Carbon Steel
+TRIPPER - Tolva de descarga;10.07.01.07 - Tripper\10.07.01.07.25 - Tolva de descarga.SLDPRT;Plain Carbon Steel
+TRIPPER - sop varilla def;10.07.01.07 - Tripper\10.07.01.07.26 - Soporte varilla de deflector.SLDPRT;Plain Carbon Steel
+Tolvin tripper;10.07.01.07 - Tripper\10.07.01.07.27 - Tolvín.SLDPRT;Plain Carbon Steel
+Cama rodillos chapa piso;10.07.01.07 - Tripper\10.07.01.07.28 - Chapa de piso.SLDPRT;Plain Carbon Steel
+CINTA Puente - Sop guia;10.07.01.07 - Tripper\10.07.01.07.29 - Soporte de guía.SLDPRT;Plain Carbon Steel
+REV K - Caño Guia_5700;10.07.01.07 - Tripper\10.07.01.07.30 - Caño guía.SLDPRT;Plain Carbon Steel
+Soporte guia cadena_Predeterminado<Como mecanizada>;10.07.01.07 - Tripper\10.07.01.07.31 - Soporte guía de cadena.SLDPRT;Plain Carbon Steel
+CT Puente - Eje piñon;10.07.01.07 - Tripper\10.07.01.07.32 - Piñón - Eje.SLDPRT;Plain Carbon Steel
+CT Puente - Soporte caja piñon;10.07.01.07 - Tripper\10.07.01.07.33 - Piñón - Soporte de caja.SLDPRT;Plain Carbon Steel
+CT Puente - Tapa Eje piñon;10.07.01.07 - Tripper\10.07.01.07.34 - Piñón - Tapa del eje.SLDPRT;Plain Carbon Steel
+REV K - Ø88,9 x Ø25 CTO - R01;10.07.01.07 - Tripper\10.07.01.07.35 - Rodillo.SLDASM;
+Rueda Guia - Conjunto sin eje;10.07.01.07 - Tripper\10.07.01.07.36 - Rueda guía.SLDASM;
+Piso tripper con tolvin;10.07.01.07 - Tripper\10.07.01.07.37 - Piso con tolvín.SLDASM;
+TRIPPER- Soporte motorreductor CTO;10.07.01.07 - Tripper\10.07.01.07.38 - Soporte motorreductor armado.SLDASM;
+2372 - Baranda-PAS STD SURTECNICA_3500<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.01 - Baranda - 01.SLDPRT;Plain Carbon Steel
+2372 - Baranda-PAS STD SURTECNICA_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.02 - Baranda - 02.SLDPRT;Plain Carbon Steel
+2372 - Piso metal-PAS STD SURTECNICA;10.07.01.08 - Pasarela\10.07.01.08.03 - Piso metálico - 01.SLDPRT;Plain Carbon Steel
+2372 - Piso metal-PAS STD SURTECNICA;10.07.01.08 - Pasarela\10.07.01.08.04 - Piso metálico - 02.SLDPRT;Plain Carbon Steel
+2372 - Pleg 2B int Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.05 - Guardapié interior 2B - 01.SLDPRT;Plain Carbon Steel
+2372 - Pleg 2B int Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.06 - Guardapié interior 2B - 02.SLDPRT;Plain Carbon Steel
+2372 - Pleg 2 int Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.07 - Guardapié interior 2.SLDPRT;Plain Carbon Steel
+2372 - Pleg 2 Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.08 - Guardapié 2 - 01.SLDPRT;Plain Carbon Steel
+2372 - Pleg 2 Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.09 - Guardapié 2 - 02.SLDPRT;Plain Carbon Steel
+2372 - Pleg Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.10 - Guardapié 1 - 01.SLDPRT;Plain Carbon Steel
+2372 - Pleg Guardapie-PAS STD SURTECNICA_1_8;10.07.01.08 - Pasarela\10.07.01.08.11 - Guardapié 1 - 02.SLDPRT;Plain Carbon Steel
+2372 - Separador-PAS STD SURTECNICA_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.12 - Separador.SLDPRT;Plain Carbon Steel
+FLB - SimetríaTope sop PAS_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.13 - Tope de soporte simétrico.SLDPRT;Plain Carbon Steel
+FLB - Tope sop PAS_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.14 - Tope de soporte.SLDPRT;Plain Carbon Steel
+UPN SOP PAS_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.15 - UPN soporte de pasarela - 01.SLDPRT;Plain Carbon Steel
+UPN SOP PAS_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.16 - UPN soporte de pasarela - 02.SLDPRT;Plain Carbon Steel
+UPN SOP PAS_Predeterminado<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.17 - UPN soporte de pasarela - 03.SLDPRT;Plain Carbon Steel
+Parante sop pas cola_recto<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.18 - Parante de cola recto.SLDPRT;Plain Carbon Steel
+Parante sop pas cola_2<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.19 - Parante de cola - 01.SLDPRT;Plain Carbon Steel
+Parante sop pas cola_1<Como mecanizada>;10.07.01.08 - Pasarela\10.07.01.08.20 - Parante de cola - 02.SLDPRT;Plain Carbon Steel
+2372 - SOP Pasaraela;10.07.01.08 - Pasarela\10.07.01.08.21 - Soporte de pasarela.SLDASM;
+2372 - SOP Pasaraela;10.07.01.08 - Pasarela\10.07.01.08.22 - Soporte de pasarela - variante 2.SLDASM;
+2372 - SOP Pasaraela;10.07.01.08 - Pasarela\10.07.01.08.23 - Soporte de pasarela - variante 3.SLDASM;
+2372 - Pasarela STD 6m_SURTECNICA_reduccion de peso;10.07.01.08 - Pasarela\10.07.01.08.24 - Pasarela 6 m.SLDASM;
+2372 - Pasarela STD 6m_SURTECNICA_3500;10.07.01.08 - Pasarela\10.07.01.08.25 - Pasarela 6 m - variante 2.SLDASM;
+Corralito modular - Cto;10.07.01.09 - Corralito\10.07.01.09 - Corralito.SLDASM;
+Ang emplame corralitos_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.01 - Ángulo de empalme.SLDPRT;Plain Carbon Steel
+Placa emplame corralitos;10.07.01.09 - Corralito\10.07.01.09.02 - Placa de empalme.SLDPRT;Plain Carbon Steel
+Baranda empalme_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.03 - Baranda de empalme.SLDPRT;Plain Carbon Steel
+Corralito madno 30hp - Bar1260_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.04 - Baranda 1260.SLDPRT;Plain Carbon Steel
+Corralito madno 30hp - Bar3480_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.05 - Baranda 3480.SLDPRT;Plain Carbon Steel
+Corralito madno 30hp - bar 1550_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.06 - Baranda 1550.SLDPRT;Plain Carbon Steel
+Corralito modular - Frontal_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.07 - Estructura frontal.SLDPRT;Plain Carbon Steel
+Corralito modular - Lat pasarela_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.08 - Estructura lateral a pasarela.SLDPRT;Plain Carbon Steel
+Empalme barandas esquinero;10.07.01.09 - Corralito\10.07.01.09.09 - Empalme de barandas esquinero.SLDPRT;Plain Carbon Steel
+Empalme barandas recto;10.07.01.09 - Corralito\10.07.01.09.10 - Empalme de barandas recto.SLDPRT;Plain Carbon Steel
+TOPE CORRALITO CT PUENTE;10.07.01.09 - Corralito\10.07.01.09.11 - Tope.SLDPRT;Plain Carbon Steel
+Trav parante corralito_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.12 - Travesaño de parante.SLDPRT;Plain Carbon Steel
+UPN Soporte corralito_Predeterminado<Como mecanizada>;10.07.01.09 - Corralito\10.07.01.09.13 - UPN soporte de corralito.SLDPRT;Plain Carbon Steel
+2372 - SOP Corralito;10.07.01.09 - Corralito\10.07.01.09.14 - Soporte de corralito.SLDASM;
+SimetríaPata CT puente_Predeterminado<Como mecanizada>;10.07.01.10 - Patas y anclajes\10.07.01.10.01 - Pata simétrica.SLDPRT;Plain Carbon Steel
+Pata CT puente_Predeterminado<Como mecanizada>;10.07.01.10 - Patas y anclajes\10.07.01.10.02 - Pata.SLDPRT;Plain Carbon Steel
+CARTELA PLACA TRAS;10.07.01.10 - Patas y anclajes\10.07.01.10.03 - Cartela de placa trasera.SLDPRT;Plain Carbon Steel
+CARTELAS 2 PATA CT;10.07.01.10 - Patas y anclajes\10.07.01.10.04 - Cartela 2.SLDPRT;Plain Carbon Steel
+CARTELAS PATA CT;10.07.01.10 - Patas y anclajes\10.07.01.10.05 - Cartela 1.SLDPRT;Plain Carbon Steel
+COSTILLA PATA;10.07.01.10 - Patas y anclajes\10.07.01.10.06 - Costilla.SLDPRT;Plain Carbon Steel
+Placa tras CT puente;10.07.01.10 - Patas y anclajes\10.07.01.10.07 - Placa trasera.SLDPRT;Plain Carbon Steel
+UPN Anclaje ct potico_Predeterminado<Como mecanizada>;10.07.01.10 - Patas y anclajes\10.07.01.10.08 - UPN de anclaje al pórtico.SLDPRT;Plain Carbon Steel
+REV K - Acople BR 110 20hp;Comerciales\Acople BR 110 20 HP.SLDPRT;
+graisseur__gh_1_8g_d04.stp;Comerciales\Alemite GH 1-8G D04.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 10.5;Comerciales\Arandela DIN 125 - A 10.5.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 13;Comerciales\Arandela DIN 125 - A 13.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 15;Comerciales\Arandela DIN 125 - A 15.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 17;Comerciales\Arandela DIN 125 - A 17.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 21;Comerciales\Arandela DIN 125 - A 21 - CT Puente.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 25;Comerciales\Arandela DIN 125 - A 25 - CT Puente.SLDPRT;Plain Carbon Steel
+plain washer grade a_din_Washer DIN 125 - A 8.4;Comerciales\Arandela DIN 125 - A 8.4 - CT Puente.SLDPRT;Plain Carbon Steel
+curved spring lock washer_din_Spring washer DIN 128 - A16;Comerciales\Arandela elástica DIN 128 - A16 - CT Puente.SLDPRT;Plain Carbon Steel
+spring lock washer 2_din_DIN 6905-11-FSt;Comerciales\Arandela elástica DIN 6905 - 11.SLDPRT;Plain Carbon Steel
+spring lock washer 2_din_DIN 6905-5.5-FSt;Comerciales\Arandela elástica DIN 6905 - 5.5.SLDPRT;Plain Carbon Steel
+spring lock washer 2_din_DIN 6905-7.4-FSt;Comerciales\Arandela elástica DIN 6905 - 7.4.SLDPRT;Plain Carbon Steel
+spring lock washer 2_din_DIN 6905-9.3-FSt;Comerciales\Arandela elástica DIN 6905 - 9.3.SLDPRT;Plain Carbon Steel
+hex bolt gradec_din_DIN EN 24016 - M24 x 100 x 54-WN;Comerciales\Bulón EN 24016 - M24x100.SLDPRT;Plain Carbon Steel
+hex screw gradec_din_DIN EN 24018 - M10 x 40-WN;Comerciales\Bulón EN 24018 - M10x40.SLDPRT;Plain Carbon Steel
+hex screw gradec_din_DIN EN 24018 - M12 x 40-NN;Comerciales\Bulón EN 24018 - M12x40.SLDPRT;Plain Carbon Steel
+TRIPPER - Cadena ASA80-2;Comerciales\Cadena ASA 80-2 - paso.SLDPRT;Plain Carbon Steel
+circlip for shafts normal_din_Circlip DIN 471 - 25 x 1.2;Comerciales\Circlip DIN 471 - 25x1.2 - CT Puente.SLDPRT;Plain Carbon Steel
+REV K - TEK 130 - 95x135;Comerciales\Fijación cónica TEK 130 95x135.SLDPRT;Plain Carbon Steel
+REV K - SimetríaWEG 20HP M1.stp;Comerciales\Motorreductor WEG 20 HP M1 simétrico.SLDPRT;
+REV K - WEG 20HP M1.stp;Comerciales\Motorreductor WEG 20 HP M1.SLDPRT;
+3D_KL3_100_PH_H1A;Comerciales\Reductor KL3 100 PH H1A.SLDPRT;
+Grating 250;Comerciales\Rejilla de piso 250 - corralito - 01.SLDPRT;Plain Carbon Steel
+Grating 250;Comerciales\Rejilla de piso 250 - corralito - 02.SLDPRT;Plain Carbon Steel
+Grating 500;Comerciales\Rejilla de piso 500 - corralito - 01.SLDPRT;Plain Carbon Steel
+Grating 500;Comerciales\Rejilla de piso 500 - corralito - 02.SLDPRT;Plain Carbon Steel
+Grating 500;Comerciales\Rejilla de piso 500 - corralito - 03.SLDPRT;Plain Carbon Steel
+Grating 500;Comerciales\Rejilla de piso 500 - corralito - 04.SLDPRT;Plain Carbon Steel
+2372 - Grating 500;Comerciales\Rejilla de piso 500 - pasarela - 01.SLDPRT;Plain Carbon Steel
+2372 - Grating 500;Comerciales\Rejilla de piso 500 - pasarela - 02.SLDPRT;Plain Carbon Steel
+Rueda Guia - RETEN Lx 35x5x2x6 (DBH 9134);Comerciales\Retén DBH 9134.SLDPRT;Rubber
+radial ball bearing_68_skf_SKF - 6205 - 12,SI,NC,12_68;Comerciales\Rodamiento SKF 6205 - CT Puente.SLDPRT;Plain Carbon Steel
+angular contact ball bearing_68_skf_PreviewCfg;Comerciales\Rodamiento de contacto angular (medida a confirmar).SLDPRT;Plain Carbon Steel
+SNL 513-611_b;Comerciales\SKF SNL 513-611 - base.SLDPRT;Gray Cast Iron
+M12x65-12x65_001;Comerciales\SKF SNL 513-611 - bulón M12x65.SLDPRT;Plain Carbon Steel
+SNL 513-611_c;Comerciales\SKF SNL 513-611 - tapa.SLDPRT;Gray Cast Iron
+SKF_SNL 513-611;Comerciales\SKF SNL 513-611.SLDASM;
+REV K - SKF_SNL 520-617;Comerciales\SKF SNL 520-617 - CT Puente.SLDASM;
+REV K - SNL 520-617_b;Comerciales\SKF SNL 520-617 - base.SLDPRT;Gray Cast Iron
+REV K - M20x100-20x100_001;Comerciales\SKF SNL 520-617 - bulón M20x100.SLDPRT;Plain Carbon Steel
+REV K - SNL 520-617_c;Comerciales\SKF SNL 520-617 - tapa.SLDPRT;Gray Cast Iron
+socket countersunk head screw_din_PreviewCfg;Comerciales\Tornillo fresado Allen (medida a confirmar).SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M10 - N;Comerciales\Tuerca ISO 4034 - M10.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M12 - N;Comerciales\Tuerca ISO 4034 - M12.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M16 - N;Comerciales\Tuerca ISO 4034 - M16 - CT Puente.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M20 - N;Comerciales\Tuerca ISO 4034 - M20 - CT Puente.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M24 - N;Comerciales\Tuerca ISO 4034 - M24 - CT Puente.SLDPRT;Plain Carbon Steel
+hex nut gradec_din_Hexagon Nut ISO 4034 - M8 - N;Comerciales\Tuerca ISO 4034 - M8.SLDPRT;Plain Carbon Steel
+prevailing torque nut style 2_din_PreviewCfg;Comerciales\Tuerca autofrenante (medida a confirmar).SLDPRT;Plain Carbon Steel
