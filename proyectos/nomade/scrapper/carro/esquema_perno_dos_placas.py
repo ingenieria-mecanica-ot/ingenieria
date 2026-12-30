@@ -43,9 +43,9 @@ for i in (0, 1):
         placa(a, 577.8, 593.7, -47, 110, RJ); rec(a, 593.7, 609.5, 70, 110, '#d9a59a'); rec(a, 609.5, 625.4, 70, 110, '#d9a59a'); rec(a, 570.7, 654.7, -20, 20, AZ, 10); sgr(a, 577.1, -1); sgr(a, 647.6, 1)
         nota(a, 'separador de\ndos chapas,\nsoldado', (610, 90), (560, 140)); nota(a, 'rama\nen punta', (585, 50), (548, 62)); fin(a, 'HOY', (520, 710), (-95, 220))
     else:
-        placa(a, 577.8, 593.7, -40, 175, VD); rec(a, 593.7, 625.4, 48, 175, '#cfe3d2', 3); rec(a, 569, 650, -20, 20, AZ, 10); sgr(a, 577.8, -1); sgr(a, 641.3, 1); m20(a, 577.8, 641.3, 80); m20(a, 577.8, 641.3, 145)
+        placa(a, 577.8, 593.7, -40, 174, VD); rec(a, 593.7, 625.4, 54, 174, '#cfe3d2', 3); rec(a, 569, 650, -20, 20, AZ, 10); sgr(a, 577.8, -1); sgr(a, 641.3, 1); m20(a, 577.8, 641.3, 84); m20(a, 577.8, 641.3, 144)
         nota(a, 'suplemento\nde una pieza', (608, 112), (608, 112)); nota(a, 'rama interior\nredondeada', (585, 40), (545, 42)); nota(a, '2 M20,\nsin soldadura', (562, 80), (537, 104)); nota(a, 'Seeger', (642, 24), (676, 38)); fin(a, 'PROPUESTA', (520, 710), (-95, 220))
 a = ax[2]; q = recorta(en7[0], 0, H[:, 0].max() + 40); pol(a, q[:, ::-1], G, 2); bulones(a, H[:, ::-1])
-t = np.linspace(np.pi, 2 * np.pi, 30); r = np.r_[np.c_[40 * np.cos(t), 40 * np.sin(t)], [(40, 175), (-40, 175)]]; pol(a, r, VD, 5); a.add_patch(Circle((0, 0), 20, fc=AZ, ec='#222', zorder=9)); a.add_patch(Circle((0, 0), 25, fill=False, ec='#222', lw=3, zorder=9)); bulones(a, [(0, 80), (0, 145)])
+t = np.linspace(np.pi, 2 * np.pi, 30); r = np.r_[np.c_[40 * np.cos(t), 40 * np.sin(t)], [(40, 159), (35.6, 169.6), (25, 174), (-25, 174), (-35.6, 169.6), (-40, 159)]]; pol(a, r, VD, 5); a.add_patch(Circle((0, 0), 20, fc=AZ, ec='#222', zorder=9)); a.add_patch(Circle((0, 0), 25, fill=False, ec='#222', lw=3, zorder=9)); bulones(a, [(0, 84), (0, 144)])
 nota(a, 'rama interior', (-30, 110), (-150, 110)); nota(a, '2 M20 nuevos', (0, 80), (120, 60)); nota(a, 'EN7 y sus 4 M20\nal redler', H.mean(0)[::-1], (150, 330)); fin(a, 'PROPUESTA: vista desde adentro del carro', (-230, 230), (-60, 390))
 f.suptitle('Agarre superior: horquilla abulonada con perno suelto', fontsize=16, weight='bold'); f.tight_layout(rect=(0, 0, 1, .97)); f.savefig(OUT / 'superior-horquilla-abulonada.png', dpi=95)

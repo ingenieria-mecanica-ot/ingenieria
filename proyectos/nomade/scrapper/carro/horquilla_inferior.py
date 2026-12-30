@@ -9,9 +9,9 @@ A = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(A.parent / 'mem
 import pivote as V, pivotes as P, horquilla as Q
 D, TR, XI, XL, XO, XE = 40., 15.88, 595.23, 614.05, 633.34, 625.4       # perno, espesor de rama, planos medios (rama interior, EN1, EN2), cara de contacto de EN2
 B = np.array([(-76, 210), (-16, 210), (-76, 330), (-16, 330)], float); PRE, FNV = 179., 469.
-from shapely.geometry import Point, box, LineString, MultiPoint
+from shapely.geometry import Point, Polygon, box, LineString, MultiPoint
 _c = Point(0, 0).buffer(49.75); _A = _c.union(box(-106, 180, 14, 360)).convex_hull
-RAMA = _A.intersection(box(-500, 85, 14, 400)).union(_A.intersection(box(-500, -100, 500, 85)).intersection(_c.union(MultiPoint([(14, 85), (-500, 85), (-500, -100)])).convex_hull)).buffer(30).buffer(-30)
+RAMA = _A.intersection(box(-500, 85, 14, 400)).union(_A.intersection(box(-500, -100, 500, 85)).intersection(_c.union(MultiPoint([(14, 85), (-500, 85), (-500, -100)])).convex_hull)).buffer(30).buffer(-45).buffer(15)
 # contorno de la rama interior en (T, U): extremo redondo R49.75 (29.5 de borde, el de la cuenta del agujero), bordes rectos hasta el suplemento de 120 × 180;
 # del lado de la placa de anclaje del redler el borde queda recto en T = 14 desde U = 85 (los nervios del anclaje llegan a T 19.3, U 92.6 en x 595, STEP V9)
 SECR = [(u, c.length, (c.coords[0][0] + c.coords[1][0]) / 2) for u in range(45, 181, 15) for c in [RAMA.intersection(LineString([(-300, u), (300, u)]))]]   # (brazo desde el perno, ancho, corrimiento del centro)
@@ -20,6 +20,9 @@ V.fijar(12.7, 15.88, 'F-36', D); L = XO - XI; a, b = XL - XI, XO - XL
 top = {}
 def pon(k, u, c):
     if u > top.get(k, (0,))[0]: top[k] = (float(u), *c)
+_n = Polygon([q for q in Q.P if not (q[0] > 225 and q[1] > 130)]).union(box(-106, 180, 14, 360)).convex_hull.buffer(-15).buffer(30).buffer(-15)
+EN2C = [tuple(q) for q in _n.exterior.coords[:-1]]                        # placa del redler: contorno nuevo en (T, U), sin la oreja, con los 8 agujeros de los M20
+Q.P = EN2C; Q.H = np.vstack([Q.H, B]); SEC2 = [s for k in range(15, 166, 3) if (s := Q.seccion(math.radians(k), TR, []))]
 CU = [s for k in range(0, 181, 5) for d in (30, 35, 45, 55) if (s := Q.seccion(math.radians(k), TR, [], d))]        # cuello de EN2 entre el perno y los bulones de la horquilla
 for c in filter(V.caso, V.D):
     for R in ('RPD', 'RPI'):
@@ -39,7 +42,7 @@ for c in filter(V.caso, V.D):
         for fy, nom in ((FY, 'F-24'), (355., 'F-36')):                  # rama interior: secciones entre el perno y el suplemento, con el contorno real (bordes rectos tangentes)
             pon('rama interior %s, flexión en el plano con axil y corte (sección más exigida)' % nom, max(P.interp((abs(gi[0]) * u + abs(gi[1]) * abs(tc)) * 1e3 / (.9 * fy * TR * w ** 2 / 4), abs(gi[1]) * 1e3 / (.9 * fy * TR * w), abs(gi[0]) * 1e3 / (.6 * fy * TR * w), 0, 0) for u, w, tc in SECR), q)
         G = np.array([f[0] * a / L, f[1], f[2] * a / L]); pon('EN2 F-36, cuello', Q.en2(G, TR, [], -TR / 2, CU, 355.)['u'], q)
-        G = np.array(f); pon('EN2 F-36, línea del primer bulón al redler', Q.en2(G, TR, [], XE - XL, P.SEC, 355.)['u'], q)
+        G = np.array(f); pon('EN2 F-36, línea del primer bulón al redler', Q.en2(G, TR, [], XE - XL, SEC2, 355.)['u'], q)
         T, vb = Q.bulones(G, XE - XL)
         pon('4 M20 al redler, corte', max(vb) / (.75 * FNV * math.pi * 100 / 1e3), q); pon('4 M20 al redler, deslizamiento', max(vb / (.3 * 1.13 * PRE * (1 - np.maximum(T, 0) / (1.13 * PRE)))), q)
         assert abs(ri + ro - F) < 1e-9
