@@ -95,7 +95,7 @@ de('Cajón', 'Cajón junto a la rueda: axial, flexión y par del motor', 'Junto 
 EB_ = (t.X0 - 1103.3) / 1e3; AS_, WV_, WH_, _ = n.sec(); KV = 2 * (223.175 + 18.) / 166 * .1      # vuelco del empuje en el tramo sin fondo: momento del cajón que da en un alma la misma tensión que su cupla, kN·m por kN
 ZC = max(n.F, key=lambda f: f['N'] * EB_ / WV_ + f['H'] * (EB_ / WH_ + KV / WV_))
 _i = [k for k, x in enumerate(R) if x[1] == 'Junto a la rueda: axial, flexión y par del motor'][0]
-SG = R[_i][2] + (ZC['N'] - n.gC['N']) * EB_ * 1e6 / WV_ + ZC['H'] * (EB_ / WH_ + KV / WV_) * 1e6; R[_i] = R[_i][:2] + (SG,) + R[_i][3:5] + (SG / R[_i][3],)
+SG = R[_i][2] + (ZC['N'] * EB_ - n.gC['N'] * n.E_BR / 1e3) * 1e6 / WV_ + ZC['H'] * (EB_ / WH_ + KV / WV_) * 1e6; R[_i] = R[_i][:2] + (SG,) + R[_i][3:5] + (SG / R[_i][3],)
 QT = ZC['H'] * 1e3 * (110. - 82. + 100.) / (2 * 166 * 226.35)      # flujo de corte (Bredt) por la torsión: el empuje entra en el riel, 100 por debajo del eje
 v('Cajón', 'Almas: corte con la torsión del empuje lateral', ZC['N'] * 1e3 / (2 * 220 * 4.8) + QT / 4.8, .9 * .6 * F24, 'MPa')
 RJ = .75 * .8 * 4.8**2 * (1 + 3 * 220 / 232.7 * (4.8 / 6.35)**1.5) * sqrt(200e3 * F24 * 6.35 / 4.8) / 220      # J10-4 repartida en los 220 de la brida
