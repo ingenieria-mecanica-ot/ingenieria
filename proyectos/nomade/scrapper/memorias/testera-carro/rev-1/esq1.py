@@ -290,3 +290,8 @@ def plano_pared():
     for a in t.ANG: e.cir(93 * cos(radians(a)), 93 * sin(radians(a)), 5.1)
     e.cota((190, -105), (190, 138), '243', -1.1).cota((190, 0), (190, 138), '138', -.45, d=(0, 1)).cota((0, 138), (190, 138), '190', .4).cota((-182, 138), (0, 138), '182', .4).cota((-182, -82), (-182, 138), '220', .45).cota((-73, -105), (190, -105), '263', -.45)
     return e.ref((-80 * .87, -40), (-215, -112), 'agujero Ø160', 'north').ref((93 * .3827, 93 * .9239), (105, 118), '8 M12 en Ø186', 'south west').ref((-111 * .707, 111 * .707), (-140, 110), 'brida Ø222', 'south').tex(-150, 0, 'espesor 19.05', 'center', libre=True).out()
+
+def _marca(f, m):
+    return lambda *a, **k: m + f(*a, **k)
+for _n, _m in (('dcl_rueda', 'dcl'), ('dcl_aloj', 'dcl'), ('dcl_pared', 'dcl'), ('dcl_tapa', 'dcl'), ('corte_eje', 'tensiones'), ('corte_v', 'tensiones')): globals()[_n] = _marca(globals()[_n], f'% esq:{_m}\n')
+dcl_eje = _marca(dcl_eje, '% esq:dcl\n% esq:diagramas\n')

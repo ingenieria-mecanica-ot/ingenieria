@@ -1,3 +1,4 @@
+%% contenido: eje, pieza, fatiga
 % =====================================================================
 %  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
 %  Autor: Federico Allegri
@@ -141,7 +142,7 @@
 \newcommand{\Subtitulo}{Carro del redler · conjunto de rueda Ø200, con y sin motorreductor}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Rueda y eje de la testera del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{30 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -254,16 +255,16 @@
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & \cumple\\
-Extracción de la rueda: tracción de los 4 M10 & 0.79 & \cumple\\
+\textbf{Extracción de la rueda: tracción de los 4 M10} & 0.79 & \cumple\\
 Eje: resistencia con la rueda patinando & 0.76 & \cumple\\
-Eje: control en el escalón Ø60 a Ø50 & 0.81 & \cumple\\
-Eje: control en el chavetero del reductor & 0.84 & \cumple\\
+Eje: torsión más corte con la rueda patinando & 0.69 & \cumple\\
+Eje: control en el escalón Ø60 a Ø50 & 0.75 & \cumple\\
+Eje: control en el chavetero del reductor & 0.78 & \cumple\\
 Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & \cumple\\
 Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & \cumple\\
-Rodamiento del lado del motor: vida de 40 000 h & 0.71 & \cumple\\
-\textbf{Pared: flexión del puente sobre el agujero} & 0.79 & \cumple\\
+Pared: flexión del puente sobre el agujero & 0.76 & \cumple\\
 Pared: fatiga al pie del cordón con el alma & 0.72 & \cumple\\
-Pared: control con la oblicuidad invertida en cada movimiento & 0.73 & \cumple\\
+Pared: control con la oblicuidad invertida en cada movimiento & 0.75 & \cumple\\
 Alojamiento: brida con la ranura del O-ring & 0.72 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
@@ -276,7 +277,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): clase F; material, radios y factores de forma del eje; juego de la rueda en el riel; reparto en la pared; rozamiento del calado; error de armado.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR26, clase de servicio; S-CR31 y S-CR65, factores de forma; S-CR49, apoyo de la pared.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -293,7 +294,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica el conjunto de rueda de la testera del carro del redler: rueda Ø200, eje, rodamientos, chavetas, alojamientos y paredes del cajón que los reciben. Son cuatro conjuntos por carro. Dos llevan motorreductor (ruedas M508 y M511) y dos son conducidos.
 
 Fuera del alcance: el cajón, la garra antivuelco y el soporte del motorreductor, que tienen memoria propia; el riel y su viga.
-\begin{center}\small\begin{tabular}{llp{0.6\linewidth}}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{llp{0.6\linewidth}}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\ 1 & 30 de diciembre de 2026 & Los dos rodamientos sujetos a lo largo; arandela de la punta; 8 M12 por alojamiento; equilibrio del eje\\ 2 & 30 de diciembre de 2026 & Círculo de Mohr en el eje; fuerzas del motorreductor de la memoria del soporte, Rev. 2\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -407,7 +408,7 @@ NSK, ficha 22216EAE4 e informe técnico E728 & Capacidades, factores y rigidez d
 \subsection{Piezas y materiales}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l p{3.9cm} X p{2.9cm}@{}}\toprule Pieza & Medida (mm) & Material & Origen\\\midrule
 Rueda & Ø200, garganta 65, cubo Ø130 & Acero de 262 BHN & CAD\\
-Eje & Ø85 en la rueda, Ø80 en rodamientos, Ø50 en la punta & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Supuesto S-CR27\\
+Eje & Ø85 en la rueda, Ø80 en rodamientos, Ø50 en la punta & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigencia de la sección de fabricación, S-CR27\\
 Rodamientos & $80\times140\times33$ & NSK 22216EAE4, juego C3 & Decisión interna D-CR50\\
 Chavetas & $22\times14\times60$ y $14\times9\times107$ & SAE 1045, $S_y\ge430$\,MPa & Decisión interna D-CR50\\
 Alojamiento & espiga Ø160, aro Ø222 & F-36, $F_y=325$, $F_u=490$\,MPa & IRAM-IAS U 500-503:2012, tabla 1\\
@@ -476,46 +477,46 @@ $F_x$ & Fuerza a lo largo del riel: la mayor entre RISA y $2T/D$ & kN & RISA V28
 $\nu$ & Factor del caso de carga & 1.50, 1.33, 1.20 o 1.00 & ISO 5049-1\\
 $D$ & Diámetro de rodadura & 200\,mm & CAD\\
 $L$ & Distancia entre centros de rodamientos & 139.8\,mm & CAD\\
-$S$ & Fuerza del motorreductor sobre el eje, con su peso & 12.0\,kN & Cota, sección 5.2\\
-$M_r$ & Momento del motorreductor sobre el eje, en el rodamiento del motor & 0.55\,kN·m & Cota, sección 5.2\\
-$M_m$ & Ese momento en la cara del eje hueco & 1.03\,kN·m & Cota, sección 5.2\\
+$S$ & Fuerza del motorreductor sobre el eje, con su peso & 9.4\,kN & Cota, sección 5.2\\
+$M_r$ & Momento del motorreductor sobre el eje, en el rodamiento del motor & 0.69\,kN·m & Cota, sección 5.2\\
+$M_m$ & Ese momento en la cara del eje hueco & 0.94\,kN·m & Cota, sección 5.2\\
 $T_p$, $T_r$ & Par de placa y par con la rueda patinando & sección 5.3 & Lentax 723 y RISA\\
 $n$ & Giro de la rueda a 20\,m/min & 31.83\,rpm & Decisión interna D-43\\
 $K_t$, $K_{ts}$ & Factores de forma a flexión y a torsión & sección 7 & Peterson\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 42 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: pared: flexión del puente sobre el agujero.
+Las 42 verificaciones cumplen. El límite adoptado para diseño nuevo es 0.80 y lo cumple todo lo que piden las normas. Los controles con la mayor oblicuidad en todos los movimientos no los pide la norma de cargas: se informan aparte y se comparan con 1.00 (Decisión interna D-CR53). El mayor es el de los bulones M12 de los rodamientos. Gobierna: extracción de la rueda: tracción de los 4 M10.
 \begin{center}\small\begin{tabular}{@{}p{10.0cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & -- & \cumple\\
 Cubo de la rueda: calado con la interferencia máxima & 0.54 & 2.8 & \cumple\\
-Extracción de la rueda: tracción de los 4 M10 & 0.79 & 1.7 & \cumple\\
+\textbf{Extracción de la rueda: tracción de los 4 M10} & 0.79 & 1.7 & \cumple\\
 Rueda: flexión de la pestaña por el empuje lateral & 0.37 & -- & \cumple\\
 Extracción de la rueda: barrido de la rosca en el cubo & 0.23 & 5.8 & \cumple\\
 Eje: resistencia con la rueda patinando & 0.76 & 6.6 & \cumple\\
-Eje: resistencia con el mayor empuje & 0.70 & 7.2 & \cumple\\
-Eje: torsión más corte con la rueda patinando & 0.71 & 7.1 & \cumple\\
-Eje: fatiga bajo la rueda & 0.70 & -- & \cumple\\
-Eje: fatiga en el hombro del rodamiento & 0.58 & -- & \cumple\\
-Eje: fatiga en el escalón Ø60 a Ø50 & 0.65 & -- & \cumple\\
-Eje: control en el escalón Ø60 a Ø50 & 0.81 & -- & \cumple\\
-Eje: fatiga en el chavetero del reductor & 0.70 & -- & \cumple\\
-Eje: control en el chavetero del reductor & 0.84 & -- & \cumple\\
-Eje: fatiga de torsión más corte & 0.50 & -- & \cumple\\
+Eje: resistencia con el mayor empuje & 0.67 & 7.5 & \cumple\\
+Eje: torsión más corte con la rueda patinando & 0.69 & 7.3 & \cumple\\
+Eje: fatiga bajo la rueda & 0.68 & -- & \cumple\\
+Eje: fatiga en el hombro del rodamiento & 0.54 & -- & \cumple\\
+Eje: fatiga en el escalón Ø60 a Ø50 & 0.61 & -- & \cumple\\
+Eje: control en el escalón Ø60 a Ø50 & 0.75 & -- & \cumple\\
+Eje: fatiga en el chavetero del reductor & 0.66 & -- & \cumple\\
+Eje: control en el chavetero del reductor & 0.78 & -- & \cumple\\
+Eje: fatiga de torsión más corte & 0.48 & -- & \cumple\\
 Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & 1.9 & \cumple\\
 Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & 2.1 & \cumple\\
-Rodamiento del lado del motor: vida de 40 000 h & 0.71 & -- & \cumple\\
-Rodamiento de la punta: vida de 40 000 h & 0.67 & -- & \cumple\\
+Rodamiento del lado del motor: vida de 40 000 h & 0.67 & -- & \cumple\\
+Rodamiento de la punta: vida de 40 000 h & 0.66 & -- & \cumple\\
 Anillo de retención: ranura del eje & 0.09 & -- & \cumple\\
-Rodamientos: carga estática & 0.30 & -- & \cumple\\
-Arandela de la punta del eje: flexión & 0.63 & 1.8 & \cumple\\
-Tornillo de la punta del eje: tracción & 0.23 & 5.7 & \cumple\\
-Tornillo de la punta del eje: barrido de rosca & 0.04 & 32.1 & \cumple\\
-\textbf{Pared: flexión del puente sobre el agujero} & 0.79 & 2.1 & \cumple\\
-Pared: aplastamiento bajo la espiga & 0.07 & 28.5 & \cumple\\
-Pared: desgarro sobre el agujero & 0.20 & 9.9 & \cumple\\
+Rodamientos: carga estática & 0.29 & -- & \cumple\\
+Arandela de la punta del eje: flexión & 0.65 & 1.7 & \cumple\\
+Tornillo de la punta del eje: tracción & 0.24 & 5.6 & \cumple\\
+Tornillo de la punta del eje: barrido de rosca & 0.04 & 31.4 & \cumple\\
+Pared: flexión del puente sobre el agujero & 0.76 & 2.2 & \cumple\\
+Pared: aplastamiento bajo la espiga & 0.07 & 29.6 & \cumple\\
+Pared: desgarro sobre el agujero & 0.19 & 10.3 & \cumple\\
 Pared: flexión hacia afuera por el empuje lateral & 0.06 & 23.4 & \cumple\\
 Pared: fatiga al pie del cordón con el alma & 0.72 & -- & \cumple\\
-Pared: control con la oblicuidad invertida en cada movimiento & 0.73 & -- & \cumple\\
+Pared: control con la oblicuidad invertida en cada movimiento & 0.75 & -- & \cumple\\
 Bulones M12 del alojamiento: tracción & 0.06 & 29.6 & \cumple\\
 Bulones M8 de la cabecera: deslizamiento & 0.58 & 2.3 & \cumple\\
 Bulones M8 de la cabecera: barrido de rosca en el canto & 0.27 & 4.9 & \cumple\\
@@ -552,7 +553,7 @@ Centrado & 8 & M508 & 1.50 & 68.28 & 6.77 & 3.99 & punta del eje\\
 \subsection{Fuerzas del motorreductor sobre el eje}
 El KL2 se toma del eje, por su eje hueco, y del soporte abulonado al cajón. Al quedar tomado en dos lugares, el soporte y el eje se empujan entre sí cuando la rueda se carga, y esa fuerza no sale de la estática. El KL2 además va apretado al eje por la arandela de la punta, y una parte del empuje lateral pasa por él al soporte. Todo se calcula en la memoria del soporte, con las rigideces de las piezas. En esta memoria se usan cotas superiores de esos resultados, sin $\nu$:
 \begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule Qué recibe el eje & Calculado & Cota usada\\\midrule
-Fuerza $S$, rueda patinando (kN) & 11.47 & 12.00\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.915 & 0.92\\ Momento $M_r$ en el rodamiento del motor, con el mayor empuje (kN·m) & 0.545 & 0.55\\ Momento $M_m$ en la cara del eje hueco, con el mayor empuje (kN·m) & 1.019 & 1.03\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.809 & el calculado\\\bottomrule\end{tabular}\end{center}
+Fuerza $S$, rueda patinando (kN) & 9.37 & 9.40\\ Momento en la cara del eje hueco, rueda patinando (kN·m) & 0.816 & 0.92\\ Momento $M_r$ en el rodamiento del motor, con el mayor empuje (kN·m) & 0.676 & 0.69\\ Momento $M_m$ en la cara del eje hueco, con el mayor empuje (kN·m) & 0.926 & 0.94\\ Momento en la cara del eje hueco, empuje del caso I (kN·m) & 0.745 & el calculado\\\bottomrule\end{tabular}\end{center}
 \subsection{Pares}
 \pasoesq{Par de placa}{Par que entrega el motor a su potencia nominal, ya reducido, sin descontar pérdidas; el catálogo da 414. Se usa a fatiga y para la vida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=9550\,\frac{P}{n_m}\,i\\[2pt]
 T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=\boxed{434\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1410 rpm y reducción 42.72, Lentax 723, pág. 20}{\begin{tikzpicture}[x=0.02280cm,y=0.02280cm,font=\scriptsize]
@@ -639,7 +640,7 @@ El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fu
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-69.90,-215.96) -- (69.90,-215.96);
 \node[anchor=north,black,inner sep=1.2pt] at (0.00,-217.42) {$L=139.8$};
 \end{tikzpicture}\\{\small\itshape Con las dos flechas de cada rodamiento se lee lo que el rodamiento le hace al eje.}\end{center}
-\pasoesq{A lo largo del eje}{Es la fila de la tabla en la que el soporte recibe más. El reparto entre los tres sale de sus rigideces, en la memoria del soporte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F_z+A_1+A_2\,:\quad 8.41\approx3.41+1.66+3.34\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática; RISA V28, combinación 97}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+\pasoesq{A lo largo del eje}{Es la fila de la tabla en la que el soporte recibe más. El reparto entre los tres sale de sus rigideces, en la memoria del soporte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F_z+A_1+A_2\,:\quad 8.41\approx4.00+1.39+3.02\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática; RISA V28, combinación 97}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -671,7 +672,7 @@ El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fu
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (325.00,60.00) -- (270.00,60.00);
 \node[anchor=south,blue!75!black,inner sep=1.2pt] at (297.00,66.00) {$F_z$};
 \end{tikzpicture}}
-\pasoesq{En vertical}{$S$ es lo que el motorreductor carga hacia abajo sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N=V_1+V_2+S\,:\quad 47.54\approx23.02+21.26+3.26\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+\pasoesq{En vertical}{$S$ es lo que el motorreductor carga hacia abajo sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N=V_1+V_2+S\,:\quad 47.54\approx23.68+19.32+4.53\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -703,7 +704,7 @@ El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fu
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (255.00,100.00) -- (255.00,28.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (255.00,104.61) {$S$};
 \end{tikzpicture}}
-\pasoesq{Momento respecto del centro de la rueda}{$M_S$ es el momento del motorreductor, con $S$ llevada al centro de la rueda. Su valor propio, por la memoria del soporte, es el mismo: la diferencia es menor que 0.03.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H\cdot0.100+(V_1-V_2)\,\frac L2=M_S\,:\quad 0.841+0.123=0.964\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+\pasoesq{Momento respecto del centro de la rueda}{$M_S$ es el momento del motorreductor, con $S$ llevada al centro de la rueda. Su valor propio, por la memoria del soporte, es el mismo: la diferencia es menor que 0.03.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H\cdot0.100+(V_1-V_2)\,\frac L2=M_S\,:\quad 0.841+0.304=1.145\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -742,15 +743,18 @@ El eje motriz y su rueda se aíslan como un solo cuerpo. Se dibujan todas las fu
 \node[anchor=north,black,inner sep=1.2pt] at (0.00,-217.53) {$L$};
 \end{tikzpicture}}
 \begin{center}\small\begin{tabular}{@{}lccccccccc@{}}\toprule Caso y armado & Comb. & $N$ & $H$ & $F_z$ & $A_2$ motor & $A_1$ punta & $S$ & $V_1$ & $V_2$\\\midrule
-II, más al soporte & 97 & 47.54 & 8.41 & 3.41 & 3.34 & 1.66 & 3.26 & 23.02 & 21.26\\
-II, más a un rodamiento & 97 & 47.54 & 8.41 & 1.07 & 5.65 & 1.69 & -4.13 & 18.78 & 32.89\\
-I, más al soporte & 8 & 47.04 & 5.24 & 2.39 & 2.95 & -0.10 & 3.92 & 24.25 & 18.87\\
-I, más a un rodamiento & 8 & 47.04 & 5.24 & 0.17 & 5.04 & 0.03 & -3.55 & 20.11 & 30.48\\
+II, más al soporte & 97 & 47.54 & 8.41 & 4.00 & 3.02 & 1.39 & 4.53 & 23.68 & 19.32\\
+II, más a un rodamiento & 97 & 47.54 & 8.41 & 1.33 & 5.37 & 1.71 & -3.16 & 19.33 & 31.37\\
+I, más al soporte & 8 & 47.04 & 5.24 & 2.80 & 2.74 & -0.31 & 4.72 & 24.66 & 17.66\\
+I, más a un rodamiento & 8 & 47.04 & 5.24 & 0.25 & 4.92 & 0.07 & -2.99 & 20.40 & 29.63\\
 \bottomrule\end{tabular}\end{center}
 Fuerzas en kN, sin $\nu$. El empuje nunca llega entero al soporte: se reparte entre los dos rodamientos y el soporte.
 \subsection{Reacciones y momentos en el eje}
 El eje se separa de la rueda y del motorreductor. En rojo, lo que recibe de ellos; en azul, lo que sostiene. Debajo, lo que pasa por cada sección al cortar el eje ahí. Fuerzas en kN y momentos en kN·m, en servicio, para la primera fila de la tabla anterior.
-\begin{center}\begin{tikzpicture}[x=0.02047cm,y=0.02047cm,font=\scriptsize]
+\begin{center}
+% esq:dcl
+% esq:diagramas
+\begin{tikzpicture}[x=0.02047cm,y=0.02047cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -762,9 +766,9 @@ El eje se separa de la rueda y del motorreductor. En rojo, lo que recibe de ello
 \draw[thin] (356.4000000000001,-7.0) -- (256.4000000000001,-7.0) arc (270:90:7) -- (356.4000000000001,7.0);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-106.40,0.00) -- (368.40,0.00);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-69.90,125.00) -- (-69.90,43.00);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (-69.90,127.44) {$V_1=23.02$};
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (-69.90,127.44) {$V_1=23.68$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (69.90,125.00) -- (69.90,47.00);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (69.90,127.44) {$V_2=21.26$};
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (69.90,127.44) {$V_2=19.32$};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-28.00,-95.00) -- (-28.00,-45.00);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-14.00,-95.00) -- (-14.00,-45.00);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (14.00,-95.00) -- (14.00,-45.00);
@@ -776,47 +780,47 @@ El eje se separa de la rueda y del motorreductor. En rojo, lo que recibe de ello
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-150.00,0.00) -- (-100.00,0.00);
 \node[anchor=east,bad,inner sep=1.2pt] at (-152.00,0.00) {$H=8.41$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-97.00,55.00) -- (-140.00,55.00);
-\node[anchor=east,blue!75!black,inner sep=1.2pt] at (-143.00,55.00) {$A_1=1.66$};
+\node[anchor=east,blue!75!black,inner sep=1.2pt] at (-143.00,55.00) {$A_1=1.39$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (143.00,55.00) -- (100.00,55.00);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (122.00,62.00) {$A_2=3.34$};
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (122.00,62.00) {$A_2=3.02$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (178.40,95.00) -- (178.40,28.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (182.40,92.00) {$S=3.26$};
+\node[anchor=west,bad,inner sep=1.2pt] at (182.40,92.00) {$S=4.53$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (412.00,0.00) -- (372.00,0.00);
-\node[anchor=south,blue!75!black,inner sep=1.2pt] at (395.00,8.00) {$F_z=3.41$};
+\node[anchor=south,blue!75!black,inner sep=1.2pt] at (395.00,8.00) {$F_z=4.00$};
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (321.00,36.37) arc (60:-60:42.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (345.00,46.00) {$C=0.454$};
-\fill[blue!75!black,opacity=0.12] (-69.90,-219.38) -- (-69.90,-212.00) -- (0.00,-212.00) -- (0.00,-249.38) -- (69.90,-249.38) -- (69.90,-234.55) -- (366.40,-234.55) -- (366.40,-219.38) -- cycle;
-\draw[thick,blue!75!black] (-69.90,-219.38) -- (-69.90,-212.00) -- (0.00,-212.00) -- (0.00,-249.38) -- (69.90,-249.38) -- (69.90,-234.55) -- (366.40,-234.55) -- (366.40,-219.38);
-\draw[thin,black] (-105.00,-219.38) -- (375.00,-219.38);
-\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-219.38) {axial (kN)};
-\node[anchor=south west,black,inner sep=1.2pt] at (-66.90,-210.00) {1.66};
-\node[anchor=north west,bad,inner sep=1.2pt] at (5.00,-251.38) {-6.75};
-\node[anchor=north west,black,inner sep=1.2pt] at (74.90,-236.55) {-3.41};
-\fill[blue!75!black,opacity=0.12] (-69.90,-321.38) -- (-69.90,-349.55) -- (0.00,-349.55) -- (0.00,-291.38) -- (69.90,-291.38) -- (69.90,-317.39) -- (156.40,-317.39) -- (156.40,-321.38) -- cycle;
-\draw[thick,blue!75!black] (-69.90,-321.38) -- (-69.90,-349.55) -- (0.00,-349.55) -- (0.00,-291.38) -- (69.90,-291.38) -- (69.90,-317.39) -- (156.40,-317.39) -- (156.40,-321.38);
-\draw[thin,black] (-105.00,-321.38) -- (375.00,-321.38);
-\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-321.38) {corte (kN)};
-\node[anchor=north west,black,inner sep=1.2pt] at (-66.90,-351.55) {-23.02};
-\node[anchor=south west,bad,inner sep=1.2pt] at (5.00,-289.38) {24.52};
-\node[anchor=south west,black,inner sep=1.2pt] at (74.90,-315.39) {3.26};
-\fill[blue!75!black,opacity=0.12] (-69.90,-391.55) -- (0.00,-411.25) -- (0.00,-421.55) -- (69.90,-400.56) -- (156.40,-397.11) -- (366.40,-391.55) -- cycle;
-\draw[thick,blue!75!black] (-69.90,-391.55) -- (0.00,-411.25) -- (0.00,-421.55) -- (69.90,-400.56) -- (156.40,-397.11) -- (366.40,-391.55);
-\draw[thin,black] (-105.00,-391.55) -- (375.00,-391.55);
-\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-391.55) {flector (kN·m)};
-\node[anchor=north east,black,inner sep=1.2pt] at (-5.00,-413.25) {-1.609};
-\node[anchor=north west,bad,inner sep=1.2pt] at (5.00,-423.55) {-2.450};
-\node[anchor=north west,black,inner sep=1.2pt] at (74.90,-402.56) {-0.736};
-\node[anchor=north west,black,inner sep=1.2pt] at (161.40,-399.11) {-0.454};
-\fill[blue!75!black,opacity=0.12] (0.00,-493.55) -- (0.00,-463.55) -- (256.40,-463.55) -- (356.40,-493.55) -- cycle;
-\draw[thick,blue!75!black] (0.00,-493.55) -- (0.00,-463.55) -- (256.40,-463.55) -- (356.40,-493.55);
-\draw[thin,black] (-105.00,-493.55) -- (375.00,-493.55);
-\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-493.55) {torsor (kN·m)};
-\node[anchor=south west,bad,inner sep=1.2pt] at (5.00,-461.55) {0.434};
-\draw[very thin,densely dotted] (-69.9,-125) -- (-69.9,-503.547080171223) (69.9,-125) -- (69.9,-503.547080171223) (156.39999999999998,-125) -- (156.39999999999998,-503.547080171223);
+\node[anchor=south,bad,inner sep=1.2pt] at (345.00,46.00) {$C=0.436$};
+\fill[blue!75!black,opacity=0.12] (-69.90,-217.96) -- (-69.90,-212.00) -- (0.00,-212.00) -- (0.00,-247.96) -- (69.90,-247.96) -- (69.90,-235.06) -- (366.40,-235.06) -- (366.40,-217.96) -- cycle;
+\draw[thick,blue!75!black] (-69.90,-217.96) -- (-69.90,-212.00) -- (0.00,-212.00) -- (0.00,-247.96) -- (69.90,-247.96) -- (69.90,-235.06) -- (366.40,-235.06) -- (366.40,-217.96);
+\draw[thin,black] (-105.00,-217.96) -- (375.00,-217.96);
+\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-217.96) {axial (kN)};
+\node[anchor=south west,black,inner sep=1.2pt] at (-66.90,-210.00) {1.39};
+\node[anchor=north west,bad,inner sep=1.2pt] at (5.00,-249.96) {-7.01};
+\node[anchor=north west,black,inner sep=1.2pt] at (74.90,-237.06) {-4.00};
+\fill[blue!75!black,opacity=0.12] (-69.90,-319.96) -- (-69.90,-349.74) -- (0.00,-349.74) -- (0.00,-289.96) -- (69.90,-289.96) -- (69.90,-314.26) -- (156.40,-314.26) -- (156.40,-319.96) -- cycle;
+\draw[thick,blue!75!black] (-69.90,-319.96) -- (-69.90,-349.74) -- (0.00,-349.74) -- (0.00,-289.96) -- (69.90,-289.96) -- (69.90,-314.26) -- (156.40,-314.26) -- (156.40,-319.96);
+\draw[thin,black] (-105.00,-319.96) -- (375.00,-319.96);
+\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-319.96) {corte (kN)};
+\node[anchor=north west,black,inner sep=1.2pt] at (-66.90,-351.74) {-23.68};
+\node[anchor=south west,bad,inner sep=1.2pt] at (5.00,-287.96) {23.86};
+\node[anchor=south west,black,inner sep=1.2pt] at (74.90,-312.26) {4.53};
+\fill[blue!75!black,opacity=0.12] (-69.90,-391.74) -- (0.00,-411.63) -- (0.00,-421.74) -- (69.90,-401.69) -- (156.40,-396.98) -- (366.40,-391.74) -- cycle;
+\draw[thick,blue!75!black] (-69.90,-391.74) -- (0.00,-411.63) -- (0.00,-421.74) -- (69.90,-401.69) -- (156.40,-396.98) -- (366.40,-391.74);
+\draw[thin,black] (-105.00,-391.74) -- (375.00,-391.74);
+\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-391.74) {flector (kN·m)};
+\node[anchor=north east,black,inner sep=1.2pt] at (-5.00,-413.63) {-1.655};
+\node[anchor=north west,bad,inner sep=1.2pt] at (5.00,-423.74) {-2.496};
+\node[anchor=north west,black,inner sep=1.2pt] at (74.90,-403.69) {-0.828};
+\node[anchor=north west,black,inner sep=1.2pt] at (161.40,-398.98) {-0.436};
+\fill[blue!75!black,opacity=0.12] (0.00,-493.74) -- (0.00,-463.74) -- (256.40,-463.74) -- (356.40,-493.74) -- cycle;
+\draw[thick,blue!75!black] (0.00,-493.74) -- (0.00,-463.74) -- (256.40,-463.74) -- (356.40,-493.74);
+\draw[thin,black] (-105.00,-493.74) -- (375.00,-493.74);
+\node[anchor=east,black,inner sep=1.2pt] at (-108.00,-493.74) {torsor (kN·m)};
+\node[anchor=south west,bad,inner sep=1.2pt] at (5.00,-461.74) {0.434};
+\draw[very thin,densely dotted] (-69.9,-125) -- (-69.9,-503.73889870768653) (69.9,-125) -- (69.9,-503.73889870768653) (156.39999999999998,-125) -- (156.39999999999998,-503.73889870768653);
 \end{tikzpicture}\\{\small\itshape $C$ es el momento del motorreductor llevado a la cara del eje hueco: $C=S\cdot0.1544-M_S$, con signo.}\end{center}
 La sección más exigida es la del centro de la rueda. La cuenta que sigue toma ahí una cota mayor, porque suma todos los términos con el mismo sentido.
 \pasoesq{Reacción mayor en el rodamiento del lado del motor, para la pared}{Momentos respecto del otro rodamiento. $S$ y $M_r$ están sin $\nu$, así que se multiplican por él. $F_x=2T/D=\mu N=17.64$\,kN, con el par que hace patinar a esta rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac N2+\frac{H\,D/2}{L}+\nu\,S+\nu\,\frac{M_r}{L}\right]^2+\left(\frac{F_x}{2}\right)^2}\\[2pt]
-R=\sqrt{\left[35.28+5.62+18.00+5.90\right]^2+8.82^2}=\boxed{65.40\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, con $\nu$; RISA V28, Izquierda, pistones, combinación 8, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+R=\sqrt{\left[35.28+5.62+14.10+7.40\right]^2+8.82^2}=\boxed{63.02\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, con $\nu$; RISA V28, Izquierda, pistones, combinación 8, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -853,7 +857,7 @@ R=\sqrt{\left[35.28+5.62+18.00+5.90\right]^2+8.82^2}=\boxed{65.40\,\mathrm{kN}}\
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-69.90,-214.76) -- (69.90,-214.76);
 \node[anchor=north,black,inner sep=1.2pt] at (0.00,-217.53) {$L$};
 \end{tikzpicture}}
-\pasoesq{Reacción de servicio en el rodamiento del lado del motor}{Con $N/\nu=47.54$, $H/\nu=8.41$ y $F_x/\nu=4.34$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_s=\sqrt{\left[23.77+6.01+12.00+3.93\right]^2+2.17^2}=\boxed{45.77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, sin $\nu$; RISA V28, Izquierda, pistones, combinación 97, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+\pasoesq{Reacción de servicio en el rodamiento del lado del motor}{Con $N/\nu=47.54$, $H/\nu=8.41$ y $F_x/\nu=4.34$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_s=\sqrt{\left[23.77+6.01+9.40+4.94\right]^2+2.17^2}=\boxed{44.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, sin $\nu$; RISA V28, Izquierda, pistones, combinación 97, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -891,7 +895,7 @@ R=\sqrt{\left[35.28+5.62+18.00+5.90\right]^2+8.82^2}=\boxed{65.40\,\mathrm{kN}}\
 \node[anchor=north,black,inner sep=1.2pt] at (0.00,-217.53) {$L$};
 \end{tikzpicture}}
 \pasoesq{Momento en el eje bajo la rueda}{Cada término es el momento en el centro de la rueda. Se suman con el mismo sentido, que es lo más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c=\frac{\sqrt{N^2+F_x^2}\;L}{4}+\frac{H\,D}{4}+\frac{M_m}{2}\\[2pt]
-M_c=\left(\frac{47.73\cdot 139.8}{4}+\frac{8.41\cdot200}{4}+\frac{1\,030}{2}\right)10^{-3}=\boxed{2.604\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Viga simplemente apoyada; RISA V28, Izquierda, pistones, combinación 97, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
+M_c=\left(\frac{47.73\cdot 139.8}{4}+\frac{8.41\cdot200}{4}+\frac{940}{2}\right)10^{-3}=\boxed{2.559\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Viga simplemente apoyada; RISA V28, Izquierda, pistones, combinación 97, rueda M508}{\begin{tikzpicture}[x=0.01086cm,y=0.01086cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (356.40,25.00) -- (356.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -934,7 +938,9 @@ M_c=\left(\frac{47.73\cdot 139.8}{4}+\frac{8.41\cdot200}{4}+\frac{1\,030}{2}\rig
 Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En rojo, lo que le llega de la pieza anterior; en azul, lo que le devuelve la siguiente. Lo que sale en azul de una pieza entra en rojo en la otra, con el mismo valor y sentido contrario. Fuerzas en kN y momentos en kN·m.
 
 \textbf{Rueda}, en servicio, con el par de placa. El riel empuja y el eje sostiene.
-\begin{center}\begin{tikzpicture}[x=0.02101cm,y=0.02101cm,font=\scriptsize]
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.02101cm,y=0.02101cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (-52.50,85.00) -- (-52.50,114.00) -- (-32.50,114.00) -- (-32.50,100.00) -- (32.50,100.00) -- (32.50,114.00) -- (52.50,114.00) -- (52.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (-52.50,85.00) -- (-52.50,114.00) -- (-32.50,114.00) -- (-32.50,100.00) -- (32.50,100.00) -- (32.50,114.00) -- (52.50,114.00) -- (52.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-35.00,-42.50) -- (-35.00,-65.00) -- (-27.50,-65.00) -- (-27.50,-85.00) -- (-52.50,-85.00) -- (-52.50,-114.00) -- (-32.50,-114.00) -- (-32.50,-100.00) -- (32.50,-100.00) -- (32.50,-114.00) -- (52.50,-114.00) -- (52.50,-85.00) -- (27.50,-85.00) -- (27.50,-65.00) -- (35.00,-65.00) -- (35.00,-42.50) -- cycle;
@@ -975,7 +981,9 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \end{tikzpicture}\end{center}
 \paso{Equilibrio de la rueda}{En vertical y a lo largo, cada fuerza del riel tiene enfrente la del eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\textstyle\sum M_{largo}=H\,\frac D2-0.841=0\,,\qquad\sum M_{giro}=F_x\,\frac D2-T=4.34\cdot0.100-0.434=0\end{aligned}$\par\vspace{2pt}}{Estática}
 \textbf{Alojamiento con su rodamiento y su tapa}, con $\nu$, RISA V28, Izquierda, pistones, combinación 97, rueda M508. La pared lo sostiene por la espiga y por los 8 M12.
-\begin{center}\begin{tikzpicture}[x=0.03181cm,y=0.03181cm,font=\scriptsize]
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.03181cm,y=0.03181cm,font=\scriptsize]
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
 \draw[thick,black] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (24.20,40.00) -- (24.20,111.00) -- (12.20,111.00) -- (12.20,69.90) -- (5.40,69.90) -- (5.40,64.00) -- (18.00,64.00) -- (18.00,40.00) -- cycle;
@@ -994,7 +1002,7 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-24.00,-93.00) -- (40.00,-93.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-55.00,0.00) -- (50.00,0.00);
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-11.10,8.00) -- (-11.10,39.00);
-\node[anchor=west,bad,inner sep=1.2pt] at (-7.00,20.00) {$R=61.31$};
+\node[anchor=west,bad,inner sep=1.2pt] at (-7.00,20.00) {$R=59.20$};
 \draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-17.00,104.00) -- (-17.00,81.00);
 \draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-11.50,104.00) -- (-11.50,81.00);
 \draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-6.00,104.00) -- (-6.00,81.00);
@@ -1020,21 +1028,23 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \draw[thick,black] (185.59,-85.92) circle (6.50);
 \draw[thick,black] (235.92,-35.59) circle (6.50);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (290.00,85.92) -- (323.97,85.92);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (326.97,85.92) {2.82};
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (326.97,85.92) {2.81};
 \draw[very thin,dashed] (192.6,85.9) -- (290,85.9) (121.4,85.9) -- (178.6,85.9);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (290.00,-85.92) -- (256.03,-85.92);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (290.00,35.59) -- (304.07,35.59);
-\node[anchor=west,blue!75!black,inner sep=1.2pt] at (307.07,35.59) {1.17};
+\node[anchor=west,blue!75!black,inner sep=1.2pt] at (307.07,35.59) {1.16};
 \draw[very thin,dashed] (242.9,35.6) -- (290,35.6) (71.1,35.6) -- (228.9,35.6);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (290.00,-35.59) -- (275.93,-35.59);
 \draw[thin,blue!75!black] (256.00,-86.00) -- (324.00,86.00);
 \node[anchor=north,black,inner sep=1.2pt] at (290.00,-100.00) {tiro por bulón (kN)};
-\node[anchor=center,black,inner sep=1.2pt,fill=white] at (150.00,0.00) {$M_v+M_e=1.136$};
+\node[anchor=center,black,inner sep=1.2pt,fill=white] at (150.00,0.00) {$M_v+M_e=1.132$};
 \end{tikzpicture}\end{center}
-\paso{Reparto entre los ocho bulones}{$M_v=0.097$ sale de que el rodamiento no cae en el medio de la pared; $M_e=1.039$, del empuje lateral. $y_i$ es la altura de cada bulón. En la verificación se usa la cota $T_u=(M_v+M_e)/(4r)=3.05$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_i=\frac{(M_v+M_e)\,y_i}{4\,r^2}\,:\quad2.82\ \text{y}\ 1.17\,\mathrm{kN}\\[2pt]
-\textstyle\sum T_i\,y_i=4\,(2.82\cdot0.0859+1.17\cdot0.0356)=1.136\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática; grupo de bulones con giro alrededor de su centro}
+\paso{Reparto entre los ocho bulones}{$M_v=0.093$ sale de que el rodamiento no cae en el medio de la pared; $M_e=1.039$, del empuje lateral. $y_i$ es la altura de cada bulón. En la verificación se usa la cota $T_u=(M_v+M_e)/(4r)=3.04$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_i=\frac{(M_v+M_e)\,y_i}{4\,r^2}\,:\quad2.81\ \text{y}\ 1.16\,\mathrm{kN}\\[2pt]
+\textstyle\sum T_i\,y_i=4\,(2.81\cdot0.0859+1.16\cdot0.0356)=1.132\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática; grupo de bulones con giro alrededor de su centro}
 \textbf{Pared del cajón}, con $\nu$. De frente, RISA V28, Izquierda, pistones, combinación 8, rueda M508; en planta, RISA V28, Izquierda, pistones, combinación 97, rueda M508.
-\begin{center}\begin{tikzpicture}[x=0.01443cm,y=0.01443cm,font=\scriptsize]
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.01443cm,y=0.01443cm,font=\scriptsize]
 \draw[thick,black] (-182.00,138.00) -- (190.00,138.00) -- (190.00,-105.00) -- (-73.00,-105.00) -- (-73.00,-82.00) -- (-182.00,-82.00) -- cycle;
 \draw[thick,black] (0.00,0.00) circle (80.00);
 \draw[thin] (-182.00,-82.00) -- (-182.00,10.40) -- (-188.24,21.40) -- (-175.76,34.60) -- (-182.00,45.60) -- (-182.00,138.00);
@@ -1048,7 +1058,7 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-25.28,43.78) -- (-39.50,68.42);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-39.57,39.57) -- (-55.86,55.86);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-54.56,31.50) -- (-68.42,39.50);
-\node[anchor=center,bad,inner sep=1.2pt] at (0.00,18.00) {$R=65.40$};
+\node[anchor=center,bad,inner sep=1.2pt] at (0.00,18.00) {$R=63.02$};
 \draw[blue!75!black,thick,densely dashed] (118,0) arc (0:180:118);
 \draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (110.88,54.36) -- (110.88,26.36);
 \draw[thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (90.39,89.85) -- (90.39,61.85);
@@ -1081,7 +1091,9 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \draw[very thin,densely dotted] (364,17) -- (364,-136.60314369175128) (586,17) -- (586,-140.0);
 \end{tikzpicture}\end{center}
 \textbf{Tapa del rodamiento}, con $\nu$. Los ocho bulones se cuentan como el más cargado y el aro del rodamiento devuelve lo mismo.
-\begin{center}\begin{tikzpicture}[x=0.03070cm,y=0.03070cm,font=\scriptsize]
+\begin{center}
+% esq:dcl
+\begin{tikzpicture}[x=0.03070cm,y=0.03070cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (24.20,52.00) -- (24.20,111.00) -- (12.20,111.00) -- (12.20,69.90) -- (5.40,69.90) -- (5.40,64.00) -- (18.00,64.00) -- (18.00,52.00) -- cycle;
 \draw[thick,black] (24.20,52.00) -- (24.20,111.00) -- (12.20,111.00) -- (12.20,69.90) -- (5.40,69.90) -- (5.40,64.00) -- (18.00,64.00) -- (18.00,52.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (2.00,93.00) -- (40.00,93.00);
@@ -1133,9 +1145,11 @@ Cada pieza se saca del conjunto y se dibuja sola, con todo lo que recibe. En roj
 \fill[bad] (282.4,-47.4) circle (2);
 \fill[bad] (293.0,-33.5) circle (2);
 \fill[bad] (299.7,-17.3) circle (2);
-\node[anchor=center,bad,inner sep=1.2pt,fill=white] at (235.00,14.00) {aro: 283 N/mm};
+\node[anchor=center,bad,inner sep=1.2pt,fill=white] at (235.00,14.00) {aro: 282 N/mm};
 \end{tikzpicture}\end{center}
 \section{Rueda}
+La presión de contacto entre la rueda y la barra (Hertz) y la verificación completa de la CMAA 4.13.3 con todas las posiciones del carro están en la memoria «Rueda del carro sobre la barra de rodadura». Acá se repite solo la fila que gobierna, para dimensionar la rueda.
+
 \begin{center}\begin{tikzpicture}[x=0.02667cm,y=0.02667cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (-52.50,85.00) -- (-52.50,114.00) -- (-32.50,114.00) -- (-32.50,100.00) -- (32.50,100.00) -- (32.50,114.00) -- (52.50,114.00) -- (52.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (-52.50,85.00) -- (-52.50,114.00) -- (-32.50,114.00) -- (-32.50,100.00) -- (32.50,100.00) -- (32.50,114.00) -- (52.50,114.00) -- (52.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
@@ -1267,7 +1281,7 @@ p=\frac{200\,000\cdot0.059}{2\cdot85}\left(1-\frac{85^2}{130^2}\right)=\boxed{39
 \end{tikzpicture}}
 \chequeo{Extracción de la rueda: tracción de los 4 M10}{Desarme}{$111.42\,\mathrm{kN}$}{$141.37\,\mathrm{kN}$}{0.79}{\okbox}
 \pasoesq{Fuerza para sacar la rueda}{Rozamiento en todo el largo del cubo con la interferencia máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_e=f\,p\,\pi\,d\,l\\[2pt]
-F_e=0.15\cdot39.7\cdot \pi\cdot85\cdot70\cdot10^{-3}=\boxed{111.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 7-48; $f=0.15$, Supuesto S-CR64}{\begin{tikzpicture}[x=0.03353cm,y=0.03353cm,font=\scriptsize]
+F_e=0.15\cdot39.7\cdot \pi\cdot85\cdot70\cdot10^{-3}=\boxed{111.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 7-48; $f=0.15$, Exigencia de la sección de fabricación, S-CR64}{\begin{tikzpicture}[x=0.03353cm,y=0.03353cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black,fill=white] (-60.00,20.00) -- (65.00,20.00) -- (65.00,42.50) -- (-60.00,42.50) -- cycle;
@@ -1282,7 +1296,7 @@ F_e=0.15\cdot39.7\cdot \pi\cdot85\cdot70\cdot10^{-3}=\boxed{111.4\,\mathrm{kN}}\
 \draw[very thin,bad] (25.00,44.00) -- (50.00,74.00); \fill[bad] (25.00,44.00) circle (0.75);
 \node[anchor=south,bad,inner sep=1.2pt] at (51.19,74.00) {$f\,p$};
 \end{tikzpicture}}
-\pasoesq{Resistencia de los cuatro bulones}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=4\cdot0.75\,F_{nt}\,A_b=4\cdot0.75\cdot600\cdot78.5\cdot10^{-3}=\boxed{141.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1}{\begin{tikzpicture}[x=0.03353cm,y=0.03353cm,font=\scriptsize]
+\pasoesq{Resistencia de los cuatro bulones}{Tracción de los cuatro tornillos M10 clase 8.8 que empujan el cubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=4\cdot0.75\,F_{nt}\,A_b=4\cdot0.75\cdot600\cdot78.5\cdot10^{-3}=\boxed{141.4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1}{\begin{tikzpicture}[x=0.03353cm,y=0.03353cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black] (-35.00,42.50) -- (-35.00,65.00) -- (-27.50,65.00) -- (-27.50,85.00) -- (27.50,85.00) -- (27.50,65.00) -- (35.00,65.00) -- (35.00,42.50) -- cycle;
 \draw[thick,black,fill=white] (-60.00,20.00) -- (65.00,20.00) -- (65.00,42.50) -- (-60.00,42.50) -- cycle;
@@ -1340,7 +1354,7 @@ Hombro del rodamiento & 80 & 3.90 & 3.90 & Aro calado, igual que bajo la rueda\\
 Escalón Ø60 a Ø50 & 50 & 2.28 & 1.76 & Peterson, gráficos 3.10 y 3.12, radio 1.5\\
 Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Peterson, gráficos 5.1 y 5.2\\\bottomrule\end{tabularx}\end{center}
 \pasoesq{Factor de forma del escalón Ø60 a Ø50, a flexión}{Se muestra este escalón como ejemplo. $C_1$ a $C_4$ son los polinomios del gráfico para $t/r$ entre 2 y 20.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_t=C_1+C_2\left(\frac{2t}{D}\right)+C_3\left(\frac{2t}{D}\right)^2+C_4\left(\frac{2t}{D}\right)^3\\[2pt]
-\frac tr=\frac{5}{1.5}=3.33,\quad\frac{2t}{D}=\frac{10}{60}=0.167\;\Rightarrow\;K_t=\boxed{2.28\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{Peterson 3.ª, gráfico 3.10; radio 1.5, Supuesto S-CR48}{\begin{tikzpicture}[x=0.06333cm,y=0.06333cm,font=\scriptsize]
+\frac tr=\frac{5}{1.5}=3.33,\quad\frac{2t}{D}=\frac{10}{60}=0.167\;\Rightarrow\;K_t=\boxed{2.28\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{Peterson 3.ª, gráfico 3.10; radio 1.5, Exigencia de la sección de fabricación, S-CR48}{\begin{tikzpicture}[x=0.06333cm,y=0.06333cm,font=\scriptsize]
 \draw[thick] (-38,30) -- (0,30) -- (0,26.5) arc (180:270:1.5) -- (36,25) (-38,-30) -- (0,-30) -- (0,-26.5) arc (180:90:1.5) -- (36,-25); \draw[thin] (0,-26.5) -- (0,26.5);
 \draw[thin] (-38.00,-30.00) -- (-38.00,-4.80) -- (-39.42,-1.80) -- (-36.58,1.80) -- (-38.00,4.80) -- (-38.00,30.00);
 \draw[thin] (36.00,-25.00) -- (36.00,-4.00) -- (34.58,-1.50) -- (37.42,1.50) -- (36.00,4.00) -- (36.00,25.00);
@@ -1356,7 +1370,9 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \end{tikzpicture}}
 \chequeo{Eje: resistencia con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$129.64\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.76}{\okbox}
 \pasoesq{Flexión y torsión en la punta}{La punta de Ø50 es la sección más chica y lleva todo el par. $M_{pt}$ es la cota del momento con la rueda patinando, con el empuje que acompaña a ese caso. El mayor empuje se controla aparte, con el par de su propia rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\,M_{pt}}{\pi d^3}=\frac{32\cdot920.0\cdot10^3}{\pi\cdot50^3}=75.0\,\mathrm{MPa}\\[2pt]
-\tau=\frac{16\,T_r}{\pi d^3}=\frac{16\cdot1\,499\cdot10^3}{\pi\cdot50^3}=61.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\tau=\frac{16\,T_r}{\pi d^3}=\frac{16\cdot1\,499\cdot10^3}{\pi\cdot50^3}=61.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (156.40,25.00) -- (156.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1388,21 +1404,24 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=61.1$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión combinada}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\sqrt{75.0^2+3\cdot61.1^2}=\boxed{129.6\,\mathrm{MPa}}\le\frac{S_u}{5}=\frac{850}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}{\begin{tikzpicture}[x=0.02406cm,y=0.02406cm,font=\scriptsize]
+\pasoesq{Tensión combinada}{La norma compara la tensión equivalente de flexión y torsión con un quinto de la rotura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\sqrt{75.0^2+3\cdot61.1^2}=\boxed{129.6\,\mathrm{MPa}}\le\frac{S_u}{5}=\frac{850}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e); Shigley 11.ª, sección 3-6}{
+% esq:mohr
+\begin{tikzpicture}[x=0.02406cm,y=0.02406cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-59.24,0.00) -- (148.54,0.00);
 \node[anchor=north east,black,inner sep=1.2pt] at (148.54,-3.58) {$\sigma$};
-\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-82.40) -- (0.00,89.56);
-\node[anchor=north west,black,inner sep=1.2pt] at (2.87,89.56) {$\tau$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-82.40) -- (0.00,93.15);
+\node[anchor=north west,black,inner sep=1.2pt] at (2.87,93.15) {$\tau$};
 \draw[thick,black] (37.48,0.00) circle (71.65);
 \draw[thin,black] (74.97,61.06) -- (0.00,-61.06);
 \fill[bad] (74.97,61.06) circle (1.87) (0.00,-61.06) circle (1.87);
-\draw[very thin,dashed] (74.97,61.06) -- (74.97,0.00);
 \node[anchor=south west,bad,inner sep=1.2pt] at (78.55,64.65) {(75, 61)};
-\fill (109.13,0.00) circle (1.66) (-34.17,0.00) circle (1.66);
+\fill (109.13,0.00) circle (1.87) (-34.17,0.00) circle (1.87);
 \node[anchor=south west,black,inner sep=1.2pt] at (112.00,2.15) {109};
 \node[anchor=south west,black,inner sep=1.2pt] at (-30.58,2.15) {-34};
+\draw[very thin,black] (37.48,0.00) -- (37.48,-71.65);
+\node[anchor=north,black,inner sep=1.2pt] at (37.48,-74.52) {$\tau_{max}=72$};
 \end{tikzpicture}}
-\chequeo{Eje: resistencia con el mayor empuje}{Mayor de los casos I y II, sin $\nu$, punta de Ø50}{$118.65\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.70}{\okbox}
+\chequeo{Eje: resistencia con el mayor empuje}{Mayor de los casos I y II, sin $\nu$, punta de Ø50}{$113.58\,\mathrm{MPa}$}{$170.00\,\mathrm{MPa}$}{0.67}{\okbox}
 \pasoesq{Par que hace patinar a esa rueda}{La rueda con más empuje no es la más cargada, así que patina con menos par.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_h=\mu\,\frac N\nu\,\frac D2=0.25\cdot47.54\cdot100=\boxed{1\,188\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1, 3.3.4 ($\mu=0.25$); RISA V28, Izquierda, pistones, combinación 97, rueda M508}{\begin{tikzpicture}[x=0.01900cm,y=0.01900cm,font=\scriptsize]
 \draw[thick,black] (0.00,0.00) circle (100.00);
 \draw[thin,black] (0.00,0.00) circle (114.00);
@@ -1421,8 +1440,10 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-49.80,18.13) arc (160:20:53.00);
 \node[anchor=center,bad,inner sep=1.2pt] at (-30.00,72.00) {$T_r$};
 \end{tikzpicture}}
-\pasoesq{Flexión, torsión y tensión combinada}{Con el momento $M_m$, que es el del mayor empuje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1\,030.0\cdot10^3}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\quad\tau=\frac{16\cdot1\,188\cdot10^3}{\pi\cdot50^3}=48.4\,\mathrm{MPa}\\[2pt]
-\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\boxed{118.6\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\pasoesq{Flexión, torsión y tensión combinada}{Con el momento $M_m$, que es el del mayor empuje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot940.0\cdot10^3}{\pi\cdot50^3}=76.6\,\mathrm{MPa}\,,\quad\tau=\frac{16\cdot1\,188\cdot10^3}{\pi\cdot50^3}=48.4\,\mathrm{MPa}\\[2pt]
+\sigma'=\sqrt{\sigma_b^2+3\,\tau^2}=\boxed{113.6\,\mathrm{MPa}}\le\frac{S_u}{5}=170\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (e)}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (156.40,25.00) -- (156.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1443,7 +1464,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_h$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=83.9$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=76.6$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1454,9 +1475,29 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=48.4$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\chequeo{Eje: torsión más corte con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$69.21\,\mathrm{MPa}$}{$98.15\,\mathrm{MPa}$}{0.71}{\okbox}
-\pasoesq{Corte transversal y suma}{El corte transversal se suma a la torsión en el eje neutro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_V=1.33\,\frac{S}{A}=1.33\cdot\frac{12\,000}{1\,963}=8.1\,\mathrm{MPa}\\[2pt]
-\tau+\tau_V=61.1+8.1=\boxed{69.2\,\mathrm{MPa}}\le\frac{S_u}{5\sqrt3}=98.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (d) y (e)}{\begin{tikzpicture}[x=0.01727cm,y=0.01727cm,font=\scriptsize]
+\pasoesq{Estado de tensión en la superficie}{Estado plano en el punto más alejado del eje neutro: flexión y torsión juntas. Se informa; decide la tensión equivalente de la norma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{1.2}=\frac{\sigma_b}{2}\pm\sqrt{\left(\frac{\sigma_b}{2}\right)^2+\tau^2}=100.0\ \text{y}\ -23.4\,\mathrm{MPa}\\[2pt]
+\tau_{max}=\sqrt{\left(\frac{\sigma_b}{2}\right)^2+\tau^2}=\boxed{61.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-6, ec. 3-13 y 3-14}{
+% esq:mohr
+\begin{tikzpicture}[x=0.02793cm,y=0.02793cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-45.04,0.00) -- (133.99,0.00);
+\node[anchor=north east,black,inner sep=1.2pt] at (133.99,-3.09) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-71.00) -- (0.00,80.26);
+\node[anchor=north west,black,inner sep=1.2pt] at (2.47,80.26) {$\tau$};
+\draw[thick,black] (38.30,0.00) circle (61.74);
+\draw[thin,black] (76.60,48.42) -- (0.00,-48.42);
+\fill[bad] (76.60,48.42) circle (1.61) (0.00,-48.42) circle (1.61);
+\node[anchor=south west,bad,inner sep=1.2pt] at (79.68,51.51) {(77, 48)};
+\fill (100.03,0.00) circle (1.61) (-23.44,0.00) circle (1.61);
+\node[anchor=south west,black,inner sep=1.2pt] at (102.50,1.85) {100};
+\node[anchor=south west,black,inner sep=1.2pt] at (-20.35,1.85) {-23};
+\draw[very thin,black] (38.30,0.00) -- (38.30,-61.74);
+\node[anchor=north,black,inner sep=1.2pt] at (38.30,-64.20) {$\tau_{max}=62$};
+\end{tikzpicture}}
+\chequeo{Eje: torsión más corte con la rueda patinando}{RISA V28, Izquierda, pistones, combinación 91, rueda M508, punta de Ø50}{$67.45\,\mathrm{MPa}$}{$98.15\,\mathrm{MPa}$}{0.69}{\okbox}
+\pasoesq{Corte transversal y suma}{El corte transversal se suma a la torsión en el eje neutro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_V=1.33\,\frac{S}{A}=1.33\cdot\frac{9\,400}{1\,963}=6.4\,\mathrm{MPa}\\[2pt]
+\tau+\tau_V=61.1+6.4=\boxed{67.4\,\mathrm{MPa}}\le\frac{S_u}{5\sqrt3}=98.1\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.1 (d) y (e)}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01727cm,y=0.01727cm,font=\scriptsize]
 \draw[thick,black] (0.00,0.00) circle (50.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-62.00,0.00) -- (62.00,0.00);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,45.00) -- (0.00,6.00);
@@ -1471,11 +1512,13 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=north,black,inner sep=1.2pt] at (105.00,-56.00) {torsión};
 \draw[thin,black] (195.00,-50.00) -- (195.00,50.00);
 \draw[thick,bad] plot[domain=-50:50,samples=40] ({195+34*(1-(\x/50)^2)},\x);
-\node[anchor=south,bad,inner sep=1.2pt] at (205.00,56.00) {$\tau_V=8.1$};
+\node[anchor=south,bad,inner sep=1.2pt] at (205.00,56.00) {$\tau_V=6.4$};
 \node[anchor=north,black,inner sep=1.2pt] at (205.00,-56.00) {corte};
 \end{tikzpicture}}
-\chequeo{Eje: fatiga bajo la rueda}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$170.16\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.70}{\okbox}
-\pasoesq{Tensiones en Ø85}{Momento $M_c$ de la sección 5.5 y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot2.604\cdot10^6}{\pi\cdot85^3}=43.2\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot85^3}=3.6\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: fatiga bajo la rueda}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$167.28\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.68}{\okbox}
+\pasoesq{Tensiones en Ø85}{Momento $M_c$ de la sección 5.5 y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot2.559\cdot10^6}{\pi\cdot85^3}=42.4\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot85^3}=3.6\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (0.00,42.50) -- (0.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-106.40,0.00) -- (12.00,0.00);
@@ -1490,7 +1533,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=43.2$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=42.4$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1501,19 +1544,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=3.6$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 43.2)^2+3\,(3.90\cdot 3.6)^2}=\boxed{170.2\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 42.4)^2+3\,(3.90\cdot 3.6)^2}=\boxed{167.3\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+168$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-168$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+166$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-166$};
 \end{tikzpicture}}
-\chequeo{Eje: fatiga en el hombro del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$141.54\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.58}{\okbox}
-\pasoesq{Tensiones en Ø80}{El hombro está a 16.5\,mm del centro del rodamiento: $M=R_s\cdot16.5+M_m=(45.77\cdot16.5+1\,030)\,10^{-3}=1.785$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.785\cdot10^6}{\pi\cdot80^3}=35.5\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot80^3}=4.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: fatiga en el hombro del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$132.72\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.54}{\okbox}
+\pasoesq{Tensiones en Ø80}{El hombro está a 16.5\,mm del centro del rodamiento: $M=R_s\cdot16.5+M_m=(44.17\cdot16.5+940)\,10^{-3}=1.669$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.669\cdot10^6}{\pi\cdot80^3}=33.2\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot80^3}=4.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (53.40,40.00) -- (53.40,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1531,7 +1578,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=35.5$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=33.2$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1542,19 +1589,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=4.3$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 35.5)^2+3\,(3.90\cdot 4.3)^2}=\boxed{141.5\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(3.90\cdot 33.2)^2+3\,(3.90\cdot 4.3)^2}=\boxed{132.7\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+139$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-139$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+129$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-129$};
 \end{tikzpicture}}
-\chequeo{Eje: fatiga en el escalón Ø60 a Ø50}{Empuje del caso I, sin $\nu$}{$159.48\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.65}{\okbox}
-\pasoesq{Tensiones en Ø50}{Momento del motorreductor con el empuje del caso I y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.809\cdot10^6}{\pi\cdot50^3}=65.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: fatiga en el escalón Ø60 a Ø50}{Empuje del caso I, sin $\nu$}{$148.43\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.61}{\okbox}
+\pasoesq{Tensiones en Ø50}{Momento del motorreductor con el empuje del caso I y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.745\cdot10^6}{\pi\cdot50^3}=60.7\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (156.40,25.00) -- (156.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1575,7 +1626,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=65.9$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=60.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1586,19 +1637,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=17.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 65.9)^2+3\,(1.76\cdot 17.7)^2}=\boxed{159.5\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 60.7)^2+3\,(1.76\cdot 17.7)^2}=\boxed{148.4\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+150$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-150$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+138$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-138$};
 \end{tikzpicture}}
-\chequeo{Eje: control en el escalón Ø60 a Ø50}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$198.64\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.81}{\okbox}
-\pasoesq{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.030\cdot10^6}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: control en el escalón Ø60 a Ø50}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$182.62\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.75}{\okbox}
+\pasoesq{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.940\cdot10^6}{\pi\cdot50^3}=76.6\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (156.40,25.00) -- (156.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1619,7 +1674,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=83.9$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=76.6$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1630,19 +1685,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=17.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 83.9)^2+3\,(1.76\cdot 17.7)^2}=\boxed{198.6\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.28\cdot 76.6)^2+3\,(1.76\cdot 17.7)^2}=\boxed{182.6\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+191$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-191$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+174$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-174$};
 \end{tikzpicture}}
-\chequeo{Eje: fatiga en el chavetero del reductor}{Empuje del caso I, sin $\nu$}{$171.62\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.70}{\okbox}
-\pasoesq{Tensiones en Ø50}{Se cuenta el momento entero de la cara del eje hueco, aunque baja hacia la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.809\cdot10^6}{\pi\cdot50^3}=65.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: fatiga en el chavetero del reductor}{Empuje del caso I, sin $\nu$}{$162.11\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.66}{\okbox}
+\pasoesq{Tensiones en Ø50}{Se cuenta el momento entero de la cara del eje hueco, aunque baja hacia la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.745\cdot10^6}{\pi\cdot50^3}=60.7\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (216.40,25.00) -- (216.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1663,7 +1722,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=65.9$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=60.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1674,19 +1733,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=17.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 65.9)^2+3\,(3.00\cdot 17.7)^2}=\boxed{171.6\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 60.7)^2+3\,(3.00\cdot 17.7)^2}=\boxed{162.1\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+145$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-145$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+134$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-134$};
 \end{tikzpicture}}
-\chequeo{Eje: control en el chavetero del reductor}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$206.25\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.84}{\okbox}
-\pasoesq{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot1.030\cdot10^6}{\pi\cdot50^3}=83.9\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
+\chequeo{Eje: control en el chavetero del reductor}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$191.94\,\mathrm{MPa}$}{$244.80\,\mathrm{MPa}$}{0.78}{\okbox}
+\pasoesq{Tensiones en Ø50}{Cota $M_m$ del momento, con la mayor oblicuidad, y par de placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_b=\frac{32\cdot0.940\cdot10^6}{\pi\cdot50^3}=76.6\,\mathrm{MPa}\,,\qquad\tau=\frac{16\cdot434\cdot10^3}{\pi\cdot50^3}=17.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 3-10 y 3-12}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01175cm,y=0.01175cm,font=\scriptsize]
 \draw[thick,black] (-94.40,40.00) -- (-33.00,40.00) -- (-33.00,42.50) -- (35.00,42.50) -- (35.00,50.00) -- (39.00,50.00) -- (39.00,45.00) -- (53.40,45.00) -- (53.40,40.00) -- (85.80,40.00) -- (85.80,30.00) -- (154.40,30.00) -- (154.40,25.00) -- (216.40,25.00) -- (216.40,-25.00) -- (154.40,-25.00) -- (154.40,-30.00) -- (85.80,-30.00) -- (85.80,-40.00) -- (53.40,-40.00) -- (53.40,-45.00) -- (39.00,-45.00) -- (39.00,-50.00) -- (35.00,-50.00) -- (35.00,-42.50) -- (-33.00,-42.50) -- (-33.00,-40.00) -- (-94.40,-40.00) -- cycle;
 \draw[thin,black] (-33.00,-42.50) -- (-33.00,42.50);
 \draw[thin,black] (35.00,-50.00) -- (35.00,50.00);
@@ -1707,7 +1770,7 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=center,blue!75!black,inner sep=1.2pt] at (-40.00,-182.00) {$T_p$};
 \draw[thin,black] (110.00,-217.00) -- (110.00,-113.00);
 \draw[thick,bad] (110.00,-113.00) -- (155.00,-113.00) -- (65.00,-217.00) -- (110.00,-217.00);
-\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=83.9$};
+\node[anchor=south,bad,inner sep=1.2pt] at (112.00,-109.00) {$\sigma_b=76.6$};
 \node[anchor=north,black,inner sep=1.2pt] at (110.00,-223.00) {flexión};
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-147.84) -- (124.85,-147.84);
 \draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (110.00,-182.16) -- (95.15,-182.16);
@@ -1718,19 +1781,24 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \node[anchor=south,bad,inner sep=1.2pt] at (275.00,-109.00) {$\tau=17.7$};
 \node[anchor=north,black,inner sep=1.2pt] at (270.00,-223.00) {torsión};
 \end{tikzpicture}}
-\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 83.9)^2+3\,(3.00\cdot 17.7)^2}=\boxed{206.2\,\mathrm{MPa}}\\[2pt]
-\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
+\pasoesq{Tensión de fatiga}{La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(2.20\cdot 76.6)^2+3\,(3.00\cdot 17.7)^2}=\boxed{191.9\,\mathrm{MPa}}\\[2pt]
+\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (c)}{
+% esq:fatiga
+\begin{tikzpicture}[x=0.52273cm,y=0.52273cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (7.00,0.00);
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.70) -- (0.00,2.30);
 \node[anchor=north east,black,inner sep=1.2pt] at (6.90,-0.12) {giro};
 \node[anchor=north west,black,inner sep=1.2pt] at (0.15,2.30) {$\sigma$};
 \draw[thick] plot[domain=0:6.6,samples=60] (\x,{1.3*sin(deg(\x))});
 \draw[very thin,dashed] (0,1.3) -- (6.6,1.3);\draw[very thin,dashed] (0,-1.3) -- (6.6,-1.3);
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+185$};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-185$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,1.30) {$+169$};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.10,-1.30) {$-169$};
 \end{tikzpicture}}
-\chequeo{Eje: fatiga de torsión más corte}{RISA V28, Centrado, pistones, combinación 8, rueda M508, chavetero, sin $\nu$}{$70.98\,\mathrm{MPa}$}{$141.34\,\mathrm{MPa}$}{0.50}{\okbox}
-\pasoesq{Suma de los dos cortes}{Se usa el factor de flexión también para el corte transversal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_{ts}\,\tau+K_{sv}\,\tau_V=3.00\cdot17.7+2.20\cdot8.1=\boxed{71.0\,\mathrm{MPa}}\le\frac{S_e}{K_c\sqrt3}=141.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (b); $K_{sv}$, Supuesto S-CR65}{\begin{tikzpicture}[x=0.01727cm,y=0.01727cm,font=\scriptsize]
+\chequeo{Eje: fatiga de torsión más corte}{RISA V28, Izquierda, pistones, combinación 118, rueda M508, hombro del rodamiento, sin $\nu$}{$68.36\,\mathrm{MPa}$}{$141.34\,\mathrm{MPa}$}{0.48}{\okbox}
+\paso{Corte transversal}{Es el mayor corte a los costados de la sección, en el eje neutro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_V=\frac{4}{3}\,\frac{V}{A}=\frac{4}{3}\cdot\frac{49\,808}{5\,027}=\boxed{13.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Corte de una sección circular maciza}
+\pasoesq{Suma de los dos cortes}{Se usa el factor de flexión también para el corte transversal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K_{ts}\,\tau+K_{sv}\,\tau_V=3.90\cdot4.3+3.90\cdot13.2=\boxed{68.4\,\mathrm{MPa}}\le\frac{S_e}{K_c\sqrt3}=141.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.11.4.2 (b); $K_{sv}$, Supuesto S-CR65}{
+% esq:tensiones
+\begin{tikzpicture}[x=0.01727cm,y=0.01727cm,font=\scriptsize]
 \draw[thick,black] (0.00,0.00) circle (50.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-62.00,0.00) -- (62.00,0.00);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,45.00) -- (0.00,6.00);
@@ -1741,23 +1809,23 @@ Chavetero del reductor & 50 & 2.20 & 3.00 & Radio de fondo 1.0 ($r/d=0.02$): Pet
 \draw[thin,black] (105.00,-50.00) -- (105.00,50.00);
 \draw[thick,bad] (105.00,50.00) -- (145.00,50.00) -- (65.00,-50.00) -- (105.00,-50.00);
 \fill[bad] (105,0) circle (3);
-\node[anchor=south,bad,inner sep=1.2pt] at (105.00,56.00) {$\tau=17.7$};
+\node[anchor=south,bad,inner sep=1.2pt] at (105.00,56.00) {$\tau=4.3$};
 \node[anchor=north,black,inner sep=1.2pt] at (105.00,-56.00) {torsión};
 \draw[thin,black] (195.00,-50.00) -- (195.00,50.00);
 \draw[thick,bad] plot[domain=-50:50,samples=40] ({195+34*(1-(\x/50)^2)},\x);
-\node[anchor=south,bad,inner sep=1.2pt] at (205.00,56.00) {$\tau_V=8.1$};
+\node[anchor=south,bad,inner sep=1.2pt] at (205.00,56.00) {$\tau_V=13.2$};
 \node[anchor=north,black,inner sep=1.2pt] at (205.00,-56.00) {corte};
 \end{tikzpicture}}
 \subsection{Todas las secciones, y control con Shigley}
 Las seis secciones cumplen los cuatro controles de la CMAA, contados con la mayor oblicuidad en todas las vueltas. Las dos últimas columnas son el factor de seguridad según Shigley, con 99.9\,\% de confiabilidad (Decisión interna D-CR50). Son informativas: la referencia es 2.0 a fatiga y 1.5 a fluencia.
 \begin{center}\small\begin{tabular}{@{}l cccc c cc@{}}\toprule & \multicolumn{4}{c}{DCR con la CMAA 70} && \multicolumn{2}{c}{Factor con Shigley}\\\cmidrule{2-5}\cmidrule{7-8}
 Sección & Combinada & Tors.+corte & Fat. comb. & Fat. tors. && Fatiga & Fluencia\\\midrule
-Bajo la rueda & 0.33 & 0.27 & 0.70 & 0.42 && 0.99 & 2.74\\
-Escalón Ø85 a Ø80 & 0.23 & 0.17 & 0.28 & 0.20 && 2.68 & 7.79\\
-Collar & 0.25 & 0.24 & 0.37 & 0.22 && 2.05 & 6.48\\
-Hombro del rodamiento & 0.26 & 0.32 & 0.58 & 0.48 && 1.21 & 3.42\\
-Chavetero del reductor & 0.76 & 0.71 & 0.84 & 0.50 && 0.97 & 1.84\\
-Escalón de la punta & 0.76 & 0.71 & 0.81 & 0.35 && 1.01 & 2.56\\
+Bajo la rueda & 0.33 & 0.27 & 0.68 & 0.42 && 1.01 & 2.77\\
+Escalón Ø85 a Ø80 & 0.23 & 0.17 & 0.28 & 0.20 && 2.72 & 7.89\\
+Collar & 0.25 & 0.24 & 0.35 & 0.22 && 2.17 & 6.60\\
+Hombro del rodamiento & 0.26 & 0.32 & 0.54 & 0.48 && 1.29 & 3.45\\
+Chavetero del reductor & 0.76 & 0.69 & 0.78 & 0.47 && 1.05 & 1.84\\
+Escalón de la punta & 0.76 & 0.69 & 0.75 & 0.32 && 1.10 & 2.56\\
 \bottomrule\end{tabular}\end{center}
 El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supone que la carga mayor, con la mayor oblicuidad, actúa en todas las vueltas y que la torsión se invierte. Con esa hipótesis queda apenas por debajo de 1 bajo la rueda y en el chavetero del reductor. Con la carga de servicio normal (caso I de la ISO 5049-1) sube a 1.06 bajo la rueda y a 1.17 en el chavetero. Decide la CMAA 70, que las seis secciones cumplen.
 \needspace{16\baselineskip}\section{Chavetas}
@@ -1787,7 +1855,7 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 \draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-11.00,70.26) -- (11.00,70.26);
 \node[anchor=south,bad,inner sep=1.2pt] at (0.00,71.05) {$b=22$};
 \end{tikzpicture}}
-\pasoesq{Apoyo del lado del eje}{DCR 0.42. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{85\cdot (9-1.2)\cdot 38}=\boxed{119.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48}{\begin{tikzpicture}[x=0.03800cm,y=0.03800cm,font=\scriptsize]
+\pasoesq{Apoyo del lado del eje}{DCR 0.42. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{85\cdot (9-1.2)\cdot 38}=\boxed{119.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Exigencia de la sección de fabricación, S-CR48}{\begin{tikzpicture}[x=0.03800cm,y=0.03800cm,font=\scriptsize]
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (63.58,13.51) -- (62.48,17.92) -- (61.08,22.23) -- (59.38,26.44) -- (57.39,30.52) -- (55.12,34.44) -- (52.59,38.21) -- (49.79,41.78) -- (46.76,45.15) -- (43.49,48.30) -- (40.02,51.22) -- (36.35,53.89) -- (32.50,56.29) -- (28.49,58.42) -- (24.35,60.27) -- (20.09,61.82) -- (15.72,63.07) -- (11.29,64.01) -- (6.79,64.64) -- (2.27,64.96) -- (-2.27,64.96) -- (-6.79,64.64) -- (-11.29,64.01) -- (-15.72,63.07) -- (-20.09,61.82) -- (-24.35,60.27) -- (-28.49,58.42) -- (-32.50,56.29) -- (-36.35,53.89) -- (-40.02,51.22) -- (-43.49,48.30) -- (-46.76,45.15) -- (-49.79,41.78) -- (-52.59,38.21) -- (-55.12,34.44) -- (-57.39,30.52) -- (-59.38,26.44) -- (-61.08,22.23) -- (-62.48,17.92) -- (-63.58,13.51) -- (-41.57,8.84) -- (-40.85,11.71) -- (-39.94,14.54) -- (-38.83,17.29) -- (-37.53,19.95) -- (-36.04,22.52) -- (-34.38,24.98) -- (-32.56,27.32) -- (-30.57,29.52) -- (-28.44,31.58) -- (-26.17,33.49) -- (-23.77,35.23) -- (-21.25,36.81) -- (-18.63,38.20) -- (-15.92,39.41) -- (-13.13,40.42) -- (-10.28,41.24) -- (-7.38,41.85) -- (-4.44,42.27) -- (-1.48,42.47) -- (1.48,42.47) -- (4.44,42.27) -- (7.38,41.85) -- (10.28,41.24) -- (13.13,40.42) -- (15.92,39.41) -- (18.63,38.20) -- (21.25,36.81) -- (23.77,35.23) -- (26.17,33.49) -- (28.44,31.58) -- (30.57,29.52) -- (32.56,27.32) -- (34.38,24.98) -- (36.04,22.52) -- (37.53,19.95) -- (38.83,17.29) -- (39.94,14.54) -- (40.85,11.71) -- (41.57,8.84) -- cycle;
 \draw[thick,black] (63.58,13.51) -- (62.48,17.92) -- (61.08,22.23) -- (59.38,26.44) -- (57.39,30.52) -- (55.12,34.44) -- (52.59,38.21) -- (49.79,41.78) -- (46.76,45.15) -- (43.49,48.30) -- (40.02,51.22) -- (36.35,53.89) -- (32.50,56.29) -- (28.49,58.42) -- (24.35,60.27) -- (20.09,61.82) -- (15.72,63.07) -- (11.29,64.01) -- (6.79,64.64) -- (2.27,64.96) -- (-2.27,64.96) -- (-6.79,64.64) -- (-11.29,64.01) -- (-15.72,63.07) -- (-20.09,61.82) -- (-24.35,60.27) -- (-28.49,58.42) -- (-32.50,56.29) -- (-36.35,53.89) -- (-40.02,51.22) -- (-43.49,48.30) -- (-46.76,45.15) -- (-49.79,41.78) -- (-52.59,38.21) -- (-55.12,34.44) -- (-57.39,30.52) -- (-59.38,26.44) -- (-61.08,22.23) -- (-62.48,17.92) -- (-63.58,13.51) -- (-41.57,8.84) -- (-40.85,11.71) -- (-39.94,14.54) -- (-38.83,17.29) -- (-37.53,19.95) -- (-36.04,22.52) -- (-34.38,24.98) -- (-32.56,27.32) -- (-30.57,29.52) -- (-28.44,31.58) -- (-26.17,33.49) -- (-23.77,35.23) -- (-21.25,36.81) -- (-18.63,38.20) -- (-15.92,39.41) -- (-13.13,40.42) -- (-10.28,41.24) -- (-7.38,41.85) -- (-4.44,42.27) -- (-1.48,42.47) -- (1.48,42.47) -- (4.44,42.27) -- (7.38,41.85) -- (10.28,41.24) -- (13.13,40.42) -- (15.92,39.41) -- (18.63,38.20) -- (21.25,36.81) -- (23.77,35.23) -- (26.17,33.49) -- (28.44,31.58) -- (30.57,29.52) -- (32.56,27.32) -- (34.38,24.98) -- (36.04,22.52) -- (37.53,19.95) -- (38.83,17.29) -- (39.94,14.54) -- (40.85,11.71) -- (41.57,8.84) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-41.57,8.84) -- (-40.85,11.71) -- (-39.94,14.54) -- (-38.83,17.29) -- (-37.53,19.95) -- (-36.04,22.52) -- (-34.38,24.98) -- (-32.56,27.32) -- (-30.57,29.52) -- (-28.44,31.58) -- (-26.17,33.49) -- (-23.77,35.23) -- (-21.25,36.81) -- (-18.63,38.20) -- (-15.92,39.41) -- (-13.13,40.42) -- (-11.00,41.05) -- (-11.00,33.50) -- (11.00,33.50) -- (11.00,41.05) -- (12.43,40.64) -- (15.23,39.68) -- (17.96,38.52) -- (20.60,37.17) -- (23.15,35.64) -- (25.58,33.94) -- (27.88,32.08) -- (30.05,30.05) -- (32.08,27.88) -- (33.94,25.58) -- (35.64,23.15) -- (37.17,20.60) -- (38.52,17.96) -- (39.68,15.23) -- (40.64,12.43) -- (41.41,9.56) -- (0.00,8.50) -- cycle;
@@ -1825,7 +1893,7 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 \draw[thin,bad,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-7.00,40.26) -- (7.00,40.26);
 \node[anchor=south,bad,inner sep=1.2pt] at (0.00,40.75) {$b=14$};
 \end{tikzpicture}}
-\pasoesq{Apoyo del lado del eje}{DCR 0.49. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{50\cdot (5.5-1.2)\cdot 100}=\boxed{139.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48}{\begin{tikzpicture}[x=0.06129cm,y=0.06129cm,font=\scriptsize]
+\pasoesq{Apoyo del lado del eje}{DCR 0.49. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{50\cdot (5.5-1.2)\cdot 100}=\boxed{139.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Exigencia de la sección de fabricación, S-CR48}{\begin{tikzpicture}[x=0.06129cm,y=0.06129cm,font=\scriptsize]
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (36.19,7.69) -- (35.57,10.20) -- (34.77,12.65) -- (33.80,15.05) -- (32.67,17.37) -- (31.38,19.61) -- (29.93,21.75) -- (28.34,23.78) -- (26.62,25.70) -- (24.76,27.50) -- (22.78,29.16) -- (20.69,30.67) -- (18.50,32.04) -- (16.22,33.26) -- (13.86,34.31) -- (11.43,35.19) -- (8.95,35.90) -- (6.42,36.44) -- (3.87,36.80) -- (1.29,36.98) -- (-1.29,36.98) -- (-3.87,36.80) -- (-6.42,36.44) -- (-8.95,35.90) -- (-11.43,35.19) -- (-13.86,34.31) -- (-16.22,33.26) -- (-18.50,32.04) -- (-20.69,30.67) -- (-22.78,29.16) -- (-24.76,27.50) -- (-26.62,25.70) -- (-28.34,23.78) -- (-29.93,21.75) -- (-31.38,19.61) -- (-32.67,17.37) -- (-33.80,15.05) -- (-34.77,12.65) -- (-35.57,10.20) -- (-36.19,7.69) -- (-24.45,5.20) -- (-24.03,6.89) -- (-23.49,8.55) -- (-22.84,10.17) -- (-22.07,11.74) -- (-21.20,13.25) -- (-20.23,14.69) -- (-19.15,16.07) -- (-17.98,17.37) -- (-16.73,18.58) -- (-15.39,19.70) -- (-13.98,20.73) -- (-12.50,21.65) -- (-10.96,22.47) -- (-9.37,23.18) -- (-7.73,23.78) -- (-6.05,24.26) -- (-4.34,24.62) -- (-2.61,24.86) -- (-0.87,24.98) -- (0.87,24.98) -- (2.61,24.86) -- (4.34,24.62) -- (6.05,24.26) -- (7.73,23.78) -- (9.37,23.18) -- (10.96,22.47) -- (12.50,21.65) -- (13.98,20.73) -- (15.39,19.70) -- (16.73,18.58) -- (17.98,17.37) -- (19.15,16.07) -- (20.23,14.69) -- (21.20,13.25) -- (22.07,11.74) -- (22.84,10.17) -- (23.49,8.55) -- (24.03,6.89) -- (24.45,5.20) -- cycle;
 \draw[thick,black] (36.19,7.69) -- (35.57,10.20) -- (34.77,12.65) -- (33.80,15.05) -- (32.67,17.37) -- (31.38,19.61) -- (29.93,21.75) -- (28.34,23.78) -- (26.62,25.70) -- (24.76,27.50) -- (22.78,29.16) -- (20.69,30.67) -- (18.50,32.04) -- (16.22,33.26) -- (13.86,34.31) -- (11.43,35.19) -- (8.95,35.90) -- (6.42,36.44) -- (3.87,36.80) -- (1.29,36.98) -- (-1.29,36.98) -- (-3.87,36.80) -- (-6.42,36.44) -- (-8.95,35.90) -- (-11.43,35.19) -- (-13.86,34.31) -- (-16.22,33.26) -- (-18.50,32.04) -- (-20.69,30.67) -- (-22.78,29.16) -- (-24.76,27.50) -- (-26.62,25.70) -- (-28.34,23.78) -- (-29.93,21.75) -- (-31.38,19.61) -- (-32.67,17.37) -- (-33.80,15.05) -- (-34.77,12.65) -- (-35.57,10.20) -- (-36.19,7.69) -- (-24.45,5.20) -- (-24.03,6.89) -- (-23.49,8.55) -- (-22.84,10.17) -- (-22.07,11.74) -- (-21.20,13.25) -- (-20.23,14.69) -- (-19.15,16.07) -- (-17.98,17.37) -- (-16.73,18.58) -- (-15.39,19.70) -- (-13.98,20.73) -- (-12.50,21.65) -- (-10.96,22.47) -- (-9.37,23.18) -- (-7.73,23.78) -- (-6.05,24.26) -- (-4.34,24.62) -- (-2.61,24.86) -- (-0.87,24.98) -- (0.87,24.98) -- (2.61,24.86) -- (4.34,24.62) -- (6.05,24.26) -- (7.73,23.78) -- (9.37,23.18) -- (10.96,22.47) -- (12.50,21.65) -- (13.98,20.73) -- (15.39,19.70) -- (16.73,18.58) -- (17.98,17.37) -- (19.15,16.07) -- (20.23,14.69) -- (21.20,13.25) -- (22.07,11.74) -- (22.84,10.17) -- (23.49,8.55) -- (24.03,6.89) -- (24.45,5.20) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-24.45,5.20) -- (-24.03,6.89) -- (-23.49,8.55) -- (-22.84,10.17) -- (-22.07,11.74) -- (-21.20,13.25) -- (-20.23,14.69) -- (-19.15,16.07) -- (-17.98,17.37) -- (-16.73,18.58) -- (-15.39,19.70) -- (-13.98,20.73) -- (-12.50,21.65) -- (-10.96,22.47) -- (-9.37,23.18) -- (-7.73,23.78) -- (-7.00,24.00) -- (-7.00,19.50) -- (7.00,19.50) -- (7.00,24.00) -- (7.73,23.78) -- (9.37,23.18) -- (10.96,22.47) -- (12.50,21.65) -- (13.98,20.73) -- (15.39,19.70) -- (16.73,18.58) -- (17.98,17.37) -- (19.15,16.07) -- (20.23,14.69) -- (21.20,13.25) -- (22.07,11.74) -- (22.84,10.17) -- (23.49,8.55) -- (24.03,6.89) -- (24.45,5.20) -- (0.00,5.00) -- cycle;
@@ -1842,10 +1910,10 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 
 \textbf{Sellado.} Cada alojamiento lleva un retén SKF 90×110×10 HMSA10 contra la rueda, y la tapa del lado del motor, otro. El labio con resorte mira hacia afuera, porque lo principal es que no entre arena (catálogos SKF \emph{Rodamientos}, pág. 197, y \emph{Sellos}, pág. 22). Un resalte de 3\,mm del lado de afuera no los deja salir. Entre cada tapa y su alojamiento va un O-ring Parker 2-257, de 148.82 × 3.53, que cierra la luz bajo la brida. La ranura está en el alojamiento, para no debilitar la tapa. Con 2.7 de profundidad y la luz de 0.05 a 0.30, el O-ring queda aplastado entre 15 y 22\,\%, dentro del 12 a 25\,\% que pide el catálogo Parker (\emph{O-Ring}, pág. 2) para uso estático.
 
-Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Supuesto S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 8 M12 se aprietan a 15\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
-\chequeo{Rodamiento del lado del motor: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$186.21\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.71}{\okbox}
+Son dos rodamientos oscilantes de rodillos por rueda. Los dos tienen el aro exterior sujeto entre el resalte del alojamiento y el centrado de la tapa, así que cada uno puede tomar empuje lateral. No llevan láminas ni regulación. La distancia entre los dos rodamientos en el eje y en el cajón puede diferir hasta $\pm0.10$\,mm: $\pm0.06$ de medida y 0.07 de dilatación, repartida a los dos lados (Exigencia de la sección de fabricación, S-CR67). El juego interno del rodamiento absorbe esa diferencia. Para cumplirla no se acotan todas las piezas: la brida de un solo alojamiento por rueda, el del lado de la vía, llega con 0.5\,mm de más en su cara de apoyo, y se tornea a medida una vez medida la diferencia con el conjunto presentado. El centrado de cada tapa aprieta el aro exterior y deja una luz de 0.05 a 0.30 bajo la brida: el centrado mide $6.8^{+0.05}_{0}$, el fondo del alojamiento $39.6^{\;0}_{-0.05}$ y el aro $33^{\;0}_{-0.15}$ (SKF, tabla de tolerancias normales). Por eso los 8 M12 se aprietan a 15\,N·m, con fijador de rosca, y no con la precarga de tabla: todo el apriete pasa por el aro de la tapa. Los bulones del soporte a la pared se aprietan al final, con el carro apoyado en sus ruedas. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
+\chequeo{Rodamiento del lado del motor: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$177.12\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.67}{\okbox}
 \pasoesq{Carga radial}{$R_r$ es lo que el motorreductor suma o resta a este rodamiento, con su fuerza, su momento y el empuje que recibe el soporte (memoria del soporte). $R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}+R_r\right]^2+R_x^2}\\[2pt]
-R=\sqrt{\left[23.77+6.01+3.11\right]^2+4.80^2}=\boxed{33.20\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+R=\sqrt{\left[23.77+6.01+1.59\right]^2+3.77^2}=\boxed{31.60\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1859,7 +1927,7 @@ R=\sqrt{\left[23.77+6.01+3.11\right]^2+4.80^2}=\boxed{33.20\,\mathrm{kN}}\end{al
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,100.00) -- (0.00,71.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (0.00,101.05) {$R$};
 \end{tikzpicture}}
-\pasoesq{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.07\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.65\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+\pasoesq{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.33\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.37\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1873,8 +1941,8 @@ R=\sqrt{\left[23.77+6.01+3.11\right]^2+4.80^2}=\boxed{33.20\,\mathrm{kN}}\end{al
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-45.00,65.00) -- (-17.00,65.00);
 \node[anchor=east,bad,inner sep=1.2pt] at (-46.05,65.00) {$A$};
 \end{tikzpicture}}
-\pasoesq{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
-P=R+Y_3\,A=33.20+3.1\cdot5.65=\boxed{50.71\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+\pasoesq{Carga equivalente}{Carga radial sola que daría la misma vida. Los factores dependen de la relación entre empuje y carga radial.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
+P=R+Y_3\,A=31.60+3.1\cdot5.37=\boxed{48.23\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1892,7 +1960,7 @@ P=R+Y_3\,A=33.20+3.1\cdot5.65=\boxed{50.71\,\mathrm{kN}}\end{aligned}$\par\vspac
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-27.00,97.00) -- (-9.00,72.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (-27.62,97.85) {$P$};
 \end{tikzpicture}}
-\pasoesq{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 128\,046\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=50.71\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{186.2\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}{\begin{tikzpicture}[x=1.35714cm,y=1.35714cm,font=\scriptsize]
+\pasoesq{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 151\,316\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=48.23\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{177.1\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}{\begin{tikzpicture}[x=1.35714cm,y=1.35714cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.24) -- (0.00,0.00) -- (3.20,0.00);
 \draw[thick,black] (0.02,1.97) -- (2.95,0.16);
 \node[anchor=south,black,inner sep=1.2pt] at (0.08,2.24) {$P$ (kN)};
@@ -1901,16 +1969,16 @@ P=R+Y_3\,A=33.20+3.1\cdot5.65=\boxed{50.71\,\mathrm{kN}}\end{aligned}$\par\vspac
 \draw[thin,black] (2.01,0.00) -- (2.01,-0.05);
 \node[anchor=north,black,inner sep=1.2pt] at (2.01,-0.07) {$10^5$};
 \node[anchor=north east,black,inner sep=1.2pt] at (3.20,-0.33) {horas};
-\draw[very thin,dashed] (1.3981929865583416,0) -- (1.3981929865583416,1.1240000000000003) -- (0,1.1240000000000003); \draw[very thin,dashed,bad] (0,0.6389064102177884) -- (1.3981929865583416,0.6389064102177884); \fill[bad] (1.3981929865583416,0.6389064102177884) circle (.05);
+\draw[very thin,dashed] (1.3981929865583416,0) -- (1.3981929865583416,1.1240000000000003) -- (0,1.1240000000000003); \draw[very thin,dashed,bad] (0,0.5692877987383369) -- (1.3981929865583416,0.5692877987383369); \fill[bad] (1.3981929865583416,0.5692877987383369) circle (.05);
 \node[anchor=east,black,inner sep=1.2pt] at (-0.04,1.18) {72};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.04,0.60) {51};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.04,0.53) {48};
 \node[anchor=north,black,inner sep=1.2pt] at (1.40,-0.07) {40\,000};
 \draw[very thin,black] (0.39,1.75) -- (1.60,2.09); \fill[black] (0.39,1.75) circle (0.02);
 \node[anchor=west,black,inner sep=1.2pt] at (1.63,2.09) {$C=264$};
 \end{tikzpicture}}
-\chequeo{Rodamiento de la punta: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$176.71\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.67}{\okbox}
+\chequeo{Rodamiento de la punta: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 97, rueda M508, sin $\nu$}{$174.38\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.66}{\okbox}
 \pasoesq{Carga radial}{$R_r$ es lo que el motorreductor suma o resta a este rodamiento, con su fuerza, su momento y el empuje que recibe el soporte (memoria del soporte). $R_x$ es la carga a lo largo del riel. Se prueban los dos sentidos del empuje y, en la rueda con motor, el motorreductor cargando, descargando o sin tocar el rodamiento. Se redondea a 0.1\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R=\sqrt{\left[\frac{N}{2\nu}\pm\frac{H\,D/2}{\nu L}+R_r\right]^2+R_x^2}\\[2pt]
-R=\sqrt{\left[23.77+6.01+1.47\right]^2+2.31^2}=\boxed{31.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+R=\sqrt{\left[23.77+6.01+1.13\right]^2+2.18^2}=\boxed{31.00\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1924,7 +1992,7 @@ R=\sqrt{\left[23.77+6.01+1.47\right]^2+2.31^2}=\boxed{31.30\,\mathrm{kN}}\end{al
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,100.00) -- (0.00,71.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (0.00,101.05) {$R$};
 \end{tikzpicture}}
-\pasoesq{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.16\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.43\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+\pasoesq{Empuje que toma}{Reparto del empuje entre los dos rodamientos y el soporte, que toma 1.12\,kN. Es el peor de los casos de armado: juego de 0.06 y error de -0.10\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac H\nu=8.41\,\mathrm{kN}\;\Rightarrow\;A=\boxed{5.32\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Memoria del soporte, sección 5.3}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1938,8 +2006,8 @@ R=\sqrt{\left[23.77+6.01+1.47\right]^2+2.31^2}=\boxed{31.30\,\mathrm{kN}}\end{al
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-45.00,65.00) -- (-17.00,65.00);
 \node[anchor=east,bad,inner sep=1.2pt] at (-46.05,65.00) {$A$};
 \end{tikzpicture}}
-\pasoesq{Carga equivalente}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
-P=R+Y_3\,A=31.30+3.1\cdot5.43=\boxed{48.12\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+\pasoesq{Carga equivalente}{Carga radial sola que daría la misma vida. Los factores dependen de la relación entre empuje y carga radial.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{A}{R}=0.17\le e=0.22\\[2pt]
+P=R+Y_3\,A=31.00+3.1\cdot5.32=\boxed{47.49\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -1957,7 +2025,7 @@ P=R+Y_3\,A=31.30+3.1\cdot5.43=\boxed{48.12\,\mathrm{kN}}\end{aligned}$\par\vspac
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-27.00,97.00) -- (-9.00,72.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (-27.62,97.85) {$P$};
 \end{tikzpicture}}
-\pasoesq{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 152\,471\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=48.12\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{176.7\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}{\begin{tikzpicture}[x=1.35714cm,y=1.35714cm,font=\scriptsize]
+\pasoesq{Capacidad necesaria}{Se supone la carga mayor en las 40\,000\,h, sin descontar las horas con menos carga. Con esa carga la vida calculada es de 159\,385\,h.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=47.49\left(\frac{60\cdot31.83\cdot40\,000}{10^6}\right)^{0.3}=\boxed{174.4\,\mathrm{kN}}\le C=264\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{CMAA 70-2015, 4.8.2 y tabla 4.8.2-1; Shigley 11.ª, ec. 11-3}{\begin{tikzpicture}[x=1.35714cm,y=1.35714cm,font=\scriptsize]
 \draw[thin,black] (0.00,2.24) -- (0.00,0.00) -- (3.20,0.00);
 \draw[thick,black] (0.02,1.97) -- (2.95,0.16);
 \node[anchor=south,black,inner sep=1.2pt] at (0.08,2.24) {$P$ (kN)};
@@ -1966,9 +2034,9 @@ P=R+Y_3\,A=31.30+3.1\cdot5.43=\boxed{48.12\,\mathrm{kN}}\end{aligned}$\par\vspac
 \draw[thin,black] (2.01,0.00) -- (2.01,-0.05);
 \node[anchor=north,black,inner sep=1.2pt] at (2.01,-0.07) {$10^5$};
 \node[anchor=north east,black,inner sep=1.2pt] at (3.20,-0.33) {horas};
-\draw[very thin,dashed] (1.3981929865583416,0) -- (1.3981929865583416,1.1240000000000003) -- (0,1.1240000000000003); \draw[very thin,dashed,bad] (0,0.5661167232515795) -- (1.3981929865583416,0.5661167232515795); \fill[bad] (1.3981929865583416,0.5661167232515795) circle (.05);
+\draw[very thin,dashed] (1.3981929865583416,0) -- (1.3981929865583416,1.1240000000000003) -- (0,1.1240000000000003); \draw[very thin,dashed,bad] (0,0.5476267964116474) -- (1.3981929865583416,0.5476267964116474); \fill[bad] (1.3981929865583416,0.5476267964116474) circle (.05);
 \node[anchor=east,black,inner sep=1.2pt] at (-0.04,1.18) {72};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.04,0.53) {48};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.04,0.51) {47};
 \node[anchor=north,black,inner sep=1.2pt] at (1.40,-0.07) {40\,000};
 \draw[very thin,black] (0.39,1.75) -- (1.60,2.09); \fill[black] (0.39,1.75) circle (0.02);
 \node[anchor=west,black,inner sep=1.2pt] at (1.63,2.09) {$C=264$};
@@ -1991,9 +2059,9 @@ P=R+Y_3\,A=31.30+3.1\cdot5.43=\boxed{48.12\,\mathrm{kN}}\end{aligned}$\par\vspac
 \draw[very thin,black] (-1.30,45.00) -- (-8.00,60.00); \fill[black] (-1.30,45.00) circle (0.32);
 \node[anchor=south,black,inner sep=1.2pt] at (-8.51,60.00) {anillo Seeger};
 \end{tikzpicture}}
-\chequeo{Rodamientos: carga estática}{RISA V28, Izquierda, pistones, combinación 77, rueda M508, sin $\nu$}{$82.13\,\mathrm{kN}$}{$275.00\,\mathrm{kN}$}{0.30}{\okbox}
-\pasoesq{Carga estática y reserva}{Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_0=R+Y_0\,H=49.98+3.0\cdot10.72=\boxed{82.13\,\mathrm{kN}}\\[2pt]
-s_0=\frac{C_0}{P_0}=\frac{275}{82.13}=3.35\ge3\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
+\chequeo{Rodamientos: carga estática}{RISA V28, Izquierda, pistones, combinación 77, rueda M508, sin $\nu$}{$80.55\,\mathrm{kN}$}{$275.00\,\mathrm{kN}$}{0.29}{\okbox}
+\pasoesq{Carga estática y reserva}{Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_0=R+Y_0\,H=48.39+3.0\cdot10.72=\boxed{80.55\,\mathrm{kN}}\\[2pt]
+s_0=\frac{C_0}{P_0}=\frac{275}{80.55}=3.41\ge3\end{aligned}$\par\vspace{2pt}}{NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50}{\begin{tikzpicture}[x=0.04750cm,y=0.04750cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \draw[thick,black] (-16.50,70.00) -- (16.50,70.00) -- (16.50,61.00) -- (-16.50,61.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-16.50,40.00) -- (16.50,40.00) -- (16.50,48.00) -- (3.00,46.00) -- (-3.00,46.00) -- (-16.50,48.00) -- cycle;
@@ -2011,8 +2079,8 @@ s_0=\frac{C_0}{P_0}=\frac{275}{82.13}=3.35\ge3\end{aligned}$\par\vspace{2pt}}{NS
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-27.00,97.00) -- (-9.00,72.00);
 \node[anchor=south,bad,inner sep=1.2pt] at (-27.62,97.85) {$P_0$};
 \end{tikzpicture}}
-\chequeo{Arandela de la punta del eje: flexión}{Montaje a 30\,N·m más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$33.22\,\mathrm{kN}$}{0.63}{\okbox}
-\pasoesq{Fuerza en la arandela}{Tornillo M16 × 50 clase 8.8 con fijador de rosca. Se adopta $K=0.12$, cota baja: con más rozamiento la fuerza es menor. El empuje se suma entero al apriete, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{T}{K\,d}+1.33\,F_z=\frac{30}{0.12\cdot16}+1.33\cdot4.03=\boxed{20.99\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27; $F_z$, memoria del soporte}{\begin{tikzpicture}[x=0.05000cm,y=0.05000cm,font=\scriptsize]
+\chequeo{Arandela de la punta del eje: flexión}{Montaje a 30\,N·m más empuje con 1.33}{$21.43\,\mathrm{kN}$}{$33.22\,\mathrm{kN}$}{0.65}{\okbox}
+\pasoesq{Fuerza en la arandela}{Tornillo M16 × 50 clase 8.8 con fijador de rosca. Se adopta $K=0.12$, cota baja: con más rozamiento la fuerza es menor. El empuje se suma entero al apriete, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{T}{K\,d}+1.33\,F_z=\frac{30}{0.12\cdot16}+1.33\cdot4.37=\boxed{21.43\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27; $F_z$, memoria del soporte}{\begin{tikzpicture}[x=0.05000cm,y=0.05000cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,-8.00) -- (-40.00,-8.00) -- (-40.00,8.00) -- (0.00,8.00) -- (0.00,25.00) -- (-50.00,25.00) -- cycle;
 \draw[thick,black] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,25.00) -- (-50.00,25.00);
 \draw[thin] (-50.00,-25.00) -- (-50.00,-4.00) -- (-51.80,-1.50) -- (-48.20,1.50) -- (-50.00,4.00) -- (-50.00,25.00);
@@ -2064,8 +2132,8 @@ s_0=\frac{C_0}{P_0}=\frac{275}{82.13}=3.35\ge3\end{aligned}$\par\vspace{2pt}}{NS
 \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (32.00,4.40) -- (32.00,0.00); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (32.00,-12.90) -- (32.00,-8.50);
 \node[anchor=north,black,inner sep=1.2pt] at (32.00,-13.50) {$r_c$};
 \end{tikzpicture}}
-\chequeo{Tornillo de la punta del eje: tracción}{Montaje más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.23}{\okbox}
-\pasoesq{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot600\cdot201.1\cdot10^{-3}=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, tabla J3.2}{\begin{tikzpicture}[x=0.05000cm,y=0.05000cm,font=\scriptsize]
+\chequeo{Tornillo de la punta del eje: tracción}{Montaje más empuje con 1.33}{$21.43\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.24}{\okbox}
+\pasoesq{Resistencia}{Tracción del tornillo M16 clase 8.8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot600\cdot201.1\cdot10^{-3}=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, tabla J3.2}{\begin{tikzpicture}[x=0.05000cm,y=0.05000cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,-8.00) -- (-40.00,-8.00) -- (-40.00,8.00) -- (0.00,8.00) -- (0.00,25.00) -- (-50.00,25.00) -- cycle;
 \draw[thick,black] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,25.00) -- (-50.00,25.00);
 \draw[thin] (-50.00,-25.00) -- (-50.00,-4.00) -- (-51.80,-1.50) -- (-48.20,1.50) -- (-50.00,4.00) -- (-50.00,25.00);
@@ -2089,7 +2157,7 @@ s_0=\frac{C_0}{P_0}=\frac{275}{82.13}=3.35\ge3\end{aligned}$\par\vspace{2pt}}{NS
 \draw[very thin,bad] (-6.00,8.00) -- (24.00,40.00); \fill[bad] (-6.00,8.00) circle (0.50);
 \node[anchor=west,bad,inner sep=1.2pt] at (24.80,40.00) {$A_b$ de M16};
 \end{tikzpicture}}
-\chequeo{Tornillo de la punta del eje: barrido de rosca}{Montaje más empuje con 1.33}{$20.99\,\mathrm{kN}$}{$504.70\,\mathrm{kN}$}{0.04}{\okbox}
+\chequeo{Tornillo de la punta del eje: barrido de rosca}{Montaje más empuje con 1.33}{$21.43\,\mathrm{kN}$}{$504.70\,\mathrm{kN}$}{0.04}{\okbox}
 \pasoesq{Resistencia de la rosca del eje}{Quedan 30\,mm de rosca dentro del eje: 50 menos 10 de arandela y 10 de retiro de la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot0.6\cdot850\cdot0.875\,\pi\cdot16\cdot30\cdot10^{-3}=\boxed{504.7\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}{\begin{tikzpicture}[x=0.05000cm,y=0.05000cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,-8.00) -- (-40.00,-8.00) -- (-40.00,8.00) -- (0.00,8.00) -- (0.00,25.00) -- (-50.00,25.00) -- cycle;
 \draw[thick,black] (-50.00,-25.00) -- (0.00,-25.00) -- (0.00,25.00) -- (-50.00,25.00);
@@ -2158,8 +2226,8 @@ El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 
 \node[anchor=south,black,inner sep=1.2pt] at (-141.76,110.00) {brida Ø222};
 \node[anchor=center,black,inner sep=1.2pt] at (-150.00,0.00) {espesor 19.05};
 \end{tikzpicture}\\{\small\itshape Pared lateral. Cotas en milímetros, del CAD.}\end{center}
-\chequeo{Pared: flexión del puente sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$2.62\,\mathrm{kN\cdot m}$}{$3.32\,\mathrm{kN\cdot m}$}{0.79}{\okbox}
-\pasoesq{Momento y resistencia}{El material que queda arriba del agujero, de $h=138-80=58$\,mm, trabaja como viga apoyada en sus costados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{R\,d}{4}=\frac{65.40\cdot0.160}{4}=\boxed{2.62\,\mathrm{kN\cdot m}}\\[2pt]
+\chequeo{Pared: flexión del puente sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$2.52\,\mathrm{kN\cdot m}$}{$3.32\,\mathrm{kN\cdot m}$}{0.76}{\okbox}
+\pasoesq{Momento y resistencia}{El material que queda arriba del agujero, de $h=138-80=58$\,mm, trabaja como viga apoyada en sus costados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\frac{R\,d}{4}=\frac{63.02\cdot0.160}{4}=\boxed{2.52\,\mathrm{kN\cdot m}}\\[2pt]
 \phi M_n=0.9\,F_y\,\frac{t\,h^2}{4}=0.9\cdot345\cdot\frac{12.7\cdot58^2}{4}\cdot10^{-6}=\boxed{3.32\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}{\begin{tikzpicture}[x=0.01326cm,y=0.01326cm,font=\scriptsize]
 \draw[thick,black] (-182.00,138.00) -- (190.00,138.00) -- (190.00,-105.00) -- (-73.00,-105.00) -- (-73.00,-82.00) -- (-182.00,-82.00) -- cycle;
 \draw[thick,black] (0.00,0.00) circle (80.00);
@@ -2184,7 +2252,7 @@ El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-80.00,-22.63) -- (80.00,-22.63);
 \node[anchor=north,black,inner sep=1.2pt] at (0.00,-24.89) {$d=160$};
 \end{tikzpicture}}
-\chequeo{Pared: aplastamiento bajo la espiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$65.40\,\mathrm{kN}$}{$931.50\,\mathrm{kN}$}{0.07}{\okbox}
+\chequeo{Pared: aplastamiento bajo la espiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$63.02\,\mathrm{kN}$}{$931.50\,\mathrm{kN}$}{0.07}{\okbox}
 \pasoesq{Resistencia de contacto}{Contacto de la espiga de Ø160 en un largo de 12.5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.8\,F_y\,d\,l=0.75\cdot1.8\cdot345\cdot160\cdot12.5\cdot10^{-3}=\boxed{931.5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J7, ec. J7-1}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
@@ -2198,8 +2266,8 @@ El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 
 \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (-17.29,38.67) -- (-12.50,38.67); \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (4.79,38.67) -- (0.00,38.67);
 \node[anchor=west,bad,inner sep=1.2pt] at (5.44,38.67) {12.5};
 \end{tikzpicture}}
-\chequeo{Pared: desgarro sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$65.40\,\mathrm{kN}$}{$324.84\,\mathrm{kN}$}{0.20}{\okbox}
-\pasoesq{Resistencia al desgarro}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot58\cdot12.7\cdot490\cdot10^{-3}=\boxed{324.8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}{\begin{tikzpicture}[x=0.01326cm,y=0.01326cm,font=\scriptsize]
+\chequeo{Pared: desgarro sobre el agujero}{RISA V28, Izquierda, pistones, combinación 8, rueda M508}{$63.02\,\mathrm{kN}$}{$324.84\,\mathrm{kN}$}{0.19}{\okbox}
+\pasoesq{Resistencia al desgarro}{Desgarro de la chapa entre el borde del agujero y el borde libre.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot58\cdot12.7\cdot490\cdot10^{-3}=\boxed{324.8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}{\begin{tikzpicture}[x=0.01326cm,y=0.01326cm,font=\scriptsize]
 \draw[thick,black] (-182.00,138.00) -- (190.00,138.00) -- (190.00,-105.00) -- (-73.00,-105.00) -- (-73.00,-82.00) -- (-182.00,-82.00) -- cycle;
 \draw[thick,black] (0.00,0.00) circle (80.00);
 \draw[thin] (-182.00,-82.00) -- (-182.00,10.40) -- (-188.79,21.40) -- (-175.21,34.60) -- (-182.00,45.60) -- (-182.00,138.00);
@@ -2273,7 +2341,9 @@ S=S_H+S_C=42.8+5.5=\boxed{48.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Est
 \draw[thin] (24.33,100.00) -- (24.33,97.19) -- (27.14,100.00);
 \node[anchor=north east,black,inner sep=1.2pt] at (23.81,99.65) {4.8};
 \end{tikzpicture}}
-\pasoesq{Rango admisible}{$1.2\cdot10^6$ ciclos, Decisión interna D-CR18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\ge F_{TH}=31\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}{\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\pasoesq{Rango admisible}{$1.2\cdot10^6$ ciclos, Decisión interna D-CR18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\ge F_{TH}=31\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
 \draw[thick,black] (0.20,1.47) -- (0.25,1.45) -- (0.30,1.42) -- (0.35,1.39) -- (0.40,1.37) -- (0.45,1.34) -- (0.50,1.32) -- (0.55,1.29) -- (0.60,1.27) -- (0.65,1.24) -- (0.70,1.21) -- (0.75,1.19) -- (0.80,1.16) -- (0.85,1.14) -- (0.90,1.11) -- (0.95,1.08) -- (1.00,1.06) -- (1.05,1.03) -- (1.10,1.01) -- (1.15,0.98) -- (1.20,0.96) -- (1.25,0.93) -- (1.30,0.90) -- (1.35,0.88) -- (1.40,0.85) -- (1.45,0.83) -- (1.50,0.80) -- (1.55,0.77) -- (1.60,0.75) -- (1.65,0.72) -- (1.70,0.70) -- (1.75,0.67) -- (1.80,0.65) -- (1.85,0.62) -- (1.90,0.59) -- (1.95,0.57) -- (2.00,0.54) -- (2.05,0.52) -- (2.10,0.49) -- (2.15,0.46) -- (2.20,0.44) -- (2.25,0.41) -- (2.30,0.39) -- (2.35,0.36) -- (2.40,0.34) -- (2.45,0.34) -- (2.50,0.34) -- (2.55,0.34) -- (2.60,0.34);
 \draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
@@ -2290,7 +2360,7 @@ S=S_H+S_C=42.8+5.5=\boxed{48.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Est
 \node[anchor=east,black,inner sep=1.2pt] at (-0.05,0.86) {67};
 \node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.64) {48};
 \end{tikzpicture}}
-\pasoesq{Rueda motriz, caso I}{En las ruedas con motor el empuje se reparte: $S_A$ es lo que da el rodamiento y $S_S$, lo que dobla la pared el soporte del motorreductor. Es menor que en la rueda sin motor, que gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_A+S_S+S_C=13.1+13.6+5.5=\boxed{32.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}{\begin{tikzpicture}[x=0.01213cm,y=0.01213cm,font=\scriptsize]
+\pasoesq{Rueda motriz, caso I}{En las ruedas con motor el empuje se reparte: $S_A$ es lo que da el rodamiento y $S_S$, lo que dobla la pared el soporte del motorreductor. Es menor que en la rueda sin motor, que gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_A+S_S+S_C=12.7+13.9+5.5=\boxed{32.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}{\begin{tikzpicture}[x=0.01213cm,y=0.01213cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-182.00,0.00) -- (-111.00,0.00) -- (-111.00,19.00) -- (-182.00,19.00) -- cycle;
 \draw[thick,black] (-182.00,0.00) -- (-111.00,0.00) -- (-111.00,19.00) -- (-182.00,19.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (111.00,0.00) -- (190.00,0.00) -- (190.00,19.00) -- (111.00,19.00) -- cycle;
@@ -2319,10 +2389,10 @@ S=S_H+S_C=42.8+5.5=\boxed{48.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Est
 \draw[bad,line width=1.6pt] (118,-175) -- (118,-217); \draw[bad,dashed] (118,-30) -- (118,19);
 \node[anchor=north,bad,inner sep=1.2pt] at (122.00,-221.00) {$H_s\,m$};
 \end{tikzpicture}}
-\chequeo{Pared: control con la oblicuidad invertida en cada movimiento}{Rueda con motor, sin $\nu$}{$62.56\,\mathrm{MPa}$}{$85.66\,\mathrm{MPa}$}{0.73}{\okbox}
-\pasoesq{Rango de tensión}{$\Delta A$ y $\Delta M$ son los rangos del empuje del rodamiento y del momento del soporte al invertir la oblicuidad. El momento se va hacia los dos apoyos de la pared, el diafragma y la cabecera; como viga apoyada, la parte mayor es $\beta_v=190/372$. $b=243$ es el alto de la pared (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_A=S_H\,\frac{\Delta A}{2\,H_s}=42.8\cdot\frac{8.19}{2\cdot8.41}=20.8\,\mathrm{MPa}\\[2pt]
-S_S=\frac{6\,\beta_v\,\Delta M}{b\,t^2}=\frac{6\cdot0.511\cdot1\,041\cdot10^3}{243\cdot19.05^2}=36.2\,\mathrm{MPa}\\[2pt]
-S=S_A+S_S+S_C=\boxed{62.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}{\begin{tikzpicture}[x=0.01213cm,y=0.01213cm,font=\scriptsize]
+\chequeo{Pared: control con la oblicuidad invertida en cada movimiento}{Rueda con motor, sin $\nu$}{$64.39\,\mathrm{MPa}$}{$85.66\,\mathrm{MPa}$}{0.75}{\okbox}
+\pasoesq{Rango de tensión}{$\Delta A$ y $\Delta M$ son los rangos del empuje del rodamiento y del momento del soporte al invertir la oblicuidad. El momento se va hacia los dos apoyos de la pared, el diafragma y la cabecera; como viga apoyada, la parte mayor es $\beta_v=190/372$. $b=243$ es el alto de la pared (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_A=S_H\,\frac{\Delta A}{2\,H_s}=42.8\cdot\frac{7.91}{2\cdot8.41}=20.1\,\mathrm{MPa}\\[2pt]
+S_S=\frac{6\,\beta_v\,\Delta M}{b\,t^2}=\frac{6\cdot0.511\cdot1\,114\cdot10^3}{243\cdot19.05^2}=38.7\,\mathrm{MPa}\\[2pt]
+S=S_A+S_S+S_C=\boxed{64.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática y memoria del soporte}{\begin{tikzpicture}[x=0.01213cm,y=0.01213cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-182.00,0.00) -- (190.00,0.00) -- (190.00,19.00) -- (-182.00,19.00) -- cycle;
 \draw[thick,black] (-182.00,0.00) -- (190.00,0.00) -- (190.00,19.00) -- (-182.00,19.00) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-186.00,-70.00) -- (-182.00,-70.00) -- (-182.00,0.00) -- (-186.00,0.00) -- cycle;
@@ -2340,7 +2410,9 @@ S=S_A+S_S+S_C=\boxed{62.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estátic
 \node[anchor=west,bad,inner sep=1.2pt] at (6.00,-76.00) {$\beta_v\,\Delta M$};
 \node[anchor=south,black,inner sep=1.2pt] at (-90.00,-115.00) {momento};
 \end{tikzpicture}}
-\pasoesq{Rango admisible}{La norma de cargas cuenta la fatiga con el caso I. Este control agrega la oblicuidad del caso II en $0.575\cdot10^6$ movimientos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{1.1}{0.575\cdot10^6}\right)^{1/3}=\boxed{85.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}{\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\pasoesq{Rango admisible}{La norma de cargas cuenta la fatiga con el caso I. Este control agrega la oblicuidad del caso II en $0.575\cdot10^6$ movimientos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{1.1}{0.575\cdot10^6}\right)^{1/3}=\boxed{85.7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
 \draw[thick,black] (0.20,1.47) -- (0.25,1.45) -- (0.30,1.42) -- (0.35,1.39) -- (0.40,1.37) -- (0.45,1.34) -- (0.50,1.32) -- (0.55,1.29) -- (0.60,1.27) -- (0.65,1.24) -- (0.70,1.21) -- (0.75,1.19) -- (0.80,1.16) -- (0.85,1.14) -- (0.90,1.11) -- (0.95,1.08) -- (1.00,1.06) -- (1.05,1.03) -- (1.10,1.01) -- (1.15,0.98) -- (1.20,0.96) -- (1.25,0.93) -- (1.30,0.90) -- (1.35,0.88) -- (1.40,0.85) -- (1.45,0.83) -- (1.50,0.80) -- (1.55,0.77) -- (1.60,0.75) -- (1.65,0.72) -- (1.70,0.70) -- (1.75,0.67) -- (1.80,0.65) -- (1.85,0.62) -- (1.90,0.59) -- (1.95,0.57) -- (2.00,0.54) -- (2.05,0.52) -- (2.10,0.49) -- (2.15,0.46) -- (2.20,0.44) -- (2.25,0.41) -- (2.30,0.39) -- (2.35,0.36) -- (2.40,0.34) -- (2.45,0.34) -- (2.50,0.34) -- (2.55,0.34) -- (2.60,0.34);
 \draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
@@ -2353,12 +2425,12 @@ S=S_A+S_S+S_C=\boxed{62.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estátic
 \node[anchor=north west,black,inner sep=1.2pt] at (0.06,1.82) {$S$ (MPa)};
 \node[anchor=south west,black,inner sep=1.2pt] at (0.20,0.12) {categoría E};
 \draw[very thin,dashed] (1.06,0.00) -- (1.06,1.03) -- (0.00,1.03);
-\draw[very thin,dashed,bad] (0.00,0.82) -- (1.06,0.82); \fill[bad] (1.06,0.82) circle (.045);
+\draw[very thin,dashed,bad] (0.00,0.84) -- (1.06,0.84); \fill[bad] (1.06,0.84) circle (.045);
 \node[anchor=east,black,inner sep=1.2pt] at (-0.05,1.03) {86};
-\node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.82) {63};
+\node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.84) {64};
 \end{tikzpicture}}
-\chequeo{Bulones M12 del alojamiento: tracción}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$3.05\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.06}{\okbox}
-\pasoesq{Tracción en el bulón más cargado}{$M_v=R\cdot1.575=61.31\cdot1.575\cdot10^{-3}$\,kN·m, porque el centro del rodamiento está a 1.575 del medio de la pared. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Ocho bulones en un círculo de radio 93, girados 22.5° para que ninguno caiga contra el borde de abajo de la pared. El rodamiento es oscilante y no transmite momento: el vuelco $H\cdot100$ de la rueda llega como fuerza radial y ya está en $R$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac{M_v+M_e}{4\,r}=\frac{0.097+1.039}{4\cdot0.093}=\boxed{3.05\,\mathrm{kN}}\\[2pt]
+\chequeo{Bulones M12 del alojamiento: tracción}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$3.04\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.06}{\okbox}
+\pasoesq{Tracción en el bulón más cargado}{$M_v=R\cdot1.575=59.20\cdot1.575\cdot10^{-3}$\,kN·m, porque el centro del rodamiento está a 1.575 del medio de la pared. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Ocho bulones en un círculo de radio 93, girados 22.5° para que ninguno caiga contra el borde de abajo de la pared. El rodamiento es oscilante y no transmite momento: el vuelco $H\cdot100$ de la rueda llega como fuerza radial y ya está en $R$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac{M_v+M_e}{4\,r}=\frac{0.093+1.039}{4\cdot0.093}=\boxed{3.04\,\mathrm{kN}}\\[2pt]
 \phi R_n=0.75\cdot600\cdot\frac{\pi\cdot12^2}{4}\cdot10^{-3}=\boxed{50.89\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
@@ -2438,7 +2510,7 @@ S=S_A+S_S+S_C=\boxed{62.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estátic
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (26.00,0.00) -- (44.00,0.00);
 \node[anchor=west,bad,inner sep=1.2pt] at (45.00,0.00) {$T_b$};
 \end{tikzpicture}}
-\chequeo{Bulones M12: apriete, vuelco y empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$14.87\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.29}{\okbox}
+\chequeo{Bulones M12: apriete, vuelco y empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$14.86\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.29}{\okbox}
 \pasoesq{Precarga con 15\,N·m}{La tapa aprieta el aro exterior y su brida no apoya. La mayor precarga carga la tapa y el resalte; la menor es la que mantiene apretada la junta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{i,max}=\frac{T}{K\,d}=\frac{15}{0.12\cdot12}=10.42\,\mathrm{kN}\\[2pt]
 F_{i,min}=\frac{15}{0.20\cdot12}=\boxed{6.25\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, ec. 8-27 y tabla 8-15}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
@@ -2458,7 +2530,7 @@ F_{i,min}=\frac{15}{0.20\cdot12}=\boxed{6.25\,\mathrm{kN}}\end{aligned}$\par\vsp
 \node[anchor=south,bad,inner sep=1.2pt] at (50.00,96.00) {$F_i$};
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (24.00,66.00) -- (6.00,66.00);
 \end{tikzpicture}}
-\pasoesq{Fuerza en el bulón más cargado}{$T_u$ es la tracción por vuelco del chequeo anterior. Se suman enteras, sin descontar lo que la precarga alivia. Resistencia: $\phi R_n=50.89$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_{12}=F_{i,max}+T_u+\frac H8=10.42+3.05+1.40=\boxed{14.87\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
+\pasoesq{Fuerza en el bulón más cargado}{$T_u$ es la tracción por vuelco del chequeo anterior. Se suman enteras, sin descontar lo que la precarga alivia. Resistencia: $\phi R_n=50.89$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_{12}=F_{i,max}+T_u+\frac H8=10.42+3.04+1.40=\boxed{14.86\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
@@ -2477,7 +2549,7 @@ F_{i,min}=\frac{15}{0.20\cdot12}=\boxed{6.25\,\mathrm{kN}}\end{aligned}$\par\vsp
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-50.00,55.00) -- (-28.50,55.00);
 \node[anchor=east,bad,inner sep=1.2pt] at (-51.09,55.00) {$H$};
 \end{tikzpicture}}
-\chequeo{Bulones M12: barrido de rosca en la pared}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$14.87\,\mathrm{kN}$}{$87.28\,\mathrm{kN}$}{0.17}{\okbox}
+\chequeo{Bulones M12: barrido de rosca en la pared}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$14.86\,\mathrm{kN}$}{$87.28\,\mathrm{kN}$}{0.17}{\okbox}
 \pasoesq{Resistencia de la rosca}{La rosca está en la pared de 19.05. Se cuentan 12\,mm roscados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot12\cdot12\cdot10^{-3}=\boxed{87.3\,\mathrm{kN}}\ge T_{12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
@@ -2539,9 +2611,9 @@ F_{i,min}=\frac{15}{0.20\cdot12}=\boxed{6.25\,\mathrm{kN}}\end{aligned}$\par\vsp
 \node[anchor=south,black,inner sep=1.2pt] at (43.97,-15.36) {$r=93$};
 \node[anchor=south,bad,inner sep=1.2pt] at (0.00,126.00) {$T_u$ en los dos de arriba};
 \end{tikzpicture}}
-\chequeo{Bulones M12: fatiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508, sin $\nu$}{$25.49\,\mathrm{MPa}$}{$48.00\,\mathrm{MPa}$}{0.53}{\okbox}
-\pasoesq{Rango de tensión}{La junta no lleva la precarga de la tabla J3.1M: toda la carga se le asigna al bulón. Empuje del caso I, todo en un rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{M_v+M_e}{4\,r}+\frac{H}{8}=2.15\,\mathrm{kN}\,,\qquad A_t=\frac{\pi}{4}(d-0.9382\,p)^2=\frac{\pi}{4}(12-0.9382\cdot1.75)^2=84.3\,\mathrm{mm^2}\\[2pt]
-S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3},\,48\right)=48.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, 3.4(b), ec. A-3-1M y A-3-7M; tabla A-3.1, caso 8.5}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
+\chequeo{Bulones M12: fatiga}{RISA V28, Izquierda, pistones, combinación 8, rueda M508, sin $\nu$}{$25.41\,\mathrm{MPa}$}{$48.00\,\mathrm{MPa}$}{0.53}{\okbox}
+\pasoesq{Rango de tensión}{La junta no lleva la precarga de la tabla J3.1M: toda la carga se le asigna al bulón. Empuje del caso I, todo en un rodamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{M_v+M_e}{4\,r}+\frac{H}{8}=2.14\,\mathrm{kN}\,,\qquad A_t=\frac{\pi}{4}(d-0.9382\,p)^2=\frac{\pi}{4}(12-0.9382\cdot1.75)^2=84.3\,\mathrm{mm^2}\\[2pt]
+S=\frac{P}{A_t}=\boxed{25.4\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3},\,48\right)=48.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, 3.4(b), ec. A-3-1M y A-3-7M; tabla A-3.1, caso 8.5}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
@@ -2562,7 +2634,9 @@ S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \node[anchor=west,bad,inner sep=1.2pt] at (22.87,124.00) {$A_t$};
 \end{tikzpicture}}
 \chequeo{Bulones M12: control con la mayor oblicuidad en cada movimiento}{Control: mayor oblicuidad en todas las vueltas, sin $\nu$}{$36.67\,\mathrm{MPa}$}{$60.62\,\mathrm{MPa}$}{0.60}{\okbox}
-\pasoesq{Rango y capacidad}{No lo pide la norma de cargas. Tampoco se cuenta la precarga, que mantiene cerrada la junta y baja el rango real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{P_s}{A_t}=\frac{3\,090}{84.3}=\boxed{36.7\,\mathrm{MPa}}\,,\qquad F_{SR}=6900\left(\frac{0.39}{0.575\cdot10^6}\right)^{1/3}=\boxed{60.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3}{\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\pasoesq{Rango y capacidad}{No lo pide la norma de cargas. Tampoco se cuenta la precarga, que mantiene cerrada la junta y baja el rango real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{P_s}{A_t}=\frac{3\,090}{84.3}=\boxed{36.7\,\mathrm{MPa}}\,,\qquad F_{SR}=6900\left(\frac{0.39}{0.575\cdot10^6}\right)^{1/3}=\boxed{60.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3}{
+% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.48) -- (0.00,0.00) -- (2.75,0.00);
 \draw[thick,black] (0.20,1.13) -- (0.25,1.10) -- (0.30,1.07) -- (0.35,1.05) -- (0.40,1.02) -- (0.45,1.00) -- (0.50,0.97) -- (0.55,0.95) -- (0.60,0.92) -- (0.65,0.89) -- (0.70,0.87) -- (0.75,0.84) -- (0.80,0.82) -- (0.85,0.79) -- (0.90,0.76) -- (0.95,0.74) -- (1.00,0.71) -- (1.05,0.69) -- (1.10,0.66) -- (1.15,0.64) -- (1.20,0.61) -- (1.25,0.58) -- (1.30,0.56) -- (1.35,0.53) -- (1.40,0.53) -- (1.45,0.53) -- (1.50,0.53) -- (1.55,0.53) -- (1.60,0.53) -- (1.65,0.53) -- (1.70,0.53) -- (1.75,0.53) -- (1.80,0.53) -- (1.85,0.53) -- (1.90,0.53) -- (1.95,0.53) -- (2.00,0.53) -- (2.05,0.53) -- (2.10,0.53) -- (2.15,0.53) -- (2.20,0.53) -- (2.25,0.53) -- (2.30,0.53) -- (2.35,0.53) -- (2.40,0.53) -- (2.45,0.53) -- (2.50,0.53) -- (2.55,0.53) -- (2.60,0.53);
 \draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
@@ -2579,8 +2653,8 @@ S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \node[anchor=east,black,inner sep=1.2pt] at (-0.05,0.68) {61};
 \node[anchor=east,bad,inner sep=1.2pt] at (-0.05,0.34) {37};
 \end{tikzpicture}}
-\chequeo{Alojamiento: resalte del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$135.61\,\mathrm{MPa}$}{$292.50\,\mathrm{MPa}$}{0.46}{\okbox}
-\pasoesq{Flexión del resalte}{El aro exterior empuja en Ø134 contra un resalte de 10 de espesor. Los ocho bulones se cuentan como el más cargado. Fluencia del F-36 para una pieza de partida de 63 a 80 de espesor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{6\cdot8\cdot14\,867\cdot8}{\pi\cdot134\cdot10^2}=\boxed{135.6\,\mathrm{MPa}}\le0.9\cdot325=292.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, módulo elástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
+\chequeo{Alojamiento: resalte del rodamiento}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$135.53\,\mathrm{MPa}$}{$292.50\,\mathrm{MPa}$}{0.46}{\okbox}
+\pasoesq{Flexión del resalte}{El aro exterior empuja en Ø134 contra un resalte de 10 de espesor. Los ocho bulones se cuentan como el más cargado. Fluencia del F-36 para una pieza de partida de 63 a 80 de espesor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{6\cdot8\cdot14\,858\cdot8}{\pi\cdot134\cdot10^2}=\boxed{135.5\,\mathrm{MPa}}\le0.9\cdot325=292.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, módulo elástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
@@ -2601,8 +2675,8 @@ S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-44.69,45.47) -- (-39.90,45.47); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (-24.81,45.47) -- (-29.60,45.47);
 \node[anchor=east,black,inner sep=1.2pt] at (-45.34,45.47) {$t=10$};
 \end{tikzpicture}}
-\chequeo{Alojamiento: brida con la ranura del O-ring}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$210.11\,\mathrm{MPa}$}{$292.50\,\mathrm{MPa}$}{0.72}{\okbox}
-\pasoesq{Flexión de la brida bajo la ranura}{La ranura del O-ring mide 2.7 de profundidad y quedan $t_r=12-2.7=9.3$. La pared del alojamiento tira de la brida en su medio, $d_r=150$. La brida apoya contra la pared del cajón, como máximo, en el círculo de los bulones: brazo de 18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_r\,t_r^2}=\frac{4\cdot8\cdot14\,867\cdot18}{\pi\cdot150\cdot9.3^2}=\boxed{210.1\,\mathrm{MPa}}\le0.9\cdot325=292.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
+\chequeo{Alojamiento: brida con la ranura del O-ring}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$209.98\,\mathrm{MPa}$}{$292.50\,\mathrm{MPa}$}{0.72}{\okbox}
+\pasoesq{Flexión de la brida bajo la ranura}{La ranura del O-ring mide 2.7 de profundidad y quedan $t_r=12-2.7=9.3$. La pared del alojamiento tira de la brida en su medio, $d_r=150$. La brida apoya contra la pared del cajón, como máximo, en el círculo de los bulones: brazo de 18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_r\,t_r^2}=\frac{4\cdot8\cdot14\,858\cdot18}{\pi\cdot150\cdot9.3^2}=\boxed{210.0\,\mathrm{MPa}}\le0.9\cdot325=292.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
@@ -2625,8 +2699,8 @@ S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (-4.79,117.53) -- (0.00,117.53); \draw[thin,bad,-{Stealth[length=3.2pt,width=2.4pt]}] (14.09,117.53) -- (9.30,117.53);
 \node[anchor=west,bad,inner sep=1.2pt] at (14.74,117.53) {$t_r=9.3$};
 \end{tikzpicture}}
-\chequeo{Tapas: flexión por el apriete y el empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$210.33\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.68}{\okbox}
-\pasoesq{Flexión del aro de 12}{El rodamiento empuja la tapa en Ø134 y los bulones la toman en Ø186: brazo 26. Los ocho bulones se cuentan como el más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{4\cdot8\cdot14\,867\cdot26}{\pi\cdot130\cdot12^2}=\boxed{210.3\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
+\chequeo{Tapas: flexión por el apriete y el empuje}{RISA V28, Izquierda, pistones, combinación 97, rueda M508}{$210.20\,\mathrm{MPa}$}{$310.50\,\mathrm{MPa}$}{0.68}{\okbox}
+\pasoesq{Flexión del aro de 12}{El rodamiento empuja la tapa en Ø134 y los bulones la toman en Ø186: brazo 26. Los ocho bulones se cuentan como el más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{4\,(8\,T_{12})\,a}{\pi\,d_a\,t^2}=\frac{4\cdot8\cdot14\,858\cdot26}{\pi\cdot130\cdot12^2}=\boxed{210.2\,\mathrm{MPa}}\le0.9\cdot345=310.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1, módulo plástico}{\begin{tikzpicture}[x=0.04597cm,y=0.04597cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \draw[thick,black] (-19.05,80.00) -- (0.00,80.00) -- (0.00,138.00) -- (-19.05,138.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-42.90,52.00) -- (-42.90,80.00) -- (0.00,80.00) -- (0.00,111.00) -- (12.00,111.00) -- (12.00,70.00) -- (-27.60,70.00) -- (-27.60,64.00) -- (-29.60,64.00) -- (-29.60,55.00) -- (-39.90,55.00) -- (-39.90,52.00) -- cycle;
@@ -2648,17 +2722,21 @@ S=\frac{P}{A_t}=\boxed{25.5\,\mathrm{MPa}}\le\max\left(6900\left(\frac{0.39}{1.2
 \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (7.41,117.53) -- (12.20,117.53); \draw[thin,black,-{Stealth[length=3.2pt,width=2.4pt]}] (28.99,117.53) -- (24.20,117.53);
 \node[anchor=west,black,inner sep=1.2pt] at (29.64,117.53) {$t=12$};
 \end{tikzpicture}}
+\section{Exigencias de fabricación y montaje}
+Son condiciones de plano, de compra y de armado (Decisión interna D-CR60). El cálculo vale si se cumplen.
+\begin{itemize}\itemsep1pt
+\item \textbf{SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa:} Exigir certificado de material y dureza, e inspección del eje terminado: el $K_{sc}=1.0$ de la CMAA lo requiere.
+\item \textbf{Garganta de la rueda de 65 sobre barra de 57.15: juego total de 7.85:} Controlar la trocha al montar. La CMAA 4.13.4 recomienda 19 a 25\,mm para ruedas de puente.
+\item \textbf{Radio 1.5 en los cambios de diámetro y 1.0 a 1.1 en el fondo de los chaveteros del eje:} Acotar en el plano y controlar al recibir.
+\item \textbf{Diferencia de hasta $\pm0.10$\,mm entre los dos rodamientos, con la dilatación incluida. Al apretar el soporte a la pared, 8\,kN o más en cada rodamiento y 1\,kN de costado como máximo:} Medir y anotar la diferencia en el armado; rodar el carro unos metros antes de apretar.
+\item \textbf{Rozamiento de 0.15 para sacar la rueda:} Si no sale con los 4 M10, se calienta el cubo.
+\end{itemize}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR26 & Clase de servicio F de la CMAA 70 & Confirmar el régimen real; es la clase más exigente\\
-S-CR27 & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigir certificado de material y dureza, e inspección del eje terminado: el $K_{sc}=1.0$ de la CMAA lo requiere\\
 S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4. El chavetero termina a 5 del collar: Peterson, §5.2.5, da hasta 10\,\% más a torsión y nada a flexión, y el DCR sigue en 0.60\\
-S-CR30 & Garganta de la rueda de 65 sobre barra de 57.15: juego total de 7.85 & Controlar la trocha al montar. La CMAA 4.13.4 recomienda 19 a 25\,mm para ruedas de puente\\
-S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 a 1.1 en el fondo de los chaveteros del eje & Acotar en el plano y controlar al recibir\\
-S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\
-S-CR65 & Factor de forma a corte transversal igual al de flexión & Contrastar con el gráfico de corte transversal de Peterson\\
-S-CR67 & Diferencia de hasta $\pm0.10$\,mm entre los dos rodamientos, con la dilatación incluida. Al apretar el soporte a la pared, 8\,kN o más en cada rodamiento y 1\,kN de costado como máximo & Medir y anotar la diferencia en el armado; rodar el carro unos metros antes de apretar\\
-S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se calienta el cubo\\\bottomrule\end{tabularx}\end{center}
+S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Se verifica con el equilibrio de la pared; el reparto entre diafragma y cabecera sale de la estática\\
+S-CR65 & Factor de forma a corte transversal igual al de flexión & Contrastar con el gráfico de corte transversal de Peterson\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
 \item \textbf{Ciclos de fatiga:} $1.2\cdot10^6$ es la extensión al carro del valor del puente (D-CR18), a confirmar.
 \item \textbf{Anillo de retención de Ø80:} la compra pide una carga axial admisible de 11.2\,kN o más, con $\nu$ incluido.

@@ -23,7 +23,7 @@ def costado(e, x0=0., rayar=True, pared=False):
     if pared: e.rer(x0 - 9.6 - 19.05, -105, x0 - 9.6, 138, ang=-45)
     return e
 def plano_soporte():
-    e = E(14.6, -320, 730, 'plano soporte'); frente(e).eje((-200, 0), (200, 0)).eje((0, YN - 12), (0, 105))
+    e = E(13.9, -320, 730, 'plano soporte'); frente(e).eje((-200, 0), (200, 0)).eje((0, YN - 12), (0, 105))
     for x in PX: e.eje((x, YP + 14), (x, YN - 8))
     e.cota((-t.S_W, t.S_Y), (t.S_W, t.S_Y), '340', .4).cota((-t.S_W, YN), (-t.S_W, t.S_Y), f'{t.S_Y - YN:.1f}', .5).cota((XI, YN), (XD, YN), '270', -.45).cota((-BX, -BY), (BX, -BY), '280', -.3).cota((BX, -BY), (BX, BY), '110', -1.5)
     e.cota((t.S_W, 0), (t.S_W, t.S_Y), '85', -.45).cota((t.S_W, t.S_YW), (t.S_W, 0), '100', -.45).cota((XD, YN), (t.S_W, YN), '70', -.45, d=(1, 0))
