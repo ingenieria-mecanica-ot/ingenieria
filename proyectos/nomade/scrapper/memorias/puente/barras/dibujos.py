@@ -46,7 +46,7 @@ def esquinas(sec, f, ancho=5.0):
     n, my, mz = f[0] * 1e3 / sec['A'], abs(f[4]) * 1e6 / sec['Sy'], abs(f[5]) * 1e6 / sec['Sz']; b = 60; e = E(ancho, -125, 125, 'esquinas ' + sec.get('tipo', 'tubo'))
     if sec.get('tipo') == 'HEB': e.pol([(-b, 60), (b, 60), (b, 49), (3.25, 49), (3.25, -49), (b, -49), (b, -60), (-b, -60), (-b, -49), (-3.25, -49), (-3.25, 49), (-b, 49)], f='fill=black!12')
     else: e.rec(-b, -b, b, b, f='fill=black!12').rec(-b + 6, -b + 6, b - 6, b - 6, f='fill=white')
-    e.eje((-82, 0), (82, 0)).eje((0, -82), (0, 82)).tex(84, 0, '$y$', 'west').tex(0, 84, '$z$', 'south')
+    e.eje((-82, 0), (82, 0)).eje((0, -82), (0, 82)).tex(84, 0, '$z$', 'west').tex(0, 84, '$y$', 'south')
     s = 1 if n >= 0 else -1; q = [(sx, sy, n + s * (sx * my + sy * mz)) for sx in (1, -1) for sy in (1, -1)]; m = max(q, key=lambda v: abs(v[2]))
     for sx, sy, v in q:
         c = R if (sx, sy, v) == m else N; e.cir(sx * b, sy * b, 2.5, f=f'fill={c}', c=c)
@@ -84,4 +84,6 @@ def cuerpo_libre(q, ancho=8.6):
         e.tex(x + s * .12 * u, .36 * u, f'${abs(M):.2f}$ kN·m', 'south ' + ('east' if s < 0 else 'west'), R)
         a = (-60, 60) if s > 0 else (120, 240); e.mom(x, 0, .34 * u, *(a if M > 0 else a[::-1]))
     e.cota((0, -h), (q['xn'], -h), f"{q['xn']:.0f}", -1.25).cota((q['xn'], -h), (q['xw'], -h), f"{q['xw'] - q['xn']:.0f}", -1.25).cota((q['xw'], -h), (L, -h), f"{L - q['xw']:.0f}", -1.25)
+    for i in range(9): e.fle((L * (i + .5) / 9, h + .26 * u), (L * (i + .5) / 9, h + .03 * u), c=Z, e='very thin')
+    e.linea((0, h + .26 * u), (L, h + .26 * u), e='very thin', c=Z).tex(L * .2, h + .28 * u, f"$w={q['w']:.2f}$ kN/m", 'south', Z)
     return '% esq:dcl\n' + e.out()

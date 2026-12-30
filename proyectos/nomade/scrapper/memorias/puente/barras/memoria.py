@@ -21,6 +21,7 @@ PHI = 0.90
 RD = D['rueda']                                                     # reacción de rueda sobre el riel
 R2 = 235 * 6.5 * 2.5 * 23 / 1e3; R3 = .40 * 6.5 ** 2 * (200e3 * 235 * 11 / 6.5) ** .5 / 1e3
 DB, AL = D['doble'], D['alabeo']
+FJ = json.load(open(AQUI / 'fatiga.json'))
 LB = (74 / 6.5) / (AL['Lmax'] / 120); assert LB <= 1.7 and AL['Mz'] < 235 * 144e3 / 1e6
 R4 = 6.6e6 * 6.5 ** 3 * 11 / 74 ** 2 * .4 * LB ** 3 / 1e3           # J10-7 con αs·Mr < My
 
@@ -57,7 +58,8 @@ d.portada([('Riel HEB 120, compresión y flexión (AISC H1)', G['U'], G['U'] >= 
            ('Tubos, axil, flexión, corte y torsión (AISC H1, H3)', Utub['U'], False),
            ('Corte y torsión, todas las barras (AISC G, H3)', Uv, False),
            ('Alma del riel bajo la rueda (AISC J10.2)', RD['R'] / R2, G['U'] < RD['R'] / R2),
-           ('Control ISO 5049-1 §5.3, todas las barras', Uiso, False)],
+           ('Control ISO 5049-1 §5.3, todas las barras', Uiso, False),
+           ('Control ISO 5049-1 §7, fatiga (no rige; ver Propuestas)', max(r['iso']['U'] for r in FJ.values()), False)],
           'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
           'RISA-3D V28, siete posiciones del carro, contrapeso 35~kN',
           'Modelo estructural V28', 'memorias/puente/barras/calc.py',
@@ -84,8 +86,8 @@ Se verifican a resistencia todas las barras del reticulado del puente recuperado
 d.add(r"""
 \section{Normas y criterios de cálculo}
 """ + tabla('Norma & Cláusulas & Uso', [
-    'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4 & Rige: resistencia de las barras (LRFD)',
-    'ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\\nu$; control por tensión de comparación',
+    'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4; apéndice 3 & Rige: resistencia (LRFD) y fatiga de las barras',
+    'ISO 5049-1:1994 & §5.3; §7 & Combinaciones y coeficiente $\\nu$; control por tensión de comparación',
     'IRAM-IAS U 500-2592 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; perfiles F-24'],
     '@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
@@ -131,7 +133,7 @@ El puente tiene 20,5~m de luz y 1,95~m entre ejes de cordones, en dos mitades un
 \begin{itemize}[nosep]
 \item Tubos con costura TE-20 (IRAM-IAS U 500-2592): $F_y = 220$~MPa, $F_u = 310$~MPa. \hfill\textit{Decisión interna D-119}
 \item Riel HEB 120, F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
-\item Propiedades del HEB 120 para el control ISO: $A$ = """ + fm(B.HEB120['A'], 0) + r"""~mm². \hfill\textit{Supuesto S-047}
+\item Propiedades del HEB 120 para corte, alabeo, fatiga y control ISO: $A$ = """ + fm(B.HEB120['A'], 0) + r"""~mm². \hfill\textit{Supuesto S-047}
 \end{itemize}
 """)
 
@@ -198,10 +200,10 @@ d.add(r"\needspace{16\baselineskip}\subsection{Barras verificadas sobre las curv
       r"\end{minipage}\caption{Izquierda: pandeo de los tubos comprimidos (AISC 360-22 E3). Derecha: interacción de axil y flexión (H1.1); bajo la línea, verifica; se numeran los tres grupos más exigidos.}\end{figure}" + '\n')
 
 # ------------------------------------------------------------------ 8 verificaciones
-d.add(r"\needspace{45\baselineskip}\section{Verificaciones por grupo de barras}" + '\n')
+d.add(r"\needspace{30\baselineskip}\section{Verificaciones por grupo de barras}" + '\n')
 for s in ORDEN:
     r = RES[s]['U']; sh = B.SHAPE[s]; N, Vy, Vz, T, My, Mz = r['f']
-    d.add(r'\needspace{17\baselineskip}\subsection{' + B.NOMBRE[s] + '}\n' + chequeo('Interacción de esfuerzos', comb(r), f"$N$ = {fm(N, 1)}~kN", f"$P_c$ = {fm(r['Pc'], 0)}~kN", r['U']))
+    d.add(('' if s == ORDEN[0] else r'\needspace{17\baselineskip}') + r'\subsection{' + B.NOMBRE[s] + '}\n' + chequeo('Interacción de esfuerzos', comb(r), f"$N$ = {fm(N, 1)}~kN", f"$P_c$ = {fm(r['Pc'], 0)}~kN", r['U']))
     ajuste = f" El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación {fm(r['escala'], 3)}." if r['escala'] > 1.0005 else ''
     esc_ = rf"\cdot{fm(r['escala'], 3)}" if r['escala'] > 1.0005 else ''
     d.add(paso('Esfuerzos en la barra', al(rf"N &= {fm(N, 1)}\kN,\qquad T = {fm(T, 2)}\kNm", rf"M_y &= {fm(My, 2)}\kNm,\qquad M_z = {fm(Mz, 2)}\kNm"), 'Modelo estructural',
@@ -210,7 +212,7 @@ for s in ORDEN:
         q = equilibrio(r)
         d.add(r"\begin{figure}[H]\centering " + DB_.cuerpo_libre(q) + r"\caption{Cuerpo libre del tramo del riel, visto de costado: axil en las puntas, montante en el nudo intermedio y rueda del carro. Cotas en mm.}\end{figure}" + '\n' +
               paso('Equilibrio vertical', al(r"\sum F &= F_1+F_5+R_n-P-w\,L", rf"&= {fm(q['F1'], 1)}+{fm(q['F5'], 1)}+{fm(q['R'], 1)}-{fm(q['P'], 1)}-{fm(q['w'], 2)}\cdot{fm(q['L'] / 1e3, 2)} = {fm(abs(q['dF']), 1)}\kN"),
-                   'Estática', 'Las fuerzas salen de los saltos de corte entre las secciones que informa el modelo; $w$ es el peso propio $\\times\\nu$ en kN/m. El equilibrio de momentos ubica la rueda.'))
+                   'Estática', 'Las fuerzas salen de los saltos de corte entre las secciones que informa el modelo; $w$ es la carga repartida del tramo en el modelo, $\\times\\nu$, en kN/m. El equilibrio de momentos ubica la rueda.'))
     H1 = r"\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right)" if r['p'] >= .2 else r"\frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}"
     nH1 = (f"{fm(r['p'], 3)}+\\tfrac89\\cdot{fm(r['m'], 3)}" if r['p'] >= .2 else f"\\tfrac12\\cdot{fm(r['p'], 3)}+{fm(r['m'], 3)}")
     fin = rf"n &= \frac{{\nu}}{{U\,\phi}} = \frac{{{fm(B.NU[r['caso']], 2)}}}{{{fm(r['U'], 3)}\cdot0{{,}}90}} = {fm(B.NU[r['caso']]/(r['U']*PHI), 2)}"
@@ -286,7 +288,7 @@ for s in ('1_Larguero HEB120', '1_Larguero C120'):
     r = ISO[s]; sec = B.SEC[B.SHAPE[s]]; f = r['f']; c_, rad, _ = principales(r['sig'], r['tau'])
     d.add(r"\needspace{26\baselineskip}\subsection{Tensiones en la esquina: " + B.NOMBRE[s] + '}\n' + comb(r) + '.\n' + paso('Tensión normal en la esquina', al(
         rf"\sigma &= \frac{{{fm(abs(f[0]), 1)}\cdot10^3}}{{{fm(sec['A'], 0)}}}+\frac{{{fm(abs(f[4]), 2)}\cdot10^6}}{{{fm(sec['Sy'], 0)}}}+\frac{{{fm(abs(f[5]), 2)}\cdot10^6}}{{{fm(sec['Sz'], 0)}}}",
-        rf"&= \boxed{{{fm(r['sig'], 1)}\MPa}}"), 'ISO 5049-1 §5.3', 'Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva.', DB_.esquinas(sec, f)) +
+        rf"&= \boxed{{{fm(r['sig'], 1)}\MPa}}"), 'ISO 5049-1 §5.3', 'Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva; la cuenta usa el valor absoluto.', DB_.esquinas(sec, f)) +
         paso('Tensiones principales', al(rf"\sigma_{{1,2}} &= \frac{{\sigma}}{{2}}\pm\sqrt{{\left(\frac{{\sigma}}{{2}}\right)^2+\tau^2}}".replace('_{1,2}', '_1,\\,\\sigma_2'),
         rf"\tau &= {fm(r['tau'], 1)}\MPa,\qquad \sigma_1 = {fm(c_ + rad, 1)}\MPa,\qquad \sigma_2 = {fm(c_ - rad, 1)}\MPa", rf"\sigma_{{cp}} &= \sqrt{{\sigma^2+3\tau^2}} = \boxed{{{fm(r['scp'], 1)}\MPa}} \;<\; F_y = {fm(sec['Fy'], 0)}\MPa"),
         'ISO 5049-1 §5.3; círculo de Mohr', 'Se toma junto a la tensión normal máxima la tangencial máxima de la barra, del lado seguro.', mohr(r['sig'], r['tau'], ancho=4.8)))
@@ -320,19 +322,19 @@ d.add(r"\section{Comparación con el verificador del modelo}" + tabla(
 # ------------------------------------------------------------------ 11 cierre
 d.add(r"\section{Conclusiones, supuestos y pendientes}\label{sec:sup}" + rf"""
 \begin{{itemize}}[nosep]
-\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = {fm(RD['R']/R2, 2)} en el alma bajo la rueda, en el extremo de un tramo (J10.2), y {fm(G['U'], 2)} como barra comprimida y flexionada (H1).
+\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = {fm(RD['R']/R2, 2)} en el alma bajo la rueda, comparada con la resistencia de extremo (J10.2), y {fm(G['U'], 2)} como barra comprimida y flexionada (H1).
 \item El tubo más exigido es el del grupo «{B.NOMBRE[next(s for s in RES if RES[s]['U'] is Utub)]}»: $U$ = {fm(Utub['U'], 2)}.
-\item El control ISO 5049-1 queda en {fm(Uiso, 2)} como máximo.
+\item El control ISO 5049-1 queda en {fm(Uiso, 2)} a resistencia (§5.3) y en {fm(max(r['iso']['U'] for r in FJ.values()), 2)} a fatiga (§7); el segundo pasa de 1 y se trata en la sección \ref{{sec:prop}}.
 \item Pendiente: verificación a fatiga de las barras.
 \end{{itemize}}
 """ + tabla('ID & Supuesto & Valor & Estado', [
     'S-046 & Radios de las esquinas de los tubos & exterior $2\\,t_d$, interior $t_d$ & a verificar',
-    'S-047 & Propiedades del HEB 120 (control ISO) & tabla del perfil & a verificar',
+    'S-047 & Propiedades del HEB 120 (corte, alabeo, fatiga y control ISO) & tabla del perfil & a verificar',
     'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & a verificar'],
     '@{}lp{6.0cm}p{5.2cm}l@{}', 'Supuestos abiertos.') + r"""
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials}. IRAM-IAS U 500-2592:2005 y U 500-42:2000.
 """)
-FJ = {m: r for m, r in json.load(open(AQUI / 'fatiga.json')).items()}; tipo = lambda m: dd['M'][m][2]
+tipo = lambda m: dd['M'][m][2]
 fil = []
 for s in ORDEN:
     q = {m: r for m, r in FJ.items() if tipo(m) == s}; x = {m: r['iso']['U'] for m, r in q.items() if r['iso']['U'] > 1}
@@ -341,6 +343,11 @@ if fil:
     d.add(r"\section{Propuestas}\label{sec:prop}" + r"""
 La fatiga verifica por AISC 360-22, que rige. El control con ISO 5049-1 pasa de 1 en estas barras. \hfill\textit{Decisiones internas D-122 y D-151}
 """ + tabla('Grupo & Barras & Uso AISC del grupo & Mayor uso ISO', fil, r'@{}p{4.6cm}p{5.0cm}cc@{}', 'Barras con el control ISO a fatiga por encima de 1.') + r"""
-\textbf{Recomendación.} Mantener los perfiles. Bajar el control de 1 pide un perfil mayor en todo el cordón, y el exceso está en un control que no rige.
+Alternativas para bajar el control de 1:
+\begin{enumerate}[nosep]
+\item Perfil mayor en los tramos indicados: el área y los módulos resistentes tienen que crecer """ + fm(100 * (max(r['iso']['U'] for r in FJ.values()) - 1), 0) + r"""\,\% en el riel. Obliga a cambiar todo el cordón superior y sus uniones.
+\item Mantener los perfiles. El control se hizo con la clase B de la ISO, del lado seguro para $1{,}05\cdot10^5$ ciclos.
+\end{enumerate}
+\textbf{Recomendación.} La segunda: el exceso está en un control que no rige, y soldar refuerzos al riel agregaría detalles de fatiga peores que el actual.
 """)
 d.compilar(AQUI / 'salida', 'memoria-puente-barras')

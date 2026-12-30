@@ -274,6 +274,7 @@ Tubos, axil, flexión, corte y torsión (AISC H1, H3) & 0.69 & \cumple\\
 Corte y torsión, todas las barras (AISC G, H3) & 0.70 & \cumple\\
 \textbf{Alma del riel bajo la rueda (AISC J10.2)} & 0.81 & \cumple\\
 Control ISO 5049-1 §5.3, todas las barras & 0.81 & \cumple\\
+Control ISO 5049-1 §7, fatiga (no rige; ver Propuestas) & 1.15 & \nocumple\\
 Fatiga (AISC 360-22, ap.~3): Riel HEB 120 (cordón superior), metal base & 0.80 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -313,8 +314,8 @@ Se verifican a resistencia y a fatiga todas las barras del reticulado del puente
 \caption{Normas aplicadas.}
 \begin{tabular}{@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
-ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4 & Rige: resistencia de las barras (LRFD)\\
-ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\nu$; control por tensión de comparación\\
+ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4; apéndice 3 & Rige: resistencia (LRFD) y fatiga de las barras\\
+ISO 5049-1:1994 & §5.3; §7 & Combinaciones y coeficiente $\nu$; control por tensión de comparación\\
 IRAM-IAS U 500-2592 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; perfiles F-24\\
 \bottomrule\end{tabular}\end{table}
 
@@ -432,7 +433,7 @@ Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$\\\midrule
 \begin{itemize}[nosep]
 \item Tubos con costura TE-20 (IRAM-IAS U 500-2592): $F_y = 220$~MPa, $F_u = 310$~MPa. \hfill\textit{Decisión interna D-119}
 \item Riel HEB 120, F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
-\item Propiedades del HEB 120 para el control ISO: $A$ = 3\,400~mm². \hfill\textit{Supuesto S-047}
+\item Propiedades del HEB 120 para corte, alabeo, fatiga y control ISO: $A$ = 3\,400~mm². \hfill\textit{Supuesto S-047}
 \end{itemize}
 \section{Nomenclatura}\begin{table}[H]\centering\footnotesize
 \begin{tabular}{@{}p{2.7cm}p{7.0cm}p{2.2cm}p{3.2cm}@{}}\toprule
@@ -576,8 +577,8 @@ Cada punto es el caso más exigido de un grupo: 1, Riel HEB 120 (cordón superio
 \fill[bad] (0.33,0.19) circle (0.05);
 \fill[bad] (0.20,0.30) circle (0.05);
 \end{tikzpicture}\end{minipage}\caption{Izquierda: pandeo de los tubos comprimidos (AISC 360-22 E3). Derecha: interacción de axil y flexión (H1.1); bajo la línea, verifica; se numeran los tres grupos más exigidos.}\end{figure}
-\needspace{45\baselineskip}\section{Verificaciones por grupo de barras}
-\needspace{17\baselineskip}\subsection{Riel HEB 120 (cordón superior)}
+\needspace{30\baselineskip}\section{Verificaciones por grupo de barras}
+\subsection{Riel HEB 120 (cordón superior)}
 \chequeo{Interacción de esfuerzos}{M428 · LC 13 (I) · RD-CI}{$N$ = 256.7~kN}{$P_c$ = 560~kN}{0.80}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 2\,050~mm. El modelo informa cinco secciones por barra; se verifica la 4, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 256.7\kN,\qquad T = 0.00\kNm\\[2pt]
 M_y &= -0.16\kNm,\qquad M_z = -11.21\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
@@ -639,8 +640,19 @@ M_y &= -0.16\kNm,\qquad M_z = -11.21\kNm\end{aligned}$\par\vspace{2pt}}{Modelo e
 \draw[very thin,black!65] (1599.99,-78.95) -- (1599.99,-627.20) (2050.00,-78.95) -- (2050.00,-627.20);
 \draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (1599.99,-605.27) -- (2050.00,-605.27);
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (1825.00,-592.12) {450};
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (113.89,171.06) -- (113.89,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (341.67,171.06) -- (341.67,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (569.44,171.06) -- (569.44,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (797.22,171.06) -- (797.22,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1025.00,171.06) -- (1025.00,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1252.78,171.06) -- (1252.78,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1480.56,171.06) -- (1480.56,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1708.33,171.06) -- (1708.33,70.18);
+\draw[very thin,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1936.11,171.06) -- (1936.11,70.18);
+\draw[very thin,blue!75!black] (0.00,171.06) -- (2050.00,171.06);
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (410.00,179.83) {$w=0.74$ kN/m};
 \end{tikzpicture}\caption{Cuerpo libre del tramo del riel, visto de costado: axil en las puntas, montante en el nudo intermedio y rueda del carro. Cotas en mm.}\end{figure}
-\paso{Equilibrio vertical}{Las fuerzas salen de los saltos de corte entre las secciones que informa el modelo; $w$ es el peso propio $\times\nu$ en kN/m. El equilibrio de momentos ubica la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum F &= F_1+F_5+R_n-P-w\,L\\[2pt]
+\paso{Equilibrio vertical}{Las fuerzas salen de los saltos de corte entre las secciones que informa el modelo; $w$ es la carga repartida del tramo en el modelo, $\times\nu$, en kN/m. El equilibrio de momentos ubica la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum F &= F_1+F_5+R_n-P-w\,L\\[2pt]
 &= -0.6+43.7+26.8-68.4-0.74\cdot2.05 = 0.0\kN\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Capacidades del modelo}{Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 235~MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 560.2\kN,\qquad M_{cy} = 16.97\kNm,\qquad M_{cz} = 33.73\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (verificador AISC 360-22, con $\phi$)}
 \paso{Interacción}{Riel en compresión y flexión en los dos planos. El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.054.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{256.7}{560.2} = 0.458,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.16}{16.97}+\frac{11.21}{33.73} = 0.342\\[2pt]
@@ -1068,14 +1080,14 @@ Salientes 50×50 & M477 · LC 14 (I) · IZQ & 22 & 0 & 22 & 220 & 0.10 & 14.76 &
 \bottomrule\end{tabular}\end{table}
 \needspace{26\baselineskip}\subsection{Tensiones en la esquina: Riel HEB 120 (cordón superior)}
 M644 · LC 12 (I) · RI-CD.
-\pasoesq{Tensión normal en la esquina}{Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{303.9\cdot10^3}{3\,400}+\frac{0.31\cdot10^6}{52\,900}+\frac{2.27\cdot10^6}{144\,000}\\[2pt]
+\pasoesq{Tensión normal en la esquina}{Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva; la cuenta usa el valor absoluto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{303.9\cdot10^3}{3\,400}+\frac{0.31\cdot10^6}{52\,900}+\frac{2.27\cdot10^6}{144\,000}\\[2pt]
 &= \boxed{111.0\MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}{% esq:tensiones
 \begin{tikzpicture}[x=0.02000cm,y=0.02000cm,font=\scriptsize]
 \draw[thick,black,fill=black!12] (-60.00,60.00) -- (60.00,60.00) -- (60.00,49.00) -- (3.25,49.00) -- (3.25,-49.00) -- (60.00,-49.00) -- (60.00,-60.00) -- (-60.00,-60.00) -- (-60.00,-49.00) -- (-3.25,-49.00) -- (-3.25,49.00) -- (-60.00,49.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-82.00,0.00) -- (82.00,0.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-82.00) -- (0.00,82.00);
-\node[anchor=west,black,inner sep=1.2pt,rotulo] at (84.00,0.00) {$y$};
-\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,84.00) {$z$};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (84.00,0.00) {$z$};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,84.00) {$y$};
 \draw[thick,bad,fill=bad] (60.00,60.00) circle (2.50);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (66.00,65.00) {$111$};
 \draw[thick,black,fill=black] (60.00,-60.00) circle (2.50);
@@ -1105,15 +1117,15 @@ M644 · LC 12 (I) · RI-CD.
 \end{tikzpicture}}
 \needspace{26\baselineskip}\subsection{Tensiones en la esquina: Cordón inferior 120×120}
 M640 · LC 8 (I) · RI-CD.
-\pasoesq{Tensión normal en la esquina}{Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{320.1\cdot10^3}{2\,611}+\frac{0.20\cdot10^6}{92\,702}+\frac{1.58\cdot10^6}{92\,702}\\[2pt]
+\pasoesq{Tensión normal en la esquina}{Los dos momentos se suman en una sola de las cuatro esquinas. El esquema da la tensión en cada una, en MPa, con la compresión positiva; la cuenta usa el valor absoluto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{320.1\cdot10^3}{2\,611}+\frac{0.20\cdot10^6}{92\,702}+\frac{1.58\cdot10^6}{92\,702}\\[2pt]
 &= \boxed{141.8\MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}{% esq:tensiones
 \begin{tikzpicture}[x=0.02000cm,y=0.02000cm,font=\scriptsize]
 \draw[thick,black,fill=black!12] (-60.00,-60.00) -- (60.00,-60.00) -- (60.00,60.00) -- (-60.00,60.00) -- cycle;
 \draw[thick,black,fill=white] (-54.00,-54.00) -- (54.00,-54.00) -- (54.00,54.00) -- (-54.00,54.00) -- cycle;
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-82.00,0.00) -- (82.00,0.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-82.00) -- (0.00,82.00);
-\node[anchor=west,black,inner sep=1.2pt,rotulo] at (84.00,0.00) {$y$};
-\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,84.00) {$z$};
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (84.00,0.00) {$z$};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,84.00) {$y$};
 \draw[thick,bad,fill=bad] (60.00,60.00) circle (2.50);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (66.00,65.00) {$-142$};
 \draw[thick,black,fill=black] (60.00,-60.00) circle (2.50);
@@ -1215,24 +1227,24 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control, el mayor del grupo.}
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Riel HEB 120 (cordón superior), metal base} & 4.1 o 7.1 & E & 54 & 17 & $1.2\cdot10^6$ & 67 & 0.80 & 1.02\\
+\textbf{Riel HEB 120 (cordón superior), metal base} & 4.1 o 7.1 & E & 54 & 17 & $1.2\cdot10^6$ & 67 & 0.80 & 1.15\\
 Diagonales Pratt 80×80, metal base & 4.1 o 7.1 & E & 32 & 9 & $1.2\cdot10^6$ & 67 & 0.47 & 0.61\\
 Cruces horizontales 50×50, metal base & 4.1 o 7.1 & E & 31 & 8 & $1.2\cdot10^6$ & 67 & 0.46 & 0.60\\
 Montantes 50×50, metal base & 4.1 o 7.1 & E & 66 & 9 & $1.05\cdot10^5$ & 152 & 0.43 & 0.85\\
 Refuerzo de extremo 80×80, metal base & 4.1 o 7.1 & E & 29 & 8 & $1.2\cdot10^6$ & 67 & 0.43 & 0.54\\
 Cordón inferior 120×120, metal base & 4.1 o 7.1 & E & 60 & 8 & $1.05\cdot10^5$ & 152 & 0.39 & 1.02\\
 Columnas 80×80, metal base & 4.1 o 7.1 & E & 21 & 6 & $1.2\cdot10^6$ & 67 & 0.31 & 0.40\\
-Transversales 80×80, metal base & 4.1 o 7.1 & E & 19 & 10 & $1.2\cdot10^6$ & 67 & 0.28 & 0.44\\
+Transversales 80×80, metal base & 4.1 o 7.1 & E & 19 & 10 & $1.2\cdot10^6$ & 67 & 0.28 & 0.49\\
 Columnas 50×50, metal base & 4.1 o 7.1 & E & 19 & 5 & $1.2\cdot10^6$ & 67 & 0.28 & 0.35\\
 Cruces verticales 80×80, metal base & 4.1 o 7.1 & E & 15 & 4 & $1.2\cdot10^6$ & 67 & 0.23 & 0.29\\
 Salientes 50×50, metal base & 4.1 o 7.1 & E & 10 & 3 & $1.2\cdot10^6$ & 67 & 0.15 & 0.19\\
 \bottomrule\end{tabular}\end{table}
-\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.651 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.672 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Riel HEB 120 (cordón superior), metal base}{barra M436}{$53.5\MPa$}{$67.3\MPa$}{0.80}{\okbox}
-\paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango (tracción positiva).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
+\paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango. La tensión es positiva a tracción; $N$ es positivo a compresión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
 f_{máx} &= \frac{1}{1.5}\left(-\frac{108\,917}{3\,400} + \frac{0.008\cdot10^6}{52\,900} - \frac{0.388\cdot10^6}{144\,000}\right) = -23.1\MPa\\[2pt]
 f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{52\,900} - \frac{3.324\cdot10^6}{144\,000}\right) = -76.6\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural}
 \paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 53.5\MPa,\quad f_{SR,quieto} = 17.3\MPa = 0.32\,f_{SR}\ \Rightarrow\ n_{SR} = 1.2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
@@ -1258,9 +1270,9 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{
 \paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.30,\quad \sigma_D = 75.4\MPa,\quad U_{ISO} = \frac{76.6}{75.4} = 1.02\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \section{Conclusiones, supuestos y pendientes}\label{sec:sup}
 \begin{itemize}[nosep]
-\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = 0.81 en el alma bajo la rueda, en el extremo de un tramo (J10.2), y 0.80 como barra comprimida y flexionada (H1).
+\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = 0.81 en el alma bajo la rueda, comparada con la resistencia de extremo (J10.2), y 0.80 como barra comprimida y flexionada (H1).
 \item El tubo más exigido es el del grupo «Cordón inferior 120×120»: $U$ = 0.69.
-\item El control ISO 5049-1 queda en 0.81 como máximo.
+\item El control ISO 5049-1 queda en 0.81 a resistencia (§5.3) y en 1.15 a fatiga (§7); el segundo pasa de 1 y se trata en la sección \ref{sec:prop}.
 \item A fatiga, el uso mayor es 0.80 (Riel HEB 120 (cordón superior), metal base).
 \end{itemize}
 \begin{table}[H]\centering\small
@@ -1268,7 +1280,7 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{
 \begin{tabular}{@{}lp{6.0cm}p{5.2cm}l@{}}\toprule
 ID & Supuesto & Valor & Estado\\\midrule
 S-046 & Radios de las esquinas de los tubos & exterior $2\,t_d$, interior $t_d$ & a verificar\\
-S-047 & Propiedades del HEB 120 (control ISO) & tabla del perfil & a verificar\\
+S-047 & Propiedades del HEB 120 (corte, alabeo, fatiga y control ISO) & tabla del perfil & a verificar\\
 S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
@@ -1283,6 +1295,11 @@ Riel HEB 120 (cordón superior) & M427, M428, M431, M432, M436, M442 & 0.80 & 1.
 Cordón inferior 120×120 & M639, M640 & 0.39 & 1.02\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Recomendación.} Mantener los perfiles. Bajar el control de 1 pide un perfil mayor en todo el cordón, y el exceso está en un control que no rige.
+Alternativas para bajar el control de 1:
+\begin{enumerate}[nosep]
+\item Perfil mayor en los tramos indicados: el área y los módulos resistentes tienen que crecer 15\,\% en el riel. Obliga a cambiar todo el cordón superior y sus uniones.
+\item Mantener los perfiles. El control se hizo con la clase B de la ISO, del lado seguro para $1.05\cdot10^5$ ciclos.
+\end{enumerate}
+\textbf{Recomendación.} La segunda: el exceso está en un control que no rige, y soldar refuerzos al riel agregaría detalles de fatiga peores que el actual.
 
 \end{document}

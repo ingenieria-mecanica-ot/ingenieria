@@ -52,7 +52,8 @@ def datos(nombre):
         out = {}
         for r in json.loads((AQUI / 'barras/fatiga.json').read_text()).values():
             k = B.NOMBRE[r['set']] + ', metal base'
-            if r['U'] > out.get(k, dict(U=-1))['U']: out[k] = r
+            z = out.get(k); g = dict(pico=max(r.get('pico', 0), z['pico'] if z else 0), iso_max=max(r['iso']['U'], z['iso_max'] if z else 0))
+            out[k] = {**(r if not z or r['U'] > z['U'] else z), **g}      # pico e ISO: los mayores del grupo, no los de la barra que gobierna por AISC
         return out
 
 
@@ -100,7 +101,7 @@ def _tension(r, fm):
             N, My, Mz = q['dat']; base = -N * 1e3 / s['A'] / 1.5; sg = [1, 1]; mejor = min(((abs(base + a * My * 1e6 / s['Sy'] / 1.5 + b * Mz * 1e6 / s['Sz'] / 1.5 - v(q)), a, b) for a in (1, -1) for b in (1, -1)))
             a, b = ('+' if mejor[1] * My >= 0 else '-'), ('+' if mejor[2] * Mz >= 0 else '-')
             return rf"f_{{{nm}}} &= \frac{{1}}{{1{{,}}5}}\left({'-' if N >= 0 else ''}\frac{{{fm(abs(N) * 1e3, 0)}}}{{{fm(s['A'], 0)}}} {a} \frac{{{fm(abs(My), 3)}\cdot10^6}}{{{fm(s['Sy'], 0)}}} {b} \frac{{{fm(abs(Mz), 3)}\cdot10^6}}{{{fm(s['Sz'], 0)}}}\right) = {fm(v(q), 1)}\MPa"
-        return ('Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango (tracción positiva).', [r"f &= \frac{1}{\nu}\left(\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)", ln('máx', hi), ln('mín', lo)], 'AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural')
+        return ('Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango. La tensión es positiva a tracción; $N$ es positivo a compresión.', [r"f &= \frac{1}{\nu}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)", ln('máx', hi), ln('mín', lo)], 'AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural')
     if d and len(hi['dat']) == 5:
         def ln(nm, q):
             N, Mi, Mo, b, t = q['dat']; x = (-N * 1e3 / (b * t), Mi * 1e6 / (t * b ** 2 / 6), Mo * 1e6 / (b * t ** 2 / 6)); m = min(((abs((x[0] + i * x[1] + j * x[2]) / 1.5 - v(q)), i, j) for i in (1, -1) for j in (1, -1)))
@@ -160,8 +161,8 @@ def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
         r'$w$, $t_p$ & mm & Cateto del filete y espesor de la chapa & Norma, CAD', r'$\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7'], '@{}llp{6.6cm}p{4.6cm}@{}', 'Símbolos de la verificación a fatiga.', size='footnotesize')
     s += _curvas(R, fm)
     s += tabla(r"Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO", [
-        f"{'\\textbf{' + k + '}' if i == 0 else k} & {_caso(k, r)} & {_cat(r['cat'])} & {fm(r['dS'], 0)} & {fm(r['dQ'], 0)} & ${_n(r, fm)}$ & {fm(r['FSR'], 0)} & {fm(r['U'], 2)} & {fm(r['iso']['U'], 2) if r.get('iso') else '---'}" for i, (k, r) in enumerate(L)],
-        '@{}p{5.6cm}ccrrrrcc@{}', 'Resumen de fatiga (MPa). \\emph{Quieto}: rango con el carro en una misma posición. \\emph{ISO}: uso del control.', size='footnotesize')
+        f"{'\\textbf{' + k + '}' if i == 0 else k} & {_caso(k, r)} & {_cat(r['cat'])} & {fm(r['dS'], 0)} & {fm(r['dQ'], 0)} & ${_n(r, fm)}$ & {fm(r['FSR'], 0)} & {fm(r['U'], 2)} & {fm(r.get('iso_max', r['iso']['U']), 2) if r.get('iso') else '---'}" for i, (k, r) in enumerate(L)],
+        '@{}p{5.6cm}ccrrrrcc@{}', 'Resumen de fatiga (MPa). \\emph{Quieto}: rango con el carro en una misma posición. \\emph{ISO}: uso del control' + (', el mayor del grupo' if any('iso_max' in r for r in R.values()) else '') + '.', size='footnotesize')
     p = max((r.get('pico', 0) for r in R.values()), default=0)
     if p: s += al(rf"\frac{{|f|_{{máx}}}}{{0{{,}}66\,F_y}} &= {fm(p, 3)} {'\\le' if p <= 1 else '>'} 1") + r"\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par" + '\n'
     if ctl: s += r"Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Decisión interna D-133}\par" + '\n'

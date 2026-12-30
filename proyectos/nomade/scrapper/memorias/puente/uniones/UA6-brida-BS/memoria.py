@@ -318,7 +318,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
     d.add(chequeo('B5 · Bulón pretensado (ISO 5049-1, control)', comb(r), f"{kN(r['v']/nu)} kN", f"{kN(r['Ta'])} kN", r['dcr']))
     d.add(paso('Tracción adicional admisible', al(rf"\frac{{l_g}}{{d}} &= \frac{{16{{,}}7}}{{20}} = 0{{,}}84 \Rightarrow \varphi = 0{{,}}43",
                                                   rf"N_a &= \frac{{0{{,}}12\,R_{{p0,2}}\,A_s}}{{\nu_a\,\varphi}} = \frac{{0{{,}}12\cdot900\cdot245}}{{{fm(nu,2)}\cdot0{{,}}43}} = \boxed{{{kN(r['Na'])}\kN}}"),
-               'ISO 5049-1 §6.3.2, t.15', 'Entre $l_g/d = 0{,}5$ (0,43) y 1 (0,42) se toma 0,43, del lado seguro.', fig=G_.bulon(max(r['t'], 1) / nu, lg=True, nom='bulon lg')))
+               'ISO 5049-1 §6.3.2, t.15', 'Entre $l_g/d = 0{,}5$ (0,43) y 1 (0,42) se toma 0.43, del lado seguro.', fig=G_.bulon(max(r['t'], 1) / nu, lg=True, nom='bulon lg')))
     d.add(paso('Corte admisible', al(rf"T_a &= \frac{{(F_p - N_a)\,\mu\,n}}{{\nu_T}} = \frac{{({fm(155,1)} - {kN(r['Na'])})\cdot0{{,}}30}}{{{fm({'I':1.4,'II':1.25,'III':1.1}[r['caso']],2)}}} = \boxed{{{kN(r['Ta'])}\kN}}",
                                       rf"U &= \max\left(\frac{{v/\nu}}{{T_a}};\ \frac{{t/\nu}}{{N_a}}\right) = \max({fm(r['u1'],3)};\ {fm(r['u2'],3)}) = \boxed{{{fm(r['dcr'],3)}}},\quad n = \nu/U = {fm(nu/r['dcr'],1)}"),
                'ISO 5049-1 §6.3.1, t.12, t.13', 'Fuerza de servicio por bulón contra los admisibles de la norma, que ya incluyen $\\nu_a$ y $\\nu_T$.'))

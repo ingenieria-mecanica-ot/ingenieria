@@ -66,7 +66,7 @@ def Na(caso):
     return 0.12 * RP_B * G['As'] / (B.NU[caso] * PHI_EL)
 
 
-# ------------------------------------------------------------------ barrido de rosca (perfil básico M20×2,5)
+# ------------------------------------------------------------------ barrido de rosca (perfil básico M20×2.5)
 D2 = G['d'] - 0.649519 * G['P']                         # diámetro de flancos del perfil básico
 ANCHO = G['P'] / 2 + (G['d'] - D2) * math.tan(math.radians(30))   # ancho del filete interior al diámetro d
 LE_UT = G['L_bulon'] - G['t_arand'] - G['tG'] - 2 * G['P']   # engrane: largo dentro de la base menos un paso de entrada y uno de punta
