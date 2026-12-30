@@ -107,3 +107,9 @@ Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle a
 - La fórmula impresa del rango admisible llevaba Cf×10⁶ (el resultado estaba bien). En las ecuaciones en SI de la AISC 360-22 (A-3-1M y siguientes), Cf entra como está y n en ciclos.
 - Tapa del clip a fatiga: se informó 1.18 y 1.49 en M646 y M647, y se llegaron a dibujar dos clips en esos apoyos. Estaba mal: la regla simplificada de D-125 aplica 1.2×10⁶ ciclos al rango total cuando el rango con el carro quieto pasa de 0.25 (acá 0.278). El rango total ocurre 1.05×10⁵ veces. Con cada rango y sus ciclos (Palmgren–Miner) da 0.71 con un clip. Fede lo objetó porque el resultado no tenía sentido físico. Lección: cuando la regla simplificada hace fallar algo, se cuenta el daño real antes de proponer un cambio de piezas; el daño ya estaba calculado (0.37) y contradecía el 1.49.
 - El levantamiento de M646 y M647 está exagerado en RISA: los postes centrales están a ±63 en el modelo y a ±119 en el CAD. Queda del lado seguro.
+
+## Rev. 9 — en pausa, sin emitir (30 dic 2026)
+- Cargas RISA V28 Pistón (D-CR46) y formato nuevo: un esquema por verificación (`dibujos.py`, funciones comunes de la PR 79). Todo verifica, sin cambios de piezas.
+- Revisión independiente hecha: ningún uso cambia. Correcciones de esquemas y textos aplicadas en el código; el PDF es anterior a los últimos retoques (redondeos de banda y paso σ/0.93 de las cubrejuntas).
+- Falta: recompilar (`python3 build.py`), pasar `control_memoria.py`, mirar las páginas corregidas (S3, S4, S6, S8, S8b, S8c, S10P, S15, clip y fatiga; en CA el rótulo «V, M» pisa el poste y F_t pisa el alma de la UPN), recontrolar con V28 la simetría de D-127, y emitir: Drive, artefacto, ESTADO, índices, handoff y PR.
+- La memoria vigente sigue siendo la Rev. 8.

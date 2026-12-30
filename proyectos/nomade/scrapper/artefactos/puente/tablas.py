@@ -1,7 +1,7 @@
-"""Regenera en index.html la pestaña de verificaciones con los resultados de la memoria vigente (rev-8). Uso: python tablas.py"""
+"""Regenera en index.html la pestaña de verificaciones con los resultados de la memoria vigente (rev-9). Uso: python tablas.py"""
 import json, re
 from pathlib import Path
-H = Path(__file__).resolve().parent; M = H.parent.parent / 'memorias/union-cinta-puente/rev-8'
+H = Path(__file__).resolve().parent; M = H.parent.parent / 'memorias/union-cinta-puente/rev-9'
 J = lambda f: json.loads((M / f).read_text(encoding='utf-8'))
 AI = J('aisc.json'); K = {c['id']: c for c in J('checks.json')['checks']}; CL = J('clip.json')['checks']
 for c in CL: K[c['id']] = c; AI[c['id']] = c if c['tipo'] != 'fatiga' else {}
