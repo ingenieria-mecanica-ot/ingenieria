@@ -14,3 +14,7 @@
 1. Nada en las memorias: Fede aceptó 1.00 para los controles extra (D-CR53) y las tres están en G:.
 2. Lista «Por definir» del artefacto. Pedido del KL2: 9.0 kN radial en servicio, 11.0 con la rueda patinando y 4.1 a lo largo.
 3. Sin comprobar por el revisor: límite axial de 7.52 kN del KL2, datos del NSK y temperatura real del eje. El modelo de placa del soporte no tiene un segundo modelo independiente.
+
+**Agregado: chaflán de los nervios del soporte del motor (regla CAR-14).** Los dos nervios llevan 10 × 10 en el rincón contra la cara vertical. Memoria 3 recalculada y revisada por el revisor independiente: raíz de la chapa 0.61 a fatiga, cordones 0.31 y 0.33 (contados con cateto 5, porque miden 20), final del cordón del nervio 0.61. Nada pasa de 0.65 en lo que pide la norma. Queda a aceptar la interpretación S-CR68 (caso 3.3 de la tabla A-3.1, categoría E').
+
+**Control del CAD (informe del hilo de SolidWorks).** El peso difiere del paquete por los retenes y los anillos Seeger, que el paquete cuenta, y por la arandela de la punta, que no cuenta. La luz correcta entre la tapa Ø222 y el agujero Ø230 es 4, no 3.8. La arandela es F-24. Falta comparar el STEP del carro contra el cálculo pieza por pieza.

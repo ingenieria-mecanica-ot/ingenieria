@@ -21,6 +21,7 @@ YG = YLAB - T_GAR - 6.3                               # borde inferior de la pie
 ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
 PX, PZ, YP = (X0 - 110., X0 + 40.), (ZK - 82.5, ZK + 82.5), -180.      # agujeros de las patas del KL2 y su cara de apoyo
 # soporte del reductor: una sola chapa plegada en L. La cara vertical rodea la tapa del rodamiento y va a la pared lateral con 4 M16; la horizontal recibe las 4 patas
+S_CH = 10.                                           # chaflán de los nervios en el rincón (regla CAR-14)
 S_T, S_N, S_D, S_B, S_Y = 12.7, (9.5, 30., 15., 10.), 230., (140., 55.), 85.      # espesor, nervios (espesor, alto hasta pasar la primera fila de patas, alto en la punta y distancia al borde, para poder soldarlos por los dos lados), agujero para la tapa Ø222, bulones (± respecto del eje de rueda) y borde superior
 S_W, S_YW, S_X, S_Z = 170., -100., (X0 - 170., X0 + 100.), ZK + 110.   # semiancho de la cara vertical hasta S_YW; de ahí se angosta hasta el ancho de la horizontal, S_X; fin de la horizontal
 S_R = 12.                                            # radio de las dos puntas donde el agujero corta el borde de arriba
@@ -90,7 +91,7 @@ def soporte():
     b = YP - S_T - S_N[1]                                        # la cara vertical baja hasta el borde de abajo de los nervios
     v = cq.Workplane('XY').polyline([(X0 - S_W, S_Y), (X0 + S_W, S_Y), (X0 + S_W, S_YW), (S_X[1], YP), (S_X[1], b), (S_X[0], b), (S_X[0], YP), (X0 - S_W, S_YW)]).close().extrude(S_T).translate((0, 0, ZG))
     w = v.union(caja(S_X, (YP - S_T, YP), (ZGE, S_Z)))
-    for x in (S_X[0] + S_N[3], S_X[1] - S_N[3] - S_N[0]): w = w.union(cq.Workplane('YZ').polyline([(YP - S_T, ZGE), (b, ZGE), (b, PZ[0] + 15), (YP - S_T - S_N[2], S_Z), (YP - S_T, S_Z)]).close().extrude(S_N[0]).translate((x, 0, 0)))      # nervios por abajo
+    for x in (S_X[0] + S_N[3], S_X[1] - S_N[3] - S_N[0]): w = w.union(cq.Workplane('YZ').polyline([(YP - S_T, ZGE + S_CH), (YP - S_T - S_CH, ZGE), (b, ZGE), (b, PZ[0] + 15), (YP - S_T - S_N[2], S_Z), (YP - S_T, S_Z)]).close().extrude(S_N[0]).translate((x, 0, 0)))      # nervios por abajo
     w = corta(w, [cil(S_D, (ZG - 1, ZGE + 1))] + [cil(18, (ZG - 1, ZGE + 1), X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1, -1)] + [cy(18, (YP - S_T - 1, YP + 1), x, z) for x in PX for z in PZ])
     e = (S_D**2 / 4 - S_Y**2)**.5; return w.edges(cq.selectors.BoxSelector((X0 - e - 1, S_Y - 1, ZG - 1), (X0 + e + 1, S_Y + 1, ZGE + 1), boundingbox=True)).edges('|Z').fillet(S_R)      # el agujero corta el borde de arriba: esas dos puntas van redondeadas
 def supl_s(): return une([corta(caja((X0 + p * S_B[0] - 25.4, X0 + p * S_B[0] + 25.4), (-S_SY, S_SY), (LE[1] + T_AL, ZG)).cut(cil(D_AL, (LE[1], ZG + 1))), [cil(18, (LE[1], ZG + 1), X0 + p * S_B[0], q * S_B[1]) for q in (1, -1)]) for p in (1, -1)])

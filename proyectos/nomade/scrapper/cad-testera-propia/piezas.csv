@@ -20,7 +20,7 @@
 19,CH2,Chaveta del reductor - motriz,10.04.02.04 - Rueda y Accionamiento,"SAE 1045, fluencia 430 a 550 MPa",mecanizado,2,0,0,0,14.0,9.0,107.0,13293,0.104,1250.0,24.0,1053.64,19 - Chaveta del reductor - motriz.step
 20,TT33,"Soporte del reductor, cara vertical - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,2,0,0,0,340.0,307.7,12.7,751493,5.899,1236.24,-99.45,846.95,"20 - Soporte del reductor, cara vertical - motriz.step"
 21,TT34,"Soporte del reductor, cara horizontal - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,2,0,0,0,270.0,12.7,268.1,906388,7.115,1215.0,-186.35,987.01,"21 - Soporte del reductor, cara horizontal - motriz.step"
-22,TT35,"Soporte del reductor, nervio - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,4,0,0,0,9.5,30.0,268.1,63762,0.501,1094.75,-205.72,972.5,"22 - Soporte del reductor, nervio - motriz.step"
+22,TT35,"Soporte del reductor, nervio - motriz",10.04.02.03 - Soporte Motor,F-24,corte láser,4,0,0,0,9.5,30.0,268.1,63287,0.497,1094.75,-205.79,973.37,"22 - Soporte del reductor, nervio - motriz.step"
 23,TT36,Suplemento del soporte - motriz,10.04.02.03 - Soporte Motor,F-24,corte láser,4,0,0,0,50.8,154.0,4.8,34495,0.271,1390.43,0.0,838.2,23 - Suplemento del soporte - motriz.step
 24,TT21,Alma del lado de la vía,10.04.02.01 - Cajón,F-24,corte láser,1,0,1,0,2880.0,220.0,4.8,2661816,20.895,-0.0,30.52,666.6,24 - Alma del lado de la vía.step
 25,TT22,Alma del lado del motor - motriz,10.04.02.01 - Cajón,F-24,corte láser,1,0,0,0,2880.0,220.0,4.8,2647158,20.78,-0.0,30.65,833.4,25 - Alma del lado del motor - motriz.step

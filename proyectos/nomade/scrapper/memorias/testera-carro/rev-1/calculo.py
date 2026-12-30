@@ -201,6 +201,8 @@ def tramo(p0, p1, S, N=40):                                         # flexibilid
     return C
 LIB = [0, 1, 3, 4]; WL = 2 * t.S_W
 _a, _n = bh * t.S_T, 2 * tn * hn; yb_ = _n * (t.S_T + hn) / 2 / (_a + _n); IT = bh * t.S_T**3 / 12 + _a * yb_**2 + 2 * tn * hn**3 / 12 + _n * ((t.S_T + hn) / 2 - yb_)**2; WT = IT / max(yb_ + t.S_T / 2, t.S_T / 2 + hn - yb_)      # chapa horizontal con sus dos nervios: sección T doble
+_nr = 2 * tn * (hn - t.S_CH); _yr = _nr * (t.S_T + hn + t.S_CH) / 2 / (_a + _nr); ITR = bh * t.S_T**3 / 12 + _a * _yr**2 + 2 * tn * (hn - t.S_CH)**3 / 12 + _nr * ((t.S_T + hn + t.S_CH) / 2 - _yr)**2; WTR = ITR / max(_yr + t.S_T / 2, t.S_T / 2 + hn - _yr)      # la misma sección en la raíz, con el chaflán de los nervios descontado
+_h = t.S_T + hn; _A = tn * (_h - t.S_CH); _c = (tn * _h**2 / 2 - tn * t.S_CH * (t.S_T + t.S_CH / 2)) / _A; WBT = (tn * _h**3 / 12 + tn * _h * (_h / 2 - _c)**2 - tn * t.S_CH**3 / 12 - tn * t.S_CH * (t.S_T + t.S_CH / 2 - _c)**2) / max(_c, _h - _c)      # borde de la chapa con su nervio, en la raíz
 import placa
 PL = np.load(__import__('pathlib').Path(__file__).with_name('placa.npz')); assert np.allclose(PL['firma'], placa.FIRMA), 'cambió el soporte: correr placa.py'      # flexibilidad 6x6 del soporte y tensión por cada fuerza unitaria, del modelo de placa
 def soporte(zf): return PL['C'], zf - t.ZGE                         # zf: hasta dónde la chapa horizontal está libre (agujero de la primera fila de patas o borde del pie)
@@ -282,18 +284,18 @@ O = {}; OD, SN = {}, {}                                                    # OD:
 def up(k, x):
     if float(x) > O.get(k, 0.): O[k] = float(x); OD[k] = dict(SN)
 xn = [sqrt(max((t.S_D / 2)**2 - y * y, 0.)) for y in (0., t.S_B[1])]      # media cuerda del agujero de la tapa a la altura del eje y de los bulones
-CD = [((bh / 2, y * t.S_T / 2), (-bh / 2, y * t.S_T / 2)) for y in (1, -1)] + [((x * (bv + e_) / 2, -t.S_T / 2), (x * (bv + e_) / 2, -t.S_T / 2 - hn)) for x in (1, -1) for e_ in (tn, -tn)]      # cordones contra la cara vertical: dos a lo ancho de la horizontal y dos por nervio
+CD = [((bh / 2, y * t.S_T / 2), (-bh / 2, y * t.S_T / 2)) for y in (1, -1)] + [((x * (bv + e_) / 2, -t.S_T / 2 - t.S_CH), (x * (bv + e_) / 2, -t.S_T / 2 - hn)) for x in (1, -1) for e_ in (tn, -tn)]      # cordones contra la cara vertical: dos a lo ancho de la horizontal y dos por nervio
 LC = sum(hypot(p[0] - q[0], p[1] - q[1]) for p, q in CD); yc_ = sum(hypot(p[0] - q[0], p[1] - q[1]) * (p[1] + q[1]) / 2 for p, q in CD) / LC
 ICx = sum(hypot(p[0] - q[0], p[1] - q[1]) * (((p[1] + q[1]) / 2 - yc_)**2 + (p[1] - q[1])**2 / 12) for p, q in CD); ICy = sum(hypot(p[0] - q[0], p[1] - q[1]) * (((p[0] + q[0]) / 2)**2 + (p[0] - q[0])**2 / 12) for p, q in CD)
 def cordon(a):                                                      # N/mm en el punto más cargado del grupo de cordones, como líneas; a: fuerzas en el plano medio de la horizontal
     mx, tz = a[3] - a[2] * yc_, a[5] + a[0] * yc_
     return max(hypot(abs(a[2]) / LC + abs(mx * (y - yc_)) / ICx + abs(a[4] * x) / ICy, abs(a[0]) / LC + abs(tz * (y - yc_)) / (ICx + ICy), abs(a[1]) / LC + abs(tz * x) / (ICx + ICy)) for L_ in CD for x, y in L_)
 def toma(p, k, Lf):
-    a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); Zv = bh * t.S_T**2 / 6; mt = abs(a[5]) / bv * Lf / 2 / (tn * (hn + t.S_T)**2 / 6)      # par: lo toman los dos bordes con su nervio, como dos vigas empotradas en las dos puntas (sin contar la torsión propia, lado seguro)
+    a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); Zv = bh * t.S_T**2 / 6; mt = abs(a[5]) / bv * Lf / 2 / WBT      # par: lo toman los dos bordes con su nervio, como dos vigas empotradas en las dos puntas (sin contar la torsión propia, lado seguro)
     m0 = abs(a[3]); a[3] = (abs(a[3]) + abs(b[3]) / 3) * (1 if a[3] > 0 else -1)      # el momento cambia de signo cerca de la cara vertical y la cuenta de barras da casi cero en la raíz: se suma un tercio del de la primera fila de patas, que cubre lo que da el control por elementos finitos de la revisión
     SN.update(a=a, b=b, f=f_, w=w, e=e, mt=mt, Lf=Lf, pr=p, m0=m0)
-    up(k + 'chapa', abs(a[3]) / WT + mt + abs(a[4]) / (t.S_T * bh**2 / 6) + abs(a[2]) / (_a + _n)); up(k + 'fila', abs(b[3]) / WT * bh / (bh - 36) + mt + abs(b[4]) / (t.S_T * (bh**2 / 6 - 36 * 75.**2 * 2 / bh)) + abs(b[2]) / (_a + _n - 36 * t.S_T))
-    up(k + 'cord', cordon(a)); up(k + 'ras', (abs(a[1]) + 2 * abs(a[5]) / bv) * _a * yb_ / IT / 4)
+    up(k + 'chapa', abs(a[3]) / WTR + mt + abs(a[4]) / (t.S_T * bh**2 / 6) + abs(a[2]) / (_a + _nr)); up(k + 'fila', abs(b[3]) / WT * bh / (bh - 36) + mt + abs(b[4]) / (t.S_T * (bh**2 / 6 - 36 * 75.**2 * 2 / bh)) + abs(b[2]) / (_a + _n - 36 * t.S_T))
+    up(k + 'cord', cordon(a)); up(k + 'ras', (abs(a[1]) + 2 * abs(a[5]) / bv) * _a * yb_ / IT / 4 * Lf / (Lf - t.S_CH))      # el chaflán acorta el cordón del nervio en el tramo libre
     for S_ in (PL['sup'] @ p, PL['inf'] @ p):                       # cara vertical: E, tensión equivalente de Von Mises; las demás, rango de la tensión principal
         x_ = np.sqrt(S_[:, 0]**2 + S_[:, 1]**2 - S_[:, 0] * S_[:, 1] + 3 * S_[:, 2]**2) if k == 'E' else abs(S_[:, 0] + S_[:, 1]) / 2 + np.hypot((S_[:, 0] - S_[:, 1]) / 2, S_[:, 2])
         up(k + 'plegado', x_[PL['pie']].max()); up(k + 'cara', x_[CARA if k == 'E' else CARF].max())
@@ -333,8 +335,9 @@ v(SO, 'M16 de las patas: fatiga (cat. G), con toda la tracción en el bulón', O
 v(SO, 'Patas: deslizamiento sobre la chapa, por bulón', O['Edesl'], .85 * .30 * 1.13 * 91. * (1 - O['Epata'] / (1.13 * 91.)), 'kN')
 v(SO, 'Chapa horizontal con sus nervios, contra la cara vertical: flexión', max(O['Echapa'], O['Efila']), .9 * F24, 'MPa')
 _rf = min((.103 + 1.24 * WS / t.S_T) / t.S_T**.167, 1.)            # AISC 360-22, ec. A-3-6M: raíz de dos filetes transversales
-v(SO, "Chapa horizontal, raíz de sus dos filetes de 6: fatiga (cat. C'')", O['Rchapa'], _rf * 6900 * (4.4 / NC)**(1 / 3), 'MPa'); v(SO, 'Chapa horizontal en la primera fila de patas: fatiga (cat. D)', O['Rfila'], fsr('D'), 'MPa')
-v(SO, 'Cordones de 6 contra la cara vertical', O['Ecord'], min(.75 * .6 * FEXX * .707 * WS, .75 * .6 * FU * tn / 2), 'N/mm'); v(SO, 'Cordones de 6 contra la cara vertical: fatiga de la garganta (cat. F)', O['Rcord'] / (.707 * WS), fsr('F'), 'MPa')
+v(SO, "Chapa horizontal, raíz de sus dos filetes de 6: fatiga (cat. C'')", O['Rchapa'], _rf * 6900 * (4.4 / NC)**(1 / 3), 'MPa'); v(SO, "Chapa horizontal donde termina el cordón del nervio: fatiga (cat. E')", O['Rchapa'], fsr("E'"), 'MPa'); v(SO, 'Chapa horizontal en la primera fila de patas: fatiga (cat. D)', O['Rfila'], fsr('D'), 'MPa')
+WE = min(WS, (hn - t.S_CH) / 4)            # AISC 360-22, J2.2b(c): los cordones de 20 de los nervios valen como de un cuarto de su largo; se usa en todo el grupo
+v(SO, 'Cordones de 6 contra la cara vertical', O['Ecord'], min(.75 * .6 * FEXX * .707 * WE, .75 * .6 * FU * tn / 2), 'N/mm'); v(SO, 'Cordones de 6 contra la cara vertical: fatiga de la garganta (cat. F)', O['Rcord'] / (.707 * WE), fsr('F'), 'MPa')
 v(SO, 'Cordones de 6 entre nervio y chapa horizontal: rasante', O['Eras'], min(.75 * .6 * FEXX * .707 * WS, .75 * .6 * FU * tn / 2), 'N/mm')
 v(SO, 'Cordones de 6 entre nervio y chapa horizontal: fatiga de la garganta (cat. F)', O['Rras'] / (.707 * WS), fsr('F'), 'MPa')
 v(SO, 'Cara vertical en el pie de los cordones: flexión', O['Eplegado'], .9 * F24, 'MPa'); v(SO, 'Cara vertical en el pie de los cordones: fatiga (cat. C)', O['Rplegado'], fsr('C'), 'MPa')
