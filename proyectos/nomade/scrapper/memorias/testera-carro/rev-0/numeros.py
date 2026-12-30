@@ -22,16 +22,18 @@ G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, (M_RED * 320.2 + M_BRI 
 MU = .25                                                          # ISO 5049-1 3.3.4
 T_PLACA = 9550 * 1.5 / 1420 * 44.23 * 1e-3 * 1e3                  # kN·mm
 TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)
+INV = {42: 44, 44: 42, 43: 45, 45: 43, 121: 123, 123: 121, 122: 124, 124: 122}      # la misma combinación con la oblicuidad invertida
+OTRA = {'M508': 'M509', 'M509': 'M508', 'M510': 'M511', 'M511': 'M510'}      # la otra rueda del mismo eje de rueda
 # --- una fila por posición, rueda y combinación
 F = []
 for p in d:
     for lc in sorted(int(k) for k in d[p]['E']['M508']):
         e = {m: d[p]['E'][m][str(lc)]['I'] for m in WH}; hg = 0.
-        if lc in TRAS:
-            s = 1. if sum(v[1] for v in e.values()) >= 0 else -1.
-            hg = abs(sum(e[m][1] for m in ('M509', 'M510')) + s * .03 * sum(e[m][0] for m in ('M509', 'M510'))) * 1.5 / 2.5
+        # giro: lo que las ruedas sin motor no retienen a lo largo del riel lo toman las pestañas, a 2.5 m una de otra. En la oblicuidad (BLC 21) el par a lo largo ya equilibra al par lateral de la misma carga: se descuenta para no contarlo dos veces
+        ob = (e['M509'][1] - d[p]['E']['M509'][str(INV[lc])]['I'][1]) / 2 if lc in INV else 0.
+        hg = (abs(e['M509'][1] + e['M510'][1] - ob) + (.03 * (e['M509'][0] + e['M510'][0]) if lc in TRAS else 0.)) * 1.5 / 2.5
         for m in WH:
-            N, H, mot, Lo = e[m][0], abs(e[m][2]) + hg, m in MOT, abs(e[m][1])
+            N, H, mot, Lo = e[m][0], max(abs(e[m][2]), abs(e[m][2] + e[OTRA[m]][2])) + hg, m in MOT, abs(e[m][1])      # empuje lateral: el de la rueda o el de las dos en una sola pestaña, sin contar el rozamiento de la otra
             T = MU * max(N, 0) * D / 2 if mot else 0.                 # par que patina la rueda: tope físico, kN·mm
             def reac(N, H, T, Lo):
                 N = hypot(N, max(Lo, 2 * T / D))                      # con la fuerza a lo largo del riel (RISA o rueda patinando)

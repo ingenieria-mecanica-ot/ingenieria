@@ -12,7 +12,7 @@ T_AL, T_LAT, T_TAPA, T_FON, T_CAB = 4.8, 19.05, 6.35, 6.35, 19.05
 YI, YS, YLB = -82., 138., -105.                      # borde inferior y superior del alma; borde inferior de la pared lateral
 HI = 81.                                             # semiancho interior del cajón
 LI, LE = (Z0 - HI, Z0 - HI + T_LAT), (Z0 + HI - T_LAT, Z0 + HI)
-D_AG, D_AL, D_BR, R_B, ANG = 160., 236., 222., 93., tuple(range(0, 360, 60))
+D_AG, D_AL, D_BR, R_B, ANG = 160., 236., 222., 93., tuple(22.5 + 45 * i for i in range(8))
 YT = YS + T_TAPA
 Z1, LH = LE[1] + 75.4, 210.; ZK = Z1 + LH / 2        # cara del eje hueco del KL2 y su plano medio; los 75.4 dejan flexible la chapa entre el plegado y las patas
 XG, G_Y, G_LG = 990., (-45., 85.), 150.               # garra: centro, alturas de sus 2 M16 (uno sobre otro) y largo
