@@ -143,3 +143,61 @@ def maestro(sw, ruta: str, S: list):
     malos = [(c.Name2, c.IsFixed(), c.GetConstrainedStatus(), c.ReferencedConfiguration) for c in cs]
     cp.guardar(doc, ruta)
     return malos, doc.Extension.GetWhatsWrongCount()
+
+
+def ampliar(doc, S: list, rect=None, croq="Croquis maestro de planta"):
+    """Suma ejes de sistemas S: [(nombre, x, z)] y un rectángulo auxiliar centrado rect=(nombre, largo, ancho) al croquis maestro que ya existe."""
+    f = next(x for x in cp.operaciones(doc) if x.Name == croq)
+    sm, ext, L = doc.SketchManager, doc.Extension, {}
+    doc.ClearSelection2(True)
+    f.Select2(False, 0)
+    doc.EditSketch()
+    sm.AddToDB = True
+    seg = lambda *p: como("ISketchSegment", sm.CreateLine(p[0] / 1000, p[1] / 1000, 0, p[2] / 1000, p[3] / 1000, 0))
+    R = []
+    if rect:
+        a, b = rect[1] / 2, rect[2] / 2
+        R = [seg(-a, -b, a, -b), seg(a, -b, a, b), seg(a, b, -a, b), seg(-a, b, -a, -b)]
+    E = {n: (seg(x, -z, x + 3000, -z), seg(x, -z, x, -z + 3000)) for n, x, z in S}
+    sm.AddToDB = False
+    for s in R + [s for v in E.values() for s in v]:
+        s.ConstructionGeometry = True
+
+    def elegir(cosas):
+        doc.ClearSelection2(True)
+        for c in cosas:
+            assert ext.SelectByID2("", "EXTSKETCHPOINT", 0, 0, 0, True, 0, None, 0) if c is None else c.Select4(True, None)
+
+    def rel(tipo, *cosas):
+        elegir(cosas)
+        doc.SketchAddConstraints(tipo)
+
+    def cota(nombre, x, y, *cosas):
+        elegir(cosas)
+        d = doc.AddDimension2(x / 1000, 0, -y / 1000)
+        assert d, nombre
+        como("IDisplayDimension", d).GetDimension2(0).Name = nombre
+    ini, fin = (lambda s: como("ISketchPoint", como("ISketchLine", s).GetStartPoint2())), (lambda s: como("ISketchPoint", como("ISketchLine", s).GetEndPoint2()))
+    for i, s in enumerate(R):
+        rel("sgHORIZONTAL2D" if i % 2 == 0 else "sgVERTICAL2D", s)
+        rel("sgMERGEPOINTS", fin(R[i - 1]), ini(s))
+    if R:
+        n = rect[0]
+        cota(f"{n} largo", 0, -b - 3000, R[0])
+        cota(f"{n} ancho", a + 3000, 0, R[1])
+        cota(f"{n} medio largo", -a / 2, -b - 1500, None, R[3])
+        cota(f"{n} medio ancho", -a - 3000, -b / 2, None, R[0])
+    for n, x, z in S:
+        h, v = E[n]
+        rel("sgHORIZONTAL2D", h)
+        rel("sgVERTICAL2D", v)
+        rel("sgMERGEPOINTS", ini(h), ini(v))
+        cota(f"{n} - eje X", x + 1500, -z - 600, h)
+        cota(f"{n} - eje Z", x - 600, -z + 1500, v)
+        cota(f"{n} - X", x / 2, -z + 800, None, v)
+        cota(f"{n} - Z", x + 800, -z / 2, None, h)
+        L[n] = (h.GetName(), v.GetName())
+    estado = como("ISketch", doc.GetActiveSketch2()).GetConstrainedStatus()
+    sm.InsertSketch(True)
+    assert estado == 3, f"el croquis maestro no queda definido ({estado})"
+    return L
