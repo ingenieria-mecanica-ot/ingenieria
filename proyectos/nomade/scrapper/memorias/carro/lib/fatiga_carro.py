@@ -1,11 +1,11 @@
 """Fatiga de los nudos del carro: AISC 360-22 ap. 3 rige, ISO 5049-1 §7 de control (criterio D-122, D-123).
-Estados: caso I (LC 4 a 13 de RISA V18) ÷ 1,5. Con el carro excavando el rango se repite en cada pasada: n = 1,2e6 (D-125).
+Estados: caso I (LC 4 a 13 de RISA V20) ÷ 1,5. Con el carro excavando el rango se repite en cada pasada: n = 1,2e6 (D-125).
 Uso: python3 fatiga_carro.py -> /tmp/n24/fat.pkl"""
 import sys, json, pickle, collections
 import numpy as np
 import calc_nudos as C
 import fatiga_nudos as FN                                                # envuelve verif.grupo, verif.k5 y Cartela para registrar tensiones
-import fatiga as F
+import fatiga as F, barras as BA
 F.LCS = list(range(4, 14)); F.QUIETO = list(range(10))
 REG, CTX = FN.REG, FN.CTX
 _bu = C.borde_unico
@@ -30,7 +30,7 @@ def fat(evalua, item):
     out = {}; sh = lambda v: np.array(v).reshape(1, 10, *np.shape(v)[1:])
     for k, L in series(evalua, item).items():
         x = L[0]
-        if 's' in x: out[k] = F.evaluar(sh([y['s'] for y in L]), 'E', fmax=.66 * B.FY_F24); continue
+        if 's' in x: out[k] = F.evaluar(sh([y['s'] for y in L]), 'E', fmax=.66 * B.FY_F24, dat=(lambda e, l, j, L=L: L[l]['d']) if 'd' in x else None); continue
         if 'k5' in x: out[k + '.garganta'] = F.evaluar(sh([y['k5'] for y in L]), 'F'); continue
         q = sh([y['q'] for y in L]); out[k + '.garganta'] = F.evaluar(q / (.707 * x['h']), 'F')
         if x['t'] and x['eje'] is not None:
@@ -38,7 +38,9 @@ def fat(evalua, item):
             if k.startswith('interfazu'): i1 = np.concatenate(a[0::2]); i2 = np.concatenate(a[1::2])
             else: i1, i2 = np.arange(m // 2), np.arange(m // 2, m)
             q1, q2 = qn[..., i1], qn[..., i2]; s = np.concatenate([(q1 + q2) / x['t'] + 3 * z * (q1 - q2) / x['t'] for z in (1, -1)], -1)
-            out[k + '.borde_C'] = F.evaluar(s, 'C', fmax=.66 * B.FY_F24); out[k + '.borde_C2'] = F.evaluar(s, 'C2', w=x['h'], tp=x['t'])
+            dat = lambda e, l, j, a=q1, b=q2: (a[e, l, j % a.shape[-1]], b[e, l, j % a.shape[-1]])
+            out[k + '.borde_C'] = F.evaluar(s, 'C', fmax=.66 * B.FY_F24, dat=dat); out[k + '.borde_C2'] = F.evaluar(s, 'C2', w=x['h'], tp=x['t'], dat=dat)
+            for z in ('.borde_C', '.borde_C2'): out[k + z].update(t=x['t'], h=x['h'])
     return out
 
 
@@ -46,10 +48,11 @@ def barras(M):
     out = {}
     for m, (i, j, s) in M.D['M'].items():
         if s not in B.SHAPE: continue
-        for k, n in ((0, i), (4, j)):
-            v = np.array(M.D['S'][m][0:10, k])
-            if m in M.diag: v = v.copy(); v[:, 3:] = 0
-            out[(m, n)] = F.evaluar(F.esquinas(v, B.SHAPE[s])[None], 'E', fmax=.66 * B.FY_TUBO)
+        if i not in M.D['N'] or j not in M.D['N']: continue
+        J = BA.nudos_en(M.D, m); S = np.stack([BA.secciones(M.D, m, l, J)[2] for l in range(10)]); P = [(0, i), (4, j)] + [(5 + 2 * q + c, n) for q, (_, n) in enumerate(J) for c in (0, 1)]
+        for k, n in P:                                                  # extremos y las dos caras de cada nudo intermedio
+            v = S[:, k]; r = F.evaluar(F.esquinas(v, B.SHAPE[s])[None], 'E', fmax=.66 * B.FY_TUBO, dat=lambda e, l, j, v=v: v[l][[0, 4, 5]]); r.update(sec=B.SHAPE[s], barra=m)
+            if r['U'] > out.get((m, n), dict(U=-1))['U']: out[(m, n)] = r
     return out
 
 

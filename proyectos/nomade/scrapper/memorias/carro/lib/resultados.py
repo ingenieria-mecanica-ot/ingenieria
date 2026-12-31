@@ -1,7 +1,7 @@
-"""Corre resistencia y fatiga de las cartelas, ramas, pivotes, bridas y barras del carro y agrupa por nudo -> datos/resultados.pkl"""
+"""Corre resistencia y fatiga de las cartelas y ramas del carro y agrupa por nudo -> datos/resultados.pkl"""
 import json, pickle, sys
 import numpy as np
-import calc_nudos as C, fatiga_carro as FC, bridas, pivotes, nodos
+import calc_nudos as C, fatiga_carro as FC
 
 
 def main():
@@ -13,7 +13,6 @@ def main():
         R.update(C.correr(M, e, it))
         for x in it:
             for q, r in FC.fat(e, x).items(): F[(x['id'], q)] = r
-    N = {(m, l): M.ext(l, *m.split('|')[-2:][::-1])[1] for m in () for l in ()}
     dem = {}
     for x in G['cartelas'] + G['ramas']:
         L = [l for l in D['LC'] if C.caso(l)]; v = np.array([M.ext(l, x['barra'], x['nodo'])[1] for l in L])

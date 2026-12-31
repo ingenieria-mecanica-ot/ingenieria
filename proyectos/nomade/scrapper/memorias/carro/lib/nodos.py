@@ -1,4 +1,4 @@
-"""Nudos del carro (STEP NC-xx) y nudos equivalentes del modelo RISA V15."""
+"""Nudos del carro (STEP NC-xx) y nudos equivalentes del modelo RISA V20."""
 NC = {
     'NC-01': (['N91', 'N92', 'N89', 'N90'], 'Esquinas inferiores del canasto de contrapeso', '80×80 y 50×50'),
     'NC-02': (['N126', 'N124', 'N123'], 'Cruces en X de los planos transversales', '50×50'),

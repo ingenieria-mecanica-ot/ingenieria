@@ -50,6 +50,7 @@ def estado(u):
 
 def tabla(cab, filas, spec, caption=None, label=None, size='small'):
     """Tabla booktabs; las filas ya vienen con & y sin \\\\ final. Más de 26 filas: longtable, que se parte entre páginas."""
+    if 'raggedright' not in spec: spec = spec.replace('p{', r'>{\raggedright\arraybackslash}p{')
     if len(filas) > 26:
         cab = cab + r'\\\midrule'
         t = [rf"{{\{size}\begin{{longtable}}{{{spec}}}"]

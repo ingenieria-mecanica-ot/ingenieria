@@ -200,7 +200,7 @@ def nudo_dcl(bar, ancho=9.):
         for s in (1, -1): e.linea(tuple(9 * p + s * t), tuple(42 * p + s * t), e='thin')
         e.zig(tuple(42 * p - t), tuple(42 * p + t)); q = (46 * p, 66 * p); q = q if N_ < 0 else q[::-1]
         if abs(N_) >= .05: e.fle(tuple(q[0]), tuple(q[1]), '')
-        A = 'west' if p[0] > .4 else 'east' if p[0] < -.4 else 'south' if p[1] > 0 else 'north'
+        u = .15 if ce else .4; A = 'west' if p[0] > u else 'east' if p[0] < -u else 'south' if p[1] > 0 else 'north'
         e.tex(*(69 * p + np.array([0, dy])), rf'{i}: ${kn(abs(N_))}$', A, R)
     e.cir(0, 0, 3, f='fill=black!70'); return '% esq:dcl\n' + e.out(), sorted(fuera)
 
