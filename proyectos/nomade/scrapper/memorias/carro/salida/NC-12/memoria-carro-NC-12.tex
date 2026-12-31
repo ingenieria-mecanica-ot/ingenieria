@@ -282,7 +282,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; rigidez de costado de G5 y G6\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -1028,12 +1028,12 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Cartela G6, raíz del filete, por la chapa (borde soldado)} & 5.7 & C$''$ & 19 & 68 & 0.28 & 0.43\\
+\textbf{Cartela G6, raíz del filete, por la chapa (borde soldado)} & 5.7 & C$''$ & 19 & 68 & 0.28 & 0.44\\
 Cartela G6, sección de Whitmore & 4.1 & E & 15 & 67 & 0.22 & 0.28\\
-Cartela G6, borde de la chapa junto al filete (borde soldado) & 5.7 & C & 19 & 107 & 0.18 & 0.43\\
+Cartela G6, borde de la chapa junto al filete (borde soldado) & 5.7 & C & 19 & 107 & 0.18 & 0.44\\
 Cartela G11, sección de Whitmore & 4.1 & E & 12 & 67 & 0.17 & 0.27\\
 Tubo 80×80 contra tubo 80×80 (cruz), filete perimetral, garganta & 8.2 & F & 10 & 71 & 0.14 & 0.14\\
 Cartela G6, garganta del filete (borde soldado) & 8.2 & F & 8 & 71 & 0.11 & 0.16\\
@@ -1149,7 +1149,7 @@ f_{máx} &= 15.0\MPa,\quad f_{mín} = 5.3\MPa\end{aligned}$\par\vspace{2pt}}{AIS
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar\\
-S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & a verificar\\
+S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

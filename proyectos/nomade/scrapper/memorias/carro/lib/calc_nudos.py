@@ -26,6 +26,12 @@ def ejes(d, m):
     y = np.cross(z, x); b = np.radians(BETA.get(m, 0)); return x, y * np.cos(b) + z * np.sin(b), z * np.cos(b) - y * np.sin(b), L
 ND.ejes = ejes
 W50, W80 = 4.75, 6.35                   # cateto igual al espesor de la pieza más delgada (D-146), sobre tubo de 50×50×4.75 y de 80×80×6.35
+def tapa(s, barra, B_, c):
+    """Datos del K1.4 cuando el extremo libre lleva tapa. c: ancho de la huella a través del tubo."""
+    if 'extremo_libre' not in s or barra not in TAPAS or s['extremo_libre'] >= B_ * (1 - min(c / B_, 1)) ** .5: return {}
+    return dict(tapa=barra, ext=s['extremo_libre'], Bcar=B_, beta_e=c / B_)
+
+
 TAPAS = {"M14", "M16", "M125", "M127"}                            # tubos con tapa soldada en todo el borde en su extremo libre (comentario K1.4)
 NERV_G10 = 36.8 + 6.35 + 13.0             # largo de la huella chapa + nervios sobre M182, medido en el STEP (dentro del tubo)
 def cat_filete(b): return W50 if b == 50 else W80
@@ -142,7 +148,7 @@ def eval_cartela(M, c, b, g, lc, cs):
             hue = (lg, c.t) if s['trans'] else (c.t, lg)
         Mz = (abs(f['Ml'][k]) if c.uni else abs(f['M'][2]) * 1e6); Mx = abs(f['M'][0 if c.uni or cual == 'b' else 1]) * 1e6 * (lg / sum(q[1] - q[0] for q in c.segs) if c.uni else 1)
         qf = w.get('Qf', V.Qf_long(max(fop, 0) / B.FY_TUBO)); w = pared_m(w, s['B'], tb, *hue, *((Mx, Mz) if s['trans'] else (Mz, Mx)), qf)
-        w.update(B=s['B'], t=tb, tp=c.t, N_=lg, trans=bool(s['trans']), hue=hue, Mx=Mx, Mz=Mz, Qf_=qf, dcr1=w['dcr'], libre='extremo_libre' in s and s['barra'] not in TAPAS)
+        w.update(B=s['B'], t=tb, tp=c.t, N_=lg, trans=bool(s['trans']), hue=hue, Mx=Mx, Mz=Mz, Qf_=qf, dcr1=w['dcr'], libre='extremo_libre' in s and s['barra'] not in TAPAS, **tapa(s, s['barra'], s['B'], hue[0]))
         if w['libre']: w['dcr'] *= 2                # AISC 360-22 K1.4: a menos de B√(1−β) de un extremo sin refuerzo, la mitad
         w.update(R=R, fop=fop); r[f'cara del tubo, {nm}'] = w
     return r
@@ -153,7 +159,7 @@ def eval_rama(M, u, lc, cs):
     e = M.ext(lc, u['barra'], u['nodo']); pas = M.barras[tuple(u['pasante'])]
     fop = max([fcomp(M.sec(lc, m, n), B.SEC[B.SHAPE[M.D['M'][m][2]]]) for m, n in u['barras_nodo']] + [0])
     w, p, fw = TU.rama(e, pas, fop, cs, X_=u['X'])
-    p.update(dcr1=p['dcr'], libre='extremo_libre' in u and u['pasante'][0] not in TAPAS)
+    p.update(dcr1=p['dcr'], libre='extremo_libre' in u and u['pasante'][0] not in TAPAS, **tapa(u, u['pasante'][0], u['Bo'], u['B']))
     if p['libre']: p['dcr'] *= 2     # AISC 360-22 K1.4
     return {'filete perimetral': w, 'cara del tubo pasante': p}
 

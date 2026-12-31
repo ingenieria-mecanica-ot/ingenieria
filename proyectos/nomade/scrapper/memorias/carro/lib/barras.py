@@ -31,11 +31,11 @@ DV = {5: (1, -1), 4: (2, 1)}                                            # moment
 
 def tramos(f, L, J):
     """Reconstruye por equilibrio lo que pasa en cada nudo intermedio, a partir de las cinco secciones f [5, 6]: ([(antes, después)], peso propio por mm)."""
-    h = L / 4; k = [int(x / h + 1e-6) for x, _ in J]; assert len(set(k)) == len(k)
-    lib = [i for i in range(4) if i not in k]; w = np.mean([(f[i + 1] - f[i]) / h for i in lib], axis=0); w[3:] = 0; o = []
-    for (x, _), i in zip(J, k):
-        a, c = x - i * h, (i + 1) * h - x; p, q = f[i] + w * a, f[i + 1] - w * c
-        for m, (v, g) in DV.items(): p[m] = f[i][m] + g * (f[i][v] + w[v] * a / 2) * a / 1e3; q[m] = f[i + 1][m] - g * (f[i + 1][v] - w[v] * c / 2) * c / 1e3
+    h = L / 4; k = [(s - 1, s + 1) if abs(x - (s := round(x / h)) * h) < 1 else (int(x / h), int(x / h) + 1) for x, _ in J]     # secciones limpias a cada lado; la que cae justo en el nudo no se usa
+    oc = [i for a, b in k for i in range(a, b)]; assert len(set(oc)) == len(oc); lib = [i for i in range(4) if i not in oc]; w = np.mean([(f[i + 1] - f[i]) / h for i in lib], axis=0); w[3:] = 0; o = []
+    for (x, _), (i, j) in zip(J, k):
+        a, c = x - i * h, j * h - x; p, q = f[i] + w * a, f[j] - w * c
+        for m, (v, g) in DV.items(): p[m] = f[i][m] + g * (f[i][v] + w[v] * a / 2) * a / 1e3; q[m] = f[j][m] - g * (f[j][v] - w[v] * c / 2) * c / 1e3
         o.append((p, q))
     return o, w
 

@@ -282,7 +282,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; rigidez de costado de G5 y G6\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -1177,13 +1177,13 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
 \textbf{Cartela G3, sección de Whitmore} & 4.1 & E & 17 & 67 & 0.25 & 1.16\\
 Tubo 50×50 contra tubo 50×50, filete perimetral, garganta & 8.2 & F & 12 & 71 & 0.17 & 0.53\\
 Cartela G3, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 8 & 81 & 0.10 & 0.22\\
-Tubo 50×50 contra tubo 50×50 (cruz), filete perimetral, garganta & 8.2 & F & 6 & 71 & 0.08 & 0.25\\
+Tubo 50×50 contra tubo 50×50 (cruz), filete perimetral, garganta & 8.2 & F & 6 & 71 & 0.08 & 0.26\\
 Cartela G3, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 8 & 107 & 0.08 & 0.22\\
 Cartela G5, sección de Whitmore & 4.1 & E & 5 & 67 & 0.07 & 0.30\\
 Cartela G3, garganta del filete (apoyo 1) & 8.2 & F & 3 & 71 & 0.05 & 0.11\\
@@ -1299,7 +1299,7 @@ f_{mín} &= \frac{-50.5}{6.35} \pm \frac{3\cdot(27.3)}{6.35} = -20.9\MPa\end{ali
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar\\
-S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & a verificar\\
+S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado\\
 \bottomrule\end{tabular}\end{table}
 \needspace{18\baselineskip}\section{Propuestas}\label{sec:prop}
 El diseño vigente verifica por AISC 360-22, que rige. La chapa G3 queda con poco margen o con el control de ISO 5049-1 por encima de 1. Se comparan dos espesores comerciales con las mismas acciones, el mismo contorno y los mismos cordones. \hfill\textit{Decisión interna D-151}

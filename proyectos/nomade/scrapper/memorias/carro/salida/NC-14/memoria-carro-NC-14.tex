@@ -282,7 +282,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; rigidez de costado de G5 y G6\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; tapa en el extremo de M14\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -477,6 +477,8 @@ Los esfuerzos salen del modelo estructural, en el extremo de cada barra. Se mues
 \paso{Momentos de la chapa sobre la pared}{Huella $c \times L$ de 60.0~×~9.5~mm ($c$ a lo ancho del tubo, $L$ a lo largo). La fuerza y los dos momentos se suman en forma lineal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{n,ip} &= \frac{F_y t^2}{4}\,L\left[\frac{2B}{L} + \frac{4L}{B-c} + 8\sqrt{\frac{B}{B-c}}\right]Q_f = 0.475\kNm\\[2pt]
 \phi M_{n,op} &= \frac{F_y t^2}{4}\,\frac{4\sqrt{a^2cB\rho} + L\rho}{a^2}\,Q_f = 1.680\kNm,\quad a = \tfrac{B-c}{2},\ \rho = 2a^2+2ac\\[2pt]
 U &= 0.526 + \frac{0.064}{0.475} + \frac{0.046}{1.680} = \boxed{0.690}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec. 9-32 y 9-34; Decisión interna D-153}
+\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.750} = 40.0\mm > 36.8\mm\\[2pt]
+U_{sin\ tapa} &= 2\cdot0.690 = 1.379,\quad U_{con\ tapa} = \boxed{0.690}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4 y comentario}
 \chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-1f (LC~9, $\nu = 1.50$), barra M170, nudo N60}{interacción}{1.00}{0.61}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente normal a la pared del tubo de la fuerza que baja por este apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{20.43\kN}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la chapa}{\begin{tikzpicture}[x=0.03548cm,y=0.03548cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-44.00) -- (-40.00,0.00) -- (40.00,0.00) -- (40.00,-44.00) -- (34.09,-44.00) -- (34.09,-5.91) -- (-34.09,-5.91) -- (-34.09,-44.00) -- cycle;
@@ -725,17 +727,17 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Cartela G6, raíz del filete, por la chapa (borde soldado)} & 5.7 & C$''$ & 24 & 68 & 0.35 & 0.68\\
+\textbf{Cartela G6, raíz del filete, por la chapa (borde soldado)} & 5.7 & C$''$ & 24 & 68 & 0.35 & 0.73\\
 Cartela G6, sección de Whitmore & 4.1 & E & 20 & 67 & 0.30 & 0.51\\
-Tubo 80×80 contra tubo 80×80, filete perimetral, garganta & 8.2 & F & 21 & 71 & 0.30 & 0.33\\
-Cartela G6, borde de la chapa junto al filete (borde soldado) & 5.7 & C & 24 & 107 & 0.22 & 0.68\\
-Cartela G6, garganta del filete (borde soldado) & 8.2 & F & 14 & 71 & 0.20 & 0.51\\
+Tubo 80×80 contra tubo 80×80, filete perimetral, garganta & 8.2 & F & 21 & 71 & 0.30 & 0.34\\
+Cartela G6, borde de la chapa junto al filete (borde soldado) & 5.7 & C & 24 & 107 & 0.22 & 0.73\\
+Cartela G6, garganta del filete (borde soldado) & 8.2 & F & 14 & 71 & 0.20 & 0.53\\
 Cartela G6, filetes al tubo, garganta del filete & 8.2 & F & 13 & 71 & 0.19 & 0.47\\
 \bottomrule\end{tabular}\end{table}
-\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.521 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.557 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Cartela G6, raíz del filete, por la chapa (borde soldado)}{barra M169, nudo N14}{$23.6\MPa$}{$68.1\MPa$}{0.35}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en el borde de la chapa: $q_1$ y $q_2$ son las fuerzas por largo, normales a la cara de apoyo y ya divididas por $\nu$, de los dos filetes enfrentados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{q_1 + q_2}{t} \pm \frac{3(q_1 - q_2)}{t}\\[2pt]
 f_{máx} &= \frac{-317.1}{9.53} \pm \frac{3\cdot(-150.8)}{9.53} = 14.2\MPa\\[2pt]
@@ -760,7 +762,7 @@ f_{mín} &= \frac{-376.8}{9.53} \pm \frac{3\cdot(-95.6)}{9.53} = -9.4\MPa\end{al
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {24};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{23.6}{68.1} = \boxed{0.35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.83,\quad \sigma_D = 118.2\MPa,\quad U_{ISO} = \frac{80.7}{118.2} = 0.68\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.73, en la barra M170, nudo N60.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.83,\quad \sigma_D = 118.2\MPa,\quad U_{ISO} = \frac{80.7}{118.2} = 0.68\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Cartela G6, sección de Whitmore}{barra M169, nudo N14}{$20.0\MPa$}{$67.3\MPa$}{0.30}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en la sección de Whitmore de la chapa, de ancho $b_W$ y espesor $t$; $M_{ip}$ y $M_{op}$ son los momentos en el plano y fuera del plano de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{N}{b_W\,t} \pm \frac{6M_{ip}}{t\,b_W^2} \pm \frac{6M_{op}}{b_W\,t^2}\right)\\[2pt]
 f_{máx} &= \frac{1}{1.5}\left(-\frac{56\,452}{135.4\cdot9.53} - \frac{6\cdot0.081\cdot10^6}{9.53\cdot135.4^2} - \frac{6\cdot0.0274\cdot10^6}{135.4\cdot9.53^2}\right) = -40.0\MPa\\[2pt]
@@ -809,7 +811,7 @@ f_{máx} &= 25.1\MPa,\quad f_{mín} = 4.0\MPa\end{aligned}$\par\vspace{2pt}}{AIS
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {21};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{21.2}{71.3} = \boxed{0.30}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.68,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{37.7}{113.0} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.34, en la barra M22, nudo N60.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.68,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{37.7}{113.0} = 0.33\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \chequeo{Cartela G6, borde de la chapa junto al filete (borde soldado)}{barra M169, nudo N14}{$23.6\MPa$}{$106.8\MPa$}{0.22}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en el borde de la chapa: $q_1$ y $q_2$ son las fuerzas por largo, normales a la cara de apoyo y ya divididas por $\nu$, de los dos filetes enfrentados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{q_1 + q_2}{t} \pm \frac{3(q_1 - q_2)}{t}\\[2pt]
 f_{máx} &= \frac{-317.1}{9.53} \pm \frac{3\cdot(-150.8)}{9.53} = 14.2\MPa\\[2pt]
@@ -834,14 +836,15 @@ f_{mín} &= \frac{-376.8}{9.53} \pm \frac{3\cdot(-95.6)}{9.53} = -9.4\MPa\end{al
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {24};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{23.6}{106.8} = \boxed{0.22}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.83,\quad \sigma_D = 118.2\MPa,\quad U_{ISO} = \frac{80.7}{118.2} = 0.68\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.73, en la barra M170, nudo N60.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.83,\quad \sigma_D = 118.2\MPa,\quad U_{ISO} = \frac{80.7}{118.2} = 0.68\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar\\
-S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & a verificar\\
+S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado\\
+S-CR74 & Tapa en el extremo libre de M14 & Soldada en todo el borde del tubo; en M14 y M16, una media tapa a cada lado de la placa EN1 & Definida (D-CR14); el CAD todavía no la muestra. Sin tapa, cartela G6, cara del tubo (apoyo 2, 80×80) llega a 1.38 & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

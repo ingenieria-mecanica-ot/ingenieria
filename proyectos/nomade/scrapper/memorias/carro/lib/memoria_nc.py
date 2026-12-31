@@ -3,7 +3,7 @@ Uso: python3 calc_nudos.py; python3 resultados.py; python3 memoria_nc.py NC-12 [
 import sys, re, json, pickle, glob, os, math
 from pathlib import Path
 import numpy as np
-import calc_nudos as C, figuras, nodos
+import calc_nudos as C, figuras, nodos, fatiga_carro as FC
 import memnudo as MN, memfatiga as MF, dibujos_n as DN
 from doc import Doc, al, paso, chequeo, estado, tabla, fm, esc
 from esquemas import E, R as ROJO, Z as AZUL, N as NEGRO, diagramas, mohr, principales
@@ -118,6 +118,9 @@ def p_corte(r, g, cid):
 
 
 def p_libre(x):
+    if x.get('tapa'):
+        return [paso('Extremo del tubo con tapa', al(rf"l_{{end}} &= B\sqrt{{1-\beta}} = {fm(x['Bcar'], 0)}\sqrt{{1-{fm(x['beta_e'], 3)}}} = {fm(x['Bcar'] * (1 - x['beta_e']) ** .5, 1)}\mm > {fm(x['ext'], 1)}\mm", rf"U_{{sin\ tapa}} &= 2\cdot{fm(x['dcr1'], 3)} = {fm(2 * x['dcr1'], 3)},\quad U_{{con\ tapa}} = \boxed{{{fm(x['dcr'], 3)}}}"), 'AISC 360-22 K1.4 y comentario',
+                     r'El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).')]
     return [paso('Extremo libre del tubo', al(rf"U &= 2\cdot{fm(x['dcr1'], 3)} = \boxed{{{fm(x['dcr'], 3)}}}"), 'AISC 360-22 K1.4', r'El extremo abierto del tubo que recibe está más cerca que la distancia mínima de la cláusula: la norma reduce la resistencia a la mitad.')] if x['libre'] else []
 
 
@@ -126,7 +129,7 @@ def p_cara(r, g, cid):
     x = dict(r['res']); x.setdefault('Rk', -1); Fy = B.FY_TUBO; b0 = x['dcr1']; k = 'dcr_N' in x; uR = x.get('dcr_N', x['dcr1'])
     p = [paso('Fuerza normal a la cara', al(rf"R &= |F_n| = \boxed{{{fm(x['R'] / 1e3, 2)}\kN}}"), 'Equilibrio de la chapa', 'Componente normal a la pared del tubo de la fuerza que baja por este apoyo.', DN.cara(x))]
     if 'lim' in x:                                                      # G10 con sus nervios: rectángulo
-        Rc = x['lim']['Pcara']; p.append(paso('Plastificación de la pared', al(rf"\phi R_n &= {fm(Rc[0] / 1e3, 2)}\kN,\quad \frac{{R}}{{\phi R_n}} = {fm(uR, 3)}"), 'AISC 360-22 K1-7 y AISC DG 24 t.~9-2', f"Con los dos nervios la huella es un rectángulo de {fm(x['hue'][0], 0)}~×~{fm(x['hue'][1], 0)}~mm; $B = {x['B']}$ y $t = {fm(x['t'], 2)}$~mm."))
+        Rc = x['lim']['Pcara']; p.append(paso('Plastificación de la pared', al(rf"\phi R_n &= {fm(Rc[0] / 1e3, 2)}\kN,\quad \frac{{R}}{{\phi R_n}} = {fm(uR, 3)}"), 'AISC DG 24 t.~8-2; AISC 360-22 K2.3', f"Con los dos nervios la huella es un rectángulo de {fm(x['hue'][0], 0)}~×~{fm(x['hue'][1], 0)}~mm; $B = {x['B']}$ y $t = {fm(x['t'], 2)}$~mm."))
     elif x['trans']:
         p.append(paso('Resistencia de la chapa transversal', al(rf"B_e &= \frac{{10}}{{B/t}}\,\frac{{F_y t}}{{F_{{yp}} t_p}}\,b_p = {fm(x['Be'], 1)}\mm \le b_p = {fm(x['N_'], 1)}\mm", rf"\phi R_n &= 0{{,}}90\,F_{{yp}} t_p B_e = {fm(x['Rn'] / 1e3, 2)}\kN,\quad \frac{{R}}{{\phi R_n}} = {fm(uR, 3)}"),
                       'AISC 360-22 K1-1 y J4-1', f"Chapa atravesada al eje del tubo: trabaja solo el ancho eficaz. $B = {x['B']}$, $t = {fm(x['t'], 2)}$, $t_p = {fm(x['tp'], 2)}$~mm."))
@@ -240,8 +243,8 @@ def fatiga(R):
 """ + MF.RAIZ + "\\end{enumerate}\n"
     s += tabla('Símbolo & Unidad & Significado & Origen', [r'$f_{SR}$ & MPa & Rango de tensión en el punto & Cálculo', r'$F_{SR}$ & MPa & Rango admisible & AISC 360-22, ap. 3', r'$F_{TH}$ & MPa & Umbral de la categoría & Tabla A-3.1', r'$C_f$ & --- & Constante de la categoría & Tabla A-3.1',
         r'$n_{SR}$ & --- & Ciclos en la vida útil & Decisión interna D-125', r"$R_{FIL}$ & --- & Reducción por la raíz del filete (categoría C$''$) & Ec. A-3-6M", r'$w$, $t_p$ & mm & Cateto del filete y espesor de la chapa & Norma, CAD', r'$\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7'], '@{}llp{6.6cm}p{4.6cm}@{}', 'Símbolos de la verificación a fatiga.', size='footnotesize')
-    s += MF._curvas(R, fm) + tabla(r"Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO", [f"{'\\textbf{' + k + '}' if j == 0 else k} & {MF._caso(k, r)} & {MF._cat(r['cat'])} & {fm(r['dS'], 0)} & {fm(r['FSR'], 0)} & {fm(r['U'], 2)} & {fm(r['iso']['U'], 2) if r.get('iso') else '---'}" for j, (k, r) in enumerate(L)], '@{}p{8.2cm}ccrrcc@{}', r'Resumen de fatiga (MPa). \emph{ISO}: uso del control.', size='footnotesize')
-    p = max((r.get('pico', 0) for r in R.values()), default=0)
+    s += MF._curvas(R, fm) + tabla(r"Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO", [f"{'\\textbf{' + k + '}' if j == 0 else k} & {MF._caso(k, r)} & {MF._cat(r['cat'])} & {fm(r['dS'], 0)} & {fm(r['FSR'], 0)} & {fm(r['U'], 2)} & {fm(r['isoM']['U'], 2) if r.get('isoM') else '---'}" for j, (k, r) in enumerate(L)], '@{}p{8.2cm}ccrrcc@{}', r'Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.', size='footnotesize')
+    p = max((r.get('picoM', 0) for r in R.values()), default=0)
     s += al(rf"\frac{{|f|_{{máx}}}}{{0{{,}}66\,F_y}} &= {fm(p, 3)} {'\\le' if p <= 1 else '>'} 1") + r"\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par" + '\n'; vistos = set()
     for k, r in L:
         if r['cat'] in vistos or r['U'] < .02: continue
@@ -250,7 +253,7 @@ def fatiga(R):
         s += paso('Rango y ciclos', al(rf"f_{{SR}} &= {fm(r['dS'], 1)}\MPa,\quad n_{{SR}} = 1{{,}}2\cdot10^6"), 'Decisión interna D-125', f"Tracción total de servicio en la LC~{r['hi']['lc']}." if r['cat'] == 'G' else f"Estados que dan el rango: LC~{r['hi']['lc']} y LC~{r['lo']['lc']}.")
         s += paso(f"Rango admisible, categoría {MF._cat(r['cat'])} (caso {MF._caso(k, r)})", al(cap), rc, 'Rango que la categoría admite para esa cantidad de ciclos.', fig=MF._sn(r))
         s += paso('Uso', al(rf"U &= \frac{{f_{{SR}}}}{{F_{{SR}}}} = \frac{{{fm(r['dS'], 1)}}}{{{fm(r['FSR'], 1)}}} = \boxed{{{fm(r['U'], 2)}}}"), 'AISC 360-22, ap. 3, 3.3', 'Cociente entre el rango calculado y el admisible.')
-        if q: s += paso('Control ISO 5049-1', al(rf"\kappa &= {fm(q['kappa'], 2)},\quad \sigma_D = {fm(q['cap'], 1)}\MPa,\quad U_{{ISO}} = \frac{{{fm(q['U'] * q['cap'], 1)}}}{{{fm(q['cap'], 1)}}} = {fm(q['U'], 2)}"), 'ISO 5049-1 §7.3, ' + ('tabla~24' if r['cat'] == 'F' else 'tablas~20 y 21') + f", clase {q['clase']}", 'Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.')
+        if q: s += paso('Control ISO 5049-1', al(rf"\kappa &= {fm(q['kappa'], 2)},\quad \sigma_D = {fm(q['cap'], 1)}\MPa,\quad U_{{ISO}} = \frac{{{fm(q['U'] * q['cap'], 1)}}}{{{fm(q['cap'], 1)}}} = {fm(q['U'], 2)}"), 'ISO 5049-1 §7.3, ' + ('tabla~24' if r['cat'] == 'F' else 'tablas~20 y 21') + f", clase {q['clase']}", 'Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.' + (f" El máximo del control en este lugar es {fm(r['isoM']['U'], 2)}, en la {r['isoM']['donde']}." if r['isoM']['U'] > q['U'] + .005 else ''))
     return s
 
 
@@ -270,16 +273,19 @@ def generar(nc, RES):
     od = sorted(((n, g) for n, g in grp.items() if g[0] > .005), key=lambda z: -z[1][0]); chicos = [n for n, g in grp.items() if g[0] <= .005]
     for (i, k), r in RES['F'].items():
         n = fila_fat(i, k) if i in ids else None
-        if n and r['U'] > fat.get(n, dict(U=-1))['U']: fat[n] = dict(r, donde=f"barra {i.split('|')[-1] if i in CAR else i.split('|')[0]}, nudo {i.split('|')[1]}")
+        if n: FC.sumar(fat, n, dict(r, donde=f"barra {i.split('|')[-1] if i in CAR else i.split('|')[0]}, nudo {i.split('|')[1]}"))
     fo = sorted(fat.items(), key=lambda z: -z[1]['U']); mx, mxf = od[0], fo[0]; car = {}
     for i in ids:
         if i in CAR: car.setdefault(CAR[i]['pieza'], i)
     moh = next((n for n, g in od if 'borde de la chapa' in n or 'borde soldado de la chapa' in n), None); titm = tit[0].lower() + tit[1:]
     d = Memo(f'Nudo {nc}: {titm}', 'Carro del redler, Scrapper (Nómade)', f'Carro del redler, nudo {nc}', rev='1', fecha=FECHA); d.contenido = 'union, pieza, fatiga' if car else 'union, fatiga'
+    tapas = sorted({r['tapa'] for _, (_, _, _, _, r) in grp.items() if r.get('tapa')})
+    if tapas: st = max((2 * r['dcr1'], n) for n, (_, _, _, _, r) in grp.items() if r.get('tapa'))
     sup = [r'S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar']
-    if any(p in car for p in ('G5', 'G6')): sup.append(r'S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & a verificar')
+    if any(p in car for p in ('G5', 'G6')): sup.append(r'S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado')
+    if tapas: sup.append(f"S-CR74 & Tapa en el extremo libre de {' y '.join(tapas)} & Soldada en todo el borde del tubo{'; en M14 y M16, una media tapa a cada lado de la placa EN1' if 'M14' in tapas or 'M16' in tapas else ''} & Definida (D-CR14); el CAD todavía no la muestra. Sin tapa, {esc(st[1][0].lower() + st[1][1:])} llega a {fm(st[0], 2)} & a verificar")
     gob = mx[1][0] >= mxf[1]['U']
-    d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1][0], gob), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1]['U'], not gob)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V20, carro con cilindros', 'STEP del carro, 30 dic 2026', 'memorias/carro/lib/memoria_nc.py', 'catetos de los filetes' + ('; rigidez de costado de G5 y G6' if len(sup) > 1 else ''))
+    d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1][0], gob), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1]['U'], not gob)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V20, carro con cilindros', 'STEP del carro, 30 dic 2026', 'memorias/carro/lib/memoria_nc.py', 'catetos de los filetes' + ('; tapa en el extremo de ' + ' y '.join(tapas) if tapas else ''))
     sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True)                      # vista.pdf: vistas.py
     d.add(r"\section{Objeto, alcance y revisiones}" + f"\nSe verifican a resistencia y a fatiga las chapas, los cordones y las paredes de tubo del nudo {nc} del carro del redler ({titm}), con todas las combinaciones del modelo estructural. {AR.get(nc, '')}\n" + r"""
 \begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{vista.pdf}\caption{Nudo """ + nc + r""" según el CAD, visto desde dos lados. Tubos en gris, chapas en verde.}\end{figure}

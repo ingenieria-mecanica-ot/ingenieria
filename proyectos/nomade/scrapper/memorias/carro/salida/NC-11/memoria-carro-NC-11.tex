@@ -1715,15 +1715,15 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Cartela G3, sección de Whitmore} & 4.1 & E & 26 & 67 & 0.39 & 0.65\\
+\textbf{Cartela G3, sección de Whitmore} & 4.1 & E & 26 & 67 & 0.39 & 0.67\\
 Cartela G1, sección de Whitmore & 4.1 & E & 22 & 67 & 0.33 & 0.48\\
 Cartela G9, sección de Whitmore & 4.1 & E & 19 & 67 & 0.28 & 0.84\\
-Cartela G3, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 16 & 81 & 0.19 & 0.49\\
+Cartela G3, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 16 & 81 & 0.19 & 0.51\\
 Cartela G17, sección de Whitmore & 4.1 & E & 13 & 67 & 0.19 & 0.28\\
-Cartela G3, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 16 & 107 & 0.15 & 0.49\\
+Cartela G3, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 16 & 107 & 0.15 & 0.51\\
 Tubo 50×50 contra tubo 80×80 (cruz), filete perimetral, garganta & 8.2 & F & 10 & 71 & 0.14 & 0.26\\
 Cartela G1, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 13 & 105 & 0.12 & 0.27\\
 Cartela G1, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 13 & 107 & 0.12 & 0.27\\
@@ -1765,7 +1765,7 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{2\,748}{96.1\cdot6.35} + \frac{6\cdot0.011
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {26};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{26.4}{67.3} = \boxed{0.39}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.55,\quad \sigma_D = 90.8\MPa,\quad U_{ISO} = \frac{59.0}{90.8} = 0.65\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.67, en la barra M250, nudo N93.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.55,\quad \sigma_D = 90.8\MPa,\quad U_{ISO} = \frac{59.0}{90.8} = 0.65\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Cartela G3, raíz del filete, por la chapa (apoyo 1)}{barra M251, nudo N94}{$15.5\MPa$}{$80.9\MPa$}{0.19}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en el borde de la chapa: $q_1$ y $q_2$ son las fuerzas por largo, normales a la cara de apoyo y ya divididas por $\nu$, de los dos filetes enfrentados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{q_1 + q_2}{t} \pm \frac{3(q_1 - q_2)}{t}\\[2pt]
 f_{máx} &= \frac{-7.1}{6.35} \pm \frac{3\cdot(96.0)}{6.35} = 44.2\MPa\\[2pt]
@@ -1790,7 +1790,7 @@ f_{mín} &= \frac{-8.0}{6.35} \pm \frac{3\cdot(63.5)}{6.35} = 28.7\MPa\end{align
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {16};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{15.5}{80.9} = \boxed{0.19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.67,\quad \sigma_D = 93.9\MPa,\quad U_{ISO} = \frac{45.9}{93.9} = 0.49\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.51, en la barra M250, nudo N93.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.67,\quad \sigma_D = 93.9\MPa,\quad U_{ISO} = \frac{45.9}{93.9} = 0.49\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Cartela G3, borde de la chapa junto al filete (apoyo 1)}{barra M251, nudo N94}{$15.5\MPa$}{$106.8\MPa$}{0.15}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en el borde de la chapa: $q_1$ y $q_2$ son las fuerzas por largo, normales a la cara de apoyo y ya divididas por $\nu$, de los dos filetes enfrentados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{q_1 + q_2}{t} \pm \frac{3(q_1 - q_2)}{t}\\[2pt]
 f_{máx} &= \frac{-7.1}{6.35} \pm \frac{3\cdot(96.0)}{6.35} = 44.2\MPa\\[2pt]
@@ -1815,7 +1815,7 @@ f_{mín} &= \frac{-8.0}{6.35} \pm \frac{3\cdot(63.5)}{6.35} = 28.7\MPa\end{align
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {16};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{15.5}{106.8} = \boxed{0.15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.67,\quad \sigma_D = 93.9\MPa,\quad U_{ISO} = \frac{45.9}{93.9} = 0.49\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.51, en la barra M250, nudo N93.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.67,\quad \sigma_D = 93.9\MPa,\quad U_{ISO} = \frac{45.9}{93.9} = 0.49\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Tubo 50×50 contra tubo 80×80 (cruz), filete perimetral, garganta}{barra M176, nudo N93}{$10.1\MPa$}{$71.3\MPa$}{0.14}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta del filete, en la esquina más exigida de la sección eficaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{P}{t_w l_e} \pm \frac{M_{ip}}{S_{ip}} \pm \frac{M_{op}}{S_{op}}\right)\\[2pt]
 f_{máx} &= -18.2\MPa,\quad f_{mín} = -28.3\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5 y ap. 3, 3.3(b)}

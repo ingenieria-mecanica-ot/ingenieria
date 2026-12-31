@@ -282,7 +282,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; tapa en el extremo de M125 y M127\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -515,6 +515,8 @@ Los esfuerzos salen del modelo estructural, en el extremo de cada barra. Se mues
 \paso{Momentos de la chapa sobre la pared}{Huella $c \times L$ de 6.3~×~163.4~mm ($c$ a lo ancho del tubo, $L$ a lo largo). La fuerza y los dos momentos se suman en forma lineal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{n,ip} &= \frac{F_y t^2}{4}\,L\left[\frac{2B}{L} + \frac{4L}{B-c} + 8\sqrt{\frac{B}{B-c}}\right]Q_f = 5.550\kNm\\[2pt]
 \phi M_{n,op} &= \frac{F_y t^2}{4}\,\frac{4\sqrt{a^2cB\rho} + L\rho}{a^2}\,Q_f = 0.973\kNm,\quad a = \tfrac{B-c}{2},\ \rho = 2a^2+2ac\\[2pt]
 U &= 0.345 + \frac{0.621}{5.550} + \frac{0.014}{0.973} = \boxed{0.472}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec. 9-32 y 9-34; Decisión interna D-153}
+\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.079} = 76.8\mm > 10.0\mm\\[2pt]
+U_{sin\ tapa} &= 2\cdot0.472 = 0.944,\quad U_{con\ tapa} = \boxed{0.472}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4 y comentario}
 \chequeo{Cartela G15, metal base junto al filete}{III-5a (LC~44, $\nu = 1.20$), barra M174, nudo N79}{166 N/mm}{514 N/mm}{0.32}{\okbox}
 \pasoesq{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1.25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0.75\cdot 0.60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{pared} &= 0.75\cdot 0.60\,F_u\,t = 824\,\mathrm{N/mm}\\[2pt]
@@ -671,6 +673,8 @@ B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 49.3\mm\end{aligned}$\par\vsp
 \paso{Momento fuera del plano: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{DG 24 t.9-2, K3-15}: &\ \phi R_n = 2.26\cdot1.00 = 2.260\kNm\\[2pt]
 \text{AISC 360-22 Comm. t.C-K1.1; F7}: &\ \phi R_n = 3.04\cdot0.90 = 2.734\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{16.48}{75.69} + \frac{0.027}{2.199} + \frac{0.006}{2.260} = \boxed{0.232}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
+\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.625} = 49.0\mm > 0.0\mm\\[2pt]
+U_{sin\ tapa} &= 2\cdot0.232 = 0.465,\quad U_{con\ tapa} = \boxed{0.232}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4 y comentario}
 \chequeo{Cartela G15, filetes entre el tubo ranurado y la chapa}{III-5a (LC~44, $\nu = 1.20$), barra M174, nudo N79}{148 N/mm}{725 N/mm}{0.20}{\okbox}
 \pasoesq{Grupo de filetes del tubo}{Cuatro filetes longitudinales (dos por cara de la chapa) con el axil, los cortes, la torsión y los momentos del extremo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\,L_{ov} = 4\cdot55.0 = 220.0\mm\\[2pt]
 q_{\max} &= \left|\frac{\mathbf F}{L_w} + \boldsymbol\omega\times\mathbf r\right|_{\max} = \boxed{148\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Shigley, cap.~9)}{\begin{tikzpicture}[x=0.02377cm,y=0.02377cm,font=\scriptsize]
@@ -872,6 +876,8 @@ U &= \frac{q}{\phi r} = \frac{33}{514} = \boxed{0.065}\end{aligned}$\par\vspace{
 \paso{Momentos de la chapa sobre la pared}{Huella $c \times L$ de 6.3~×~118.2~mm ($c$ a lo ancho del tubo, $L$ a lo largo). La fuerza y los dos momentos se suman en forma lineal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{n,ip} &= \frac{F_y t^2}{4}\,L\left[\frac{2B}{L} + \frac{4L}{B-c} + 8\sqrt{\frac{B}{B-c}}\right]Q_f = 3.558\kNm\\[2pt]
 \phi M_{n,op} &= \frac{F_y t^2}{4}\,\frac{4\sqrt{a^2cB\rho} + L\rho}{a^2}\,Q_f = 0.775\kNm,\quad a = \tfrac{B-c}{2},\ \rho = 2a^2+2ac\\[2pt]
 U &= 0.045 + \frac{0.039}{3.558} + \frac{0.006}{0.775} = \boxed{0.064}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec. 9-32 y 9-34; Decisión interna D-153}
+\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.079} = 76.8\mm > 60.0\mm\\[2pt]
+U_{sin\ tapa} &= 2\cdot0.064 = 0.127,\quad U_{con\ tapa} = \boxed{0.064}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4 y comentario}
 \chequeo{Cartela G1, filetes entre el tubo ranurado y la chapa}{III-5a (LC~44, $\nu = 1.20$), barra M220, nudo N79}{39 N/mm}{725 N/mm}{0.05}{\okbox}
 \pasoesq{Grupo de filetes del tubo}{Cuatro filetes longitudinales (dos por cara de la chapa) con el axil, los cortes, la torsión y los momentos del extremo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\,L_{ov} = 4\cdot55.0 = 220.0\mm\\[2pt]
 q_{\max} &= \left|\frac{\mathbf F}{L_w} + \boldsymbol\omega\times\mathbf r\right|_{\max} = \boxed{39\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Shigley, cap.~9)}{\begin{tikzpicture}[x=0.02881cm,y=0.02881cm,font=\scriptsize]
@@ -1049,7 +1055,7 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
 \textbf{Cartela G1, sección de Whitmore} & 4.1 & E & 9 & 67 & 0.13 & 0.17\\
@@ -1170,6 +1176,7 @@ f_{mín} &= \frac{4.0}{6.35} \pm \frac{3\cdot(-15.9)}{6.35} = -6.9\MPa\end{align
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar\\
+S-CR74 & Tapa en el extremo libre de M125 y M127 & Soldada en todo el borde del tubo & Definida (D-CR14); el CAD todavía no la muestra. Sin tapa, cartela G15, cara del tubo (apoyo 1, 80×80) llega a 0.94 & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

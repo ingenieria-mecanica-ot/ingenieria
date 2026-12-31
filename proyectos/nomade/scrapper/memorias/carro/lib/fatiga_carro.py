@@ -6,7 +6,7 @@ import numpy as np
 import calc_nudos as C
 import fatiga_nudos as FN                                                # envuelve verif.grupo, verif.k5 y Cartela para registrar tensiones
 import fatiga as F, barras as BA
-F.LCS = list(range(4, 14)); F.QUIETO = list(range(10))
+F.LCS = list(range(4, 14)); F.QUIETO = list(range(10)); F.N1 = F.N2                    # carro: todos los estados son con el carro excavando
 REG, CTX = FN.REG, FN.CTX
 _bu = C.borde_unico
 def _borde(c, *a):
@@ -26,11 +26,19 @@ def series(evalua, item):
     return S
 
 
+def sumar(d, k, r):
+    """Guarda en d[k] el registro de mayor uso AISC y, aparte, los máximos reales de la tensión pico (3.1) y del control ISO entre todos los registros."""
+    a = d.get(k); n = dict(r) if a is None or r['U'] > a['U'] else a; L = [x for x in (a, r) if x]
+    n['picoM'] = max(x.get('picoM', x.get('pico', 0)) for x in L); I = [x.get('isoM') or dict(U=x['iso']['U'], donde=x.get('donde', '')) for x in L if x.get('iso')]
+    if I: n['isoM'] = max(I, key=lambda z: z['U'])
+    d[k] = n
+
+
 def fat(evalua, item):
     out = {}; sh = lambda v: np.array(v).reshape(1, 10, *np.shape(v)[1:])
     for k, L in series(evalua, item).items():
         x = L[0]
-        if 's' in x: out[k] = F.evaluar(sh([y['s'] for y in L]), 'E', fmax=.66 * B.FY_F24, dat=(lambda e, l, j, L=L: L[l]['d']) if 'd' in x else None); continue
+        if 's' in x: out[k] = F.evaluar(sh([y['s'] for y in L]), 'E' if x.get('d', [0] * 5)[4] <= 13 else "E'", fmax=.66 * B.FY_F24, dat=(lambda e, l, j, L=L: L[l]['d']) if 'd' in x else None); continue
         if 'k5' in x: out[k + '.garganta'] = F.evaluar(sh([y['k5'] for y in L]), 'F'); continue
         q = sh([y['q'] for y in L]); out[k + '.garganta'] = F.evaluar(q / (.707 * x['h']), 'F')
         if x['t'] and x['eje'] is not None:
@@ -51,8 +59,7 @@ def barras(M):
         if i not in M.D['N'] or j not in M.D['N']: continue
         J = BA.nudos_en(M.D, m); S = np.stack([BA.secciones(M.D, m, l, J)[2] for l in range(10)]); P = [(0, i), (4, j)] + [(5 + 2 * q + c, n) for q, (_, n) in enumerate(J) for c in (0, 1)]
         for k, n in P:                                                  # extremos y las dos caras de cada nudo intermedio
-            v = S[:, k]; r = F.evaluar(F.esquinas(v, B.SHAPE[s])[None], 'E', fmax=.66 * B.FY_TUBO, dat=lambda e, l, j, v=v: v[l][[0, 4, 5]]); r.update(sec=B.SHAPE[s], barra=m)
-            if r['U'] > out.get((m, n), dict(U=-1))['U']: out[(m, n)] = r
+            v = S[:, k]; r = F.evaluar(F.esquinas(v, B.SHAPE[s])[None], 'E', fmax=.66 * B.FY_TUBO, dat=lambda e, l, j, v=v: v[l][[0, 4, 5]]); r.update(sec=B.SHAPE[s], barra=m, donde=f'barra {m}, nudo {n}'); sumar(out, (m, n), r)
     return out
 
 

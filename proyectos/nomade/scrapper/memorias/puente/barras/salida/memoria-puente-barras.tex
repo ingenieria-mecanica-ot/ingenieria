@@ -312,7 +312,7 @@ Se verifican a resistencia y a fatiga todas las barras del reticulado del puente
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
-\begin{tabular}{@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4; apéndice 3 & Rige: resistencia (LRFD) y fatiga de las barras\\
 ISO 5049-1:1994 & §5.3; §7 & Combinaciones y coeficiente $\nu$; control por tensión de comparación\\
@@ -425,9 +425,9 @@ El puente tiene 20.5~m de luz y 1.95~m entre ejes de cordones, en dos mitades un
 \caption{Secciones de cálculo de los tubos (mm, mm², cm³), con radio exterior $2\,t_d$ e interior $t_d$ (Supuesto S-046).}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$\\\midrule
-80$\times$80$\times$6.35 & 6.35 & 5.91 & 1\,658 & 29.8 & 45.9 & 64.0 & 10.5\\
-50$\times$50$\times$4.75 & 4.75 & 4.42 & 755 & 18.3 & 12.9 & 18.0 & 8.3\\
-120$\times$120$\times$6.35 & 6.35 & 5.91 & 2\,611 & 46.2 & 110.8 & 153.0 & 17.3\\
+80$\times$80$\times$6.35 & 6.35 & 5.91 & 1\,658 & 29.8 & 45.2 & 64.0 & 10.5\\
+50$\times$50$\times$4.75 & 4.75 & 4.42 & 755 & 18.3 & 12.6 & 18.0 & 8.3\\
+120$\times$120$\times$6.35 & 6.35 & 5.91 & 2\,611 & 46.2 & 110.1 & 153.0 & 17.3\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}[nosep]
@@ -436,7 +436,7 @@ Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$\\\midrule
 \item Propiedades del HEB 120 para corte, alabeo, fatiga y control ISO: $A$ = 3\,400~mm². \hfill\textit{Supuesto S-047}
 \end{itemize}
 \section{Nomenclatura}\begin{table}[H]\centering\footnotesize
-\begin{tabular}{@{}p{2.7cm}p{7.0cm}p{2.2cm}p{3.2cm}@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}\toprule
 Símbolo & Qué es & Unidad & Origen\\\midrule
 $N$ ($P_r$) & Fuerza axial; compresión positiva & kN & Modelo estructural\\
 $V_y, V_z, T$ & Cortes y momento torsor & kN; kN\,m & Modelo estructural\\
@@ -466,15 +466,15 @@ Una fila por grupo de barras: la barra, la combinación y la posición del carro
 Grupo & Barra y combinación & Ec. & $U$ & $U_{V,T}$ & $U_{ISO}$ & $n$ & Estado\\\midrule
 \textbf{Riel HEB 120 (cordón superior)} & M428 · LC 13 (I) · RD-CI & H1-1a & \textbf{0.80} & 0.70 & 0.81 & 2.08 & \cumple\\
 Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD & H1-1a & 0.69 & 0.15 & 0.65 & 2.41 & \cumple\\
-Transversales 80×80 & M42 · LC 34 (II) · RD-CI & H3-6 & 0.59 & 0.49 & 0.58 & 2.52 & \cumple\\
-Montantes 50×50 & M450 · LC 12 (I) · CEN & H1-1a & 0.44 & 0.02 & 0.38 & 3.75 & \cumple\\
-Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI & H1-1a & 0.40 & 0.02 & 0.34 & 4.12 & \cumple\\
-Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ & H1-1a & 0.38 & 0.01 & 0.32 & 4.33 & \cumple\\
-Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER & H1-1a & 0.38 & 0.02 & 0.33 & 3.86 & \cumple\\
-Columnas 50×50 & M3 · LC 8 (I) · DER-C & H1-1a & 0.28 & 0.01 & 0.17 & 6.05 & \cumple\\
+Transversales 80×80 & M42 · LC 34 (II) · RD-CI & H3-6 & 0.59 & 0.49 & 0.58 & 2.50 & \cumple\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN & H1-1a & 0.45 & 0.02 & 0.38 & 3.74 & \cumple\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI & H1-1a & 0.41 & 0.02 & 0.34 & 4.10 & \cumple\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ & H1-1a & 0.39 & 0.01 & 0.32 & 4.32 & \cumple\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER & H1-1a & 0.38 & 0.02 & 0.33 & 3.85 & \cumple\\
+Columnas 50×50 & M3 · LC 8 (I) · DER-C & H1-1a & 0.28 & 0.01 & 0.17 & 6.04 & \cumple\\
 Columnas 80×80 & M24 · LC 17 (I) · IZQ & H1-1b & 0.18 & 0.13 & 0.22 & 9.29 & \cumple\\
-Cruces verticales 80×80 & M208 · LC 8 (I) · IZQ-C & H1-1b & 0.11 & 0.02 & 0.15 & 14.85 & \cumple\\
-Salientes 50×50 & M477 · LC 14 (I) · IZQ & H1-1b & 0.09 & 0.00 & 0.10 & 18.06 & \cumple\\
+Cruces verticales 80×80 & M208 · LC 8 (I) · IZQ-C & H1-1b & 0.11 & 0.02 & 0.15 & 14.68 & \cumple\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ & H1-1b & 0.09 & 0.00 & 0.10 & 17.83 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 
 \section{Demanda}
@@ -504,9 +504,9 @@ Salientes 50×50 & M477 · LC 14 (I) · IZQ & 5 & 6.70 & -0.08 & -0.07 & -0.00 &
 \caption{Resistencias de diseño con $t_d$ (kN, kN\,m). Las dos últimas columnas son las que informa el modelo, con el mismo espesor.}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$ & $P_c$ modelo & $M_c$ modelo\\\midrule
-80$\times$80$\times$6.35 & 328 & 9.09 & 87 & 7.61 & 329 & 8.96\\
-50$\times$50$\times$4.75 & 150 & 2.55 & 39 & 2.14 & 150 & 2.49\\
-120$\times$120$\times$6.35 & 517 & 21.94 & 144 & 18.17 & 516 & 21.80\\
+80$\times$80$\times$6.35 & 328 & 8.96 & 87 & 7.61 & 329 & 8.96\\
+50$\times$50$\times$4.75 & 150 & 2.49 & 39 & 2.14 & 150 & 2.49\\
+120$\times$120$\times$6.35 & 517 & 21.81 & 144 & 18.17 & 516 & 21.80\\
 \bottomrule\end{tabular}\end{table}
 \needspace{16\baselineskip}\subsection{Barras verificadas sobre las curvas de la norma}
 Cada punto es el caso más exigido de un grupo: 1, Riel HEB 120 (cordón superior); 2, Cordón inferior 120×120; 3, Transversales 80×80; 4, Montantes 50×50; 5, Cruces horizontales 50×50; 6, Refuerzo de extremo 80×80; 7, Diagonales Pratt 80×80; 8, Columnas 50×50; 9, Columnas 80×80; 10, Cruces verticales 80×80; 11, Salientes 50×50.
@@ -566,16 +566,16 @@ Cada punto es el caso más exigido de un grupo: 1, Riel HEB 120 (cordón superio
 \node[anchor=west,bad,inner sep=1.2pt,rotulo] at (1.42,1.74) {1};
 \fill[bad] (0.31,2.35) circle (0.05);
 \node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.43,2.51) {2};
-\fill[bad] (1.25,0.05) circle (0.05);
-\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (1.37,0.21) {3};
+\fill[bad] (1.27,0.05) circle (0.05);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (1.39,0.21) {3};
 \fill[bad] (0.21,1.50) circle (0.05);
-\fill[bad] (0.25,1.31) circle (0.05);
+\fill[bad] (0.26,1.31) circle (0.05);
 \fill[bad] (0.31,1.19) circle (0.05);
 \fill[bad] (0.14,1.33) circle (0.05);
 \fill[bad] (0.06,0.99) circle (0.05);
 \fill[bad] (0.31,0.68) circle (0.05);
-\fill[bad] (0.33,0.19) circle (0.05);
-\fill[bad] (0.20,0.30) circle (0.05);
+\fill[bad] (0.34,0.19) circle (0.05);
+\fill[bad] (0.21,0.30) circle (0.05);
 \end{tikzpicture}\end{minipage}\caption{Izquierda: pandeo de los tubos comprimidos (AISC 360-22 E3). Derecha: interacción de axil y flexión (H1.1); bajo la línea, verifica; se numeran los tres grupos más exigidos.}\end{figure}
 \needspace{30\baselineskip}\section{Verificaciones por grupo de barras}
 \subsection{Riel HEB 120 (cordón superior)}
@@ -691,9 +691,9 @@ M_y &= 0.20\kNm,\qquad M_z = -1.58\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (63.00,-87.91) {sec. 5};
 \end{tikzpicture}}
 \paso{Tracción}{La barra trabaja a tracción: decide la fluencia de la sección.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0.90\cdot220\cdot2\,611 = \boxed{517.0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2-1}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{320.1}{517.0} = 0.619,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.20+1.58}{21.94} = 0.081,\qquad \frac{T_r}{T_c} = \frac{0.06}{18.17} = 0.003\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.619+\tfrac89\cdot0.081 = \boxed{0.691}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.691\cdot0.90} = 2.41\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{320.1}{517.0} = 0.619,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.20+1.58}{21.81} = 0.082,\qquad \frac{T_r}{T_c} = \frac{0.06}{18.17} = 0.003\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.619+\tfrac89\cdot0.082 = \boxed{0.692}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.692\cdot0.90} = 2.41\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Transversales 80×80}
 \chequeo{Interacción de esfuerzos}{M42 · LC 34 (II) · RD-CI}{$N$ = 3.7~kN}{$P_c$ = 292~kN}{0.59}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,500~mm. El modelo informa cinco secciones por barra; se verifica la 1, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 3.7\kN,\qquad T = 2.56\kNm\\[2pt]
@@ -728,11 +728,11 @@ M_y &= -1.66\kNm,\qquad M_z = 1.33\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,500}{29.8} = 50.3,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 780\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 195.5\MPa,\qquad P_c = 0.90\,F_nA = \boxed{291.7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor supera el 20 \% de su resistencia: rige la interacción con corte y torsión. El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{3.7}{291.7} = 0.013,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{1.66+1.33}{9.09} = 0.329,\qquad \frac{T_r}{T_c} = \frac{2.56}{7.61} = 0.337\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{M_r}{M_c}+\left(\frac{V_r}{V_c}+\frac{T_r}{T_c}\right)^2 = 0.013+0.329+(0.157+0.337)^2\;(1.001) = \boxed{0.586}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.33}{0.586\cdot0.90} = 2.52\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.2 (H3-6)}
+\paso{Interacción}{El torsor supera el 20 \% de su resistencia: rige la interacción con corte y torsión. El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{3.7}{291.7} = 0.013,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{1.66+1.33}{8.96} = 0.334,\qquad \frac{T_r}{T_c} = \frac{2.56}{7.61} = 0.337\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{M_r}{M_c}+\left(\frac{V_r}{V_c}+\frac{T_r}{T_c}\right)^2 = 0.013+0.334+(0.157+0.337)^2\;(1.001) = \boxed{0.591}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.33}{0.591\cdot0.90} = 2.50\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.2 (H3-6)}
 \needspace{17\baselineskip}\subsection{Montantes 50×50}
-\chequeo{Interacción de esfuerzos}{M450 · LC 12 (I) · CEN}{$N$ = 51.8~kN}{$P_c$ = 131~kN}{0.44}{\okbox}
+\chequeo{Interacción de esfuerzos}{M450 · LC 12 (I) · CEN}{$N$ = 51.8~kN}{$P_c$ = 131~kN}{0.45}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 975~mm. El modelo informa cinco secciones por barra; se verifica la 5, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 51.8\kN,\qquad T = 0.00\kNm\\[2pt]
 M_y &= -0.01\kNm,\qquad M_z = -0.13\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 \begin{tikzpicture}[x=0.00355cm,y=0.00355cm,font=\scriptsize]
@@ -765,11 +765,11 @@ M_y &= -0.01\kNm,\qquad M_z = -0.13\kNm\end{aligned}$\par\vspace{2pt}}{Modelo es
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{975}{18.3} = 53.3,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 694\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 192.7\MPa,\qquad P_c = 0.90\,F_nA = \boxed{130.9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{51.8}{130.9} = 0.395,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.01+0.13}{2.55} = 0.055,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
-U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.395+\tfrac89\cdot0.055)\cdot1.001 = \boxed{0.445}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.445\cdot0.90} = 3.75\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{51.8}{130.9} = 0.395,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.01+0.13}{2.49} = 0.057,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.395+\tfrac89\cdot0.057)\cdot1.001 = \boxed{0.446}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.446\cdot0.90} = 3.74\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Cruces horizontales 50×50}
-\chequeo{Interacción de esfuerzos}{M317 · LC 8 (I) · RD-CI}{$N$ = 41.2~kN}{$P_c$ = 119~kN}{0.40}{\okbox}
+\chequeo{Interacción de esfuerzos}{M317 · LC 8 (I) · RD-CI}{$N$ = 41.2~kN}{$P_c$ = 119~kN}{0.41}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,270~mm. El modelo informa cinco secciones por barra; se verifica la 5, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 41.2\kN,\qquad T = -0.01\kNm\\[2pt]
 M_y &= 0.06\kNm,\qquad M_z = -0.11\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 \begin{tikzpicture}[x=0.00273cm,y=0.00273cm,font=\scriptsize]
@@ -802,11 +802,11 @@ M_y &= 0.06\kNm,\qquad M_z = -0.11\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,270}{18.3} = 69.5,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 409\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 175.6\MPa,\qquad P_c = 0.90\,F_nA = \boxed{119.4\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{41.2}{119.4} = 0.346,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.06+0.11}{2.55} = 0.066,\qquad \frac{T_r}{T_c} = \frac{0.01}{2.14} = 0.005\\[2pt]
-U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.346+\tfrac89\cdot0.066)\cdot1.001 = \boxed{0.405}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.405\cdot0.90} = 4.12\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{41.2}{119.4} = 0.346,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.06+0.11}{2.49} = 0.068,\qquad \frac{T_r}{T_c} = \frac{0.01}{2.14} = 0.005\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.346+\tfrac89\cdot0.068)\cdot1.001 = \boxed{0.406}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.406\cdot0.90} = 4.10\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Refuerzo de extremo 80×80}
-\chequeo{Interacción de esfuerzos}{M272 · LC 8 (I) · IZQ}{$N$ = 82.7~kN}{$P_c$ = 265~kN}{0.38}{\okbox}
+\chequeo{Interacción de esfuerzos}{M272 · LC 8 (I) · IZQ}{$N$ = 82.7~kN}{$P_c$ = 265~kN}{0.39}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 2\,021~mm. El modelo informa cinco secciones por barra; se verifica la 5, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 82.7\kN,\qquad T = 0.01\kNm\\[2pt]
 M_y &= 0.23\kNm,\qquad M_z = -0.51\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 \begin{tikzpicture}[x=0.00171cm,y=0.00171cm,font=\scriptsize]
@@ -839,9 +839,9 @@ M_y &= 0.23\kNm,\qquad M_z = -0.51\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{2\,021}{29.8} = 67.8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 430\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 177.6\MPa,\qquad P_c = 0.90\,F_nA = \boxed{264.9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{82.7}{264.9} = 0.312,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.23+0.51}{9.09} = 0.081,\qquad \frac{T_r}{T_c} = \frac{0.01}{7.61} = 0.001\\[2pt]
-U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.312+\tfrac89\cdot0.081)\cdot1.001 = \boxed{0.385}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.385\cdot0.90} = 4.33\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1.001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{82.7}{264.9} = 0.312,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.23+0.51}{8.96} = 0.082,\qquad \frac{T_r}{T_c} = \frac{0.01}{7.61} = 0.001\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1.001 = (0.312+\tfrac89\cdot0.082)\cdot1.001 = \boxed{0.386}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.386\cdot0.90} = 4.32\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Diagonales Pratt 80×80}
 \chequeo{Interacción de esfuerzos}{M463 · LC 31 (II) · DER}{$N$ = 103.3~kN}{$P_c$ = 296~kN}{0.38}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,415~mm. El modelo informa cinco secciones por barra; se verifica la 5, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 103.3\kN,\qquad T = 0.04\kNm\\[2pt]
@@ -876,9 +876,9 @@ M_y &= 0.24\kNm,\qquad M_z = 0.10\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estr
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,415}{29.8} = 47.4,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 877\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 198.1\MPa,\qquad P_c = 0.90\,F_nA = \boxed{295.5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{103.3}{295.5} = 0.350,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.24+0.10}{9.09} = 0.037,\qquad \frac{T_r}{T_c} = \frac{0.04}{7.61} = 0.005\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.350+\tfrac89\cdot0.037 = \boxed{0.383}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.33}{0.383\cdot0.90} = 3.86\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{103.3}{295.5} = 0.350,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.24+0.10}{8.96} = 0.038,\qquad \frac{T_r}{T_c} = \frac{0.04}{7.61} = 0.005\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.350+\tfrac89\cdot0.038 = \boxed{0.383}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.33}{0.383\cdot0.90} = 3.85\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Columnas 50×50}
 \chequeo{Interacción de esfuerzos}{M3 · LC 8 (I) · DER-C}{$N$ = 23.0~kN}{$P_c$ = 88~kN}{0.28}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,950~mm. El modelo informa cinco secciones por barra; se verifica la 1, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 23.0\kN,\qquad T = 0.00\kNm\\[2pt]
@@ -905,9 +905,9 @@ M_y &= 0.04\kNm,\qquad M_z = -0.00\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,950}{18.3} = 106.7,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 173\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 129.4\MPa,\qquad P_c = 0.90\,F_nA = \boxed{87.9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{23.0}{87.9} = 0.262,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.04+0.00}{2.55} = 0.016,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.262+\tfrac89\cdot0.016 = \boxed{0.275}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.275\cdot0.90} = 6.05\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{23.0}{87.9} = 0.262,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.04+0.00}{2.49} = 0.016,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0.262+\tfrac89\cdot0.016 = \boxed{0.276}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.276\cdot0.90} = 6.04\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Columnas 80×80}
 \chequeo{Interacción de esfuerzos}{M24 · LC 17 (I) · IZQ}{$N$ = 48.2~kN}{$P_c$ = 269~kN}{0.18}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,950~mm. El modelo informa cinco secciones por barra; se verifica la 1, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 48.2\kN,\qquad T = -0.00\kNm\\[2pt]
@@ -942,7 +942,7 @@ M_y &= -0.51\kNm,\qquad M_z = -0.22\kNm\end{aligned}$\par\vspace{2pt}}{Modelo es
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,950}{29.8} = 65.4,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 462\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 180.2\MPa,\qquad P_c = 0.90\,F_nA = \boxed{268.9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{48.2}{268.9} = 0.179,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.51+0.22}{9.09} = 0.080,\qquad \frac{T_r}{T_c} = \frac{0.00}{7.61} = 0.000\\[2pt]
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{48.2}{268.9} = 0.179,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.51+0.22}{8.96} = 0.082,\qquad \frac{T_r}{T_c} = \frac{0.00}{7.61} = 0.000\\[2pt]
 U &= \frac{P_r}{P_c} = \boxed{0.179}\\[2pt]
 n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.179\cdot0.90} = 9.29\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \needspace{17\baselineskip}\subsection{Cruces verticales 80×80}
@@ -979,9 +979,9 @@ M_y &= -0.17\kNm,\qquad M_z = -0.62\kNm\end{aligned}$\par\vspace{2pt}}{Modelo es
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,242}{29.8} = 41.6,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 1\,138\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 202.9\MPa,\qquad P_c = 0.90\,F_nA = \boxed{302.7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{15.0}{302.7} = 0.049,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.17+0.62}{9.09} = 0.088,\qquad \frac{T_r}{T_c} = \frac{0.03}{7.61} = 0.004\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0.049+0.088 = \boxed{0.112}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.112\cdot0.90} = 14.85\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{15.0}{302.7} = 0.049,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.17+0.62}{8.96} = 0.089,\qquad \frac{T_r}{T_c} = \frac{0.03}{7.61} = 0.004\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0.049+0.089 = \boxed{0.114}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.114\cdot0.90} = 14.68\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \needspace{17\baselineskip}\subsection{Salientes 50×50}
 \chequeo{Interacción de esfuerzos}{M477 · LC 14 (I) · IZQ}{$N$ = 6.7~kN}{$P_c$ = 86~kN}{0.09}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,991~mm. El modelo informa cinco secciones por barra; se verifica la 5, la más exigida.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 6.7\kN,\qquad T = -0.00\kNm\\[2pt]
@@ -1016,9 +1016,9 @@ M_y &= -0.07\kNm,\qquad M_z = 0.07\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,991}{18.3} = 108.9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 166\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 126.5\MPa,\qquad P_c = 0.90\,F_nA = \boxed{86.0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{6.7}{86.0} = 0.078,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.07+0.07}{2.55} = 0.053,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0.078+0.053 = \boxed{0.092}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.092\cdot0.90} = 18.06\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{6.7}{86.0} = 0.078,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0.07+0.07}{2.49} = 0.055,\qquad \frac{T_r}{T_c} = \frac{0.00}{2.14} = 0.000\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0.078+0.055 = \boxed{0.093}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1.50}{0.093\cdot0.90} = 17.83\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \section{Alma del riel bajo la rueda del carro}\chequeo{Fuerza concentrada en el ala del riel}{N43 · LC 12 (I) · IZQ}{70.9~kN}{87.8~kN}{0.81}{\okbox}
 \pasoesq{Fluencia local del alma}{HEB 120: $t_w = 6.5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). El HEB termina en la unión central y en las testeras, y la rueda pasa por esos extremos: la mayor reacción de todas las corridas se compara con la resistencia de extremo, que es la menor. Lejos del extremo (J10-2) la resistencia es el doble.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= F_y\,t_w\,(2.5k+l_b) = 235\cdot6.5\cdot(2.5\cdot23+0) = 87.8\kN,\qquad \phi = 1.00\\[2pt]
 U &= \frac{R}{\phi R_n} = \frac{70.9}{87.8} = \boxed{0.807}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2 (J10-3)}{\begin{tikzpicture}[x=0.02455cm,y=0.02455cm,font=\scriptsize]
@@ -1172,25 +1172,25 @@ Control de sensibilidad: se ignora el arriostramiento del cruce y se toma como l
 \caption{Uso con el cruce como apoyo fuera del plano y sin él.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}rrrccl@{}}\toprule
 Grupo & Barra y combinación & $L_c$ [mm] & $N$ [kN] & $P_c$ [kN] & $U$ con & $U$ sin & Estado\\\midrule
-Cruces horizontales 50×50 & M330 · LC 8 (I) · RI-CD & 2\,540 & 42.8 & 60.7 & 0.40 & 0.74 & \cumple\\
+Cruces horizontales 50×50 & M330 · LC 8 (I) · RI-CD & 2\,540 & 42.8 & 60.7 & 0.41 & 0.75 & \cumple\\
 Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER & 2\,829 & 103.3 & 215.7 & 0.38 & 0.51 & \cumple\\
 Cruces verticales 80×80 & M210 · LC 17 (I) · IZQ & 2\,436 & 33.1 & 240.4 & 0.11 & 0.14 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Comparación con el verificador del modelo}\begin{table}[H]\centering\footnotesize
 \caption{Máximo del verificador del modelo y máximo de esta memoria.}
-\begin{tabular}{@{}p{4.4cm}p{5.4cm}cc@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.4cm}cc@{}}\toprule
 Grupo & Barra y combinación del máximo del modelo & Uso del modelo & Uso de esta memoria\\\midrule
 Riel HEB 120 (cordón superior) & M428 · LC 13 (I) · RD-CI & 0.803 & 0.803\\
-Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD & 0.693 & 0.691\\
-Transversales 80×80 & M42 · LC 30 (II) · RD-CI & 0.591 & 0.586\\
-Montantes 50×50 & M450 · LC 12 (I) · CEN & 0.445 & 0.445\\
-Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI & 0.405 & 0.405\\
-Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ & 0.384 & 0.385\\
+Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD & 0.693 & 0.692\\
+Transversales 80×80 & M42 · LC 30 (II) · RD-CI & 0.591 & 0.591\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN & 0.445 & 0.446\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI & 0.405 & 0.406\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ & 0.384 & 0.386\\
 Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER & 0.382 & 0.383\\
-Columnas 50×50 & M3 · LC 8 (I) · DER-C & 0.273 & 0.275\\
+Columnas 50×50 & M3 · LC 8 (I) · DER-C & 0.273 & 0.276\\
 Columnas 80×80 & M24 · LC 17 (I) · IZQ & 0.178 & 0.179\\
-Cruces verticales 80×80 & M208 · LC 8 (I) · IZQ-C & 0.113 & 0.112\\
-Salientes 50×50 & M477 · LC 14 (I) · IZQ & 0.093 & 0.092\\
+Cruces verticales 80×80 & M208 · LC 8 (I) · IZQ-C & 0.113 & 0.114\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ & 0.093 & 0.093\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}[nosep]
@@ -1210,7 +1210,7 @@ Salientes 50×50 & M477 · LC 14 (I) · IZQ & 0.093 & 0.092\\
 \end{enumerate}
 \begin{table}[H]\centering\footnotesize
 \caption{Símbolos de la verificación a fatiga.}
-\begin{tabular}{@{}llp{6.6cm}p{4.6cm}@{}}\toprule
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}\toprule
 Símbolo & Unidad & Significado & Origen\\\midrule
 $f_{SR}$ & MPa & Rango de tensión en el punto & Cálculo\\
 $F_{SR}$ & MPa & Rango admisible & AISC 360-22, ap. 3\\
@@ -1228,7 +1228,7 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
 \caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control, el mayor del grupo.}
-\begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
 \textbf{Riel HEB 120 (cordón superior), metal base} & 4.1 o 7.1 & E & 54 & 17 & $1.2\cdot10^6$ & 67 & 0.80 & 1.15\\
 Diagonales Pratt 80×80, metal base & 4.1 o 7.1 & E & 32 & 9 & $1.2\cdot10^6$ & 67 & 0.47 & 0.61\\
@@ -1277,7 +1277,7 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{256\,249}{3\,400} - \frac{0.870\cdot10^6}{
 \end{itemize}
 \begin{table}[H]\centering\small
 \caption{Supuestos abiertos.}
-\begin{tabular}{@{}lp{6.0cm}p{5.2cm}l@{}}\toprule
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{5.2cm}l@{}}\toprule
 ID & Supuesto & Valor & Estado\\\midrule
 S-046 & Radios de las esquinas de los tubos & exterior $2\,t_d$, interior $t_d$ & a verificar\\
 S-047 & Propiedades del HEB 120 (corte, alabeo, fatiga y control ISO) & tabla del perfil & a verificar\\
@@ -1289,7 +1289,7 @@ S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & a verificar\\
 La fatiga verifica por AISC 360-22, que rige. El control con ISO 5049-1 pasa de 1 en estas barras. \hfill\textit{Decisiones internas D-122 y D-151}
 \begin{table}[H]\centering\small
 \caption{Barras con el control ISO a fatiga por encima de 1.}
-\begin{tabular}{@{}p{4.6cm}p{5.0cm}cc@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.0cm}cc@{}}\toprule
 Grupo & Barras & Uso AISC del grupo & Mayor uso ISO\\\midrule
 Riel HEB 120 (cordón superior) & M427, M428, M431, M432, M436, M442 & 0.80 & 1.15\\
 Cordón inferior 120×120 & M639, M640 & 0.39 & 1.02\\

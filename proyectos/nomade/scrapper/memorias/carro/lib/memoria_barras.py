@@ -46,9 +46,10 @@ def generar():
     for x in od: g.setdefault(x['set'], x)
     G = od[0]; fb = FC.barras(M); peor = {}
     for (m, n), r in fb.items():
-        if m in R and r['U'] > peor.get(m, dict(U=-1))['U']: peor[m] = dict(r, donde=f'barra {m}, nudo {n}', nudo=n)
-    fs = {}
-    for m, r in sorted(peor.items(), key=lambda z: -z[1]['U']): fs.setdefault(R[m]['set'], (m, r))
+        if m in R: FC.sumar(peor, m, dict(r, nudo=n))
+    fs = {}; fg = {}
+    for m, r in sorted(peor.items(), key=lambda z: -z[1]['U']): fs.setdefault(R[m]['set'], (m, r)); FC.sumar(fg, R[m]['set'], r)
+    fs = {s: (m, fg[s]) for s, (m, _) in fs.items()}
     f0 = next(iter(sorted(fs.values(), key=lambda z: -z[1]['U']))); cnt = collections.Counter(x['set'] for x in od)
     # control ISO §5.3, misma combinación y sección que cada barra, y barrido completo
     iso = {}
@@ -61,11 +62,11 @@ def generar():
                 if u > iso.get(x['set'], dict(U=-1))['U']: iso[x['set']] = dict(U=u, sig=float(sg), tau=float(ta), f=f.tolist(), barra=m, lc=lc)
     lcn = lambda l: f"{esc(C.LC[l].strip(' \"'))} (LC~{l})"
     d = Memo('Barras de la estructura', 'Carro del redler, Scrapper (Nómade)', 'Carro del redler, barras', rev='1', fecha=N.FECHA); d.contenido = 'pieza, fatiga'
-    d.portada([(f"Resistencia (AISC 360-22): barra {G['barra']}, {pf(G['sh'])}", G['U'], G['U'] >= f0[1]['U']), (f"Fatiga (AISC 360-22, apéndice 3): barra {f0[0]}", f0[1]['U'], G['U'] < f0[1]['U']), ('Control ISO 5049-1 §5.3', max(i['U'] for i in iso.values()), False)],
+    d.portada([(f"Resistencia (AISC 360-22): barra {G['barra']}", G['U'], G['U'] >= f0[1]['U']), (f"Fatiga (AISC 360-22, apéndice 3): barra {f0[0]}", f0[1]['U'], G['U'] < f0[1]['U']), ('Control ISO 5049-1 §5.3', max(i['U'] for i in iso.values()), False)],
               'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V20, carro con cilindros', 'Modelo estructural V20', 'memorias/carro/lib/memoria_barras.py', 'radios de los tubos; análisis directo del modelo')
     d.add(r"\section{Objeto, alcance y revisiones}" + f"\nSe verifican a resistencia y a fatiga las {len(R)} barras de tubo del carro del redler, con los esfuerzos del modelo estructural.\n" + r"""\begin{itemize}[nosep]
 \item \textbf{Combinaciones:} las de los casos I, II y III. Las de vuelco no son de resistencia.
-\item \textbf{Fuera del alcance:} las cartelas, cordones y bridas, que tienen una memoria por nudo; la viga de la testera, el carril y el redler.
+\item \textbf{Fuera del alcance:} las cartelas, cordones y bridas, que tienen una memoria por nudo; la viga de la testera, el carril y el redler. La placa EN1 del pivote cruza el larguero (M14 y M16) por una ranura; la sección neta en esa ranura se verifica en la memoria AR3, y acá va la barra completa con su sección bruta.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\1 & 30 dic 2026 & Verificación con el modelo estructural V20 y tubos 50×50 de 4.75~mm.\\\bottomrule\end{tabular}\end{table}
 """)
@@ -116,7 +117,7 @@ def generar():
     d.add(r"\section{Todas las barras}" + "\n" + tabla('Barra & Perfil & Nudos & $L_c/r$ & Combinación & $N$ [kN] & DCR & Modelo & Fatiga', [f"{x['barra']} & {pf(x['sh'])} & {x['nodos'][0]}--{x['nodos'][1]} & {fm(max(x['K'], 1) * x['lr'], 0)} & {esc(x['comb'])} & {fm(x['f'][0], 1)} & {fm(x['U'], 2)} & {fm(x['uc'], 2)} & {fm(peor[x['barra']]['U'], 2)}" for x in od], '@{}lllrlrccc@{}', 'Uso de cada barra, de mayor a menor. Modelo: máximo que informa el verificador del modelo estructural.', size='footnotesize'))
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Supuesto & Valor & Estado', ['S-046 & Radios de las esquinas de los tubos & exterior $2\\,t_d$, interior $t_d$ & a verificar', 'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0.8 & a verificar'], '@{}lp{6cm}p{5.2cm}l@{}', 'Supuestos vigentes.'))
     sal = N.CARRO / 'salida' / 'BARRAS'; sal.mkdir(parents=True, exist_ok=True); rc, err = d.compilar(sal, 'memoria-carro-barras'); print(*err, sep='\n')
-    print([(NOM[s], x['barra'], round(x['U'], 3), round(iso[s]['U'], 2), fs[s][0], round(fs[s][1]['U'], 2), round(fs[s][1]['iso']['U'], 2)) for s, x in g.items()], 'máx DCR−modelo', max(round(x['U'] - x['uc'], 3) for x in od), min(round(x['U'] - x['uc'], 3) for x in od), 'diag', len(M.diag))
+    print([(NOM[s], x['barra'], round(x['U'], 3), round(iso[s]['U'], 2), fs[s][0], round(fs[s][1]['U'], 2), round(fs[s][1]['isoM']['U'], 2)) for s, x in g.items()], 'máx DCR−modelo', max(round(x['U'] - x['uc'], 3) for x in od), min(round(x['U'] - x['uc'], 3) for x in od), 'diag', len(M.diag))
 
 
 if __name__ == '__main__': generar()

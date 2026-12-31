@@ -141,7 +141,8 @@ def diagramas(curvas, ancho=11., n='diagramas', marcas=(), viga=None, todos=True
                 vis.append((x, v)); d = 2 if abs(v) < 10 else 1 if abs(v) < 100 else 0
                 medio = x not in (a, b) and any(abs(x - z) < 1e-9 for z, _ in marcas)          # la línea de la sección marcada no cruza el rótulo
                 op = x in (a, b) and .12 * m < abs(v) < .5 * m; s = (v > 0) != op          # valor chico en el extremo: del otro lado del eje, para no pisar la curva
-                e.tex(x + (.04 * u if x == a or medio else -.04 * u if x == b else 0), y + (0 if op else v / m * H) + (.04 if s else -.04) * u, f'${v:.{d}f}$', ('south' if s else 'north') + (' west' if x == a or medio else ' east' if x == b else ''), R if abs(v) == m else N)
+                izq = x == a and any(0 < (z - a) * e.k < 1 for z, _ in marcas)          # sección marcada pegada al extremo: el rótulo va del otro lado
+                e.tex(x + (-.04 * u if izq else .04 * u if x == a or medio else -.04 * u if x == b else 0), y + (0 if op else v / m * H) + (.04 if s else -.04) * u, f'${v:.{d}f}$', ('south' if s else 'north') + (' east' if izq else ' west' if x == a or medio else ' east' if x == b else ''), R if abs(v) == m else N)
         y += dn - .3 * u
     for x, tx in marcas: e.raw(rf'\draw[very thin,densely dotted] {pt((x, y0 + .2 * u))} -- {pt((x, y))};').tex(x, y - .03 * u, tx, 'north')
     return '% esq:diagramas\n' + e.out()

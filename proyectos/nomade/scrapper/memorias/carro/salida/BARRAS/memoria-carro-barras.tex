@@ -269,7 +269,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia (AISC 360-22): barra M16, 80×80×6.35} & 0.78 & \cumple\\
+\textbf{Resistencia (AISC 360-22): barra M16} & 0.79 & \cumple\\
 Fatiga (AISC 360-22, apéndice 3): barra M121 & 0.43 & \cumple\\
 Control ISO 5049-1 §5.3 & 0.99 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
@@ -291,7 +291,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifican a resistencia y a fatiga las 91 barras de tubo del carro del redler, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
 \item \textbf{Combinaciones:} las de los casos I, II y III. Las de vuelco no son de resistencia.
-\item \textbf{Fuera del alcance:} las cartelas, cordones y bridas, que tienen una memoria por nudo; la viga de la testera, el carril y el redler.
+\item \textbf{Fuera del alcance:} las cartelas, cordones y bridas, que tienen una memoria por nudo; la viga de la testera, el carril y el redler. La placa EN1 del pivote cruza el larguero (M14 y M16) por una ranura; la sección neta en esa ranura se verifica en la memoria AR3, y acá va la barra completa con su sección bruta.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\1 & 30 dic 2026 & Verificación con el modelo estructural V20 y tubos 50×50 de 4.75~mm.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
@@ -318,18 +318,18 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \draw[verde,line width=1.3pt] (-0.951,3.149)--(-0.201,2.729);
 \draw[black!70,line width=0.6pt] (0.751,3.663)--(0.951,3.201);
 \draw[black!70,line width=0.6pt] (-0.401,3.541)--(-0.201,3.079);
+\draw[black!70,line width=0.6pt] (0.751,3.663)--(0.201,3.271);
 \draw[black!70,line width=0.6pt] (-0.401,3.541)--(-0.001,3.317);
 \draw[black!70,line width=0.6pt] (0.751,3.663)--(1.151,3.439);
-\draw[black!70,line width=0.6pt] (0.751,3.663)--(0.201,3.271);
 \draw[black!70,line width=0.6pt] (-0.951,3.149)--(-0.401,3.541);
 \draw[verde,line width=1.3pt] (0.349,0.121)--(-0.001,0.317);
 \draw[verde,line width=1.3pt] (1.151,0.439)--(1.501,0.243);
 \draw[black!70,line width=0.6pt] (0.751,3.663)--(0.751,2.963);
 \draw[black!70,line width=0.6pt] (-0.401,3.541)--(-0.401,2.841);
 \draw[black!70,line width=0.6pt] (0.751,2.963)--(0.951,3.201);
+\draw[black!70,line width=0.6pt] (-0.401,2.841)--(-0.201,3.079);
 \draw[verde,line width=1.3pt] (-0.951,3.149)--(-1.550,2.421);
 \draw[verde,line width=1.3pt] (0.201,3.271)--(0.800,2.671);
-\draw[black!70,line width=0.6pt] (-0.401,2.841)--(-0.201,3.079);
 \draw[verde,line width=1.3pt] (-0.001,1.953)--(-0.201,2.065);
 \draw[verde,line width=1.3pt] (1.151,2.075)--(0.951,2.187);
 \draw[black!70,line width=0.6pt] (1.151,3.439)--(1.501,2.543);
@@ -356,12 +356,12 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \draw[black!70,line width=0.6pt] (1.151,3.439)--(1.151,2.739);
 \draw[black!70,line width=0.6pt] (-0.001,2.617)--(-0.001,3.317);
 \draw[black!70,line width=0.6pt] (0.349,1.757)--(0.349,2.421);
-\draw[black!70,line width=0.6pt] (1.501,2.543)--(1.501,1.879);
 \draw[black!70,line width=0.6pt] (1.501,1.879)--(1.151,0.439);
+\draw[black!70,line width=0.6pt] (1.501,2.543)--(1.501,1.879);
 \draw[black!70,line width=0.6pt] (0.349,1.757)--(-0.001,0.317);
-\draw[verde,line width=1.3pt] (1.151,2.739)--(1.501,2.543);
 \draw[black!70,line width=0.6pt] (-0.001,0.317)--(1.151,2.075);
 \draw[black!70,line width=0.6pt] (-0.001,1.953)--(1.151,0.439);
+\draw[verde,line width=1.3pt] (1.151,2.739)--(1.501,2.543);
 \draw[verde,line width=1.3pt] (-0.001,2.617)--(0.349,2.421);
 \draw[black!70,line width=0.6pt] (0.751,2.963)--(0.175,3.252);
 \draw[black!70,line width=0.6pt] (1.501,0.243)--(0.349,1.757);
@@ -375,11 +375,11 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \draw[verde,line width=1.3pt] (0.951,2.851)--(1.550,2.251);
 \draw[verde,line width=1.3pt] (-0.201,2.729)--(-0.800,2.001);
 \draw[verde,line width=1.3pt] (0.750,0.280)--(0.925,0.182);
-\draw[black!70,line width=0.6pt] (1.151,2.075)--(1.326,2.309);
-\draw[black!70,line width=0.6pt] (1.501,2.543)--(1.326,2.309);
 \draw[black!70,line width=0.6pt] (-0.001,3.317)--(0.575,3.028);
-\draw[black!70,line width=0.6pt] (-0.001,1.953)--(0.174,2.187);
+\draw[black!70,line width=0.6pt] (1.151,2.075)--(1.326,2.309);
 \draw[black!70,line width=0.6pt] (1.151,3.439)--(0.575,3.028);
+\draw[black!70,line width=0.6pt] (1.501,2.543)--(1.326,2.309);
+\draw[black!70,line width=0.6pt] (-0.001,1.953)--(0.174,2.187);
 \draw[black!70,line width=0.6pt] (0.349,2.421)--(0.174,2.187);
 \draw[black!70,line width=0.6pt] (1.151,2.739)--(1.151,2.075);
 \draw[black!70,line width=0.6pt] (-0.001,2.617)--(-0.001,1.953);
@@ -390,8 +390,8 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \draw[black!70,line width=0.6pt] (1.501,1.879)--(1.326,2.309);
 \draw[verde,line width=1.3pt] (0.951,2.851)--(-0.201,2.729);
 \draw[black!70,line width=0.6pt] (-0.001,2.617)--(0.174,2.187);
-\draw[black!70,line width=0.6pt] (1.151,2.739)--(1.326,2.309);
 \draw[black!70,line width=0.6pt] (-0.001,3.317)--(0.375,3.490);
+\draw[black!70,line width=0.6pt] (1.151,2.739)--(1.326,2.309);
 \draw[black!70,line width=0.6pt] (1.501,1.879)--(0.349,1.757);
 \draw[black!70,line width=0.6pt] (1.151,3.439)--(0.375,3.490);
 \draw[verde,line width=1.3pt] (-0.001,1.953)--(0.349,1.757);
@@ -399,9 +399,9 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \draw[black!70,line width=0.6pt] (0.751,2.963)--(-0.401,2.841);
 \draw[black!70,line width=0.6pt] (-0.001,1.953)--(1.151,2.075);
 \draw[black!70,line width=0.6pt] (1.501,2.543)--(0.349,2.421);
+\draw[black!70,line width=0.6pt] (-0.001,3.317)--(1.151,3.439);
 \draw[black!70,line width=0.6pt] (-0.001,1.953)--(0.575,2.346);
 \draw[black!70,line width=0.6pt] (1.151,2.075)--(0.575,2.346);
-\draw[black!70,line width=0.6pt] (-0.001,3.317)--(1.151,3.439);
 \draw[black!70,line width=0.6pt] (1.151,2.739)--(0.575,2.346);
 \draw[black!70,line width=0.6pt] (-0.001,2.617)--(0.575,2.346);
 \draw[black!70,line width=0.6pt] (-0.001,2.617)--(1.151,2.739);\draw[bad,line width=2pt] (0.201,3.271)--(0.951,2.851);
@@ -410,8 +410,8 @@ IRAM-IAS U 500-2592 & t.~1 & Tubos TE-20\\
 \caption{Secciones de cálculo (mm, mm², cm³), con radio exterior $2\,t_d$ e interior $t_d$ (Supuesto S-046).}
 \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
 Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$ & Barras\\\midrule
-80×80×6.35 & 6.35 & 5.91 & 1\,658 & 29.8 & 45.9 & 64.0 & 10.5 & 26\\
-50×50×4.75 & 4.75 & 4.42 & 755 & 18.3 & 12.9 & 18.0 & 8.3 & 65\\
+80×80×6.35 & 6.35 & 5.91 & 1\,658 & 29.8 & 45.2 & 64.0 & 10.5 & 26\\
+50×50×4.75 & 4.75 & 4.42 & 755 & 18.3 & 12.6 & 18.0 & 8.3 & 65\\
 \bottomrule\end{tabular}\end{table}
 
 Tubos con costura TE-20: $F_y = 220$ y $F_u = 310$~MPa. \hfill\textit{Decisión interna D-119}
@@ -439,10 +439,10 @@ $n$ & --- & Factor de seguridad global, $\nu/(\phi\,U)$ & Decisión interna D-66
 \caption{Barra más exigida de cada grupo. DCR: resistencia; Fatiga: AISC, apéndice 3; ISO: control §5.3.}
 \begin{tabular}{@{}lllrccccc@{}}\toprule
 Grupo del modelo & Perfil & Barras & Gobierna & DCR & Fatiga & ISO & $n$ & Estado\\\midrule
-\textbf{Refuerzos 80×80} & 80×80×6.35 & 22 & M16 & 0.78 & 0.43 & 0.99 & 1.71 & \cumple\\
-Refuerzos 50×50 & 50×50×4.75 & 53 & M207 & 0.51 & 0.18 & 0.64 & 2.61 & \cumple\\
-Columnas 50×50 & 50×50×4.75 & 12 & M80 & 0.34 & 0.16 & 0.43 & 3.87 & \cumple\\
-Columnas 80×80 & 80×80×6.35 & 4 & M22 & 0.17 & 0.22 & 0.23 & 8.00 & \cumple\\
+\textbf{Refuerzos 80×80} & 80×80×6.35 & 22 & M16 & 0.79 & 0.43 & 0.99 & 1.69 & \cumple\\
+Refuerzos 50×50 & 50×50×4.75 & 53 & M207 & 0.52 & 0.18 & 0.64 & 2.56 & \cumple\\
+Columnas 50×50 & 50×50×4.75 & 12 & M80 & 0.35 & 0.16 & 0.43 & 3.80 & \cumple\\
+Columnas 80×80 & 80×80×6.35 & 4 & M22 & 0.17 & 0.22 & 0.23 & 7.89 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Esfuerzos $\times\nu$ de la combinación que gobierna cada grupo, en la sección más exigida: las cinco que informa el modelo por barra y las dos caras de cada nudo intermedio, que salen de aquellas por equilibrio.
@@ -532,8 +532,8 @@ C &= 2(B-t_d)^2t_d-4.5(4-\pi)\,t_d^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 
 \caption{Resistencias de diseño (kN y kN·m).}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$\\\midrule
-80×80×6.35 & 328.2 & 9.09 & 87.4 & 7.61\\
-50×50×4.75 & 149.5 & 2.55 & 38.6 & 2.14\\
+80×80×6.35 & 328.2 & 8.96 & 87.4 & 7.61\\
+50×50×4.75 & 149.5 & 2.49 & 38.6 & 2.14\\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[H]\centering\begin{minipage}{.48\linewidth}\centering \begin{tikzpicture}[x=1.04202cm,y=1.04202cm,font=\scriptsize]
 \draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,0.00) -- (5.20,0.00);
@@ -572,17 +572,17 @@ Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$\\\midrule
 \node[anchor=north east,black,inner sep=1.2pt,rotulo] at (4.40,-0.50) {$M_{ry}/M_{cy}+M_{rz}/M_{cz}$};
 \node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.08,4.30) {$P_r/P_c$};
 \node[anchor=south west,black,inner sep=1.2pt,rotulo] at (2.35,2.00) {$U=1$};
-\fill[bad] (2.36,0.87) circle (0.05);
-\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (2.48,1.03) {1};
-\fill[bad] (1.63,0.61) circle (0.05);
-\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.63,0.73) {2};
-\fill[bad] (1.12,0.38) circle (0.05);
-\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.12,0.50) {3};
-\fill[bad] (0.55,0.16) circle (0.05);
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (0.43,0.16) {4};
+\fill[bad] (2.40,0.87) circle (0.05);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (2.52,1.03) {1};
+\fill[bad] (1.67,0.61) circle (0.05);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.67,0.73) {2};
+\fill[bad] (1.14,0.38) circle (0.05);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.14,0.50) {3};
+\fill[bad] (0.56,0.16) circle (0.05);
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (0.44,0.16) {4};
 \end{tikzpicture}\end{minipage}\caption{Izquierda: pandeo de las barras comprimidas (E3). Derecha: interacción de axil y flexión (H1.1). Puntos: 1, refuerzos 80×80; 2, refuerzos 50×50; 3, columnas 50×50; 4, columnas 80×80.}\end{figure}
 \needspace{30\baselineskip}\section{Verificaciones de resistencia}
-\needspace{17\baselineskip}\chequeo{Refuerzos 80×80: barra M16}{III-5a (LC~44), $\nu = 1.20$, junto al nudo NTD}{$N$ = 67.0 kN}{$P_c$ = 291.7 kN}{0.78}{\okbox}
+\needspace{17\baselineskip}\chequeo{Refuerzos 80×80: barra M16}{III-5a (LC~44), $\nu = 1.20$, junto al nudo NTD}{$N$ = 67.0 kN}{$P_c$ = 291.7 kN}{0.79}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 1\,500~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 67.0\kN,\quad T = -0.20\kNm\\[2pt]
 M_y &= 2.15\kNm,\quad M_z = 3.50\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 % esq:diagramas
@@ -610,16 +610,16 @@ M_y &= 2.15\kNm,\quad M_z = 3.50\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estru
 \draw[thin,blue!75!black] (1500.00,-2118.21) -- (1500.00,-2118.21);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-43.33,-2022.15) {$M_z$ (kN·m)};
 \node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (1521.67,-2118.21) {0};
-\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (17.33,-1754.21) {$3.80$};
+\node[anchor=south east,bad,inner sep=1.2pt,rotulo] at (-17.33,-1754.21) {$3.80$};
 \draw[very thin,densely dotted] (70.00,86.67) -- (70.00,-2402.75);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (70.00,-2415.75) {verif.};
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{Largo de pandeo del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,500}{29.8} = 50.3,\quad F_e = \frac{\pi^2E}{(L_c/r)^2} = 780\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 195.5\MPa,\quad P_c = 0.90\,F_nA = \boxed{291.7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{Corte y torsión: 0.52 y 0.03 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{67.0}{291.7} = 0.230,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{2.15+3.50}{9.09} = 0.621\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c}\right) = \boxed{0.782}\\[2pt]
-n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.782} = 1.71\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
-\needspace{17\baselineskip}\chequeo{Refuerzos 50×50: barra M207}{III-5a (LC~44), $\nu = 1.20$, sección 1 de 5}{$N$ = 24.1 kN}{$P_c$ = 149.5 kN}{0.51}{\okbox}
+\paso{Interacción}{Corte y torsión: 0.52 y 0.03 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{67.0}{291.7} = 0.230,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{2.15+3.50}{8.96} = 0.631\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c}\right) = \boxed{0.790}\\[2pt]
+n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.790} = 1.69\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\chequeo{Refuerzos 50×50: barra M207}{III-5a (LC~44), $\nu = 1.20$, sección 1 de 5}{$N$ = 24.1 kN}{$P_c$ = 149.5 kN}{0.52}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 532~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= -24.1\kN,\quad T = -0.02\kNm\\[2pt]
 M_y &= -0.58\kNm,\quad M_z = -0.51\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 % esq:diagramas
@@ -652,10 +652,10 @@ M_y &= -0.58\kNm,\quad M_z = -0.51\kNm\end{aligned}$\par\vspace{2pt}}{Modelo est
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-814.81) {verif.};
 \end{tikzpicture}}
 \paso{Tracción}{Decide la fluencia de la sección. La sección neta en la ranura se verifica en la memoria de cada nudo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0.90\cdot220\cdot755/1000 = \boxed{149.5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2-1}
-\paso{Interacción}{Corte y torsión: 0.04 y 0.01 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{24.1}{149.5} = 0.161,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{0.58+0.51}{2.55} = 0.430\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.510}\\[2pt]
-n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.510} = 2.61\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
-\needspace{17\baselineskip}\chequeo{Columnas 50×50: barra M80}{III-5a (LC~44), $\nu = 1.20$, sección 1 de 5}{$N$ = 15.1 kN}{$P_c$ = 149.5 kN}{0.34}{\okbox}
+\paso{Interacción}{Corte y torsión: 0.04 y 0.01 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{24.1}{149.5} = 0.161,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{0.58+0.51}{2.49} = 0.439\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.520}\\[2pt]
+n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.520} = 2.56\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\needspace{17\baselineskip}\chequeo{Columnas 50×50: barra M80}{III-5a (LC~44), $\nu = 1.20$, sección 1 de 5}{$N$ = 15.1 kN}{$P_c$ = 149.5 kN}{0.35}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 700~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= -15.1\kN,\quad T = 0.12\kNm\\[2pt]
 M_y &= 0.31\kNm,\quad M_z = -0.43\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
 % esq:diagramas
@@ -688,9 +688,9 @@ M_y &= 0.31\kNm,\quad M_z = -0.43\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estr
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-1038.84) {verif.};
 \end{tikzpicture}}
 \paso{Tracción}{Decide la fluencia de la sección. La sección neta en la ranura se verifica en la memoria de cada nudo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0.90\cdot220\cdot755/1000 = \boxed{149.5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2-1}
-\paso{Interacción}{Corte y torsión: 0.02 y 0.05 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{15.1}{149.5} = 0.101,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{0.31+0.43}{2.55} = 0.294\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.344}\\[2pt]
-n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.344} = 3.87\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\paso{Interacción}{Corte y torsión: 0.02 y 0.05 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{15.1}{149.5} = 0.101,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{0.31+0.43}{2.49} = 0.300\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.351}\\[2pt]
+n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.351} = 3.80\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \needspace{17\baselineskip}\chequeo{Columnas 80×80: barra M22}{III-5a (LC~44), $\nu = 1.20$, sección 1 de 5}{$N$ = 13.8 kN}{$P_c$ = 320.7 kN}{0.17}{\okbox}
 \pasoesq{Esfuerzos en la barra}{Largo entre nudos 664~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 13.8\kN,\quad T = -0.86\kNm\\[2pt]
 M_y &= 1.25\kNm,\quad M_z = 0.07\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}{% esq:diagramas
@@ -725,9 +725,9 @@ M_y &= 1.25\kNm,\quad M_z = 0.07\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estru
 \end{tikzpicture}}
 \paso{Compresión con pandeo}{Largo de pandeo del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{664}{29.8} = 22.3,\quad F_e = \frac{\pi^2E}{(L_c/r)^2} = 3\,981\MPa\\[2pt]
 F_n &= 0.658^{F_y/F_e}F_y = 215.0\MPa,\quad P_c = 0.90\,F_nA = \boxed{320.7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{Corte y torsión: 0.02 y 0.11 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{13.8}{320.7} = 0.043,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{1.25+0.07}{9.09} = 0.145\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.167}\\[2pt]
-n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.167} = 8.00\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\paso{Interacción}{Corte y torsión: 0.02 y 0.11 de su capacidad. La torsión no pasa de 0.20 y no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{13.8}{320.7} = 0.043,\quad \frac{M_{ry}+M_{rz}}{M_c} = \frac{1.25+0.07}{8.96} = 0.147\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_c}+\frac{M_{rz}}{M_c} = \boxed{0.169}\\[2pt]
+n &= \frac{\nu}{\phi\,U} = \frac{1.20}{0.90\cdot0.169} = 7.89\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \section{Control lado a lado: ISO 5049-1}
 \begin{table}[H]\centering\footnotesize
 \caption{Tensión de comparación contra $F_y$ (MPa), con los esfuerzos $\times\nu$. No incluye el pandeo, que cubre la AISC.}
@@ -804,15 +804,15 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Refuerzos 80×80: barra M121, tubo junto a la cartela} & 4.1 o 7.1 & E & 29 & 67 & 0.43 & 0.53\\
+\textbf{Refuerzos 80×80: barra M121, tubo junto a la cartela} & 4.1 o 7.1 & E & 29 & 67 & 0.43 & 0.81\\
 Columnas 80×80: barra M21, tubo junto a la cartela & 4.1 o 7.1 & E & 15 & 67 & 0.22 & 0.34\\
-Refuerzos 50×50: barra M130, tubo junto a la cartela & 4.1 o 7.1 & E & 12 & 67 & 0.18 & 0.56\\
+Refuerzos 50×50: barra M130, tubo junto a la cartela & 4.1 o 7.1 & E & 12 & 67 & 0.18 & 0.80\\
 Columnas 50×50: barra M80, tubo junto a la cartela & 4.1 o 7.1 & E & 10 & 67 & 0.16 & 0.52\\
 \bottomrule\end{tabular}\end{table}
-\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.364 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0.66\,F_y} &= 0.656 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
 \chequeo{Refuerzos 80×80: barra M121, tubo junto a la cartela}{barra M121, nudo N67}{$29.2\MPa$}{$67.3\MPa$}{0.43}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango. La tensión es positiva a tracción; $N$ es positivo a compresión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
 f_{máx} &= \frac{1}{1.5}\left(\frac{1\,455}{1\,658} + \frac{0.439\cdot10^6}{36\,855} + \frac{0.112\cdot10^6}{36\,855}\right) = 10.6\MPa\\[2pt]
@@ -837,32 +837,32 @@ f_{mín} &= \frac{1}{1.5}\left(-\frac{7\,626}{1\,658} - \frac{0.560\cdot10^6}{36
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {29};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{29.2}{67.3} = \boxed{0.43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.57,\quad \sigma_D = 35.0\MPa,\quad U_{ISO} = \frac{18.6}{35.0} = 0.53\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.81, en la barra M16, nudo NTD.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= -0.57,\quad \sigma_D = 35.0\MPa,\quad U_{ISO} = \frac{18.6}{35.0} = 0.53\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \section{Todas las barras}
 {\footnotesize\begin{longtable}{@{}lllrlrccc@{}}
 \caption{Uso de cada barra, de mayor a menor. Modelo: máximo que informa el verificador del modelo estructural.}\\
 \toprule Barra & Perfil & Nudos & $L_c/r$ & Combinación & $N$ [kN] & DCR & Modelo & Fatiga\\\midrule\endfirsthead \toprule Barra & Perfil & Nudos & $L_c/r$ & Combinación & $N$ [kN] & DCR & Modelo & Fatiga\\\midrule\endhead \bottomrule\endfoot
-M16 & 80×80×6.35 & N14--N10 & 50 & III-5a & 67.0 & 0.78 & 0.77 & 0.35\\
-M14 & 80×80×6.35 & N60--N64 & 50 & III-5a & 66.7 & 0.77 & 0.75 & 0.35\\
-M207 & 50×50×4.75 & N5--N113 & 29 & III-5a & -24.1 & 0.51 & 0.52 & 0.16\\
-M223 & 50×50×4.75 & N61--N117 & 29 & III-5a & -24.0 & 0.51 & 0.52 & 0.16\\
+M16 & 80×80×6.35 & N14--N10 & 50 & III-5a & 67.0 & 0.79 & 0.77 & 0.35\\
+M14 & 80×80×6.35 & N60--N64 & 50 & III-5a & 66.7 & 0.78 & 0.75 & 0.35\\
+M207 & 50×50×4.75 & N5--N113 & 29 & III-5a & -24.1 & 0.52 & 0.52 & 0.16\\
+M223 & 50×50×4.75 & N61--N117 & 29 & III-5a & -24.0 & 0.52 & 0.52 & 0.16\\
+M129 & 50×50×4.75 & N5--N14 & 71 & III-5a & -11.6 & 0.43 & 0.43 & 0.18\\
 M184 & 50×50×4.75 & N61--N103 & 44 & III-5a & -32.2 & 0.43 & 0.43 & 0.08\\
 M183 & 50×50×4.75 & N5--N102 & 44 & III-5a & -32.4 & 0.43 & 0.43 & 0.08\\
-M129 & 50×50×4.75 & N5--N14 & 71 & III-5a & -11.6 & 0.43 & 0.43 & 0.18\\
-M130 & 50×50×4.75 & N60--N61 & 71 & III-5a & -11.0 & 0.41 & 0.42 & 0.18\\
-M144 & 80×80×6.35 & N90--N92 & 23 & III-5a & 2.3 & 0.40 & 0.40 & 0.18\\
-M146 & 80×80×6.35 & N91--N89 & 23 & III-5a & 2.2 & 0.40 & 0.40 & 0.17\\
-M80 & 50×50×4.75 & N5--N12 & 38 & III-5a & -15.1 & 0.34 & 0.35 & 0.16\\
-M79 & 50×50×4.75 & N61--N66 & 38 & III-5a & -15.2 & 0.34 & 0.35 & 0.15\\
+M130 & 50×50×4.75 & N60--N61 & 71 & III-5a & -11.0 & 0.42 & 0.42 & 0.18\\
+M144 & 80×80×6.35 & N90--N92 & 23 & III-5a & 2.3 & 0.40 & 0.40 & 0.11\\
+M146 & 80×80×6.35 & N91--N89 & 23 & III-5a & 2.2 & 0.40 & 0.40 & 0.11\\
+M80 & 50×50×4.75 & N5--N12 & 38 & III-5a & -15.1 & 0.35 & 0.35 & 0.16\\
+M79 & 50×50×4.75 & N61--N66 & 38 & III-5a & -15.2 & 0.35 & 0.35 & 0.15\\
 M206 & 50×50×4.75 & N12--N113 & 29 & III-5a & 17.8 & 0.28 & 0.28 & 0.16\\
+M222 & 50×50×4.75 & N66--N117 & 29 & III-5a & 17.7 & 0.27 & 0.27 & 0.15\\
 M170 & 80×80×6.35 & N60--N72 & 31 & I-1d & 70.1 & 0.27 & 0.27 & 0.13\\
 M169 & 80×80×6.35 & N14--N4 & 31 & I-1a & 71.2 & 0.27 & 0.27 & 0.15\\
-M222 & 50×50×4.75 & N66--N117 & 29 & III-5a & 17.7 & 0.27 & 0.27 & 0.15\\
 M121 & 80×80×6.35 & N83--N67 & 13 & III-5a & -8.2 & 0.25 & 0.25 & 0.43\\
 M120 & 80×80×6.35 & N82--N11 & 13 & III-5a & -8.6 & 0.25 & 0.25 & 0.43\\
 M174 & 50×50×4.75 & N102--N79 & 54 & III-5a & -31.9 & 0.24 & 0.24 & 0.11\\
 M167 & 50×50×4.75 & N81--N103 & 54 & III-5a & -31.9 & 0.23 & 0.23 & 0.11\\
-M145 & 80×80×6.35 & N92--N91 & 41 & III-5a & -0.0 & 0.23 & 0.23 & 0.18\\
+M145 & 80×80×6.35 & N92--N91 & 41 & III-5a & -0.0 & 0.23 & 0.23 & 0.11\\
 M260 & 50×50×4.75 & N61--N126 & 39 & III-5a & -2.3 & 0.23 & 0.23 & 0.06\\
 M261 & 50×50×4.75 & N5--N126 & 39 & III-5a & -1.9 & 0.23 & 0.23 & 0.06\\
 M138 & 80×80×6.35 & N10--N93 & 13 & I-3b & 36.4 & 0.22 & 0.22 & 0.21\\
@@ -871,27 +871,27 @@ M209 & 50×50×4.75 & N93--N113 & 29 & III-5a & -24.1 & 0.18 & 0.18 & 0.14\\
 M225 & 50×50×4.75 & N94--N117 & 29 & III-5a & -24.1 & 0.18 & 0.18 & 0.14\\
 M224 & 50×50×4.75 & N103--N117 & 29 & III-5a & 16.6 & 0.18 & 0.18 & 0.04\\
 M208 & 50×50×4.75 & N102--N113 & 29 & III-5a & 16.7 & 0.18 & 0.18 & 0.04\\
-M239 & 50×50×4.75 & N61--N121 & 40 & III-5a & -6.0 & 0.17 & 0.18 & 0.07\\
-M238 & 50×50×4.75 & N5--N121 & 40 & III-5a & -6.3 & 0.17 & 0.17 & 0.06\\
+M239 & 50×50×4.75 & N61--N121 & 40 & III-5a & -6.0 & 0.18 & 0.18 & 0.07\\
+M238 & 50×50×4.75 & N5--N121 & 40 & III-5a & -6.3 & 0.18 & 0.17 & 0.06\\
 M22 & 80×80×6.35 & N60--N68 & 22 & III-5a & 13.8 & 0.17 & 0.17 & 0.21\\
 M21 & 80×80×6.35 & N14--N13 & 22 & III-5a & 14.0 & 0.16 & 0.16 & 0.22\\
-M143 & 80×80×6.35 & N89--N90 & 41 & I-1c & 2.1 & 0.16 & 0.16 & 0.17\\
-M76 & 50×50×4.75 & N5--N61 & 67 & III-5a & 10.1 & 0.16 & 0.16 & 0.04\\
+M143 & 80×80×6.35 & N89--N90 & 41 & I-1c & 2.1 & 0.16 & 0.16 & 0.11\\
+M76 & 50×50×4.75 & N5--N61 & 67 & III-5a & 10.1 & 0.16 & 0.16 & 0.05\\
 M149 & 50×50×4.75 & N91--N82 & 90 & I-1a & -10.2 & 0.14 & 0.14 & 0.07\\
 M148 & 50×50×4.75 & N83--N92 & 90 & I-1d & -10.0 & 0.14 & 0.14 & 0.07\\
-M142 & 50×50×4.75 & N15--N89 & 90 & I-1b & -10.1 & 0.12 & 0.13 & 0.05\\
-M147 & 50×50×4.75 & N90--N70 & 90 & I-1c & -10.2 & 0.12 & 0.13 & 0.05\\
+M142 & 50×50×4.75 & N15--N89 & 90 & I-1b & -10.1 & 0.13 & 0.13 & 0.05\\
+M147 & 50×50×4.75 & N90--N70 & 90 & I-1c & -10.2 & 0.13 & 0.13 & 0.05\\
 M176 & 50×50×4.75 & N102--N93 & 38 & III-5a & 10.5 & 0.11 & 0.12 & 0.11\\
 M173 & 50×50×4.75 & N94--N103 & 38 & III-5a & 10.4 & 0.11 & 0.11 & 0.11\\
 M114 & 50×50×4.75 & N70--N81 & 36 & III-5a & -16.5 & 0.11 & 0.11 & 0.08\\
-M115 & 50×50×4.75 & N79--N15 & 36 & III-5a & -16.4 & 0.11 & 0.11 & 0.09\\
 M154 & 50×50×4.75 & N15--N91 & 97 & III-5a & -8.4 & 0.11 & 0.11 & 0.08\\
+M115 & 50×50×4.75 & N79--N15 & 36 & III-5a & -16.4 & 0.11 & 0.11 & 0.09\\
 M155 & 50×50×4.75 & N70--N92 & 97 & III-5a & -8.5 & 0.11 & 0.11 & 0.08\\
-M125 & 80×80×6.35 & N93--N79 & 23 & III-5a & 28.6 & 0.09 & 0.09 & 0.09\\
 M151 & 50×50×4.75 & N92--N82 & 112 & I-2b & -5.8 & 0.09 & 0.09 & 0.05\\
 M150 & 50×50×4.75 & N83--N91 & 112 & I-2a & -5.8 & 0.09 & 0.09 & 0.05\\
+M125 & 80×80×6.35 & N93--N79 & 23 & III-5a & 28.6 & 0.09 & 0.09 & 0.09\\
 M127 & 80×80×6.35 & N94--N81 & 23 & III-5a & 28.4 & 0.09 & 0.09 & 0.09\\
-M258 & 50×50×4.75 & N12--N126 & 39 & III-5a & -0.8 & 0.08 & 0.09 & 0.06\\
+M258 & 50×50×4.75 & N12--N126 & 39 & III-5a & -0.8 & 0.09 & 0.09 & 0.06\\
 M153 & 50×50×4.75 & N89--N70 & 112 & I-1c & -5.9 & 0.08 & 0.08 & 0.05\\
 M152 & 50×50×4.75 & N15--N90 & 112 & I-1b & -5.9 & 0.08 & 0.08 & 0.05\\
 M164 & 50×50×4.75 & N10--N82 & 42 & III-5a & 4.8 & 0.08 & 0.08 & 0.09\\
@@ -903,23 +903,23 @@ M259 & 50×50×4.75 & N66--N126 & 39 & III-5a & -0.4 & 0.07 & 0.07 & 0.06\\
 M171 & 80×80×6.35 & N10--N3 & 31 & I-2a & 20.4 & 0.06 & 0.07 & 0.11\\
 M172 & 80×80×6.35 & N64--N71 & 31 & I-2b & 19.9 & 0.06 & 0.06 & 0.11\\
 M158 & 80×80×6.35 & N99--N100 & 12 & I-1c & -2.4 & 0.06 & 0.06 & 0.06\\
-M218 & 50×50×4.75 & N82--N116 & 26 & III-5a & -8.5 & 0.06 & 0.06 & 0.09\\
-M220 & 50×50×4.75 & N79--N116 & 26 & III-5a & -8.5 & 0.06 & 0.06 & 0.08\\
 M252 & 50×50×4.75 & N103--N124 & 39 & III-5a & 2.8 & 0.06 & 0.06 & 0.04\\
-M234 & 50×50×4.75 & N83--N120 & 26 & III-5a & -8.3 & 0.06 & 0.06 & 0.09\\
+M218 & 50×50×4.75 & N82--N116 & 26 & III-5a & -8.5 & 0.06 & 0.06 & 0.09\\
 M253 & 50×50×4.75 & N102--N124 & 39 & III-5a & 2.5 & 0.06 & 0.06 & 0.04\\
+M220 & 50×50×4.75 & N79--N116 & 26 & III-5a & -8.5 & 0.06 & 0.06 & 0.08\\
+M234 & 50×50×4.75 & N83--N120 & 26 & III-5a & -8.3 & 0.06 & 0.06 & 0.09\\
 M236 & 50×50×4.75 & N81--N120 & 26 & III-5a & -8.3 & 0.06 & 0.06 & 0.08\\
 M122 & 50×50×4.75 & N93--N82 & 36 & III-5a & -8.2 & 0.05 & 0.06 & 0.07\\
 M140 & 50×50×4.75 & N94--N83 & 36 & III-5a & -8.1 & 0.05 & 0.05 & 0.08\\
 M250 & 50×50×4.75 & N93--N124 & 39 & III-5a & 3.0 & 0.05 & 0.05 & 0.04\\
-M156 & 80×80×6.35 & N96--N97 & 41 & I-1c & -10.2 & 0.05 & 0.05 & 0.04\\
+M156 & 80×80×6.35 & N96--N97 & 41 & I-1c & -10.2 & 0.05 & 0.05 & 0.03\\
 M251 & 50×50×4.75 & N94--N124 & 39 & III-5a & 2.7 & 0.05 & 0.05 & 0.04\\
 M237 & 50×50×4.75 & N70--N120 & 26 & II-1a1 & -6.3 & 0.05 & 0.05 & 0.09\\
-M221 & 50×50×4.75 & N15--N116 & 26 & II-1a5 & -6.1 & 0.04 & 0.04 & 0.09\\
+M221 & 50×50×4.75 & N15--N116 & 26 & II-1a5 & -6.1 & 0.05 & 0.04 & 0.09\\
 M168 & 80×80×6.35 & N10--N64 & 41 & I-3b & 13.2 & 0.04 & 0.04 & 0.05\\
 M235 & 50×50×4.75 & N94--N120 & 26 & II-1a1 & -6.4 & 0.04 & 0.04 & 0.09\\
-M219 & 50×50×4.75 & N93--N116 & 26 & II-1a5 & -6.2 & 0.04 & 0.04 & 0.09\\
 M240 & 50×50×4.75 & N103--N121 & 40 & III-5a & -5.3 & 0.04 & 0.04 & 0.05\\
+M219 & 50×50×4.75 & N93--N116 & 26 & II-1a5 & -6.2 & 0.04 & 0.04 & 0.09\\
 M10 & 50×50×4.75 & N15--N70 & 67 & II-1a3 & 3.0 & 0.04 & 0.04 & 0.07\\
 M241 & 50×50×4.75 & N102--N121 & 40 & III-5a & -5.0 & 0.04 & 0.04 & 0.05\\
 M119 & 80×80×6.35 & N83--N70 & 23 & II-1a1 & 5.8 & 0.04 & 0.04 & 0.09\\
@@ -927,9 +927,9 @@ M118 & 80×80×6.35 & N82--N15 & 23 & II-1a5 & 5.6 & 0.04 & 0.04 & 0.09\\
 M23 & 50×50×4.75 & N12--N66 & 67 & I-1c & -3.7 & 0.04 & 0.04 & 0.03\\
 M116 & 50×50×4.75 & N83--N82 & 67 & II-1a1 & 4.0 & 0.03 & 0.03 & 0.05\\
 M166 & 50×50×4.75 & N79--N81 & 67 & II-1a1 & -0.0 & 0.03 & 0.03 & 0.07\\
+M182 & 50×50×4.75 & N103--N102 & 67 & III-5a & 1.3 & 0.02 & 0.02 & 0.02\\
 M247 & 50×50×4.75 & N83--N123 & 38 & II-1a1 & 1.8 & 0.02 & 0.02 & 0.04\\
 M246 & 50×50×4.75 & N82--N123 & 38 & II-1a5 & 1.8 & 0.02 & 0.02 & 0.05\\
-M182 & 50×50×4.75 & N103--N102 & 67 & III-5a & 1.3 & 0.02 & 0.02 & 0.02\\
 M249 & 50×50×4.75 & N93--N123 & 38 & III-5a & -2.2 & 0.02 & 0.02 & 0.04\\
 M248 & 50×50×4.75 & N94--N123 & 38 & III-5a & -2.3 & 0.02 & 0.02 & 0.04\\
 M126 & 50×50×4.75 & N94--N93 & 67 & I-2a & -0.9 & 0.01 & 0.01 & 0.02\\

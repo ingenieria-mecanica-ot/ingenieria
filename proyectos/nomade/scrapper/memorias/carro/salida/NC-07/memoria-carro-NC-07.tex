@@ -1784,7 +1784,7 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \end{axis}\end{tikzpicture}
 \caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación. Un punto por debajo de 5 MPa se dibuja en el borde inferior.}\end{figure}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (MPa). \emph{ISO}: uso del control.}
+\caption{Resumen de fatiga (MPa). \emph{ISO}: uso máximo del control, que puede darse en otra barra que la del DCR.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}ccrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
 \textbf{Cartela G17, sección de Whitmore} & 4.1 & E & 28 & 67 & 0.42 & 0.60\\
@@ -1793,9 +1793,9 @@ Cartela G14, sección de Whitmore & 4.1 & E & 19 & 67 & 0.28 & 0.43\\
 Cartela G1, sección de Whitmore & 4.1 & E & 16 & 67 & 0.24 & 0.37\\
 Cartela G2, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 13 & 81 & 0.16 & 0.59\\
 Cartela G2, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 13 & 107 & 0.12 & 0.59\\
-Tubo 50×50 contra tubo 80×80 (cruz), filete perimetral, garganta & 8.2 & F & 7 & 71 & 0.10 & 0.10\\
-Cartela G14, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 9 & 105 & 0.09 & 0.17\\
-Cartela G14, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 9 & 107 & 0.09 & 0.17\\
+Tubo 50×50 contra tubo 80×80 (cruz), filete perimetral, garganta & 8.2 & F & 7 & 71 & 0.10 & 0.24\\
+Cartela G14, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 9 & 105 & 0.09 & 0.19\\
+Cartela G14, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 9 & 107 & 0.09 & 0.19\\
 Cartela G17, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 7 & 81 & 0.09 & 0.16\\
 Cartela G1, raíz del filete, por la chapa (apoyo 1) & 5.7 & C$''$ & 7 & 105 & 0.07 & 0.17\\
 Cartela G1, borde de la chapa junto al filete (apoyo 1) & 5.7 & C & 7 & 107 & 0.07 & 0.17\\
@@ -1909,7 +1909,7 @@ f_{máx} &= 8.2\MPa,\quad f_{mín} = 1.3\MPa\end{aligned}$\par\vspace{2pt}}{AISC
 \node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.15) {7};
 \end{tikzpicture}}
 \paso{Uso}{Cociente entre el rango calculado y el admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{6.9}{71.3} = \boxed{0.10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.70,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{11.0}{113.0} = 0.10\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
+\paso{Control ISO 5049-1}{Informativo: no rige. Se informa el punto más exigido para este control, que puede no ser el del rango. El máximo del control en este lugar es 0.24, en la barra M149, nudo N82.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0.70,\quad \sigma_D = 113.0\MPa,\quad U_{ISO} = \frac{11.0}{113.0} = 0.10\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tabla~24, clase C}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

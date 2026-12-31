@@ -36,8 +36,7 @@ def z_tubo(b, t, ro, ri):
     """Módulo plástico de un cuadrado hueco con esquinas de radio exterior ro e interior ri (0 = vivas) [mm³]."""
     def z(h, r):      # cuadrado macizo de lado h con esquinas redondeadas: Z = Σ A·|y|
         q = (1 - pi / 4) * r ** 2                                     # área que quita cada esquina
-        yq = h / 2 - r * (1 - (5 / 6 - pi / 4) / (1 - pi / 4))        # su baricentro: a r·(5/6 − π/4)/(1 − π/4) del centro del arco
-        yq = h / 2 - r + r * (5 / 6 - pi / 4) / (1 - pi / 4)
+        yq = h / 2 - r * (5 / 6 - pi / 4) / (1 - pi / 4)              # su baricentro: a 0,2234·r del borde
         return h ** 3 / 4 - 4 * q * yq
     return z(b, ro) - z(b - 2 * t, ri)
 
