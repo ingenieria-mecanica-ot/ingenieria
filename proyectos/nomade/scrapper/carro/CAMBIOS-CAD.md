@@ -90,7 +90,7 @@ Esquema: `../agarres-redler/superior-horquilla-abulonada.png` (D-CR61). Contorno
 En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg). Aprobado por Fede (D-CR47); no cambia nada más del redler, que es de terceros.
 
 ## 7. Falta colocar en el CAD
-Las soldaduras y los bulones de las bridas y de los agarres.
+Las soldaduras.
 
 ## Control al terminar
 1. Exportar el STEP de pistones con el cilindro en 539 y en 639 mm.
