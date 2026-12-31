@@ -91,6 +91,17 @@ for R in ('RPD', 'RPI'):
                 v = [(float(sa * x[1] * 60e3 / (w * T1 ** 2 / 6) + sb * x[0] * 60e3 / (T1 * w ** 2 / 6) + x[2] * 1e3 / (w * T1)), c, x) for c, x in S]; mx, mn = max(v, key=lambda z: z[0]), min(v, key=lambda z: z[0]); d = mx[0] - mn[0]
                 if best is None or d > best[0]: best = (d, mx, mn, R, qq)
 r['ff'] = dict(d=best[0], mx=best[1][0], cmx=best[1][1], fmx=list(map(float, best[1][2])), mn=best[2][0], cmn=best[2][1], fmn=list(map(float, best[2][2])), R=best[3], pos=best[4])
+# tensión máxima del caso I sin ν contra 0.66 Fy (ap. 3, 3.1) y rama interior en la sección bruta de la primera fila (t. A-3.1, caso 2.1: junta de deslizamiento crítico)
+wr = 140.; SI = [(c, R, V.fuerza(c, R) / 1.5) for c in V.D if c.startswith('I-') for R in ('RPD', 'RPI')]
+def rg(f_):                                                              # las cuatro esquinas de la sección bruta: axil, flexión en el plano y flexión por la excentricidad t/2
+    g = np.array([f_ @ Q.TT, f_ @ Q.AA]) * H.b / H.L; u0 = H.B[:, 1].min(); tc = (H.SUP[0] + H.SUP[2]) / 2
+    ax = g[1] * 1e3 / (TR * wr); mp = (g[0] * u0 - g[1] * tc) * 1e3 * 6 / (TR * wr ** 2); mf = 3 * math.hypot(*g) * 1e3 / (wr * TR); return ax, mp, mf
+def esq(f_): ax, mp, mf = rg(f_); return [ax + i * mp + j * mf for i in (1, -1) for j in (1, -1)]
+bs = max(((max(z) - min(z), qq, R, k) for qq in V.QS for R in ('RPD', 'RPI') for k in range(4) for z in [[esq(x[2])[k] for x in SI if x[0][-1] == qq and x[1] == R]]), key=lambda x: x[0]); pk = max(SI, key=lambda x: max(map(abs, esq(x[2]))))
+zz = [(esq(x[2])[bs[3]], x[0]) for x in SI if x[0][-1] == bs[1] and x[1] == bs[2]]
+r['rb'] = dict(Sr=bs[0], pos=bs[1], R=bs[2], hi=max(zz)[0], chi=max(zz)[1], lo=min(zz)[0], clo=min(zz)[1], pk=max(map(abs, esq(pk[2]))), cpk=pk[0], Rpk=pk[1], comp=[float(abs(x)) for x in rg(pk[2])])
+sb = lambda f_: abs(f_[1]) * 60e3 / (w * T1 ** 2 / 6) + abs(f_[0]) * 60e3 / (T1 * w ** 2 / 6) + abs(f_[2]) * 1e3 / (w * T1); Ff = lambda f_: math.hypot(f_[0], f_[2])
+pb = max(SI, key=lambda x: sb(x[2])); pF = max(SI, key=lambda x: Ff(x[2])); r['pico'] = dict(base=sb(pb[2]), cb=pb[0], Rb=pb[1], fb=list(map(float, pb[2])), en1=Ff(pF[2]) * 1e3 / (2 * FH.BO * T1), perno=Ff(pF[2]) * a * b / L * 1e3 / W, ramah=Ff(pF[2]) * b / L * 1e3 / (2 * FH.BO * TR), cF=pF[0], RF=pF[1])
 # propuesta B: seis M20 al redler (una fila más a 100 mm, hacia arriba en U), mismo procedimiento
 hr = np.vstack([Q.H[:4], [[68.8, 351.8], [168.8, 351.8]]]); c6 = hr.mean(0); r6 = hr - c6; J6 = float((r6 ** 2).sum()); gt6, gu6 = float(f @ Q.TT), float(f @ Q.AA); m6 = -c6[0] * gu6 + c6[1] * gt6
 v6 = np.hypot(gt6 / 6 - m6 * r6[:, 1] / J6, gu6 / 6 + m6 * r6[:, 0] / J6).max(); r['seis'] = dict(V=float(v6), u=float(v6 / r['rd']['Rn']), iso=float(MU * PRE / v6 * 1.2))
@@ -98,4 +109,4 @@ r['n'] = 1.2e6; r['posiciones'] = V.J['posiciones'] if 'posiciones' in V.J else 
 r['geo'] = dict(EN2C=[list(map(float, p)) for p in H.EN2C], RAMA=[list(map(float, p)) for p in H.RAMA.exterior.coords[:-1]], SUP=list(H.SUP), B=H.B.tolist(), HR=Q.H[:4].tolist())
 o = AQUI / 'resultados.json'; o.write_text(json.dumps(r, indent=1, ensure_ascii=False, default=float))
 if __name__ == '__main__':
-    for k in ('perno', 'en1', 'base', 'fil', 'cue', 'neta', 'pan', 'hq', 'rd', 'desl', 'bul', 'ag', 'e2l', 'ff', 'fat1', 'hertz', 'posiciones'): print(k, {a_: (round(b_, 3) if isinstance(b_, float) else b_) for a_, b_ in r[k].items()})
+    for k in ('perno', 'en1', 'base', 'fil', 'cue', 'neta', 'pan', 'hq', 'rd', 'desl', 'bul', 'ag', 'e2l', 'ff', 'fat1', 'rb', 'pico', 'hertz', 'posiciones'): print(k, {a_: (round(b_, 3) if isinstance(b_, float) else b_) for a_, b_ in r[k].items()})

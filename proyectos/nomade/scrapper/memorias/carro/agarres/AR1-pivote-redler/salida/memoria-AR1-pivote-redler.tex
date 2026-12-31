@@ -273,6 +273,7 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 \textbf{4 M20 de EN2 al redler: deslizamiento, control ISO en caso III} & 1.20 & \nocumple\\
+Fatiga: pie de EN1, tensión máxima en compresión & 0.99 & \cumple\\
 4 M20 de la horquilla: deslizamiento, casos I, II y III & 0.96 & \cumple\\
 4 M20 de EN2 al redler: deslizamiento en servicio (casos I y II) & 0.83 & \cumple\\
 Rama interior: sección neta de la primera fila de M20 & 0.80 & \cumple\\
@@ -289,8 +290,9 @@ Rama interior: agujero del perno & 0.21 & \cumple\\
 Rama interior: pandeo & 0.08 & \cumple\\
 Fatiga: pie del filete de EN1 & 0.80 & \cumple\\
 Fatiga: EN2, línea del primer bulón & 0.40 & \cumple\\
-Fatiga: rama interior, sección neta & 0.18 & \cumple\\
-Fatiga: perno & 0.10 & \cumple\\
+Fatiga: rama interior, tensión máxima & 0.68 & \cumple\\
+Fatiga: perno, tensión máxima & 0.56 & \cumple\\
+Fatiga: EN1, agujero, tensión máxima & 0.47 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -311,7 +313,7 @@ Se verifica el pivote inferior del redler: la articulación que une la punta del
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} placa del larguero EN1 (12.7~mm, F-24), placa del redler EN2 (15.88~mm, F-36), rama interior (15.88~mm, F-36), suplemento (22.23~mm, F-24), perno de 40~mm suelto con un anillo Seeger en cada punta, ocho bulones M20 10.9.
 \item \textbf{Modos de falla:} flexión y corte del perno, agujeros, flexión de cada placa, sección neta, pandeo, filetes, bulones a deslizamiento, corte y aplastamiento, y fatiga.
-\item \textbf{Fuera del alcance:} el travesaño entre largueros y sus placas, el agarre superior del cilindro y la estructura del redler (Fabricante).
+\item \textbf{Fuera del alcance:} el travesaño entre largueros, sus placas y el corte del larguero en la ranura (memoria AR-3), el agarre superior del cilindro y la estructura del redler (Fabricante).
 \end{itemize}
 \begin{table}[H]\centering\small
 \caption{Control de revisiones.}
@@ -324,7 +326,7 @@ Rev. & Fecha & Alcance\\\midrule
 \begin{tabular}{@{}p{3.6cm}p{6.6cm}p{5cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & D2, D5, E3, F11, G, H, J2.4, J3.7, J3.9, J3.11, J4, J5.2, J7; apéndice 3 & Rige: resistencia (LRFD) y fatiga\\
-ISO 5049-1:1994 & t.~12 a 14 & Cargas ($\nu$) y control del deslizamiento\\
+ISO 5049-1:1994 & casos I, II y III; t.~12 y 13 & Factor $\nu$ de las cargas; $\mu$ y seguridad al deslizamiento (control)\\
 IRAM-IAS U 500-42 & t.~1 & Aceros F-24 y F-36\\
 Shigley, 11.ª ed.\ SI & cap.~3 & Diagramas, tensiones, Mohr y contacto (informativo)\\
 \bottomrule\end{tabular}\end{table}
@@ -441,14 +443,14 @@ EN2 y rama interior, 15.88~mm & F-36 & 355 & 490 & Norma: IRAM-IAS U 500-42 t.~1
 Suplemento, 22.23~mm & F-24 & 225 & 360 & Norma: IRAM-IAS U 500-42 t.~1\\
 Perno $\varnothing40$ & a definir & 225 & 360 & Supuesto S-CR24\\
 Placa de anclaje, 15.87~mm & F-24 & 235 & 360 & Supuesto S-CR73\\
-M20 10.9, rosca en el plano de corte & 10.9 & -- & -- & Norma: AISC t.~J3.2, $F_{nv}=469$~MPa\\
+M20 10.9 & 10.9 & -- & -- & AISC t.~J3.2: $F_{nv}=469$\\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\small
 \caption{Otros datos.}
 \begin{tabular}{@{}lll@{}}\toprule
 Dato & Valor & Fuente\\\midrule
-Precarga de cada M20 & 179~kN & Norma: AISC t.~J3.1M; Supuesto S-B01\\
-Superficies en contacto & sin pintura, clase A, $\mu=0.30$ & Norma: AISC J3.9\\
+Precarga de cada M20 & 179~kN & AISC t.~J3.1M; Supuesto S-B01\\
+Superficies en contacto & sin pintura, $\mu=0.30$ & AISC J3.9 (clase A)\\
 Agujeros & 22~mm; 24~mm para el área neta & CAD; Norma: AISC B4.3b\\
 Altura del perno sobre el larguero & 60~mm & CAD\\
 Ciclos & $1.2\times10^{6}$ & Decisión interna D-CR18\\
@@ -470,22 +472,23 @@ $S_r,\ F_{SR}$ & MPa & Rango de tensión y rango admisible a fatiga\\
 $\nu,\ \phi$ & -- & Factor de carga de ISO y factor de resistencia de AISC\\
 \bottomrule\end{tabular}\end{table}
 \section{Resumen de verificaciones}\begin{table}[H]\centering\small
-\caption{Resistencia. La última fila es de control y no se cumple: la propuesta está en la sección~\ref{sec:prop}.}
-\begin{tabular}{@{}lllc@{}}\toprule
-Verificación & Demanda & Resistencia & DCR\\\midrule
-Perno, flexión & $899$ N·m & $2\,036$ N·m & 0.44\\
-EN1, agujero & $94.3$ kN & $152.1$ kN & 0.62\\
-EN1, flexión lateral & interacción & 1.00 & 0.68\\
-Filetes de EN1 & 249~N/mm & 824~N/mm & 0.30\\
-Rama interior, sección neta & interacción & 1.00 & 0.80\\
-M20 de la horquilla, deslizamiento & $55.1$ kN & $57.6$ kN & 0.96\\
-M20 de la horquilla, corte & $55.1$ kN & $93.9$ kN & 0.59\\
-M20 al redler, deslizamiento en servicio & $49.9$ kN & $60.3$ kN & 0.83\\
-M20 al redler, corte & $70.3$ kN & $110.5$ kN & 0.64\\
-EN2, línea del primer bulón & interacción & 1.00 & 0.38\\
-\textbf{M20 al redler, control ISO, caso III} & 1.10 & 0.92 & \textbf{1.20}\\
+\caption{Resistencia y factor de seguridad global. (*) En caso III la unión desliza y pasa a trabajar a corte (I-AR1-01): no es un límite de resistencia. La última fila es de control y no se cumple: la propuesta está en la sección~\ref{sec:prop}.}
+\begin{tabular}{@{}p{5.6cm}lllc@{}}\toprule
+Verificación & Demanda & Resistencia & DCR & FS\\\midrule
+Perno, flexión & $899$ N·m & $2\,036$ N·m & 0.44 & 3.02\\
+EN1, agujero & $94.3$ kN & $152.1$ kN & 0.62 & 2.58\\
+EN1, flexión con empuje lateral & interacción & 1.00 & 0.68 & 2.16\\
+Filetes de EN1 & 249~N/mm & 824~N/mm & 0.30 & 5.29\\
+Rama interior, sección neta & interacción & 1.00 & 0.80 & 1.99\\
+M20 de la horquilla, deslizamiento, caso III & $55.1$ kN & $57.6$ kN & 0.96 & 1.25\\
+M20 de la horquilla, corte & $55.1$ kN & $93.9$ kN & 0.59 & 2.73\\
+M20 al redler, deslizamiento en servicio & $49.9$ kN & $60.3$ kN & 0.83 & 1.81\\
+M20 al redler, corte & $70.3$ kN & $110.5$ kN & 0.64 & 2.52\\
+EN2, línea del primer bulón & interacción & 1.00 & 0.38 & 3.47\\
+M20 al redler, deslizamiento, caso III (*) & $70.3$ kN & $59.8$ kN & 1.18 & 1.02\\
+\textbf{M20 al redler, control ISO, caso III} & 1.10 & 0.92 & \textbf{1.20} & --\\
 \bottomrule\end{tabular}\end{table}
-\section{Demanda}\begin{table}[H]\centering\small
+Las piezas nuevas se dimensionan hasta un uso de 0.80. Lo superan el deslizamiento de los M20 (0.96 y 0.83) y la tensión máxima a fatiga en el pie de EN1 (0.99). Los tres cumplen la norma, por debajo de 1.00. La mejora está en la sección~\ref{sec:prop}.\section{Demanda}\begin{table}[H]\centering\small
 \caption{Camino de la fuerza, del larguero al redler.}
 \begin{tabular}{@{}clll@{}}\toprule
 Interfaz & Une & Conector & Qué transmite\\\midrule
@@ -493,7 +496,7 @@ Interfaz & Une & Conector & Qué transmite\\\midrule
 2 & Perno con EN2 y con la rama & contacto en los agujeros & una parte de $F$ cada una\\
 3 & Rama, suplemento y EN2 & 4 M20 & corte y momento en el plano\\
 4 & EN2 y placa de anclaje & 4 M20 & toda la fuerza del pivote\\
-5 & EN1 y larguero & filetes de 6~mm & corte, tracción y momento\\
+5 & EN1 y larguero & filetes de 6~mm & corte, compresión y momento\\
 \bottomrule\end{tabular}\end{table}
 El modelo estructural da la fuerza del pivote en el extremo de la barra rígida que lo representa. Cada verificación usa una sola combinación. La que más exige al pivote es III-5a (caso III), posición izquierda, pivote izquierdo.\paso{Fuerza del pivote}{Se compone la fuerza en el plano de las placas. En esta combinación no hay empuje lateral.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\sqrt{X^2+Z^2}=\sqrt{58.6^2+73.9^2}=\boxed{94.3\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28}
 \paso{Reparto entre las dos ramas}{El perno está apoyado en las dos ramas y cargado por EN1 en el medio. Las dos reacciones suman $F$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_i=F\,\frac{b}{L}=94.3\cdot\frac{19.29}{38.11}=\boxed{47.8\text{ kN}}\\[2pt]
@@ -760,7 +763,7 @@ U=\frac{360}{807}+\frac{963}{6\,015}+\left(\frac{70.9}{254.2}\right)^2+\left(\fr
 \draw[thick,black] (-60.00,-6.35) -- (60.00,-6.35) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
 \filldraw[thin,fill=black!75] (6.35,0.00) -- (13.35,0.00) -- (6.35,7.00) -- cycle;
 \filldraw[thin,fill=black!75] (-6.35,0.00) -- (-13.35,0.00) -- (-6.35,7.00) -- cycle;
-\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,62.00) -- (0.00,85.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,85.00) -- (0.00,62.00);
 \node[anchor=west,bad,inner sep=1.2pt,rotulo] at (3.00,82.00) {73.9 kN};
 \draw[very thin,black] (-6.00,40.00) -- (-25.00,48.00); \fill[black] (-6.00,40.00) circle (0.86);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-26.38,48.00) {EN1};
@@ -773,7 +776,7 @@ U=\frac{360}{807}+\frac{963}{6\,015}+\left(\frac{70.9}{254.2}\right)^2+\left(\fr
 \phi r_{EN1}=0.75\cdot0.6\cdot360\cdot\frac{12.7}{2}=1\,029\text{ N/mm}\quad U=0.24\\[2pt]
 \phi r_{tubo}=0.75\cdot0.6\cdot310\cdot5.91=824\text{ N/mm}\quad U=\boxed{0.30}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 y J4.2}
 El momento de la fuerza en el plano lo toma el conjunto de cordones de EN1 al larguero (230~mm) y a la columna (199~mm), calculado como grupo elástico: el punto más cargado usa el 13~\% de su resistencia.\subsection{Rama interior}\chequeo{Rama interior: agujero del perno}{III-5a (caso III), posición izquierda, pivote izquierdo}{$47.8$ kN}{$227.6$ kN}{0.21}{\okbox}
-\pasoesq{Los tres modos del agujero}{Se toma 19.5~mm a cada lado, menos que el borde real, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=0.75\,F_u\,2\,t\,b_e=0.75\cdot490\cdot2\cdot15.88\cdot19.5=227.6\text{ kN}\quad U=\boxed{0.21}\\[2pt]
+\pasoesq{Los tres modos del agujero}{Se toma 19.5~mm a cada lado, menos que el borde real, del lado seguro. El agujero de EN2 tiene el mismo espesor y acero y recibe menos fuerza ($R_e$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=0.75\,F_u\,2\,t\,b_e=0.75\cdot490\cdot2\cdot15.88\cdot19.5=227.6\text{ kN}\quad U=\boxed{0.21}\\[2pt]
 \phi P_n=0.75\cdot0.6\,F_u\,2t(a_e+d/2)=276.6\text{ kN}\quad U=0.17\\[2pt]
 \phi R_n=0.75\cdot1.8\,F_y\,d\,t=304.4\text{ kN}\quad U=0.16\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1 y J7}{\begin{tikzpicture}[x=0.02875cm,y=0.02875cm,font=\scriptsize]
 \draw[thick,black] (49.75,0.00) arc (0:180:49.75);
@@ -891,7 +894,7 @@ U=\frac{10\,842}{17\,391}+\frac{379}{2\,132}+\left(\frac{17.6}{537}\right)^2=\bo
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-25.41) -- (0.00,25.41);
 \end{tikzpicture}\caption{Sección llena junto al suplemento, a 209~mm del perno, con las tensiones en los bordes (MPa).}\end{figure}\paso{Sección llena más exigida}{Se recorren doce secciones entre el perno y los bulones; gobierna la más alejada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F_T\cdot209+F_U\cdot56=10\,264\text{ N·m}\\[2pt]
 U=\frac{10\,264}{24\,861}+\left(\frac{17.6}{710}\right)^2+\left(\frac{44.4}{474}\right)^4=\boxed{0.41}\end{aligned}$\par\vspace{2pt}}{Manual AISC, parte 9, ec.~9-1; AISC 360-22 F11.1}
-\paso{Pandeo hacia el costado}{Cuando la fuerza empuja a lo largo de la rama, el tramo libre de 192~mm trabaja como columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{KL}{r}=\frac{192}{15.88/\sqrt{12}}=41.9\qquad F_e=\frac{\pi^2E}{(KL/r)^2}=1\,125\text{ MPa}\\[2pt]
+\paso{Pandeo hacia el costado}{Cuando la fuerza empuja a lo largo de la rama, el tramo libre de 192~mm trabaja como columna. La punta está sostenida por el perno entre EN2 y EN1; aun con la punta libre ($K=2.1$) el uso no pasa de 0.12.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{KL}{r}=\frac{192}{15.88/\sqrt{12}}=41.9\qquad F_e=\frac{\pi^2E}{(KL/r)^2}=1\,125\text{ MPa}\\[2pt]
 F_{cr}=0.658^{F_y/F_e}F_y=311\text{ MPa}\qquad\phi P_n=0.90\,F_{cr}\cdot80\cdot15.88=356\text{ kN}\\[2pt]
 U=\frac{27.4}{356}=0.08\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3; $K=1.0$, $E=200$~GPa; II-1a6R- (caso II), posición derecha, pivote derecho}
 \subsection{Bulones de la horquilla}\chequeo{M20 de la horquilla: deslizamiento}{III-5a (caso III), posición izquierda, pivote izquierdo}{$55.1$ kN}{$57.6$ kN}{0.96}{\okbox}
@@ -917,7 +920,7 @@ V_{max}=\boxed{55.1\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Shigley §8-12 (gr
 \paso{Resistencia al deslizamiento}{Un plano de contacto por bulón, agujeros normales, $\phi=1.0$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc}=1-\frac{T}{1.13\,T_b}=1-\frac{10.3}{1.13\cdot179}=0.949\\[2pt]
 \phi R_n=\mu\,1.13\,h_f\,T_b\,k_{sc}=0.30\cdot1.13\cdot1.0\cdot179\cdot0.949=\boxed{57.6\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-4 y J3-5a; Supuesto S-B01}
 \begin{table}[H]\centering\small
-\caption{Horquilla: deslizamiento por caso. El control ISO 5049-1 (t.~13) divide la resistencia por rozamiento por la fuerza sin $\nu$; cumple en los tres.}
+\caption{Horquilla: deslizamiento por caso. El control ISO 5049-1 (t.~13) divide la resistencia por rozamiento por la fuerza sin $\nu$; cumple en los tres. Se usa la precarga adoptada de 179~kN (Decisión interna D-126); con los 155~kN que fija la ISO, el caso III da 1.01 y no llega a 1.10.}
 \begin{tabular}{@{}lp{6.4cm}cccc@{}}\toprule
 Caso & Combinación & $V$ (kN) & Uso AISC & $\nu_{T}$ ISO & Mínimo\\\midrule
 I & I-1f (caso I), posición izquierda, pivote izquierdo & 45.8 & 0.79 & 1.76 & 1.40\\
@@ -925,7 +928,7 @@ II & II-1b12R- (caso II), posición izquierda, pivote izquierdo & 42.2 & 0.73 & 
 III & III-5a (caso III), posición izquierda, pivote izquierdo & 55.1 & 0.96 & 1.17 & 1.10\\
 \bottomrule\end{tabular}\end{table}
 \chequeo{M20 de la horquilla: corte y agujeros}{III-5a (caso III), posición izquierda, pivote izquierdo}{$55.1$ kN}{$93.9$ kN}{0.59}{\okbox}
-\pasoesq{Corte del bulón}{Si la unión desliza en caso III, los bulones trabajan a corte. El suplemento tiene más de 6~mm y no está extendido: la resistencia baja 15~\%.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.75\,F_{nv}\,A_b=0.85\cdot0.75\cdot469\cdot314=\boxed{93.9\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y J5.2(a)}{\begin{tikzpicture}[x=0.03852cm,y=0.03852cm,font=\scriptsize]
+\pasoesq{Corte del bulón}{Si la unión desliza en caso III, los bulones trabajan a corte. El suplemento tiene más de 6~mm y no está extendido: la resistencia baja 15~\%. La tracción de cada M20 es menor que el 30~\% de su resistencia y no reduce el corte (J3.8).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.75\,F_{nv}\,A_b=0.85\cdot0.75\cdot469\cdot314=\boxed{93.9\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y J5.2(a)}{\begin{tikzpicture}[x=0.03852cm,y=0.03852cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,16.00) -- (40.00,16.00) -- (40.00,32.00) -- (-40.00,32.00) -- cycle;
 \draw[thick,black] (-40.00,16.00) -- (40.00,16.00) -- (40.00,32.00) -- (-40.00,32.00) -- cycle;
 \path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-6.00) -- (40.00,-6.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
@@ -969,7 +972,7 @@ I & I-1f (caso I), posición izquierda, pivote izquierdo & 49.9 & 0.83 & 1.61 & 
 II & II-1b12 (caso II), posición izquierda, pivote izquierdo & 46.0 & 0.76 & 1.55 & 1.25\\
 III & III-5a (caso III), posición izquierda, pivote izquierdo & 70.3 & 1.18 & 0.92 & 1.10\\
 \bottomrule\end{tabular}\end{table}
-\paso{Resistencia al deslizamiento}{El factor $k_{sc}$ descuenta la tracción que deja la excentricidad de 11.4~mm entre EN2 y el plano del perno.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.30\cdot1.13\cdot1.0\cdot179\cdot k_{sc}\le60.7\text{ kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-4 y J3-5a}
+\paso{Resistencia al deslizamiento}{El factor $k_{sc}$ descuenta la tracción que deja la excentricidad de 11.4~mm entre el plano medio de EN1 y la cara de EN2 que apoya en el redler.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.30\cdot1.13\cdot1.0\cdot179\cdot k_{sc}\le60.7\text{ kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-4 y J3-5a}
 \chequeo{M20 al redler: corte y agujeros}{III-5a (caso III), posición izquierda, pivote izquierdo}{$70.3$ kN}{$110.5$ kN}{0.64}{\okbox}
 \pasoesq{Corte del bulón}{Con la unión deslizada, el bulón más cargado resiste a corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\,F_{nv}\,A_b=0.75\cdot469\cdot314=\boxed{110.5\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7}{\begin{tikzpicture}[x=0.03556cm,y=0.03556cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,0.00) -- (40.00,0.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
@@ -985,6 +988,9 @@ III & III-5a (caso III), posición izquierda, pivote izquierdo & 70.3 & 1.18 & 0
 \end{tikzpicture}}
 \paso{Agujeros de EN2 y de la placa de anclaje}{Se toman 24~mm libres hasta el borde en las dos placas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{n,EN2}=0.75\cdot1.2\cdot24\cdot15.88\cdot490=168\text{ kN}\quad U=0.42\\[2pt]
 \phi R_{n,anclaje}=0.75\cdot1.2\cdot24\cdot15.87\cdot360=123\text{ kN}\quad U=\boxed{0.57}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-6c; Supuesto S-CR73}
+\paso{Bloque de corte}{Se cuenta solo el plano a tracción entre dos agujeros (separación $s$ de 80 y 100~mm) y se desprecia el corte: es una cota del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n\ge0.75\cdot0.5\,F_u\,(s-24)\,t\\[2pt]
+U_{rama}\le\frac{47.8}{163}=0.29\\[2pt]
+U_{EN2}\le\frac{94.3}{222}=0.43\qquad U_{anclaje}\le\frac{94.3}{163}=\boxed{0.58}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.3, $U_{bs}=0.5$}
 \chequeo{EN2: línea del primer bulón}{III-5a (caso III), posición izquierda, pivote izquierdo}{interacción}{1.00}{0.38}{\okbox}
 \begin{figure}[H]\centering % esq:tensiones
 \begin{tikzpicture}[x=0.01105cm,y=0.01105cm,font=\scriptsize]
@@ -994,9 +1000,9 @@ III & III-5a (caso III), posición izquierda, pivote izquierdo & 70.3 & 1.18 & 0
 \node[anchor=south,red,inner sep=1.2pt,rotulo] at (152.45,11.91) {cara traccionada};
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-189.04,0.00) -- (189.04,0.00);
 \draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-25.41) -- (0.00,25.41);
-\end{tikzpicture}\caption{Sección de EN2 en la línea del primer bulón, a 89~mm del perno: 305~mm de ancho y 15.88~mm de espesor.}\end{figure}\paso{Esfuerzos en la línea}{La fuerza del perno se descompone en normal y paralela a la línea. La separación entre EN1 y la cara de EN2 la dobla y la tuerce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_n\,e=86.6\cdot19.29=1\,670\text{ N·m}\qquad M_p=11\,570\text{ N·m}\\[2pt]
+\end{tikzpicture}\caption{Sección de EN2 en la línea del primer bulón, a 89~mm del perno: 305~mm de ancho y 15.88~mm de espesor.}\end{figure}\paso{Esfuerzos en la línea}{La fuerza del perno se descompone en normal y paralela a la línea. La distancia de 19.29~mm entre los planos medios de EN1 y de EN2 la dobla y la tuerce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_n\,e=86.6\cdot19.29=1\,670\text{ N·m}\qquad M_p=11\,570\text{ N·m}\\[2pt]
 F_t=37.5\text{ kN}\qquad T_t=F_t\,e=723\text{ N·m}\end{aligned}$\par\vspace{2pt}}{Equilibrio; línea a $45^\circ$ entre las 51 recorridas}
-\paso{Interacción}{Se carga EN2 con la fuerza entera del pivote, aunque el perno le deja la mitad: queda del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{M_f}{\phi M_{nf}}+\frac{M_p}{\phi M_{np}}+\left(\frac{F_n}{\phi N_n}\right)^2+\left(\frac{F_t}{\phi V_n}+\frac{T_t}{\phi T_n}\right)^2\\[2pt]
+\paso{Interacción}{EN2 lleva la fuerza entera del pivote: la parte del perno le llega directa y la de la rama le vuelve por los M20 de la horquilla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{M_f}{\phi M_{nf}}+\frac{M_p}{\phi M_{np}}+\left(\frac{F_n}{\phi N_n}\right)^2+\left(\frac{F_t}{\phi V_n}+\frac{T_t}{\phi T_n}\right)^2\\[2pt]
 U=0.268+0.095+0.003+0.018=\boxed{0.38}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~H3-8, F11.1 y J4}
 \section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Decisión interna D-CR18). El rango admisible de las categorías A a E$^\prime$ es:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\ge F_{TH}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: pie del filete de EN1}{caso I, posición izquierda--centro, pivote izquierdo}{$85$ MPa}{$106$ MPa}{0.80}{\okbox}
 \paso{Tensión en los dos extremos del ciclo}{La misma esquina pasa de tracción a compresión entre dos combinaciones de la misma posición.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\pm\frac{6\cdot60\,Y}{w\,t^2}\pm\frac{6\cdot60\,X}{t\,w^2}-\frac{Z}{w\,t}\\[2pt]
@@ -1021,11 +1027,13 @@ F_{SR}=6900\left(\frac{4.4}{1.2\cdot10^6}\right)^{1/3}=106.4\text{ MPa}\end{alig
 \node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-0.05,0.64) {106};
 \node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.48) {85};
 \end{tikzpicture}}
-\chequeo{Fatiga: rama, perno y agujeros}{caso I sin $\nu$, la posición más desfavorable de cada detalle}{$26$ MPa}{$149$ MPa}{0.18}{\okbox}
-\pasoesq{Rama interior, sección neta}{Unión de deslizamiento crítico, que no desliza en caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=\boxed{26.2\text{ MPa}}\qquad F_{SR}=6900\left(\frac{12}{1.2\cdot10^6}\right)^{1/3}=148.7\text{ MPa}\qquad U=0.18\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, categoría B}{% esq:fatiga
+EN1 es continua: atraviesa el larguero y no termina contra su cara. Por eso no se aplica la reducción por grieta de raíz de los filetes transversales; la garganta se controla aparte, en categoría F.\chequeo{Fatiga: rama interior en la primera fila de M20}{I-1f (caso I), posición izquierda, pivote izquierdo}{$160$ MPa}{$234$ MPa}{0.68}{\okbox}
+\paso{Tensiones en la esquina de la sección bruta}{La unión es de deslizamiento crítico y no desliza en caso I: la norma toma la sección bruta. Las tres partes son la fuerza normal, la flexión en el plano y la flexión por la excentricidad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F_U}{w\,t}+\frac{6M}{t\,w^2}+\frac{6M_f}{w\,t^2}=7.0+115.5+37.5=\boxed{160.0\text{ MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.1; sección de $140\times15.88$~mm}
+\paso{Tensión máxima admitida}{Límite de la norma para la tensión más alta del ciclo, además del rango.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}0.66\,F_y=0.66\cdot355=234.3\text{ MPa}\qquad U=\boxed{0.68}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 apéndice 3, sección 3.1}
+\pasoesq{Rango y admisible}{Entre I-1f y I-3a, en la misma posición y la misma esquina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=160.0-137.8=\boxed{22.2\text{ MPa}}\qquad F_{SR}=6900\left(\frac{12}{1.2\cdot10^6}\right)^{1/3}=148.7\text{ MPa}\qquad U=0.15\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, categoría B}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
-\draw[thin,black] (0.00,2.47) -- (0.00,0.00) -- (2.75,0.00);
-\draw[thick,black] (0.20,2.12) -- (0.25,2.10) -- (0.30,2.07) -- (0.35,2.04) -- (0.40,2.02) -- (0.45,1.99) -- (0.50,1.97) -- (0.55,1.94) -- (0.60,1.91) -- (0.65,1.89) -- (0.70,1.86) -- (0.75,1.84) -- (0.80,1.81) -- (0.85,1.79) -- (0.90,1.76) -- (0.95,1.73) -- (1.00,1.71) -- (1.05,1.68) -- (1.10,1.66) -- (1.15,1.63) -- (1.20,1.60) -- (1.25,1.58) -- (1.30,1.55) -- (1.35,1.53) -- (1.40,1.50) -- (1.45,1.48) -- (1.50,1.45) -- (1.55,1.42) -- (1.60,1.40) -- (1.65,1.37) -- (1.70,1.35) -- (1.75,1.32) -- (1.80,1.31) -- (1.85,1.31) -- (1.90,1.31) -- (1.95,1.31) -- (2.00,1.31) -- (2.05,1.31) -- (2.10,1.31) -- (2.15,1.31) -- (2.20,1.31) -- (2.25,1.31) -- (2.30,1.31) -- (2.35,1.31) -- (2.40,1.31) -- (2.45,1.31) -- (2.50,1.31) -- (2.55,1.31) -- (2.60,1.31);
+\draw[thin,black] (0.00,2.58) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,2.23) -- (0.25,2.21) -- (0.30,2.18) -- (0.35,2.15) -- (0.40,2.13) -- (0.45,2.10) -- (0.50,2.08) -- (0.55,2.05) -- (0.60,2.03) -- (0.65,2.00) -- (0.70,1.97) -- (0.75,1.95) -- (0.80,1.92) -- (0.85,1.90) -- (0.90,1.87) -- (0.95,1.84) -- (1.00,1.82) -- (1.05,1.79) -- (1.10,1.77) -- (1.15,1.74) -- (1.20,1.72) -- (1.25,1.69) -- (1.30,1.66) -- (1.35,1.64) -- (1.40,1.61) -- (1.45,1.59) -- (1.50,1.56) -- (1.55,1.53) -- (1.60,1.51) -- (1.65,1.48) -- (1.70,1.46) -- (1.75,1.43) -- (1.80,1.42) -- (1.85,1.42) -- (1.90,1.42) -- (1.95,1.42) -- (2.00,1.42) -- (2.05,1.42) -- (2.10,1.42) -- (2.15,1.42) -- (2.20,1.42) -- (2.25,1.42) -- (2.30,1.42) -- (2.35,1.42) -- (2.40,1.42) -- (2.45,1.42) -- (2.50,1.42) -- (2.55,1.42) -- (2.60,1.42);
 \draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
 \draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
@@ -1033,24 +1041,33 @@ F_{SR}=6900\left(\frac{4.4}{1.2\cdot10^6}\right)^{1/3}=106.4\text{ MPa}\end{alig
 \draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
 \node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
-\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.47) {$S$ (MPa)};
-\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.47) {categoría B};
-\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.51) -- (0.00,1.51);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.58) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.58) {categoría B};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.62) -- (0.00,1.62);
 \draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
-\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.51) {149};
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {26};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.62) {149};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {22};
+\end{tikzpicture}}
+\chequeo{Fatiga: tensión máxima en el pie de EN1}{I-1c (caso I), posición izquierda, pivote izquierdo}{$154$ MPa}{$155$ MPa}{0.99}{\okbox}
+\pasoesq{Tensión máxima}{Sin $\nu$: $X=18.5$, $Y=2.24$ y $Z=51.2$~kN. Es una esquina en compresión, donde una grieta no avanza; el límite se aplica igual porque la norma no distingue el signo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\cdot60\,Y}{w\,t^2}+\frac{6\cdot60\,X}{t\,w^2}+\frac{Z}{w\,t}=\boxed{154.0\text{ MPa}}\\[2pt]
+0.66\,F_y=0.66\cdot235=155.1\text{ MPa}\qquad U=\boxed{0.99}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 apéndice 3, sección 3.1}{% esq:tensiones
+\begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
+\draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.90) -- (0.00,1.10);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.90) -- (0.00,-1.10);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.12,1.95) {154};
 \end{tikzpicture}}
 \begin{table}[H]\centering\small
-\caption{Otros detalles a fatiga. (*) Gobierna el límite de tensión máxima, $0.66\,F_y$ (apéndice 3, sección 3.1).}
-\begin{tabular}{@{}lccc@{}}\toprule
-Detalle & Categoría & $S_r$ (MPa) & Uso\\\midrule
-EN2, línea del primer bulón (*) & B & 25.5 & 0.40\\
-EN1, agujero del perno & E & 12.7 & 0.19\\
-Rama interior, flexión en el plano & B & 16.3 & 0.11\\
-Perno, flexión & B & 14.5 & 0.10\\
-Rama interior, agujero del perno & E & 5.2 & 0.08\\
-M20 al redler, tracción & G & 3.4 & 0.07\\
-Garganta de los filetes de EN1 & F & 4.3 & 0.06\\
+\caption{Otros detalles a fatiga, en MPa. «Uso» compara el rango con $F_{SR}$; «Uso máx.», la tensión máxima con $0.66\,F_y$. La raya: el valor es menor que el de la primera fila de M20 o el límite no corresponde.}
+\begin{tabular}{@{}p{5cm}ccccc@{}}\toprule
+Detalle & Cat. & $S_r$ & Uso & $\sigma_{max}$ & Uso máx.\\\midrule
+EN2, línea del primer bulón & B & 25.5 & 0.17 & -- & 0.40\\
+EN1, agujero del perno & E & 12.7 & 0.19 & 73.3 & 0.47\\
+Perno, flexión & B & 14.5 & 0.10 & 83.3 & 0.56\\
+Rama interior, agujero del perno & E & 5.2 & 0.08 & 29.7 & 0.13\\
+Rama interior, resto de las secciones & B & 16.3 & 0.11 & -- & --\\
+M20 al redler, tracción & G & 3.4 & 0.07 & -- & --\\
+Garganta de los filetes de EN1 & F & 4.3 & 0.06 & -- & --\\
 \bottomrule\end{tabular}\end{table}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}\begin{table}[H]\centering\small
 \caption{Supuestos vigentes.}
@@ -1058,16 +1075,16 @@ Garganta de los filetes de EN1 & F & 4.3 & 0.06\\
 ID & Supuesto & Efecto\\\midrule
 S-B01 & Precarga real de 179~kN en cada M20 & Deslizamiento de las dos uniones\\
 S-CR24 & Perno con $F_y\ge225$ y $F_u\ge360$~MPa & Exigencia de compra: certificado de la barra\\
-S-CR71 & Módulo plástico en la sección neta de la rama & Con módulo elástico neto en los dos planos la suma pasa de 0.80 a 1.05\\
+S-CR71 & Módulo plástico en la sección neta de la rama & Con módulo elástico neto en el plano de la rama la suma pasa de 0.80 a 1.05; en los dos planos, a 1.14\\
 S-CR73 & Placa de anclaje del redler de 15.87~mm, F-24 & Agujeros de esa placa\\
 \bottomrule\end{tabular}\end{table}
-\textbf{Pendientes:} control con IDEA StatiCa; disponibilidad de los M20 de 90~mm; peso de los agarres (unos 21~kg en todo el carro) en la próxima corrida del modelo. \textbf{Montaje:} superficies en contacto sin pintura.\section{Propuestas}\label{sec:prop}El control ISO de los cuatro bulones al redler pide 1.10 en caso III y da 0.92. AISC, que decide, verifica a corte. Para que tampoco deslice en la combinación extrema se comparan dos mejoras.\begin{table}[H]\centering\small
-\caption{Mejoras para el deslizamiento de EN2. $\mu=0.50$: AISC J3.9, clase B; el control ISO usa el mismo $\mu$, a confirmar con su tabla 14.}
-\begin{tabular}{@{}p{5.6cm}ccp{4.6cm}@{}}\toprule
-Alternativa & Uso AISC, caso III & $\nu_T$ ISO & Qué cambia\\\midrule
-Hoy: sin pintura, $\mu=0.30$ & 1.18 & 0.92 & --\\
-\textbf{A: contacto granallado sin pintar, $\mu=0.50$} & 0.71 & 1.53 & granallar las dos caras\\
-B: seis M20, una fila más a 100~mm & 0.87 & 1.23 & dos agujeros más en EN2 y en el redler\\
+\textbf{Pendientes:} control con IDEA StatiCa; disponibilidad de los M20 de 90~mm; peso de los agarres (unos 21~kg en todo el carro) en la próxima corrida del modelo. \textbf{Montaje:} superficies en contacto sin pintura.\section{Propuestas}\label{sec:prop}\textbf{Deslizamiento.} El control ISO de los cuatro bulones al redler pide 1.10 en caso III y da 0.92. AISC, que decide, verifica a corte. Dos mejoras evitan que deslice.\begin{table}[H]\centering\small
+\caption{Mejoras para el deslizamiento. $\mu=0.50$: AISC J3.9, clase B, e ISO 5049-1 t.~12, superficie granallada.}
+\begin{tabular}{@{}p{4cm}p{1.8cm}p{1.8cm}p{1.8cm}p{4cm}@{}}\toprule
+Alternativa & Redler, AISC III & Redler, $\nu_T$ III & Horquilla, AISC III & Qué cambia\\\midrule
+Hoy: sin pintura, $\mu=0.30$ & 1.18 & 0.92 & 0.96 & --\\
+\textbf{A: contacto granallado sin pintar, $\mu=0.50$} & 0.71 & 1.53 & 0.57 & granallar las caras de contacto\\
+B: seis M20 al redler, una fila más a 100~mm & 0.87 & 1.23 & 0.96 & EN2 más grande (los agujeros nuevos caen fuera del contorno actual) y dos agujeros más en el redler\\
 \bottomrule\end{tabular}\end{table}
-Se recomienda la alternativa A: no cambia piezas ni agujeros.
+Se recomienda la alternativa A: no cambia piezas ni agujeros. Con ella, el deslizamiento en servicio baja de 0.83 a 0.50. Con la precarga de 155~kN de la ISO, $\nu_T$ en caso III queda en 1.32 al redler y en 1.69 en la horquilla.\par\medskip \textbf{Placa EN1.} Hecha en F-36 en lugar de F-24, con la misma medida, la tensión máxima a fatiga en el pie baja de 0.99 a 0.66. Es el acero que ya llevan EN2 y la rama interior. Se recomienda.
 \end{document}

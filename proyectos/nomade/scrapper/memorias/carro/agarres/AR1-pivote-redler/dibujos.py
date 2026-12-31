@@ -96,4 +96,4 @@ def neta():
 
 def cordon():
     e = E(4.8, -75, 90, 'cordon'); e.rer(-6.35, 0, 6.35, 60, paso=2.4).rer(-60, -6.35, 60, 0, ang=-45, paso=2.4).filete(6.35, 0, 7, 1, 1).filete(-6.35, 0, 7, -1, 1)
-    e.fle((0, 62), (0, 85), '', c=R).tex(3, 82, f'{k(A["fil"]["Z"])} kN', 'west', R).ref((-6, 40), (-25, 48), 'EN1', 'east').tex(-64, -10, 'cara del larguero', 'north west').iso((9, 3), (30, 24), '6'); return e.out()
+    e.fle((0, 85), (0, 62), '', c=R).tex(3, 82, f'{k(A["fil"]["Z"])} kN', 'west', R).ref((-6, 40), (-25, 48), 'EN1', 'east').tex(-64, -10, 'cara del larguero', 'north west').iso((9, 3), (30, 24), '6'); return e.out()
