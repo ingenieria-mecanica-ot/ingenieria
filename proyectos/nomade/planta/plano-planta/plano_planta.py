@@ -185,9 +185,10 @@ def nombrar(doc, D: dict, nombres: dict, plano: int = 1):
     return estado
 
 
-def conducir(doc, D: dict, nombres: dict, comp: dict, viejo: str = "Croquis maestro de planta") -> list:
+def conducir(doc, D: dict, nombres: dict, comp: dict, viejo="Croquis maestro de planta", linea=None) -> list:
     """Cambia las dos relaciones en planta de cada sistema por distancias a los lados de su rectángulo que llevan la cota de posición. La altura no se toca.
-    comp: {rectángulo: nombre del componente}. Al final borra el croquis viejo."""
+    comp: {rectángulo: nombre del componente}. Al final borra el croquis viejo (o los de la lista). linea(rectángulo, lado) selecciona el lado con marca 1; por defecto, en el croquis del conjunto."""
+    linea = linea or (lambda r, l: linea_de(doc, NOMBRE, nombres[r][l]))
     import numpy as np
     from armador import matriz
     from maestro import PLANO_DE_EJE, linea_de
@@ -227,7 +228,7 @@ def conducir(doc, D: dict, nombres: dict, comp: dict, viejo: str = "Croquis maes
             d = abs(T[k, 3] - lugar[l]) / 1000
             for alin, inv in ((0, False), (0, True), (1, False), (1, True)):
                 doc.ClearSelection2(True)
-                assert ext.SelectByID2(f"{suyos[PLANO_DE_EJE[i]]}@{n}@{tit}", "PLANE", 0, 0, 0, True, 1, None, 0) and linea_de(doc, NOMBRE, nombres[r][l]), (n, k)
+                assert ext.SelectByID2(f"{suyos[PLANO_DE_EJE[i]]}@{n}@{tit}", "PLANE", 0, 0, 0, True, 1, None, 0) and linea(r, l), (n, k)
                 m, err = asm.AddMate5(5 if d > 1e-7 else 0, alin, inv, d, d, d, 0, 0, 0, 0, 0, False, False, 0, 0)
                 if m is not None and err == 1 and np.abs(matriz(como("IMathTransform", c.Transform2).ArrayData) - T).max() < 1e-2:
                     hechas.append((r, "X" if k == 0 else "Z", l, round(d * 1000, 2)))
@@ -243,7 +244,8 @@ def conducir(doc, D: dict, nombres: dict, comp: dict, viejo: str = "Croquis maes
         f = f.GetNextSubFeature()
     for f, h in zip(L[-len(hechas):], hechas):                               # las nuevas quedan al final, en orden
         f.Name = f"{h[0]} - {h[1]}"
-    doc.ClearSelection2(True)
-    next(f for f in cp.operaciones(doc) if f.Name == viejo).Select2(False, 0)
-    assert ext.DeleteSelection2(0)
+    for v in (viejo,) if isinstance(viejo, str) else viejo:
+        doc.ClearSelection2(True)
+        next(f for f in cp.operaciones(doc) if f.Name == v).Select2(False, 0)
+        assert ext.DeleteSelection2(0)
     return hechas
