@@ -1,0 +1,24 @@
+﻿vecinos,luz_minima_mm
+Torre / carro,312
+Torre / CT Puente,20
+Torre / elevador,312
+Torre / chilindrina,798
+Carro / elevador,454
+Vía / rampa container de control,347
+Vía / rampa container de ventilación,820
+Vía / arco 1,608
+Antecámara / chilindrina,52
+Antecámara / container de control,35
+CT Puente / elevador,41
+CT Puente / arco 1,3
+CT Puente / arco 2,4
+Elevador / chilindrina,3
+Chilindrina / container de control,736
+Container de control / arco 1,514
+Container de ventilación / arco 1,524
+"Arco 1 / carpa, lado control",826
+"Arco 1 / carpa, lado ventilación",816
+"Arco 2 / carpa, lado control",318
+"Arco 2 / carpa, lado ventilación",303
+Arena / durmientes,109
+Arena / cabecera de la carpa,1057
