@@ -1,0 +1,5 @@
+id,dato,valor_adoptado,justificacion_fuente,impacto,estado,fecha_alta
+S-PL01,Tornillo del seguro lateral de las estaciones de la CT Colectora,"M5×10 (DIN EN 24018), arandela DIN 125 A 5.3 y elástica DIN 6905","Agujero de Ø4.2 = broca para roscar M5; largo según las chapas; aceptado por Fede el 31 dic 2026",198 tornillos,a verificar con Sur Técnica,2026-12-31
+S-PL02,Separación de la Chilindrina a la pared interna de la antecámara,100 mm,"Fede pidió «casi pegado»; el valor lo puso quien armó el modelo",Posición de la Chilindrina y descarga,a verificar,2026-12-31
+S-PL03,Clip VA 105/36/13: medidas que la hoja del fabricante no da,"goma 40 mm de ancho; punta de la tapa 60 mm; cabeza del bulón y radios de forja","Hoja VA 105",Solo el modelo CAD,a verificar con el fabricante,2026-12-30
+S-PL04,Placas B1 a B4 y costilla de la antecámara,Acero,"Chapas de unión de 12.7 mm con densidad 7850 kg/m³ ya cargada; ningún archivo traía el material",Peso y visual,a verificar,2026-12-31
