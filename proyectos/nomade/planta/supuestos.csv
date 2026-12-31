@@ -6,3 +6,4 @@ S-PL04,Placas B1 a B4 y costilla de la antecámara,Acero,"Chapas de unión de 12
 S-PL05,Fin de recorrido del puente,"250 mm antes del extremo del riel","Igual que la posición de hoy; vía del modelo 12 m y R-15 pide 24 m",Choques del puente con los arcos,a definir,2026-12-31
 S-PL06,Centro del carro para la carrera R-13 (18.04 m),"Mitad de la caja del carro","El simulador no fija la referencia",Choque del carro con los arcos,a verificar,2026-12-31
 S-PL07,Forma de la carpa,"Malla del modelo, sin deformación por viento ni presión","Pieza 10.00.02",Todas las luces contra la carpa,a verificar con el proveedor,2026-12-31
+S-PL08,Posición del elevador a cangilones,"Corrido 340 mm, contra la CT Puente (41 mm de luz)","Fede pidió correrlo hasta donde se pueda (D-PL09); el valor sale de la geometría del modelo",Descarga de la Chilindrina y choque del cabezal con la carpa,a verificar con la tercerizada,2026-12-31
