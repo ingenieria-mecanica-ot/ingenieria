@@ -1,0 +1,1073 @@
+%% contenido: union, pieza, contacto, fatiga
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Pivote inferior del redler}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Agarre AR-1: horquilla abulonada con perno suelto (carro del redler, dos pivotes iguales)}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{AR-1 Pivote del redler} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{31 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0.0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0.0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+\usepackage{shigley-tikz}
+\usepackage{needspace}
+\begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+% un subtítulo nunca queda solo al pie de la hoja
+\let\secbase\section\renewcommand{\section}{\par\needspace{22\baselineskip}\secbase}
+\let\subsecbase\subsection\renewcommand{\subsection}{\par\needspace{20\baselineskip}\subsecbase}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\usetikzlibrary{patterns.meta}
+\tikzset{rotulo/.style={}}
+\newsavebox{\cajaec}\newsavebox{\cajafig}\newlength{\anchotx}
+\newcommand{\pasoesq}[5]{\par\noindent\begin{minipage}{\linewidth}\sbox{\cajaec}{#3}\sbox{\cajafig}{#5}%
+  \setlength{\anchotx}{\dimexpr\linewidth-\wd\cajafig-0.02\linewidth\relax}\ifdim\anchotx>0.62\linewidth\setlength{\anchotx}{0.62\linewidth}\fi
+  \begin{minipage}[t]{\anchotx}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi \ifdim\wd\cajaec>\linewidth\else #3\fi\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchotx-0.02\linewidth\relax}\vspace{0pt}\centering\usebox{\cajafig}\end{minipage}\par
+  \ifdim\wd\cajaec>\anchotx #3\fi
+  \ifx&#4&\else\vspace{1pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\small
+\begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{4 M20 de EN2 al redler: deslizamiento, control ISO en caso III} & 1.20 & \nocumple\\
+4 M20 de la horquilla: deslizamiento, casos I, II y III & 0.96 & \cumple\\
+4 M20 de EN2 al redler: deslizamiento en servicio (casos I y II) & 0.83 & \cumple\\
+Rama interior: sección neta de la primera fila de M20 & 0.80 & \cumple\\
+EN1: flexión con empuje lateral & 0.68 & \cumple\\
+4 M20 de EN2 al redler: corte & 0.64 & \cumple\\
+EN1: agujero del perno & 0.62 & \cumple\\
+4 M20 de la horquilla: corte & 0.59 & \cumple\\
+Agujeros de los M20 (placa de anclaje) & 0.57 & \cumple\\
+Perno: flexión y corte & 0.44 & \cumple\\
+Rama interior: flexión en el plano & 0.41 & \cumple\\
+EN2: línea del primer bulón & 0.38 & \cumple\\
+Filetes de EN1 al larguero & 0.30 & \cumple\\
+Rama interior: agujero del perno & 0.21 & \cumple\\
+Rama interior: pandeo & 0.08 & \cumple\\
+Fatiga: pie del filete de EN1 & 0.80 & \cumple\\
+Fatiga: EN2, línea del primer bulón & 0.40 & \cumple\\
+Fatiga: rama interior, sección neta & 0.18 & \cumple\\
+Fatiga: perno & 0.10 & \cumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
+Cargas & RISA-3D V28 Pistón, siete posiciones del carro\\
+Geometría & STEP del carro con los agarres nuevos, 30 dic 2026\\
+Cálculo & \texttt{memorias/carro/agarres/AR1-pivote-redler/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B01 (precarga real de los M20), S-CR24 (acero del perno), S-CR71 (módulo neto plástico) y S-CR73 (placa de anclaje del redler). \end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica el pivote inferior del redler: la articulación que une la punta del transportador de cadena (redler) con el larguero del carro y le permite girar cuando el cilindro regula la altura. Hay dos iguales, uno por lado.
+\begin{itemize}[nosep]
+\item \textbf{Piezas:} placa del larguero EN1 (12.7~mm, F-24), placa del redler EN2 (15.88~mm, F-36), rama interior (15.88~mm, F-36), suplemento (22.23~mm, F-24), perno de 40~mm suelto con un anillo Seeger en cada punta, ocho bulones M20 10.9.
+\item \textbf{Modos de falla:} flexión y corte del perno, agujeros, flexión de cada placa, sección neta, pandeo, filetes, bulones a deslizamiento, corte y aplastamiento, y fatiga.
+\item \textbf{Fuera del alcance:} el travesaño entre largueros y sus placas, el agarre superior del cilindro y la estructura del redler (Fabricante).
+\end{itemize}
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabular}{@{}llp{10cm}@{}}\toprule
+Rev. & Fecha & Alcance\\\midrule
+0 & 31 dic 2026 & Emisión.\\
+\bottomrule\end{tabular}\end{table}
+\section{Normas y criterios}\begin{table}[H]\centering\small
+\caption{Normas aplicadas.}
+\begin{tabular}{@{}p{3.6cm}p{6.6cm}p{5cm}@{}}\toprule
+Norma & Cláusulas & Uso\\\midrule
+ANSI/AISC 360-22 & D2, D5, E3, F11, G, H, J2.4, J3.7, J3.9, J3.11, J4, J5.2, J7; apéndice 3 & Rige: resistencia (LRFD) y fatiga\\
+ISO 5049-1:1994 & t.~12 a 14 & Cargas ($\nu$) y control del deslizamiento\\
+IRAM-IAS U 500-42 & t.~1 & Aceros F-24 y F-36\\
+Shigley, 11.ª ed.\ SI & cap.~3 & Diagramas, tensiones, Mohr y contacto (informativo)\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Factores.} Los esfuerzos del modelo ya traen el factor de carga $\nu$ del caso (1.5 en caso I, 1.33 en caso II, 1.2 en caso III). La resistencia lleva el $\phi$ de AISC. A fatiga no va ninguno de los dos: se usa el caso I dividido por 1.5. El factor de seguridad global de cada verificación es:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}FS=\frac{\nu}{\phi\,U}\end{aligned}$\par\vspace{2pt}\begin{table}[H]\centering\small
+\caption{Interpretaciones.}
+\begin{tabular}{@{}p{1.8cm}p{13.4cm}@{}}\toprule
+ID & Interpretación\\\midrule
+I-AR1-01 & En caso I y II la unión no debe deslizar. En caso III puede deslizar hasta apoyar en los bulones, que se verifican a corte y aplastamiento con toda la fuerza.\\
+I-AR1-02 & El empuje lateral lo toma solo el pivote hacia el que se corre el redler, por contacto entre EN2, la arandela y EN1.\\
+I-AR1-03 & Ancho de EN1 que trabaja sobre el larguero: el ancho en el perno más la difusión a $30^\circ$ en los 60~mm de altura.\\
+\bottomrule\end{tabular}\end{table}
+\section{Datos de entrada}\begin{figure}[H]\centering \begin{tikzpicture}[x=0.01578cm,y=0.01578cm,font=\scriptsize]
+\draw[thick,black,fill=black!6] (1.10,-49.95) -- (-5.99,-49.60) -- (-13.44,-48.12) -- (-20.13,-45.72) -- (-26.83,-42.14) -- (-32.54,-37.91) -- (-37.91,-32.54) -- (-42.14,-26.83) -- (-45.81,-19.95) -- (-46.51,-18.29) -- (-124.91,189.12) -- (-125.44,190.73) -- (-126.00,195.08) -- (-126.00,376.63) -- (-125.69,379.92) -- (-124.21,384.06) -- (-121.59,387.59) -- (-118.06,390.21) -- (-113.92,391.69) -- (-110.63,392.00) -- (10.09,392.00) -- (14.58,391.40) -- (17.49,390.24) -- (192.79,302.11) -- (203.11,296.54) -- (206.44,293.51) -- (208.72,289.64) -- (209.74,285.26) -- (209.80,283.38) -- (206.14,110.53) -- (206.01,108.74) -- (204.90,104.58) -- (202.66,100.92) -- (200.35,98.65) -- (33.20,-38.02) -- (27.71,-41.62) -- (20.13,-45.72) -- (13.44,-48.12) -- (5.99,-49.60) -- cycle;
+\draw[thick,black,fill=black!16] (-125.03,189.43) -- (-126.00,194.75) -- (-126.00,377.00) -- (-125.35,381.35) -- (-122.60,386.52) -- (-118.07,390.23) -- (-112.47,391.93) -- (-111.00,392.00) -- (-1.00,392.00) -- (1.93,391.71) -- (7.33,389.47) -- (11.47,385.33) -- (13.71,379.93) -- (14.00,377.00) -- (14.00,92.24) -- (14.14,89.19) -- (17.16,78.49) -- (43.78,23.65) -- (45.79,19.36) -- (47.47,14.78) -- (48.69,10.06) -- (49.44,5.24) -- (49.71,0.37) -- (49.51,-4.51) -- (48.83,-9.34) -- (47.68,-14.08) -- (46.07,-18.69) -- (44.02,-23.11) -- (41.54,-27.31) -- (38.66,-31.25) -- (35.41,-34.89) -- (31.82,-38.20) -- (27.92,-41.13) -- (23.76,-43.67) -- (19.36,-45.79) -- (14.78,-47.47) -- (10.06,-48.69) -- (5.24,-49.44) -- (0.37,-49.71) -- (-4.51,-49.51) -- (-9.34,-48.83) -- (-14.08,-47.68) -- (-18.69,-46.07) -- (-23.11,-44.02) -- (-27.31,-41.54) -- (-31.25,-38.66) -- (-34.89,-35.41) -- (-38.20,-31.82) -- (-41.13,-27.92) -- (-43.67,-23.76) -- (-45.83,-19.30) -- (-46.28,-18.20) -- (-85.42,85.00) -- cycle;
+\draw[thin,dashed,black] (-126.00,192.00) -- (14.00,192.00) -- (14.00,392.00) -- (-126.00,392.00) -- cycle;
+\draw[thick,black,fill=white] (-96.00,222.00) circle (11.00);
+\draw[thick,black,fill=white] (-16.00,222.00) circle (11.00);
+\draw[thick,black,fill=white] (-96.00,362.00) circle (11.00);
+\draw[thick,black,fill=white] (-16.00,362.00) circle (11.00);
+\draw[thick,black,fill=white] (68.80,151.80) circle (11.00);
+\draw[thick,black,fill=white] (168.80,151.80) circle (11.00);
+\draw[thick,black,fill=white] (68.80,251.80) circle (11.00);
+\draw[thick,black,fill=white] (168.80,251.80) circle (11.00);
+\draw[thick,black,fill=black!30] (0.00,0.00) circle (20.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-70.00) -- (0.00,410.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-65.00,0.00) -- (65.00,0.00);
+\draw[very thin,black!65] (-99.17,222.00) -- (-172.05,222.00) (-99.17,362.00) -- (-172.05,362.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-168.88,222.00) -- (-168.88,362.00);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-170.78,292.00) {140};
+\draw[very thin,black!65] (-96.00,365.17) -- (-96.00,412.70) (-16.00,365.17) -- (-16.00,412.70);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-96.00,409.53) -- (-16.00,409.53);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-56.00,411.43) {80};
+\draw[very thin,black!65] (-92.83,222.00) -- (18.07,222.00) (3.17,0.00) -- (18.07,0.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (14.90,222.00) -- (14.90,0.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (16.80,111.00) {222};
+\draw[very thin,black!65] (68.80,148.63) -- (68.80,91.60) (168.80,148.63) -- (168.80,91.60);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (68.80,94.77) -- (168.80,94.77);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (118.80,96.67) {100};
+\draw[very thin,black!65] (171.97,251.80) -- (251.18,251.80) (171.97,151.80) -- (251.18,151.80);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (248.02,251.80) -- (248.02,151.80);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (249.92,201.80) {100};
+\draw[very thin,black] (-62.00,90.00) -- (-105.00,60.00); \fill[black] (-62.00,90.00) circle (1.58);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-107.53,60.00) {rama interior};
+\draw[very thin,black] (120.00,60.00) -- (170.00,20.00); \fill[black] (120.00,60.00) circle (1.58);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (172.53,20.00) {EN2};
+\draw[very thin,black] (20.00,0.00) -- (80.00,-45.00); \fill[black] (20.00,0.00) circle (1.58);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (82.53,-45.00) {perno $\varnothing40$};
+\draw[very thin,black] (-60.00,380.00) -- (-95.00,425.00); \fill[black] (-60.00,380.00) circle (1.58);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-97.53,425.00) {suplemento};
+\draw[very thin,black] (168.80,251.80) -- (240.00,262.00); \fill[black] (168.80,251.80) circle (1.58);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (242.53,262.00) {4 M20 al redler};
+\draw[very thin,black] (-16.00,362.00) -- (60.00,420.00); \fill[black] (-16.00,362.00) circle (1.58);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (62.53,420.00) {4 M20 de horquilla};
+\draw[thick,black,-{Stealth[length=4.5pt,width=3.5pt]}] (240.00,310.00) -- (240.00,390.00);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (235.00,392.00) {U};
+\draw[thick,black,-{Stealth[length=4.5pt,width=3.5pt]}] (240.00,310.00) -- (305.00,310.00);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (310.00,310.00) {T};
+\end{tikzpicture}\caption{Pivote visto de costado, en el plano de las placas. EN2 al frente, rama interior detrás (gris), suplemento a trazos. Cotas en mm (CAD).}\label{fig:frente}\end{figure}\begin{figure}[H]\centering \begin{tikzpicture}[x=0.06000cm,y=0.06000cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (587.30,-24.00) -- (603.20,-24.00) -- (603.20,-49.00) -- (587.30,-49.00) -- cycle;
+\draw[thick,black] (587.30,-24.00) -- (603.20,-24.00) -- (603.20,-49.00) -- (587.30,-49.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (587.30,20.50) -- (603.20,20.50) -- (603.20,92.00) -- (587.30,92.00) -- cycle;
+\draw[thick,black] (587.30,20.50) -- (603.20,20.50) -- (603.20,92.00) -- (587.30,92.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (603.20,56.00) -- (625.40,56.00) -- (625.40,92.00) -- (603.20,92.00) -- cycle;
+\draw[thick,black] (603.20,56.00) -- (625.40,56.00) -- (625.40,92.00) -- (603.20,92.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (625.40,20.50) -- (641.30,20.50) -- (641.30,92.00) -- (625.40,92.00) -- cycle;
+\draw[thick,black] (625.40,20.50) -- (641.30,20.50) -- (641.30,92.00) -- (625.40,92.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (625.40,-24.00) -- (641.30,-24.00) -- (641.30,-49.00) -- (625.40,-49.00) -- cycle;
+\draw[thick,black] (625.40,-24.00) -- (641.30,-24.00) -- (641.30,-49.00) -- (625.40,-49.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.0pt,line width=0.3pt]},pattern color=black!60] (607.70,20.50) -- (620.40,20.50) -- (620.40,48.00) -- (607.70,48.00) -- cycle;
+\draw[thick,black] (607.70,20.50) -- (620.40,20.50) -- (620.40,48.00) -- (607.70,48.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.0pt,line width=0.3pt]},pattern color=black!60] (607.70,-49.00) -- (620.40,-49.00) -- (620.40,-20.50) -- (607.70,-20.50) -- cycle;
+\draw[thick,black] (607.70,-49.00) -- (620.40,-49.00) -- (620.40,-20.50) -- (607.70,-20.50) -- cycle;
+\draw[thick,black,fill=black!50] (622.20,20.50) -- (625.40,20.50) -- (625.40,30.00) -- (622.20,30.00) -- cycle;
+\draw[thick,black,fill=black!50] (622.20,-30.00) -- (625.40,-30.00) -- (625.40,-20.50) -- (622.20,-20.50) -- cycle;
+\draw[thick,black,fill=black!12] (580.30,-20.00) -- (648.30,-20.00) -- (648.30,20.00) -- (580.30,20.00) -- cycle;
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (572.00,0.00) -- (657.00,0.00);
+\draw[thick,black,fill=black!70] (583.40,18.00) -- (585.20,18.00) -- (585.20,25.00) -- (583.40,25.00) -- cycle;
+\draw[thick,black,fill=black!70] (583.40,-25.00) -- (585.20,-25.00) -- (585.20,-18.00) -- (583.40,-18.00) -- cycle;
+\draw[thick,black,fill=black!70] (643.40,18.00) -- (645.20,18.00) -- (645.20,25.00) -- (643.40,25.00) -- cycle;
+\draw[thick,black,fill=black!70] (643.40,-25.00) -- (645.20,-25.00) -- (645.20,-18.00) -- (643.40,-18.00) -- cycle;
+\draw[very thin,black!65] (587.30,-49.83) -- (587.30,-59.00) (603.20,-49.83) -- (603.20,-59.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (587.30,-58.17) -- (603.20,-58.17);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (595.25,-57.67) {15.9};
+\draw[very thin,black!65] (607.70,-49.83) -- (607.70,-59.00) (620.40,-49.83) -- (620.40,-59.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (607.70,-58.17) -- (620.40,-58.17);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (614.05,-57.67) {12.7};
+\draw[very thin,black!65] (625.40,-49.83) -- (625.40,-59.00) (641.30,-49.83) -- (641.30,-59.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (625.40,-58.17) -- (641.30,-58.17);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (633.35,-57.67) {15.9};
+\draw[very thin,black!65] (603.20,92.83) -- (603.20,98.67) (625.40,92.83) -- (625.40,98.67);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (603.20,97.83) -- (625.40,97.83);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (614.30,98.33) {22.2};
+\draw[very thin,black!65] (580.30,-49.83) -- (580.30,-69.00) (648.30,-49.83) -- (648.30,-69.00);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (580.30,-68.17) -- (648.30,-68.17);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (614.30,-67.67) {68};
+\draw[very thin,black] (595.00,70.00) -- (577.00,78.00); \fill[black] (595.00,70.00) circle (0.42);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (576.33,78.00) {rama interior};
+\draw[very thin,black] (633.00,70.00) -- (655.00,78.00); \fill[black] (633.00,70.00) circle (0.42);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (655.67,78.00) {EN2};
+\draw[very thin,black] (614.00,-35.00) -- (652.00,-36.00); \fill[black] (614.00,-35.00) circle (0.42);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (652.67,-36.00) {EN1};
+\draw[very thin,black] (623.80,25.00) -- (652.00,45.00); \fill[black] (623.80,25.00) circle (0.42);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (652.67,45.00) {arandela};
+\draw[very thin,black] (584.30,24.00) -- (577.00,45.00); \fill[black] (584.30,24.00) circle (0.42);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (576.33,45.00) {Seeger};
+\draw[very thin,black] (614.00,85.00) -- (577.00,100.00); \fill[black] (614.00,85.00) circle (0.42);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (576.33,100.00) {suplemento};
+\end{tikzpicture}\caption{Corte por el eje del perno. El perno apoya en EN2 y en la rama interior; EN1 carga en el medio. Cotas en mm (CAD).}\label{fig:corte}\end{figure}\begin{table}[H]\centering\small
+\caption{Materiales.}
+\begin{tabular}{@{}llccl@{}}\toprule
+Pieza & Acero & $F_y$ (MPa) & $F_u$ (MPa) & Fuente\\\midrule
+EN1, 12.7~mm & F-24 & 235 & 360 & Norma: IRAM-IAS U 500-42 t.~1\\
+EN2 y rama interior, 15.88~mm & F-36 & 355 & 490 & Norma: IRAM-IAS U 500-42 t.~1\\
+Suplemento, 22.23~mm & F-24 & 225 & 360 & Norma: IRAM-IAS U 500-42 t.~1\\
+Perno $\varnothing40$ & a definir & 225 & 360 & Supuesto S-CR24\\
+Placa de anclaje, 15.87~mm & F-24 & 235 & 360 & Supuesto S-CR73\\
+M20 10.9, rosca en el plano de corte & 10.9 & -- & -- & Norma: AISC t.~J3.2, $F_{nv}=469$~MPa\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Otros datos.}
+\begin{tabular}{@{}lll@{}}\toprule
+Dato & Valor & Fuente\\\midrule
+Precarga de cada M20 & 179~kN & Norma: AISC t.~J3.1M; Supuesto S-B01\\
+Superficies en contacto & sin pintura, clase A, $\mu=0.30$ & Norma: AISC J3.9\\
+Agujeros & 22~mm; 24~mm para el área neta & CAD; Norma: AISC B4.3b\\
+Altura del perno sobre el larguero & 60~mm & CAD\\
+Ciclos & $1.2\times10^{6}$ & Decisión interna D-CR18\\
+\bottomrule\end{tabular}\end{table}
+\section{Nomenclatura}\begin{table}[H]\centering\small
+\caption{Símbolos.}
+\begin{tabular}{@{}lll@{}}\toprule
+Símbolo & Unidad & Significado\\\midrule
+$X,\ Y,\ Z$ & kN & Fuerza en el pivote: a lo largo del larguero, hacia el costado y vertical\\
+$F$ & kN & Fuerza resultante en el plano de las placas\\
+$F_T,\ F_U$ & kN & La misma fuerza en los ejes de la horquilla (transversal y a lo largo)\\
+$R_i,\ R_e$ & kN & Parte de $F$ que toma la rama interior y parte que toma EN2\\
+$a,\ b,\ L$ & mm & Distancias entre los planos medios: rama--EN1, EN1--EN2 y total\\
+$V,\ N,\ M$ & kN, N·m & Corte, fuerza normal y momento\\
+$t,\ d,\ w$ & mm & Espesor, diámetro y ancho\\
+$Z_p,\ S$ & mm$^3$ & Módulo plástico y módulo elástico\\
+$U$ & -- & Uso: demanda dividida por resistencia (DCR)\\
+$S_r,\ F_{SR}$ & MPa & Rango de tensión y rango admisible a fatiga\\
+$\nu,\ \phi$ & -- & Factor de carga de ISO y factor de resistencia de AISC\\
+\bottomrule\end{tabular}\end{table}
+\section{Resumen de verificaciones}\begin{table}[H]\centering\small
+\caption{Resistencia. La última fila es de control y no se cumple: la propuesta está en la sección~\ref{sec:prop}.}
+\begin{tabular}{@{}lllc@{}}\toprule
+Verificación & Demanda & Resistencia & DCR\\\midrule
+Perno, flexión & $899$ N·m & $2\,036$ N·m & 0.44\\
+EN1, agujero & $94.3$ kN & $152.1$ kN & 0.62\\
+EN1, flexión lateral & interacción & 1.00 & 0.68\\
+Filetes de EN1 & 249~N/mm & 824~N/mm & 0.30\\
+Rama interior, sección neta & interacción & 1.00 & 0.80\\
+M20 de la horquilla, deslizamiento & $55.1$ kN & $57.6$ kN & 0.96\\
+M20 de la horquilla, corte & $55.1$ kN & $93.9$ kN & 0.59\\
+M20 al redler, deslizamiento en servicio & $49.9$ kN & $60.3$ kN & 0.83\\
+M20 al redler, corte & $70.3$ kN & $110.5$ kN & 0.64\\
+EN2, línea del primer bulón & interacción & 1.00 & 0.38\\
+\textbf{M20 al redler, control ISO, caso III} & 1.10 & 0.92 & \textbf{1.20}\\
+\bottomrule\end{tabular}\end{table}
+\section{Demanda}\begin{table}[H]\centering\small
+\caption{Camino de la fuerza, del larguero al redler.}
+\begin{tabular}{@{}clll@{}}\toprule
+Interfaz & Une & Conector & Qué transmite\\\midrule
+1 & EN1 y perno & contacto en el agujero & fuerza en el plano\\
+2 & Perno con EN2 y con la rama & contacto en los agujeros & una parte de $F$ cada una\\
+3 & Rama, suplemento y EN2 & 4 M20 & corte y momento en el plano\\
+4 & EN2 y placa de anclaje & 4 M20 & toda la fuerza del pivote\\
+5 & EN1 y larguero & filetes de 6~mm & corte, tracción y momento\\
+\bottomrule\end{tabular}\end{table}
+El modelo estructural da la fuerza del pivote en el extremo de la barra rígida que lo representa. Cada verificación usa una sola combinación. La que más exige al pivote es III-5a (caso III), posición izquierda, pivote izquierdo.\paso{Fuerza del pivote}{Se compone la fuerza en el plano de las placas. En esta combinación no hay empuje lateral.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\sqrt{X^2+Z^2}=\sqrt{58.6^2+73.9^2}=\boxed{94.3\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28}
+\paso{Reparto entre las dos ramas}{El perno está apoyado en las dos ramas y cargado por EN1 en el medio. Las dos reacciones suman $F$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_i=F\,\frac{b}{L}=94.3\cdot\frac{19.29}{38.11}=\boxed{47.8\text{ kN}}\\[2pt]
+R_e=F\,\frac{a}{L}=94.3\cdot\frac{18.82}{38.11}=\boxed{46.6\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Estática del perno apoyado en dos puntos}
+\paso{Fuerza de la rama en los ejes de la horquilla}{Se proyecta la parte de la rama interior sobre los ejes $T$ y $U$ de la figura~\ref{fig:frente}.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_T=\frac{R_i}{F}\,(0.866\,X+0.5\,Z)=\boxed{44.4\text{ kN}}\\[2pt]
+F_U=\frac{R_i}{F}\,(0.866\,Z-0.5\,X)=\boxed{17.6\text{ kN}}\end{aligned}$\par\vspace{2pt}}{CAD: la horquilla está girada $30^\circ$}
+\paso{Control de equilibrio de EN2}{La fuerza de la rama vuelve a EN2 por el suplemento; al redler llega la fuerza completa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_e+R_i=46.6+47.8=94.3\text{ kN}=F\end{aligned}$\par\vspace{2pt}}{Cuerpo libre de la figura~\ref{fig:dcl}}
+\begin{figure}[H]\centering % esq:dcl
+\begin{tabular}{@{}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{}}\begin{tikzpicture}[x=0.01152cm,y=0.01152cm,font=\scriptsize]
+\draw[thick,black,fill=black!8] (-125.03,189.43) -- (-126.00,194.75) -- (-126.00,377.00) -- (-125.35,381.35) -- (-122.60,386.52) -- (-118.07,390.23) -- (-112.47,391.93) -- (-111.00,392.00) -- (-1.00,392.00) -- (1.93,391.71) -- (7.33,389.47) -- (11.47,385.33) -- (13.71,379.93) -- (14.00,377.00) -- (14.00,92.24) -- (14.14,89.19) -- (17.16,78.49) -- (43.78,23.65) -- (45.79,19.36) -- (47.47,14.78) -- (48.69,10.06) -- (49.44,5.24) -- (49.71,0.37) -- (49.51,-4.51) -- (48.83,-9.34) -- (47.68,-14.08) -- (46.07,-18.69) -- (44.02,-23.11) -- (41.54,-27.31) -- (38.66,-31.25) -- (35.41,-34.89) -- (31.82,-38.20) -- (27.92,-41.13) -- (23.76,-43.67) -- (19.36,-45.79) -- (14.78,-47.47) -- (10.06,-48.69) -- (5.24,-49.44) -- (0.37,-49.71) -- (-4.51,-49.51) -- (-9.34,-48.83) -- (-14.08,-47.68) -- (-18.69,-46.07) -- (-23.11,-44.02) -- (-27.31,-41.54) -- (-31.25,-38.66) -- (-34.89,-35.41) -- (-38.20,-31.82) -- (-41.13,-27.92) -- (-43.67,-23.76) -- (-45.83,-19.30) -- (-46.28,-18.20) -- (-85.42,85.00) -- cycle;
+\draw[thick,black,fill=white] (0.00,0.00) circle (20.50);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-116.22,-46.01) -- (-18.60,-7.36);
+\node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (-120.26,-47.61) {47.8};
+\draw[thick,black,fill=white] (-96.00,222.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-96.00,222.00) -- (-178.72,251.01);
+\draw[thick,black,fill=white] (-16.00,222.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-16.00,222.00) -- (-98.72,178.04);
+\draw[thick,black,fill=white] (-96.00,362.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-96.00,362.00) -- (-51.02,391.01);
+\draw[thick,black,fill=white] (-16.00,362.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-16.00,362.00) -- (28.98,318.04);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-60.00,415.00) {rama interior};
+\end{tikzpicture}&
+\begin{tikzpicture}[x=0.00898cm,y=0.00898cm,font=\scriptsize]
+\draw[thick,black,fill=black!8] (1.10,-49.95) -- (-5.99,-49.60) -- (-13.44,-48.12) -- (-20.13,-45.72) -- (-26.83,-42.14) -- (-32.54,-37.91) -- (-37.91,-32.54) -- (-42.14,-26.83) -- (-45.81,-19.95) -- (-46.51,-18.29) -- (-124.91,189.12) -- (-125.44,190.73) -- (-126.00,195.08) -- (-126.00,376.63) -- (-125.69,379.92) -- (-124.21,384.06) -- (-121.59,387.59) -- (-118.06,390.21) -- (-113.92,391.69) -- (-110.63,392.00) -- (10.09,392.00) -- (14.58,391.40) -- (17.49,390.24) -- (192.79,302.11) -- (203.11,296.54) -- (206.44,293.51) -- (208.72,289.64) -- (209.74,285.26) -- (209.80,283.38) -- (206.14,110.53) -- (206.01,108.74) -- (204.90,104.58) -- (202.66,100.92) -- (200.35,98.65) -- (33.20,-38.02) -- (27.71,-41.62) -- (20.13,-45.72) -- (13.44,-48.12) -- (5.99,-49.60) -- cycle;
+\draw[thick,black,fill=white] (0.00,0.00) circle (20.50);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-116.22,-46.01) -- (-18.60,-7.36);
+\node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (-121.40,-48.06) {46.6};
+\draw[thick,black,fill=white] (-96.00,222.00) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-178.72,251.01) -- (-96.00,222.00);
+\draw[thick,black,fill=white] (-16.00,222.00) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-98.72,178.04) -- (-16.00,222.00);
+\draw[thick,black,fill=white] (-96.00,362.00) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-51.02,391.01) -- (-96.00,362.00);
+\draw[thick,black,fill=white] (-16.00,362.00) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (28.98,318.04) -- (-16.00,362.00);
+\draw[thick,black,fill=white] (68.80,151.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (68.80,151.80) -- (-26.18,194.74);
+\draw[thick,black,fill=white] (168.80,151.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (168.80,151.80) -- (73.82,79.34);
+\draw[thick,black,fill=white] (68.80,251.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (68.80,251.80) -- (89.22,294.74);
+\draw[thick,black,fill=white] (168.80,251.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (168.80,251.80) -- (189.22,179.34);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (20.00,415.00) {placa del redler EN2};
+\end{tikzpicture}&
+\begin{tikzpicture}[x=0.01714cm,y=0.01714cm,font=\scriptsize]
+\draw[thick,black,fill=black!8] (-55.00,-60.00) -- (55.00,-60.00) -- (45.00,20.00) -- (25.00,48.00) -- (-25.00,48.00) -- (-45.00,20.00) -- cycle;
+\draw[thick,black,fill=white] (0.00,0.00) circle (20.50);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (65.22,82.29) -- (12.42,15.67);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (67.03,84.57) {94.3};
+\path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (-75.00,-72.00) -- (75.00,-72.00) -- (75.00,-60.00) -- (-75.00,-60.00) -- cycle;
+\draw[thick,black] (-75.00,-72.00) -- (75.00,-72.00) -- (75.00,-60.00) -- (-75.00,-60.00) -- cycle;
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-105.00) -- (0.00,-73.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (0.00,-107.92) {73.9};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (60.00,-90.00) -- (110.00,-90.00);
+\node[anchor=north,blue!75!black,inner sep=1.2pt,rotulo] at (85.00,-100.00) {58.6};
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-108.79,-36.57) arc (220:40:18.00);
+\node[anchor=south,blue!75!black,inner sep=1.2pt,rotulo] at (-95.00,5.00) {3.52 kN·m};
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,118.00) {placa del larguero EN1};
+\end{tikzpicture}\end{tabular}\caption{Unión desarmada, fuerzas en kN. Rojo: fuerzas que llegan; azul: reacciones. En EN2, el perno y los M20 de la horquilla empujan, y los cuatro M20 al redler devuelven la fuerza entera. EN1 está dibujada en ejes horizontal y vertical.}\label{fig:dcl}\end{figure}\clearpage\section{Verificaciones de resistencia}\subsection{Perno}\chequeo{Perno: flexión y corte}{III-5a (caso III), posición izquierda, pivote izquierdo}{$899$ N·m}{$2\,036$ N·m}{0.44}{\okbox}
+\paso{Momento máximo}{Es el momento del perno bajo EN1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\frac{F\,a\,b}{L}=\frac{94.3\cdot18.82\cdot19.29}{38.11}=\boxed{899\text{ N·m}}\end{aligned}$\par\vspace{2pt}}{Shigley, cap.~3; figura~\ref{fig:perno}}
+\begin{figure}[H]\centering % esq:diagramas
+\begin{tikzpicture}[x=0.17661cm,y=0.17661cm,font=\scriptsize]
+\draw[thick,black] (0.00,-0.45) -- (38.11,-0.45) -- (38.11,0.45) -- (0.00,0.45) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-3.96) -- (0.00,-0.62);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (0.28,-3.96) {47.8};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (18.82,3.96) -- (18.82,0.62);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (19.10,3.96) {94.3};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (38.11,-3.96) -- (38.11,-0.62);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (38.39,-3.96) {46.6};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.28,0.00) {perno};
+\fill[blue!75!black,opacity=0.14] (0.00,-11.61) -- (0.00,-11.61) -- (0.00,-7.08) -- (18.82,-7.08) -- (18.82,-16.03) -- (38.11,-16.03) -- (38.11,-11.61) -- (38.11,-11.61) -- cycle;
+\draw[thick,blue!75!black] (0.00,-11.61) -- (0.00,-7.08) -- (18.82,-7.08) -- (18.82,-16.03) -- (38.11,-16.03) -- (38.11,-11.61);
+\draw[semithick,black] (0.00,-11.61) -- (38.11,-11.61);
+\draw[thin,blue!75!black] (0.00,-11.61) -- (0.00,-11.61);
+\draw[thin,blue!75!black] (38.11,-11.61) -- (38.11,-11.61);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.57,-11.55) {$V$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (38.39,-11.61) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.23,-6.85) {$47.8$};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (19.05,-16.25) {$-46.6$};
+\fill[blue!75!black,opacity=0.14] (0.00,-25.09) -- (0.00,-25.09) -- (18.82,-20.56) -- (38.11,-25.09) -- (38.11,-25.09) -- cycle;
+\draw[thick,blue!75!black] (0.00,-25.09) -- (18.82,-20.56) -- (38.11,-25.09);
+\draw[semithick,black] (0.00,-25.09) -- (38.11,-25.09);
+\draw[thin,blue!75!black] (0.00,-25.09) -- (0.00,-25.09);
+\draw[thin,blue!75!black] (38.11,-25.09) -- (38.11,-25.09);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.57,-22.82) {$M$ (N$\cdot$m)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (38.39,-25.09) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (19.05,-20.33) {$899$};
+\draw[very thin,densely dotted] (18.82,-3.11) -- (18.82,-26.78);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (18.82,-26.95) {EN1};
+\end{tikzpicture}\caption{Perno: cuerpo libre, corte y momento. Distancias entre los planos medios de las placas.}\label{fig:perno}\end{figure}\paso{Resistencia a flexión}{Barra redonda maciza: llega al momento plástico, limitado a 1.6 veces el de fluencia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z_p=\frac{d^3}{6}=\frac{40^3}{6}=10\,667\text{ mm}^3\\[2pt]
+\phi M_n=0.90\,F_y\,\min(Z_p;\,1.6\,S)=0.90\cdot225\cdot\min(10\,667;\,10\,053)=\boxed{2\,036\text{ N·m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1}
+\paso{Corte}{Cada plano de corte lleva la reacción de una rama.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi V_n=0.75\cdot0.563\,F_u\,A=0.75\cdot0.563\cdot360\cdot1\,257=\boxed{191\text{ kN}}\\[2pt]
+U=\frac{47.8}{191}=0.25\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~J3.2 (barra sin rosca en el plano de corte)}
+\pasoesq{Tensiones en la sección}{La flexión es máxima arriba y abajo; el corte, en el eje. No actúan en el mismo punto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{32\,M}{\pi d^3}=\frac{32\cdot898\,757}{\pi\cdot40^3}=143\text{ MPa}\\[2pt]
+\tau=\frac{4\,V}{3\,A}=\frac{4\cdot47\,755}{3\cdot1\,257}=51\text{ MPa}\end{aligned}$\par\vspace{2pt}}{Shigley ec.~3-24 y 3-30}{% esq:tensiones
+\begin{tikzpicture}[x=0.04742cm,y=0.04742cm,font=\scriptsize]
+\draw[thick,black,fill=black!12] (0.00,0.00) circle (20.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-26.00,0.00) -- (26.00,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-26.00) -- (0.00,26.00);
+\draw[thick,black,fill=black] (0.00,20.00) circle (0.80);
+\draw[thick,black,fill=black] (0.00,-20.00) circle (0.80);
+\node[anchor=south west,blue!75!black,inner sep=1.2pt,rotulo] at (2.00,21.00) {$-143$};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (2.00,-21.00) {$+143$};
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (24.00,1.00) {$\tau=51$};
+\end{tikzpicture}}
+\begin{figure}[H]\centering % esq:tensiones
+\begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
+\draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1.10,0.00) -- (1.90,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.10,0.00) -- (-1.90,0.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.95,0.12) {143};
+\end{tikzpicture}\hspace{8mm}% esq:mohr
+\begin{tikzpicture}[x=0.01840cm,y=0.01840cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-60.79,0.00) -- (210.99,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (210.99,-3.58) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-82.25) -- (0.00,92.98);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (2.86,92.98) {$\tau$};
+\draw[thick,black] (71.52,0.00) circle (71.52);
+\draw[thin,black] (143.04,0.00) -- (0.00,0.00);
+\fill[bad] (143.04,0.00) circle (2.45) (0.00,0.00) circle (2.45);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (146.62,42.91) {(143, 0)};
+\fill (143.04,0.00) circle (2.45) (0.00,0.00) circle (2.45);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (145.90,2.15) {$\sigma_1=143$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-2.86,2.15) {$\sigma_2=0$};
+\draw[very thin,black] (71.52,0.00) -- (71.52,-71.52);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (71.52,-74.38) {$\tau_{max}=72$};
+\end{tikzpicture}\caption{Punto más cargado del perno: tracción simple de 143~MPa, menor que $F_y=225$~MPa. El corte máximo es la mitad.}\end{figure}\paso{Contacto con el agujero de EN1 (informativo)}{Perno de 40~mm en agujero de 41~mm. El valor es local; el aplastamiento se decide con AISC J7, en la verificación siguiente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_h=\sqrt{\frac{2F}{\pi l}\cdot\frac{2(1-\nu_e^2)/E}{1/d_1-1/d_2}}=8.26\text{ mm}\\[2pt]
+p_{max}=\frac{2F}{\pi\,b_h\,l}=\frac{2\cdot94\,347}{\pi\cdot8.26\cdot12.7}=\boxed{573\text{ MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley ec.~3-73 y 3-74; $\nu_e=0.3$, $E=207$~GPa}
+\begin{figure}[H]\centering % esq:contacto
+\begin{tikzpicture}[x=1.50602cm,y=1.50602cm,font=\scriptsize]
+\draw[thick,black] (-1.70,0.00) -- (1.70,0.00);
+\fill[bad,opacity=0.15] (1.00,0.00) -- (0.99,0.14) -- (0.98,0.27) -- (0.95,0.40) -- (0.91,0.53) -- (0.87,0.65) -- (0.81,0.76) -- (0.74,0.87) -- (0.67,0.97) -- (0.59,1.05) -- (0.50,1.13) -- (0.41,1.19) -- (0.31,1.24) -- (0.21,1.27) -- (0.10,1.29) -- (0.00,1.30) -- (-0.10,1.29) -- (-0.21,1.27) -- (-0.31,1.24) -- (-0.41,1.19) -- (-0.50,1.13) -- (-0.59,1.05) -- (-0.67,0.97) -- (-0.74,0.87) -- (-0.81,0.76) -- (-0.87,0.65) -- (-0.91,0.53) -- (-0.95,0.40) -- (-0.98,0.27) -- (-0.99,0.14) -- (-1.00,0.00) -- cycle;
+\draw[thick,bad] (1.00,0.00) -- (0.99,0.14) -- (0.98,0.27) -- (0.95,0.40) -- (0.91,0.53) -- (0.87,0.65) -- (0.81,0.76) -- (0.74,0.87) -- (0.67,0.97) -- (0.59,1.05) -- (0.50,1.13) -- (0.41,1.19) -- (0.31,1.24) -- (0.21,1.27) -- (0.10,1.29) -- (0.00,1.30) -- (-0.10,1.29) -- (-0.21,1.27) -- (-0.31,1.24) -- (-0.41,1.19) -- (-0.50,1.13) -- (-0.59,1.05) -- (-0.67,0.97) -- (-0.74,0.87) -- (-0.81,0.76) -- (-0.87,0.65) -- (-0.91,0.53) -- (-0.95,0.40) -- (-0.98,0.27) -- (-0.99,0.14) -- (-1.00,0.00);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.60,1.04) -- (-0.60,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.30,1.24) -- (-0.30,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.30) -- (0.00,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.30,1.24) -- (0.30,0.03);
+\draw[thin,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.60,1.04) -- (0.60,0.03);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (0.00,1.36) {$p_{max}=573$ MPa};
+\draw[very thin,black!65] (-1.00,-0.03) -- (-1.00,-0.33) (1.00,-0.03) -- (1.00,-0.33);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-1.00,-0.30) -- (1.00,-0.30);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-0.28) {$2b=16.52$ mm};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (6.30,-0.90);
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (3.00,-0.90) -- (3.00,2.09);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (6.30,-0.98) {$z/b$};
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (2.94,2.01) {$\sigma/p_{max}$};
+\draw[thick,black] (3.00,1.70) -- (3.05,1.70) -- (3.10,1.69) -- (3.15,1.67) -- (3.20,1.65) -- (3.25,1.62) -- (3.30,1.59) -- (3.35,1.55) -- (3.40,1.51) -- (3.45,1.47) -- (3.50,1.43) -- (3.55,1.38) -- (3.60,1.33) -- (3.65,1.28) -- (3.70,1.23) -- (3.75,1.18) -- (3.80,1.13) -- (3.85,1.08) -- (3.90,1.03) -- (3.95,0.98) -- (4.00,0.94) -- (4.05,0.89) -- (4.10,0.85) -- (4.15,0.81) -- (4.20,0.76) -- (4.25,0.72) -- (4.30,0.69) -- (4.35,0.65) -- (4.40,0.61) -- (4.45,0.58) -- (4.50,0.54) -- (4.55,0.51) -- (4.60,0.48) -- (4.65,0.45) -- (4.70,0.42) -- (4.75,0.39) -- (4.80,0.36) -- (4.85,0.34) -- (4.90,0.31) -- (4.95,0.29) -- (5.00,0.26) -- (5.05,0.24) -- (5.10,0.22) -- (5.15,0.20) -- (5.20,0.18) -- (5.25,0.16) -- (5.30,0.14) -- (5.35,0.12) -- (5.40,0.10) -- (5.45,0.08) -- (5.50,0.07) -- (5.55,0.05) -- (5.60,0.03) -- (5.65,0.02) -- (5.70,0.00) -- (5.75,-0.01) -- (5.80,-0.03) -- (5.85,-0.04) -- (5.90,-0.05) -- (5.95,-0.07) -- (6.00,-0.08);
+\draw[thin,black!55] (3.00,1.70) -- (3.05,1.45) -- (3.10,1.22) -- (3.15,1.01) -- (3.20,0.81) -- (3.25,0.64) -- (3.30,0.48) -- (3.35,0.34) -- (3.40,0.21) -- (3.45,0.09) -- (3.50,-0.01) -- (3.55,-0.10) -- (3.60,-0.19) -- (3.65,-0.26) -- (3.70,-0.32) -- (3.75,-0.38) -- (3.80,-0.43) -- (3.85,-0.48) -- (3.90,-0.52) -- (3.95,-0.55) -- (4.00,-0.58) -- (4.05,-0.61) -- (4.10,-0.64) -- (4.15,-0.66) -- (4.20,-0.68) -- (4.25,-0.70) -- (4.30,-0.72) -- (4.35,-0.73) -- (4.40,-0.74) -- (4.45,-0.76) -- (4.50,-0.77) -- (4.55,-0.78) -- (4.60,-0.79) -- (4.65,-0.79) -- (4.70,-0.80) -- (4.75,-0.81) -- (4.80,-0.82) -- (4.85,-0.82) -- (4.90,-0.83) -- (4.95,-0.83) -- (5.00,-0.84) -- (5.05,-0.84) -- (5.10,-0.84) -- (5.15,-0.85) -- (5.20,-0.85) -- (5.25,-0.85) -- (5.30,-0.86) -- (5.35,-0.86) -- (5.40,-0.86) -- (5.45,-0.86) -- (5.50,-0.86) -- (5.55,-0.87) -- (5.60,-0.87) -- (5.65,-0.87) -- (5.70,-0.87) -- (5.75,-0.87) -- (5.80,-0.87) -- (5.85,-0.88) -- (5.90,-0.88) -- (5.95,-0.88) -- (6.00,-0.88);
+\draw[thin,black!55] (3.00,0.66) -- (3.05,0.58) -- (3.10,0.51) -- (3.15,0.44) -- (3.20,0.38) -- (3.25,0.32) -- (3.30,0.26) -- (3.35,0.21) -- (3.40,0.16) -- (3.45,0.11) -- (3.50,0.06) -- (3.55,0.02) -- (3.60,-0.02) -- (3.65,-0.05) -- (3.70,-0.09) -- (3.75,-0.12) -- (3.80,-0.15) -- (3.85,-0.18) -- (3.90,-0.21) -- (3.95,-0.23) -- (4.00,-0.25) -- (4.05,-0.28) -- (4.10,-0.30) -- (4.15,-0.32) -- (4.20,-0.34) -- (4.25,-0.35) -- (4.30,-0.37) -- (4.35,-0.39) -- (4.40,-0.40) -- (4.45,-0.41) -- (4.50,-0.43) -- (4.55,-0.44) -- (4.60,-0.45) -- (4.65,-0.46) -- (4.70,-0.48) -- (4.75,-0.49) -- (4.80,-0.50) -- (4.85,-0.51) -- (4.90,-0.51) -- (4.95,-0.52) -- (5.00,-0.53) -- (5.05,-0.54) -- (5.10,-0.55) -- (5.15,-0.55) -- (5.20,-0.56) -- (5.25,-0.57) -- (5.30,-0.58) -- (5.35,-0.58) -- (5.40,-0.59) -- (5.45,-0.59) -- (5.50,-0.60) -- (5.55,-0.61) -- (5.60,-0.61) -- (5.65,-0.62) -- (5.70,-0.62) -- (5.75,-0.63) -- (5.80,-0.63) -- (5.85,-0.63) -- (5.90,-0.64) -- (5.95,-0.64) -- (6.00,-0.65);
+\draw[thick,bad] (3.00,-0.38) -- (3.05,-0.34) -- (3.10,-0.31) -- (3.15,-0.29) -- (3.20,-0.26) -- (3.25,-0.25) -- (3.30,-0.24) -- (3.35,-0.23) -- (3.40,-0.22) -- (3.45,-0.21) -- (3.50,-0.18) -- (3.55,-0.16) -- (3.60,-0.14) -- (3.65,-0.13) -- (3.70,-0.12) -- (3.75,-0.12) -- (3.80,-0.12) -- (3.85,-0.12) -- (3.90,-0.13) -- (3.95,-0.13) -- (4.00,-0.14) -- (4.05,-0.15) -- (4.10,-0.16) -- (4.15,-0.17) -- (4.20,-0.18) -- (4.25,-0.19) -- (4.30,-0.20) -- (4.35,-0.21) -- (4.40,-0.22) -- (4.45,-0.23) -- (4.50,-0.24) -- (4.55,-0.26) -- (4.60,-0.27) -- (4.65,-0.28) -- (4.70,-0.29) -- (4.75,-0.30) -- (4.80,-0.31) -- (4.85,-0.32) -- (4.90,-0.33) -- (4.95,-0.34) -- (5.00,-0.35) -- (5.05,-0.36) -- (5.10,-0.37) -- (5.15,-0.38) -- (5.20,-0.39) -- (5.25,-0.40) -- (5.30,-0.40) -- (5.35,-0.41) -- (5.40,-0.42) -- (5.45,-0.43) -- (5.50,-0.44) -- (5.55,-0.44) -- (5.60,-0.45) -- (5.65,-0.46) -- (5.70,-0.46) -- (5.75,-0.47) -- (5.80,-0.48) -- (5.85,-0.48) -- (5.90,-0.49) -- (5.95,-0.49) -- (6.00,-0.50);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (4.00,1.02) {$|\sigma_z|$};
+\node[anchor=south west,black!55,inner sep=1.2pt,rotulo] at (3.30,0.56) {$|\sigma_y|$};
+\node[anchor=south west,black!55,inner sep=1.2pt,rotulo] at (5.50,-0.85) {$|\sigma_x|$};
+\draw[very thin,dashed,bad] (3.79,-0.90) -- (3.79,-0.12) -- (3.00,-0.12);
+\node[anchor=north,bad,inner sep=1.2pt,rotulo] at (3.79,-0.98) {0.786};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (2.94,-0.12) {0.30};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (5.10,-0.25) {$\tau_{max}$};
+\end{tikzpicture}\caption{Presión en la franja de contacto entre el perno y EN1, y tensiones hacia adentro de la placa.}\end{figure}\subsection{Placa del larguero EN1}\chequeo{EN1: agujero del perno}{III-5a (caso III), posición izquierda, pivote izquierdo}{$94.3$ kN}{$152.1$ kN}{0.62}{\okbox}
+\pasoesq{Ancho eficaz a cada lado del agujero}{La norma pide que delante del perno haya 1.33 veces el ancho eficaz. Con 29.5~mm reales, el ancho se limita.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_e=\min(2t+16;\ 29.5/1.33)=\min(41.4;\ 22.2)=22.2\text{ mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1 y D5.2}{\begin{tikzpicture}[x=0.02875cm,y=0.02875cm,font=\scriptsize]
+\draw[thick,black] (49.50,0.00) arc (0:180:49.50);
+\draw[thick,black] (-49.50,0.00) -- (-49.50,-45.00);
+\draw[thick,black] (49.50,0.00) -- (49.50,-45.00);
+\draw[thick,black,fill=white] (0.00,0.00) circle (20.50);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,20.00) -- (0.00,75.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (3.00,70.00) {$F$};
+\draw[very thick,bad] (-49.50,0.00) -- (-20.50,0.00);
+\draw[very thick,bad] (20.50,0.00) -- (49.50,0.00);
+\draw[very thin,black!65] (20.50,-4.74) -- (20.50,-20.39) (49.50,-4.74) -- (49.50,-20.39);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (20.50,-18.65) -- (49.50,-18.65);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (35.00,-17.61) {29.5};
+\end{tikzpicture}}
+\paso{Rotura a tracción de la sección neta}{Es la rotura de los dos costados del agujero, en rojo en el esquema. En todas las combinaciones el perno empuja a EN1 hacia el larguero; se verifica igual como si tirara hacia el borde libre, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=0.75\,F_u\,(2\,t\,b_e)=0.75\cdot360\cdot2\cdot12.7\cdot22.2=\boxed{152.1\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~D5-1}
+\paso{Rotura a corte y aplastamiento}{El perno puede arrancar el borde o aplastar la pared del agujero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{sf}=2t\,(a_e+d/2)=2\cdot12.7\cdot49.5=1\,257\text{ mm}^2\\[2pt]
+\phi P_n=0.75\cdot0.6\,F_u\,A_{sf}=203.7\text{ kN}\quad U=0.46\\[2pt]
+\phi R_n=0.75\cdot1.8\,F_y\,d\,t=161.2\text{ kN}\quad U=0.59\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~D5-2 y J7-1}
+\chequeo{EN1: flexión con empuje lateral}{II-1a3 (caso II), posición izquierda, pivote izquierdo}{interacción}{1.00}{0.68}{\okbox}
+\paso{Fuerzas de la combinación}{Gobierna otra combinación, porque la placa es débil hacia el costado y no en su plano.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}X=16.0\text{ kN},\quad Y=6.00\text{ kN},\quad Z=70.9\text{ kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28}
+\begin{figure}[H]\centering % esq:diagramas
+\begin{tikzpicture}[x=0.10150cm,y=0.10150cm,font=\scriptsize]
+\draw[thick,black] (0.00,-0.79) -- (60.00,-0.79) -- (60.00,0.79) -- (0.00,0.79) -- cycle;
+\draw[thick,black] (0.00,-4.43) -- (0.00,4.43);
+\path[pattern={Lines[angle=45,distance=3pt,line width=0.3pt]},pattern color=black!60] (0.00,-4.43) rectangle (-1.58,4.43);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (60.00,6.90) -- (60.00,1.08);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (60.49,6.90) {6.0};
+\fill[blue!75!black,opacity=0.14] (0.00,-20.20) -- (0.00,-12.32) -- (60.00,-12.32) -- (60.00,-20.20) -- cycle;
+\draw[thick,blue!75!black] (0.00,-12.32) -- (60.00,-12.32);
+\draw[semithick,black] (0.00,-20.20) -- (60.00,-20.20);
+\draw[thin,blue!75!black] (0.00,-20.20) -- (0.00,-12.32);
+\draw[thin,blue!75!black] (60.00,-20.20) -- (60.00,-12.32);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.99,-16.26) {$V_y$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (60.49,-20.20) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.39,-11.92) {$6.00$};
+\fill[blue!75!black,opacity=0.14] (0.00,-35.96) -- (0.00,-28.08) -- (60.00,-35.96) -- (60.00,-35.96) -- cycle;
+\draw[thick,blue!75!black] (0.00,-28.08) -- (60.00,-35.96);
+\draw[semithick,black] (0.00,-35.96) -- (60.00,-35.96);
+\draw[thin,blue!75!black] (0.00,-35.96) -- (0.00,-28.08);
+\draw[thin,blue!75!black] (60.00,-35.96) -- (60.00,-35.96);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.99,-32.02) {$M_x$ (N$\cdot$m)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (60.49,-35.96) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (0.39,-27.69) {$360$};
+\fill[blue!75!black,opacity=0.14] (0.00,-43.84) -- (0.00,-51.73) -- (60.00,-51.73) -- (60.00,-43.84) -- cycle;
+\draw[thick,blue!75!black] (0.00,-51.73) -- (60.00,-51.73);
+\draw[semithick,black] (0.00,-43.84) -- (60.00,-43.84);
+\draw[thin,blue!75!black] (0.00,-43.84) -- (0.00,-51.73);
+\draw[thin,blue!75!black] (60.00,-43.84) -- (60.00,-51.73);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.99,-47.79) {$N$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (60.49,-43.84) {0};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (0.39,-52.12) {$-70.9$};
+\draw[very thin,densely dotted] (0.00,-5.42) -- (0.00,-54.68);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-54.98) {larguero};
+\end{tikzpicture}\caption{EN1 como ménsula de 60~mm sobre el larguero, con el empuje lateral $Y=6.00$~kN. Se verifica el pie.}\label{fig:en1}\end{figure}\paso{Ancho y momentos en el pie}{El empuje lateral dobla la placa hacia el costado; la fuerza horizontal, en su plano. $Z$ la comprime contra el larguero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}w=40+20+60\tan30^\circ=94.6\text{ mm}\\[2pt]
+M_x=Y\cdot60=360\text{ N·m}\qquad M_z=X\cdot60=963\text{ N·m}\end{aligned}$\par\vspace{2pt}}{Interpretación I-AR1-03}
+\paso{Resistencias}{Resistencia de la sección de $94.6\times12.7$~mm a cada esfuerzo por separado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{nx}=0.90\,F_y\frac{w\,t^2}{4}=807\text{ N·m}\qquad \phi M_{nz}=0.90\,F_y\frac{t\,w^2}{4}=6\,015\text{ N·m}\\[2pt]
+\phi N_n=0.90\,F_y\,w\,t=254.2\text{ kN}\qquad \phi V_n=1.0\cdot0.6\,F_y\,w\,t=169.5\text{ kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.1 y J4.2}
+\paso{Interacción}{Suma los cuatro esfuerzos del pie de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{M_x}{\phi M_{nx}}+\frac{M_z}{\phi M_{nz}}+\left(\frac{N}{\phi N_n}\right)^2+\left(\frac{V}{\phi V_n}\right)^4\\[2pt]
+U=\frac{360}{807}+\frac{963}{6\,015}+\left(\frac{70.9}{254.2}\right)^2+\left(\frac{17.1}{169.5}\right)^4=\boxed{0.68}\end{aligned}$\par\vspace{2pt}}{Manual AISC, parte 9, ec.~9-1}
+\pasoesq{Tensiones elásticas en el pie}{En la esquina suman 251~MPa de compresión, algo más que $F_y$: es un pico elástico y la resistencia la decide la interacción plástica.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_N=\frac{Z}{w\,t}=59\text{ MPa}\qquad\sigma_x=\frac{6M_x}{w\,t^2}=141\text{ MPa}\\[2pt]
+\sigma_z=\frac{6M_z}{t\,w^2}=51\text{ MPa}\qquad\tau=\frac{1.5\,V}{w\,t}=21\text{ MPa}\end{aligned}$\par\vspace{2pt}}{Shigley ec.~3-24 y 3-32}{% esq:tensiones
+\begin{tikzpicture}[x=0.02559cm,y=0.02559cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-47.30,-6.35) -- (47.30,-6.35) -- (47.30,6.35) -- (-47.30,6.35) -- cycle;
+\draw[thick,black] (-47.30,-6.35) -- (47.30,-6.35) -- (47.30,6.35) -- (-47.30,6.35) -- cycle;
+\draw[thick,red,fill=red] (47.30,6.35) circle (1.14);
+\node[anchor=south,red,inner sep=1.2pt,rotulo] at (47.30,9.52) {$-$251};
+\draw[thick,black,fill=black] (0.00,6.35) circle (1.14);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (0.00,9.52) {$-$200};
+\draw[thick,black,fill=black] (-47.30,-6.35) circle (1.14);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (-47.30,-9.52) {133};
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-58.65,0.00) -- (58.65,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-20.32) -- (0.00,20.32);
+\end{tikzpicture}}
+\begin{figure}[H]\centering % esq:tensiones
+\begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
+\draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,1.90) -- (0.00,1.10);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (1.12,-0.80) -- (1.12,0.80);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-0.80,1.12) -- (0.80,1.12);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.90) -- (0.00,-1.10);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.12,0.80) -- (-1.12,-0.80);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.80,-1.12) -- (-0.80,-1.12);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.12,1.95) {200};
+\node[anchor=south east,blue!75!black,inner sep=1.2pt,rotulo] at (-1.20,1.20) {$\tau=21$};
+\end{tikzpicture}\hspace{8mm}% esq:mohr
+\begin{tikzpicture}[x=0.01284cm,y=0.01284cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-289.71,0.00) -- (99.58,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (99.58,-5.12) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-117.81) -- (0.00,133.18);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (4.10,133.18) {$\tau$};
+\draw[thick,black] (-100.19,0.00) circle (102.44);
+\draw[thin,black] (0.00,21.38) -- (-200.38,-21.38);
+\fill[bad] (0.00,21.38) circle (3.50) (-200.38,-21.38) circle (3.50);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (73.76,16.03) {(0, 21)};
+\fill (2.26,0.00) circle (3.50) (-202.63,0.00) circle (3.50);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (6.35,3.07) {$\sigma_1=2$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-206.73,3.07) {$\sigma_2=-203$};
+\draw[very thin,black] (-100.19,0.00) -- (-100.19,-102.44);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (-100.19,-106.54) {$\tau_{max}=102$};
+\end{tikzpicture}\caption{Punto medio de la cara comprimida del pie de EN1, con la tensión normal (vertical) y el corte juntos (MPa).}\end{figure}\chequeo{EN1: filetes al larguero}{III-5a (caso III), posición izquierda, pivote izquierdo}{$249$ N/mm}{$824$ N/mm}{0.30}{\okbox}
+\pasoesq{Fuerza por milímetro de cordón}{EN1 atraviesa el larguero y entra en la columna. En el ancho $w$ hay cuatro cordones: de los dos lados de la placa, en la cara de arriba y en la de abajo. En esta combinación no hay empuje lateral.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{\sqrt{X^2+Z^2}}{4\,w}=\frac{\sqrt{58.6^2+73.9^2}\cdot10^3}{4\cdot94.6}=\boxed{249\text{ N/mm}}\end{aligned}$\par\vspace{2pt}}{Equilibrio del borde}{\begin{tikzpicture}[x=0.02909cm,y=0.02909cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-6.35,0.00) -- (6.35,0.00) -- (6.35,60.00) -- (-6.35,60.00) -- cycle;
+\draw[thick,black] (-6.35,0.00) -- (6.35,0.00) -- (6.35,60.00) -- (-6.35,60.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=2.4pt,line width=0.3pt]},pattern color=black!60] (-60.00,-6.35) -- (60.00,-6.35) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\draw[thick,black] (-60.00,-6.35) -- (60.00,-6.35) -- (60.00,0.00) -- (-60.00,0.00) -- cycle;
+\filldraw[thin,fill=black!75] (6.35,0.00) -- (13.35,0.00) -- (6.35,7.00) -- cycle;
+\filldraw[thin,fill=black!75] (-6.35,0.00) -- (-13.35,0.00) -- (-6.35,7.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,62.00) -- (0.00,85.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (3.00,82.00) {73.9 kN};
+\draw[very thin,black] (-6.00,40.00) -- (-25.00,48.00); \fill[black] (-6.00,40.00) circle (0.86);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-26.38,48.00) {EN1};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (-64.00,-10.00) {cara del larguero};
+\draw[very thin,-{Stealth[length=3pt,width=2.2pt]}] (62.66,24.00) -- (30.00,24.00) -- (9.00,3.00);
+\draw[thin] (50.25,24.00) -- (50.25,18.50) -- (55.75,24.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (49.22,23.31) {6};
+\end{tikzpicture}}
+\paso{Aporte y metal base}{Se verifican el cordón, la placa (repartida entre las dos caras) y la pared del tubo del larguero (6.35~mm, espesor de cálculo reducido).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_w=0.75\cdot0.6\cdot482\cdot0.707\cdot6=920\text{ N/mm}\quad U=0.27\\[2pt]
+\phi r_{EN1}=0.75\cdot0.6\cdot360\cdot\frac{12.7}{2}=1\,029\text{ N/mm}\quad U=0.24\\[2pt]
+\phi r_{tubo}=0.75\cdot0.6\cdot310\cdot5.91=824\text{ N/mm}\quad U=\boxed{0.30}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 y J4.2}
+El momento de la fuerza en el plano lo toma el conjunto de cordones de EN1 al larguero (230~mm) y a la columna (199~mm), calculado como grupo elástico: el punto más cargado usa el 13~\% de su resistencia.\subsection{Rama interior}\chequeo{Rama interior: agujero del perno}{III-5a (caso III), posición izquierda, pivote izquierdo}{$47.8$ kN}{$227.6$ kN}{0.21}{\okbox}
+\pasoesq{Los tres modos del agujero}{Se toma 19.5~mm a cada lado, menos que el borde real, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=0.75\,F_u\,2\,t\,b_e=0.75\cdot490\cdot2\cdot15.88\cdot19.5=227.6\text{ kN}\quad U=\boxed{0.21}\\[2pt]
+\phi P_n=0.75\cdot0.6\,F_u\,2t(a_e+d/2)=276.6\text{ kN}\quad U=0.17\\[2pt]
+\phi R_n=0.75\cdot1.8\,F_y\,d\,t=304.4\text{ kN}\quad U=0.16\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1 y J7}{\begin{tikzpicture}[x=0.02875cm,y=0.02875cm,font=\scriptsize]
+\draw[thick,black] (49.75,0.00) arc (0:180:49.75);
+\draw[thick,black] (-49.75,0.00) -- (-49.75,-45.00);
+\draw[thick,black] (49.75,0.00) -- (49.75,-45.00);
+\draw[thick,black,fill=white] (0.00,0.00) circle (20.50);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,20.00) -- (0.00,75.00);
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (3.00,70.00) {$R_i$};
+\draw[very thin,black!65] (20.50,-4.74) -- (20.50,-20.39) (49.75,-4.74) -- (49.75,-20.39);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (20.50,-18.65) -- (49.75,-18.65);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (35.12,-17.61) {29.2};
+\end{tikzpicture}}
+\chequeo{Rama interior: sección neta en la primera fila de M20}{III-5a (caso III), posición izquierda, pivote izquierdo}{interacción}{1.00}{0.80}{\okbox}
+\paso{Momentos en la primera fila}{El primero dobla la rama en su plano; el segundo, fuera de él, porque la fuerza pasa por el plano medio y los bulones la reciben en la cara.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F_T\cdot222+F_U\cdot56=44.4\cdot222+17.6\cdot56=\boxed{10\,842\text{ N·m}}\\[2pt]
+M_f=R_i\,\frac{t}{2}=47.8\cdot\frac{15.88}{2}=379\text{ N·m}\end{aligned}$\par\vspace{2pt}}{Figura~\ref{fig:rama}; 56~mm del perno al centro de la fila}
+\begin{figure}[H]\centering % esq:diagramas
+\begin{tikzpicture}[x=0.01948cm,y=0.01948cm,font=\scriptsize]
+\draw[thick,black] (0.00,-4.11) -- (362.00,-4.11) -- (362.00,4.11) -- (0.00,4.11) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-35.94) -- (0.00,-5.65);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (2.57,-35.94) {44.4};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (222.00,35.94) -- (222.00,5.65);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (224.57,35.94) {97.3};
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (362.00,-35.94) -- (362.00,-5.65);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (364.57,-35.94) {52.9};
+\fill[blue!75!black,opacity=0.14] (0.00,-98.64) -- (0.00,-64.17) -- (222.00,-64.17) -- (222.00,-139.71) -- (362.00,-139.71) -- (362.00,-98.64) -- (362.00,-98.64) -- cycle;
+\draw[thick,blue!75!black] (0.00,-64.17) -- (222.00,-64.17) -- (222.00,-139.71) -- (362.00,-139.71) -- (362.00,-98.64);
+\draw[semithick,black] (0.00,-98.64) -- (362.00,-98.64);
+\draw[thin,blue!75!black] (0.00,-98.64) -- (0.00,-64.17);
+\draw[thin,blue!75!black] (362.00,-98.64) -- (362.00,-98.64);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-5.13,-101.94) {$V$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (364.57,-98.64) {0};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (224.05,-141.76) {$-52.9$};
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (2.05,-62.12) {$44.4$};
+\fill[blue!75!black,opacity=0.14] (0.00,-180.78) -- (0.00,-221.85) -- (222.00,-221.85) -- (222.00,-201.31) -- (362.00,-201.31) -- (362.00,-180.78) -- (362.00,-180.78) -- cycle;
+\draw[thick,blue!75!black] (0.00,-221.85) -- (222.00,-221.85) -- (222.00,-201.31) -- (362.00,-201.31) -- (362.00,-180.78);
+\draw[semithick,black] (0.00,-180.78) -- (362.00,-180.78);
+\draw[thin,blue!75!black] (0.00,-180.78) -- (0.00,-221.85);
+\draw[thin,blue!75!black] (362.00,-180.78) -- (362.00,-180.78);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-5.13,-201.31) {$N$ (kN)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (364.57,-180.78) {0};
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (2.05,-223.90) {$-17.6$};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (224.05,-203.37) {$-8.79$};
+\fill[blue!75!black,opacity=0.14] (0.00,-303.99) -- (0.00,-300.26) -- (222.00,-262.92) -- (222.00,-269.42) -- (362.00,-297.49) -- (362.00,-303.99) -- (362.00,-303.99) -- cycle;
+\draw[thick,blue!75!black] (0.00,-300.26) -- (222.00,-262.92) -- (222.00,-269.42) -- (362.00,-297.49) -- (362.00,-303.99);
+\draw[semithick,black] (0.00,-303.99) -- (362.00,-303.99);
+\draw[thin,blue!75!black] (0.00,-303.99) -- (0.00,-300.26);
+\draw[thin,blue!75!black] (362.00,-303.99) -- (362.00,-303.99);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-5.13,-283.45) {$M$ (kN$\cdot$m)};
+\node[anchor=west,black!60,inner sep=1.2pt,rotulo] at (364.57,-303.99) {0};
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (224.05,-260.87) {$10.8$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (359.95,-306.04) {$1.72$};
+\draw[very thin,densely dotted] (222.00,-28.24) -- (222.00,-319.39);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (222.00,-320.93) {fila 1};
+\draw[very thin,densely dotted] (362.00,-28.24) -- (362.00,-319.39);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (362.00,-320.93) {fila 2};
+\end{tikzpicture}\caption{Rama interior desde el perno hasta la segunda fila de bulones: corte, normal (compresión negativa) y momento.}\label{fig:rama}\end{figure}\paso{Sección neta}{Se descuentan los dos agujeros de 24~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=(140-2\cdot24)\cdot15.88=1\,461\text{ mm}^2\\[2pt]
+Z_{n}=47\,322\text{ mm}^3\qquad Z_{f}=\frac{(140-48)\,t^2}{4}=5\,800\text{ mm}^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.3b; $Z_n$ por áreas a cada lado del eje}
+\paso{Interacción a rotura}{La norma pide la rotura por flexión de la sección neta y no da el módulo: se usa el plástico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{M}{0.75F_uZ_n}+\frac{M_f}{0.75F_uZ_f}+\left(\frac{F_U}{0.75F_uA_n}\right)^2\\[2pt]
+U=\frac{10\,842}{17\,391}+\frac{379}{2\,132}+\left(\frac{17.6}{537}\right)^2=\boxed{0.80}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.5 y D2; Supuesto S-CR71}
+\pasoesq{Tensiones elásticas en la esquina P}{La esquina pasa de $F_y=355$~MPa y queda por debajo de $F_u=490$~MPa: hay fluencia local en caso III, que el módulo plástico admite.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_M=\frac{M\,c}{I_n}=\frac{10\,841\,696\cdot70}{2\,375\,055}=320\text{ MPa}\\[2pt]
+\sigma_N=\frac{F_U}{A_n}=12\text{ MPa}\qquad\sigma_f=\frac{6M_f}{(140-48)\,t^2}=98\text{ MPa}\\[2pt]
+\sigma_P=-430\text{ MPa}\end{aligned}$\par\vspace{2pt}}{Shigley ec.~3-24}{% esq:tensiones
+\begin{tikzpicture}[x=0.03158cm,y=0.03158cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-70.00,-7.94) -- (-52.00,-7.94) -- (-52.00,7.94) -- (-70.00,7.94) -- cycle;
+\draw[thick,black] (-70.00,-7.94) -- (-52.00,-7.94) -- (-52.00,7.94) -- (-70.00,7.94) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-28.00,-7.94) -- (28.00,-7.94) -- (28.00,7.94) -- (-28.00,7.94) -- cycle;
+\draw[thick,black] (-28.00,-7.94) -- (28.00,-7.94) -- (28.00,7.94) -- (-28.00,7.94) -- cycle;
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (52.00,-7.94) -- (70.00,-7.94) -- (70.00,7.94) -- (52.00,7.94) -- cycle;
+\draw[thick,black] (52.00,-7.94) -- (70.00,-7.94) -- (70.00,7.94) -- (52.00,7.94) -- cycle;
+\draw[thin,dashed,black] (-52.00,7.94) -- (-28.00,7.94);
+\draw[thin,dashed,black] (-52.00,-7.94) -- (-28.00,-7.94);
+\draw[thin,dashed,black] (28.00,7.94) -- (52.00,7.94);
+\draw[thin,dashed,black] (28.00,-7.94) -- (52.00,-7.94);
+\draw[thick,black,fill=red] (70.00,7.94) circle (1.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (72.00,11.94) {P: -430};
+\node[anchor=east,blue!75!black,inner sep=1.2pt,rotulo] at (-74.00,0.00) {308};
+\draw[very thin,black!65] (-70.00,-9.52) -- (-70.00,-26.94) (70.00,-9.52) -- (70.00,-26.94);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-70.00,-25.36) -- (70.00,-25.36);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (0.00,-24.41) {140};
+\draw[very thin,black!65] (-52.00,9.52) -- (-52.00,19.02) (-28.00,9.52) -- (-28.00,19.02);
+\draw[thin,black,{Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}] (-52.00,17.44) -- (-28.00,17.44);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-40.00,18.39) {24};
+\end{tikzpicture}}
+\begin{figure}[H]\centering % esq:tensiones
+\begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
+\draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (1.10,0.00) -- (1.90,0.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.10,0.00) -- (-1.90,0.00);
+\node[anchor=south,bad,inner sep=1.2pt,rotulo] at (1.95,0.12) {406};
+\end{tikzpicture}\hspace{8mm}% esq:mohr
+\begin{tikzpicture}[x=0.00649cm,y=0.00649cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-172.37,0.00) -- (598.21,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (598.21,-10.14) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-233.20) -- (0.00,263.62);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (8.11,263.62) {$\tau$};
+\draw[thick,black] (202.78,0.00) circle (202.78);
+\draw[thin,black] (405.57,0.00) -- (0.00,0.00);
+\fill[bad] (405.57,0.00) circle (6.94) (0.00,0.00) circle (6.94);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (415.71,121.67) {(406, 0)};
+\fill (405.57,0.00) circle (6.94) (0.00,0.00) circle (6.94);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (413.68,6.08) {$\sigma_1=406$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-8.11,6.08) {$\sigma_2=0$};
+\draw[very thin,black] (202.78,0.00) -- (202.78,-202.78);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (202.78,-210.90) {$\tau_{max}=203$};
+\end{tikzpicture}\caption{Borde opuesto de la rama, el más traccionado: no hay corte y la tensión normal es la principal (MPa).}\end{figure}\chequeo{Rama interior: flexión en el plano y pandeo}{III-5a (caso III), posición izquierda, pivote izquierdo}{interacción}{1.00}{0.41}{\okbox}
+\begin{figure}[H]\centering % esq:tensiones
+\begin{tikzpicture}[x=0.02105cm,y=0.02105cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-70.00,-7.94) -- (70.00,-7.94) -- (70.00,7.94) -- (-70.00,7.94) -- cycle;
+\draw[thick,black] (-70.00,-7.94) -- (70.00,-7.94) -- (70.00,7.94) -- (-70.00,7.94) -- cycle;
+\draw[thick,red,fill=red] (70.00,7.94) circle (1.68);
+\node[anchor=south,red,inner sep=1.2pt,rotulo] at (70.00,11.91) {$-$206};
+\draw[thick,black,fill=black] (-70.00,7.94) circle (1.68);
+\node[anchor=south,black,inner sep=1.2pt,rotulo] at (-70.00,11.91) {190};
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-86.80,0.00) -- (86.80,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-25.41) -- (0.00,25.41);
+\end{tikzpicture}\caption{Sección llena junto al suplemento, a 209~mm del perno, con las tensiones en los bordes (MPa).}\end{figure}\paso{Sección llena más exigida}{Se recorren doce secciones entre el perno y los bulones; gobierna la más alejada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F_T\cdot209+F_U\cdot56=10\,264\text{ N·m}\\[2pt]
+U=\frac{10\,264}{24\,861}+\left(\frac{17.6}{710}\right)^2+\left(\frac{44.4}{474}\right)^4=\boxed{0.41}\end{aligned}$\par\vspace{2pt}}{Manual AISC, parte 9, ec.~9-1; AISC 360-22 F11.1}
+\paso{Pandeo hacia el costado}{Cuando la fuerza empuja a lo largo de la rama, el tramo libre de 192~mm trabaja como columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{KL}{r}=\frac{192}{15.88/\sqrt{12}}=41.9\qquad F_e=\frac{\pi^2E}{(KL/r)^2}=1\,125\text{ MPa}\\[2pt]
+F_{cr}=0.658^{F_y/F_e}F_y=311\text{ MPa}\qquad\phi P_n=0.90\,F_{cr}\cdot80\cdot15.88=356\text{ kN}\\[2pt]
+U=\frac{27.4}{356}=0.08\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3; $K=1.0$, $E=200$~GPa; II-1a6R- (caso II), posición derecha, pivote derecho}
+\subsection{Bulones de la horquilla}\chequeo{M20 de la horquilla: deslizamiento}{III-5a (caso III), posición izquierda, pivote izquierdo}{$55.1$ kN}{$57.6$ kN}{0.96}{\okbox}
+\pasoesq{Fuerza en cada bulón}{El perno está lejos del centro C del grupo: cada bulón toma un cuarto de la fuerza más la parte que resiste el giro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=56\,F_U+292\,F_T=13\,950\text{ N·m}\qquad J=\sum r^2=26\,000\text{ mm}^2\\[2pt]
+\vec V_j=\frac{\vec F}{4}+\frac{M}{J}\,\hat k\times\vec r_j\\[2pt]
+V_{max}=\boxed{55.1\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Shigley §8-12 (grupo con corte excéntrico)}{\begin{tikzpicture}[x=0.01486cm,y=0.01486cm,font=\scriptsize]
+\draw[thick,black,fill=black] (-56.00,292.00) circle (2.50);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (-51.00,288.00) {C};
+\draw[thick,black] (-96.00,222.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-96.00,222.00) -- (-42.48,203.23);
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-111.00,236.00) {51.6};
+\draw[thick,black] (-16.00,222.00) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-16.00,222.00) -- (37.52,250.44);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (-1.00,208.00) {55.1};
+\draw[thick,black] (-96.00,362.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-96.00,362.00) -- (-125.10,343.23);
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-111.00,376.00) {31.5};
+\draw[thick,black] (-16.00,362.00) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-16.00,362.00) -- (-45.10,390.44);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (-1.00,348.00) {37.0};
+\end{tikzpicture}}
+\paso{Tracción por la excentricidad entre placas}{La rama y EN2 no están en el mismo plano y el par lo toman los bulones a tracción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e=30.2\text{ mm}\qquad T=e\left(\frac{F_T\cdot40}{4\cdot40^2}+\frac{F_U\cdot70}{4\cdot70^2}\right)=10.3\text{ kN}\end{aligned}$\par\vspace{2pt}}{Equilibrio; CAD (distancia de la rama a la cara de EN2)}
+\paso{Resistencia al deslizamiento}{Un plano de contacto por bulón, agujeros normales, $\phi=1.0$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc}=1-\frac{T}{1.13\,T_b}=1-\frac{10.3}{1.13\cdot179}=0.949\\[2pt]
+\phi R_n=\mu\,1.13\,h_f\,T_b\,k_{sc}=0.30\cdot1.13\cdot1.0\cdot179\cdot0.949=\boxed{57.6\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-4 y J3-5a; Supuesto S-B01}
+\begin{table}[H]\centering\small
+\caption{Horquilla: deslizamiento por caso. El control ISO 5049-1 (t.~13) divide la resistencia por rozamiento por la fuerza sin $\nu$; cumple en los tres.}
+\begin{tabular}{@{}lp{6.4cm}cccc@{}}\toprule
+Caso & Combinación & $V$ (kN) & Uso AISC & $\nu_{T}$ ISO & Mínimo\\\midrule
+I & I-1f (caso I), posición izquierda, pivote izquierdo & 45.8 & 0.79 & 1.76 & 1.40\\
+II & II-1b12R- (caso II), posición izquierda, pivote izquierdo & 42.2 & 0.73 & 1.69 & 1.25\\
+III & III-5a (caso III), posición izquierda, pivote izquierdo & 55.1 & 0.96 & 1.17 & 1.10\\
+\bottomrule\end{tabular}\end{table}
+\chequeo{M20 de la horquilla: corte y agujeros}{III-5a (caso III), posición izquierda, pivote izquierdo}{$55.1$ kN}{$93.9$ kN}{0.59}{\okbox}
+\pasoesq{Corte del bulón}{Si la unión desliza en caso III, los bulones trabajan a corte. El suplemento tiene más de 6~mm y no está extendido: la resistencia baja 15~\%.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.75\,F_{nv}\,A_b=0.85\cdot0.75\cdot469\cdot314=\boxed{93.9\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y J5.2(a)}{\begin{tikzpicture}[x=0.03852cm,y=0.03852cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,16.00) -- (40.00,16.00) -- (40.00,32.00) -- (-40.00,32.00) -- cycle;
+\draw[thick,black] (-40.00,16.00) -- (40.00,16.00) -- (40.00,32.00) -- (-40.00,32.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-6.00) -- (40.00,-6.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
+\draw[thick,black] (-40.00,-6.00) -- (40.00,-6.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-22.00) -- (40.00,-22.00) -- (40.00,-6.00) -- (-40.00,-6.00) -- cycle;
+\draw[thick,black] (-40.00,-22.00) -- (40.00,-22.00) -- (40.00,-6.00) -- (-40.00,-6.00) -- cycle;
+\draw[thick,black,fill=black!15] (-10.00,-34.00) -- (10.00,-34.00) -- (10.00,44.00) -- (-10.00,44.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-58.00,24.00) -- (-41.00,24.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (60.00,-14.00) -- (41.00,-14.00);
+\draw[very thin,black] (25.00,24.00) -- (52.00,34.00); \fill[black] (25.00,24.00) circle (0.65);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (53.04,34.00) {rama};
+\draw[very thin,black] (25.00,5.00) -- (52.00,8.00); \fill[black] (25.00,5.00) circle (0.65);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (53.04,8.00) {supl.};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (44.00,-24.00) {EN2};
+\end{tikzpicture}}
+\paso{Agujero de la rama}{Distancia al borde de 30~mm: quedan 19~mm entre el agujero y el borde. Se supone que todo el corte apunta al borde.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\min(1.2\,l_c;\ 2.4\,d)\,t\,F_u=0.75\cdot\min(1.2\cdot19;\ 48)\cdot15.88\cdot490=\boxed{133\text{ kN}}\\[2pt]
+U=\frac{55.1}{133}=0.41\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-6a y J3-6c}
+\subsection{Placa EN2 y bulones al redler}\chequeo{M20 al redler: deslizamiento en servicio}{I-1f (caso I), posición izquierda, pivote izquierdo}{$49.9$ kN}{$60.3$ kN}{0.83}{\okbox}
+\pasoesq{Fuerza en cada bulón, combinación extrema}{A estos cuatro llega la fuerza entera: $F_T^{tot}=87.7$ y $F_U^{tot}=34.7$~kN. En servicio el procedimiento es el mismo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=201.8\,F_T^{tot}-118.8\,F_U^{tot}=13\,576\text{ N·m}\qquad J=4\,(50^2+50^2)=20\,000\text{ mm}^2\\[2pt]
+\vec V_j=\frac{\vec F}{4}+\frac{M}{J}\,\hat k\times\vec r_j\qquad V_{max}=\boxed{70.3\text{ kN}}\end{aligned}$\par\vspace{2pt}}{Shigley §8-12; III-5a (caso III), posición izquierda, pivote izquierdo}{\begin{tikzpicture}[x=0.01486cm,y=0.01486cm,font=\scriptsize]
+\draw[thick,black,fill=black] (118.80,201.80) circle (2.50);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (123.80,197.80) {C};
+\draw[thick,black] (68.80,151.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (68.80,151.80) -- (130.26,124.02);
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (53.80,165.80) {61.3};
+\draw[thick,black] (168.80,151.80) circle (11.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (168.80,151.80) -- (230.26,198.69);
+\node[anchor=north west,bad,inner sep=1.2pt,rotulo] at (183.80,137.80) {70.3};
+\draw[thick,black] (68.80,251.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (68.80,251.80) -- (55.59,224.02);
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (53.80,265.80) {28.0};
+\draw[thick,black] (168.80,251.80) circle (11.00);
+\draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (168.80,251.80) -- (155.59,298.69);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (183.80,237.80) {44.3};
+\end{tikzpicture}}
+\begin{table}[H]\centering\small
+\caption{Bulones al redler: deslizamiento por caso. En casos I y II no desliza; en caso III desliza y apoya en los bulones (Interpretación I-AR1-01).}\label{tab:rd}
+\begin{tabular}{@{}lp{6.4cm}cccc@{}}\toprule
+Caso & Combinación & $V$ (kN) & Uso AISC & $\nu_{T}$ ISO & Mínimo\\\midrule
+I & I-1f (caso I), posición izquierda, pivote izquierdo & 49.9 & 0.83 & 1.61 & 1.40\\
+II & II-1b12 (caso II), posición izquierda, pivote izquierdo & 46.0 & 0.76 & 1.55 & 1.25\\
+III & III-5a (caso III), posición izquierda, pivote izquierdo & 70.3 & 1.18 & 0.92 & 1.10\\
+\bottomrule\end{tabular}\end{table}
+\paso{Resistencia al deslizamiento}{El factor $k_{sc}$ descuenta la tracción que deja la excentricidad de 11.4~mm entre EN2 y el plano del perno.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.30\cdot1.13\cdot1.0\cdot179\cdot k_{sc}\le60.7\text{ kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-4 y J3-5a}
+\chequeo{M20 al redler: corte y agujeros}{III-5a (caso III), posición izquierda, pivote izquierdo}{$70.3$ kN}{$110.5$ kN}{0.64}{\okbox}
+\pasoesq{Corte del bulón}{Con la unión deslizada, el bulón más cargado resiste a corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\,F_{nv}\,A_b=0.75\cdot469\cdot314=\boxed{110.5\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7}{\begin{tikzpicture}[x=0.03556cm,y=0.03556cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,0.00) -- (40.00,0.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
+\draw[thick,black] (-40.00,0.00) -- (40.00,0.00) -- (40.00,16.00) -- (-40.00,16.00) -- cycle;
+\path[pattern={Lines[angle=-45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-16.00) -- (40.00,-16.00) -- (40.00,0.00) -- (-40.00,0.00) -- cycle;
+\draw[thick,black] (-40.00,-16.00) -- (40.00,-16.00) -- (40.00,0.00) -- (-40.00,0.00) -- cycle;
+\draw[thick,black,fill=black!15] (-10.00,-28.00) -- (10.00,-28.00) -- (10.00,28.00) -- (-10.00,28.00) -- cycle;
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (-58.00,8.00) -- (-41.00,8.00);
+\draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (60.00,-8.00) -- (41.00,-8.00);
+\draw[very thin,black] (25.00,10.00) -- (50.00,22.00); \fill[black] (25.00,10.00) circle (0.70);
+\node[anchor=west,black,inner sep=1.2pt,rotulo] at (51.12,22.00) {EN2};
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (44.00,-18.00) {anclaje};
+\end{tikzpicture}}
+\paso{Agujeros de EN2 y de la placa de anclaje}{Se toman 24~mm libres hasta el borde en las dos placas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{n,EN2}=0.75\cdot1.2\cdot24\cdot15.88\cdot490=168\text{ kN}\quad U=0.42\\[2pt]
+\phi R_{n,anclaje}=0.75\cdot1.2\cdot24\cdot15.87\cdot360=123\text{ kN}\quad U=\boxed{0.57}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~J3-6c; Supuesto S-CR73}
+\chequeo{EN2: línea del primer bulón}{III-5a (caso III), posición izquierda, pivote izquierdo}{interacción}{1.00}{0.38}{\okbox}
+\begin{figure}[H]\centering % esq:tensiones
+\begin{tikzpicture}[x=0.01105cm,y=0.01105cm,font=\scriptsize]
+\path[pattern={Lines[angle=45,distance=2.6pt,line width=0.3pt]},pattern color=black!60] (-152.45,-7.94) -- (152.45,-7.94) -- (152.45,7.94) -- (-152.45,7.94) -- cycle;
+\draw[thick,black] (-152.45,-7.94) -- (152.45,-7.94) -- (152.45,7.94) -- (-152.45,7.94) -- cycle;
+\draw[thick,red,fill=red] (152.45,7.94) circle (3.66);
+\node[anchor=south,red,inner sep=1.2pt,rotulo] at (152.45,11.91) {cara traccionada};
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (-189.04,0.00) -- (189.04,0.00);
+\draw[very thin,black!65,dash pattern=on 6pt off 1.5pt on 1pt off 1.5pt] (0.00,-25.41) -- (0.00,25.41);
+\end{tikzpicture}\caption{Sección de EN2 en la línea del primer bulón, a 89~mm del perno: 305~mm de ancho y 15.88~mm de espesor.}\end{figure}\paso{Esfuerzos en la línea}{La fuerza del perno se descompone en normal y paralela a la línea. La separación entre EN1 y la cara de EN2 la dobla y la tuerce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_n\,e=86.6\cdot19.29=1\,670\text{ N·m}\qquad M_p=11\,570\text{ N·m}\\[2pt]
+F_t=37.5\text{ kN}\qquad T_t=F_t\,e=723\text{ N·m}\end{aligned}$\par\vspace{2pt}}{Equilibrio; línea a $45^\circ$ entre las 51 recorridas}
+\paso{Interacción}{Se carga EN2 con la fuerza entera del pivote, aunque el perno le deja la mitad: queda del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{M_f}{\phi M_{nf}}+\frac{M_p}{\phi M_{np}}+\left(\frac{F_n}{\phi N_n}\right)^2+\left(\frac{F_t}{\phi V_n}+\frac{T_t}{\phi T_n}\right)^2\\[2pt]
+U=0.268+0.095+0.003+0.018=\boxed{0.38}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~H3-8, F11.1 y J4}
+\section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Decisión interna D-CR18). El rango admisible de las categorías A a E$^\prime$ es:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\ge F_{TH}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: pie del filete de EN1}{caso I, posición izquierda--centro, pivote izquierdo}{$85$ MPa}{$106$ MPa}{0.80}{\okbox}
+\paso{Tensión en los dos extremos del ciclo}{La misma esquina pasa de tracción a compresión entre dos combinaciones de la misma posición.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\pm\frac{6\cdot60\,Y}{w\,t^2}\pm\frac{6\cdot60\,X}{t\,w^2}-\frac{Z}{w\,t}\\[2pt]
+\sigma_{max}=37.7\text{ MPa}\ \text{(I-1b: }X=23.4,\ Y=0.00,\ Z=43.8\text{ kN)}\\[2pt]
+\sigma_{min}=-47.0\text{ MPa}\ \text{(I-1a: }X=15.4,\ Y=2.31,\ Z=49.4\text{ kN)}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28; figura~\ref{fig:en1}}
+\pasoesq{Rango y admisible}{Placa cargada con un cordón transversal: la grieta nace en el pie del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=37.7-(-47.0)=\boxed{84.8\text{ MPa}}\\[2pt]
+F_{SR}=6900\left(\frac{4.4}{1.2\cdot10^6}\right)^{1/3}=106.4\text{ MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~A-3-1M y t.~A-3.1, categoría C}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,1.59) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,1.24) -- (0.25,1.22) -- (0.30,1.19) -- (0.35,1.17) -- (0.40,1.14) -- (0.45,1.12) -- (0.50,1.09) -- (0.55,1.06) -- (0.60,1.04) -- (0.65,1.01) -- (0.70,0.99) -- (0.75,0.96) -- (0.80,0.93) -- (0.85,0.91) -- (0.90,0.88) -- (0.95,0.86) -- (1.00,0.83) -- (1.05,0.81) -- (1.10,0.78) -- (1.15,0.75) -- (1.20,0.73) -- (1.25,0.70) -- (1.30,0.68) -- (1.35,0.65) -- (1.40,0.62) -- (1.45,0.60) -- (1.50,0.57) -- (1.55,0.55) -- (1.60,0.52) -- (1.65,0.50) -- (1.70,0.47) -- (1.75,0.44) -- (1.80,0.42) -- (1.85,0.39) -- (1.90,0.37) -- (1.95,0.34) -- (2.00,0.34) -- (2.05,0.34) -- (2.10,0.34) -- (2.15,0.34) -- (2.20,0.34) -- (2.25,0.34) -- (2.30,0.34) -- (2.35,0.34) -- (2.40,0.34) -- (2.45,0.34) -- (2.50,0.34) -- (2.55,0.34) -- (2.60,0.34);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,1.59) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,1.59) {categoría C};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,0.64) -- (0.00,0.64);
+\draw[very thin,dashed,bad] (0.00,0.48) -- (1.38,0.48); \fill[bad] (1.38,0.48) circle (.045);
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-0.05,0.64) {106};
+\node[anchor=north east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.48) {85};
+\end{tikzpicture}}
+\chequeo{Fatiga: rama, perno y agujeros}{caso I sin $\nu$, la posición más desfavorable de cada detalle}{$26$ MPa}{$149$ MPa}{0.18}{\okbox}
+\pasoesq{Rama interior, sección neta}{Unión de deslizamiento crítico, que no desliza en caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=\boxed{26.2\text{ MPa}}\qquad F_{SR}=6900\left(\frac{12}{1.2\cdot10^6}\right)^{1/3}=148.7\text{ MPa}\qquad U=0.18\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, categoría B}{% esq:fatiga
+\begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
+\draw[thin,black] (0.00,2.47) -- (0.00,0.00) -- (2.75,0.00);
+\draw[thick,black] (0.20,2.12) -- (0.25,2.10) -- (0.30,2.07) -- (0.35,2.04) -- (0.40,2.02) -- (0.45,1.99) -- (0.50,1.97) -- (0.55,1.94) -- (0.60,1.91) -- (0.65,1.89) -- (0.70,1.86) -- (0.75,1.84) -- (0.80,1.81) -- (0.85,1.79) -- (0.90,1.76) -- (0.95,1.73) -- (1.00,1.71) -- (1.05,1.68) -- (1.10,1.66) -- (1.15,1.63) -- (1.20,1.60) -- (1.25,1.58) -- (1.30,1.55) -- (1.35,1.53) -- (1.40,1.50) -- (1.45,1.48) -- (1.50,1.45) -- (1.55,1.42) -- (1.60,1.40) -- (1.65,1.37) -- (1.70,1.35) -- (1.75,1.32) -- (1.80,1.31) -- (1.85,1.31) -- (1.90,1.31) -- (1.95,1.31) -- (2.00,1.31) -- (2.05,1.31) -- (2.10,1.31) -- (2.15,1.31) -- (2.20,1.31) -- (2.25,1.31) -- (2.30,1.31) -- (2.35,1.31) -- (2.40,1.31) -- (2.45,1.31) -- (2.50,1.31) -- (2.55,1.31) -- (2.60,1.31);
+\draw[thin,black] (0.30,0.00) -- (0.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.30,-0.07) {$10^5$};
+\draw[thin,black] (1.30,0.00) -- (1.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (1.30,-0.07) {$10^6$};
+\draw[thin,black] (2.30,0.00) -- (2.30,-0.05);
+\node[anchor=north,black,inner sep=1.2pt,rotulo] at (2.30,-0.07) {$10^7$};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,-0.32) {ciclos};
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,2.47) {$S$ (MPa)};
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,2.47) {categoría B};
+\draw[very thin,dashed] (1.38,0.00) -- (1.38,1.51) -- (0.00,1.51);
+\draw[very thin,dashed,bad] (0.00,0.34) -- (1.38,0.34); \fill[bad] (1.38,0.34) circle (.045);
+\node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,1.51) {149};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.34) {26};
+\end{tikzpicture}}
+\begin{table}[H]\centering\small
+\caption{Otros detalles a fatiga. (*) Gobierna el límite de tensión máxima, $0.66\,F_y$ (apéndice 3, sección 3.1).}
+\begin{tabular}{@{}lccc@{}}\toprule
+Detalle & Categoría & $S_r$ (MPa) & Uso\\\midrule
+EN2, línea del primer bulón (*) & B & 25.5 & 0.40\\
+EN1, agujero del perno & E & 12.7 & 0.19\\
+Rama interior, flexión en el plano & B & 16.3 & 0.11\\
+Perno, flexión & B & 14.5 & 0.10\\
+Rama interior, agujero del perno & E & 5.2 & 0.08\\
+M20 al redler, tracción & G & 3.4 & 0.07\\
+Garganta de los filetes de EN1 & F & 4.3 & 0.06\\
+\bottomrule\end{tabular}\end{table}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}\begin{table}[H]\centering\small
+\caption{Supuestos vigentes.}
+\begin{tabular}{@{}p{1.6cm}p{7cm}p{6.4cm}@{}}\toprule
+ID & Supuesto & Efecto\\\midrule
+S-B01 & Precarga real de 179~kN en cada M20 & Deslizamiento de las dos uniones\\
+S-CR24 & Perno con $F_y\ge225$ y $F_u\ge360$~MPa & Exigencia de compra: certificado de la barra\\
+S-CR71 & Módulo plástico en la sección neta de la rama & Con módulo elástico neto en los dos planos la suma pasa de 0.80 a 1.05\\
+S-CR73 & Placa de anclaje del redler de 15.87~mm, F-24 & Agujeros de esa placa\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Pendientes:} control con IDEA StatiCa; disponibilidad de los M20 de 90~mm; peso de los agarres (unos 21~kg en todo el carro) en la próxima corrida del modelo. \textbf{Montaje:} superficies en contacto sin pintura.\section{Propuestas}\label{sec:prop}El control ISO de los cuatro bulones al redler pide 1.10 en caso III y da 0.92. AISC, que decide, verifica a corte. Para que tampoco deslice en la combinación extrema se comparan dos mejoras.\begin{table}[H]\centering\small
+\caption{Mejoras para el deslizamiento de EN2. $\mu=0.50$: AISC J3.9, clase B; el control ISO usa el mismo $\mu$, a confirmar con su tabla 14.}
+\begin{tabular}{@{}p{5.6cm}ccp{4.6cm}@{}}\toprule
+Alternativa & Uso AISC, caso III & $\nu_T$ ISO & Qué cambia\\\midrule
+Hoy: sin pintura, $\mu=0.30$ & 1.18 & 0.92 & --\\
+\textbf{A: contacto granallado sin pintar, $\mu=0.50$} & 0.71 & 1.53 & granallar las dos caras\\
+B: seis M20, una fila más a 100~mm & 0.87 & 1.23 & dos agujeros más en EN2 y en el redler\\
+\bottomrule\end{tabular}\end{table}
+Se recomienda la alternativa A: no cambia piezas ni agujeros.
+\end{document}
