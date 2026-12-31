@@ -98,4 +98,4 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 **Memorias (31 dic).** AR-1 (pivote) y AR-3 (travesaño), Rev. 0, en `memorias/carro/agarres/`. Revisión independiente en dos pasadas cada una; las observaciones de la segunda se corrigieron después y no tuvieron una tercera pasada.
 - Límite nuevo aplicado: AISC 360-22, apéndice 3, 3.1 (tensión máxima del ciclo hasta 0.66Fy). EN1 0.99 y placa EN17 0.90 con F-24.
 - La ranura de EN1 (13.7 mm, abierta en la punta, hasta 144 mm del eje del travesaño, medida en el STEP) cruza la sección del larguero junto al travesaño: uso 0.90, no 0.80.
-- Falta: decisión de Fede sobre las propuestas y sobre los ciclos (S-CR74), IDEA StatiCa, copiar los PDF a G: y AR-2 cuando se elija el cilindro (aplicar también 0.66Fy).
+- Falta: decisión de Fede sobre las propuestas y sobre los ciclos (S-CR75), IDEA StatiCa, copiar los PDF a G: y AR-2 cuando se elija el cilindro (aplicar también 0.66Fy).

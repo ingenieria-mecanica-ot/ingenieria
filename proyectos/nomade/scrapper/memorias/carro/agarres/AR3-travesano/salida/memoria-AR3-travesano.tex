@@ -299,7 +299,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR44 (empuje lateral del redler en un solo pivote) y número de ciclos (S-CR74). \end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR44 (empuje lateral del redler en un solo pivote) y número de ciclos (S-CR75). \end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -463,7 +463,7 @@ Dato & Valor & Fuente\\\midrule
 Filete del tubo a la placa & 5~mm & CAD\\
 Filete de la placa al larguero & 6~mm, garganta 3.1~mm sobre la curva del tubo & CAD; Norma: AISC J2.2\\
 Pivote a travesaño & 70~mm & CAD\\
-Ciclos & $1.2\times10^{6}$ & Supuesto S-CR74\\
+Ciclos & $1.2\times10^{6}$ & Supuesto S-CR75\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}\begin{table}[H]\centering\small
 \caption{Símbolos.}
@@ -663,7 +663,7 @@ M_{nop}=F_y t^2\left(\frac{H_b(1+\beta)}{2(1-\beta)}+\sqrt{\frac{2BB_b(1+\beta)}
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-74.53) {pivote};
 \draw[very thin,densely dotted] (70.00,2.18) -- (70.00,-74.20);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (70.00,-74.53) {travesaño};
-\end{tikzpicture}\caption{Esfuerzos del larguero entre el eje del pivote y el del travesaño (III-5a (caso III), posición centrado, larguero derecho). $M_h$: plano horizontal; $M_v$: plano vertical. Compresión negativa.}\label{fig:larguero}\end{figure}\paso{Sección con la ranura}{La ranura mide 13.7~mm de ancho, es abierta en la punta y termina 144~mm más allá del eje del travesaño. Se descuentan las dos tiras cortadas. El borde de EN1 es inclinado: termina a 142~mm en la cara de arriba y a 97~mm en la de abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=1658-2\cdot13.7\cdot5.91=1\,496\text{ mm}^2\\[2pt]
+\end{tikzpicture}\caption{Esfuerzos del larguero entre el eje del pivote y el del travesaño (III-5a (caso III), posición centrado, larguero derecho). $M_h$: plano horizontal; $M_v$: plano vertical. Compresión negativa.}\label{fig:larguero}\end{figure}\paso{Sección con la ranura}{La ranura mide 13.7~mm de ancho, llega a la punta (las medias tapas de la punta no se cuentan) y termina 144~mm más allá del eje del travesaño. Se descuentan las dos tiras cortadas. El borde de EN1 es inclinado: termina a 142~mm en la cara de arriba y a 97~mm en la de abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=1658-2\cdot13.7\cdot5.91=1\,496\text{ mm}^2\\[2pt]
 Z_h=44\,301\text{ mm}^3\qquad Z_v=44\,855-2\cdot80.9\cdot37.05=38\,861\text{ mm}^3\end{aligned}$\par\vspace{2pt}}{CAD: la ranura llega a la punta del larguero; Interpretación I-AR3-03}
 \paso{Momentos junto al travesaño}{El modelo da los esfuerzos en el eje del pivote. Se trasladan con el corte del tramo, que es constante.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_h=-1.06+(45.66)\cdot0.07=2.14\text{ kN·m}\\[2pt]
 M_v=4.36-(4.98)\cdot0.07=4.01\text{ kN·m}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28; equilibrio del tramo de 70~mm}
@@ -770,7 +770,7 @@ q=\sqrt{(k+q_x)^2+q_y^2+q_z^2}=\boxed{544\text{ N/mm}}\end{aligned}$\par\vspace{
 F_n=0.658^{F_y/F_e}F_y=178\text{ MPa}\qquad\phi P_n=0.90\,F_nA=\boxed{121.2\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3, ec.~E3-2 y E3-4}
 \paso{Interacción}{Con el módulo elástico, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_c=0.90\cdot220\cdot10\,090=2.00\text{ kN·m}\\[2pt]
 U=\frac{P}{\phi P_n}+\frac{8}{9}\,\frac{M_y+M_z}{\phi M_c}=0.426+\frac{8}{9}\cdot0.194=\boxed{0.60}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~H1-1a}
-\section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Supuesto S-CR74). El rango admisible de las categorías C y E, y el de la garganta de un filete (categoría F), son:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\qquad F_{SR}=690\left(\frac{1.5}{n}\right)^{1/6}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: larguero junto a la placa}{caso I, posición centrado, larguero derecho}{$32$ MPa}{$67$ MPa}{0.47}{\okbox}
+\section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Supuesto S-CR75). El rango admisible de las categorías C y E, y el de la garganta de un filete (categoría F), son:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\qquad F_{SR}=690\left(\frac{1.5}{n}\right)^{1/6}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: larguero junto a la placa}{caso I, posición centrado, larguero derecho}{$32$ MPa}{$67$ MPa}{0.47}{\okbox}
 \paso{Tensión en los dos extremos del ciclo}{La misma esquina de la sección ranurada, en las dos combinaciones extremas de una posición.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=-\frac{N}{A_n}\pm\frac{M_h}{S_{hn}}\pm\frac{M_v}{S_{vn}}\\[2pt]
 \sigma_{max}=1.0\text{ MPa (I-1d)}\qquad\sigma_{min}=-30.5\text{ MPa (I-3b)}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28, caso I dividido por 1.5}
 \pasoesq{Rango y admisible}{Placas soldadas a una barra que trabaja a lo largo: la grieta nace en la punta del cordón. EN1 mide más de 100~mm y menos de 20~mm de espesor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=1.0-(-30.5)=\boxed{31.5\text{ MPa}}\\[2pt]
@@ -821,7 +821,7 @@ Garganta de los filetes de EN1 & F & 80.4 & -- & 14.4 & 71.6 & 0.20\\
 \begin{tabular}{@{}p{1.6cm}p{7.4cm}p{6cm}@{}}\toprule
 ID & Supuesto & Efecto\\\midrule
 S-CR44 & El empuje lateral del redler, hasta 6~kN, lo toma un solo pivote & Filetes de EN1 y pared junto a la ranura\\
-S-CR74 & $1.2\times10^6$ ciclos, los del puente, extendidos al carro (D-CR18, a confirmar) & Rangos admisibles a fatiga\\
+S-CR75 & $1.2\times10^6$ ciclos, los del puente, extendidos al carro (D-CR18, a confirmar) & Rangos admisibles a fatiga\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Pendientes:} control con IDEA StatiCa; el modelo todavía no incluye unos 21~kg de los agarres nuevos (0.2~\% del peso del carro).\section{Propuestas}\label{sec:prop}\begin{table}[H]\centering\small
 \caption{Alternativas para las dos placas de apoyo.}
