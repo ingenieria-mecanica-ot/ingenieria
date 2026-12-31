@@ -21,7 +21,7 @@ Todo verifica por AISC 360-22. Los de mayor uso:
 Las que pasan de 1 llevan «Propuestas»: G3, G7 y G9 de 9.53 mm; G16 de 12.7 mm.
 
 ## Abierto
-- S-CR74: colocar en el CAD las tapas de M14, M16, M125 y M127. S-CR20 (cordones) y S-CR22 (bulones M16).
+- S-CR74: las tapas de M14 y M16 (medias tapas TA6 y TA7) y de M125 y M127 (TA4) están en el STEP; falta indicar en el plano su soldadura en todo el borde. S-CR20 (cordones) y S-CR22 (bulones M16).
 - La sección neta de M14 y M16 en la ranura de EN1 va en AR-3 (0.90, informado por el hilo del carro).
 - La revisión no cotejó las curvas ISO 5049-1, las Design Guides ni la geometría contra el STEP; 12 nudos se revisaron solo por coherencia. Los nervios de G16 no se cuentan ni se verifican.
 - `lib/pivotes.py`, `extras.py` y `alternativas.py` quedan porque los usa el hilo del carro.

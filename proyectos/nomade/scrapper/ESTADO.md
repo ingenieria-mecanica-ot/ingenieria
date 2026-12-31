@@ -79,7 +79,7 @@
 - **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos se rehicieron el 28 dic. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
 - **Cálculo (RISA V20 Articulada, 30 dic):** 21 memorias Rev. 1 en `memorias/carro/salida/` (17 nudos NC, 3 bridas UC a la testera y barras), revisadas y copiadas a G:. Todo verifica por AISC 360-22; máximos: 0.83 a resistencia (cartela G3, NC-17) y 0.96 a fatiga (cartela G16, UC-03). El pivote, el travesaño y el agarre del cilindro van en las memorias AR-1, AR-3 y AR-2 (`memorias/carro/agarres/`).
-- **Condición:** la cara del tubo de NC-14 verifica (0.69) solo con las tapas soldadas en los extremos de M14 y M16; sin ellas da 1.38 (S-CR74). El CAD todavía no las muestra.
+- **Condición:** la cara del tubo de NC-14 verifica (0.69) solo con las tapas soldadas en los extremos de M14 y M16; sin ellas da 1.38 (S-CR74). Las tapas están en el STEP del 30 dic (TA4, TA6 y TA7); falta indicar su soldadura en el plano.
 - **Propuestas al final de las memorias, a decidir (control ISO 5049-1 mayor que 1):**
 
 | Pieza | AISC, resistencia y fatiga | Control ISO | Propuesta | Memoria |
@@ -89,7 +89,7 @@
 
 - **Falta:**
   1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
-  2. Colocar en el CAD las tapas de los extremos libres de M14, M16, M125 y M127 (S-CR74), y definir el pasador del pistón (S-CR25).
+  2. Indicar en el plano la soldadura en todo el borde de las tapas de M14, M16, M125 y M127 (S-CR74), y definir el pasador del pistón (S-CR25).
   3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora.
   4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
   5. Planos del canasto del contrapeso y memoria de la testera del carro.

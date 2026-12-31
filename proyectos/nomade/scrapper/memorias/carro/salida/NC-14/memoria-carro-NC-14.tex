@@ -477,7 +477,7 @@ Los esfuerzos salen del modelo estructural, en el extremo de cada barra. Se mues
 \paso{Momentos de la chapa sobre la pared}{Huella $c \times L$ de 60.0~×~9.5~mm ($c$ a lo ancho del tubo, $L$ a lo largo). La fuerza y los dos momentos se suman en forma lineal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{n,ip} &= \frac{F_y t^2}{4}\,L\left[\frac{2B}{L} + \frac{4L}{B-c} + 8\sqrt{\frac{B}{B-c}}\right]Q_f = 0.475\kNm\\[2pt]
 \phi M_{n,op} &= \frac{F_y t^2}{4}\,\frac{4\sqrt{a^2cB\rho} + L\rho}{a^2}\,Q_f = 1.680\kNm,\quad a = \tfrac{B-c}{2},\ \rho = 2a^2+2ac\\[2pt]
 U &= 0.526 + \frac{0.064}{0.475} + \frac{0.046}{1.680} = \boxed{0.690}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec. 9-32 y 9-34; Decisión interna D-153}
-\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.750} = 40.0\mm > 36.8\mm\\[2pt]
+\paso{Extremo del tubo con tapa}{El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa está en el CAD; su soldadura se supone (S-CR74).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{end} &= B\sqrt{1-\beta} = 80\sqrt{1-0.750} = 40.0\mm > 36.8\mm\\[2pt]
 U_{sin\ tapa} &= 2\cdot0.690 = 1.379,\quad U_{con\ tapa} = \boxed{0.690}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4 y comentario}
 \chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-1f (LC~9, $\nu = 1.50$), barra M170, nudo N60}{interacción}{1.00}{0.61}{\okbox}
 \pasoesq{Fuerza normal a la cara}{Componente normal a la pared del tubo de la fuerza que baja por este apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{20.43\kN}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la chapa}{\begin{tikzpicture}[x=0.03548cm,y=0.03548cm,font=\scriptsize]
@@ -844,7 +844,7 @@ f_{mín} &= \frac{-376.8}{9.53} \pm \frac{3\cdot(-95.6)}{9.53} = -9.4\MPa\end{al
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar\\
 S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado\\
-S-CR74 & Tapa en el extremo libre de M14 & Soldada en todo el borde del tubo; en M14 y M16, una media tapa a cada lado de la placa EN1 & Definida (D-CR14); el CAD todavía no la muestra. Sin tapa, cartela G6, cara del tubo (apoyo 2, 80×80) llega a 1.38 & a verificar\\
+S-CR74 & Tapa en el extremo libre de M14 & Soldada en todo el borde del tubo; en M14 y M16, una media tapa a cada lado de la placa EN1 & Medida en el CAD, de 6.35 mm (D-CR14); el CAD no muestra la soldadura. Sin tapa soldada, cartela G6, cara del tubo (apoyo 2, 80×80) llega a 1.38 & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

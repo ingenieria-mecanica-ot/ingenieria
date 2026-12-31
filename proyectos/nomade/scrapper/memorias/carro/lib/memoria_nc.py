@@ -120,7 +120,7 @@ def p_corte(r, g, cid):
 def p_libre(x):
     if x.get('tapa'):
         return [paso('Extremo del tubo con tapa', al(rf"l_{{end}} &= B\sqrt{{1-\beta}} = {fm(x['Bcar'], 0)}\sqrt{{1-{fm(x['beta_e'], 3)}}} = {fm(x['Bcar'] * (1 - x['beta_e']) ** .5, 1)}\mm > {fm(x['ext'], 1)}\mm", rf"U_{{sin\ tapa}} &= 2\cdot{fm(x['dcr1'], 3)} = {fm(2 * x['dcr1'], 3)},\quad U_{{con\ tapa}} = \boxed{{{fm(x['dcr'], 3)}}}"), 'AISC 360-22 K1.4 y comentario',
-                     r'El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa se toma colocada (S-CR74).')]
+                     r'El extremo del tubo que recibe está más cerca que $l_{end}$: sin tapa, la resistencia baja a la mitad. Con una tapa soldada en todo el borde no hay distancia mínima. La tapa está en el CAD; su soldadura se supone (S-CR74).')]
     return [paso('Extremo libre del tubo', al(rf"U &= 2\cdot{fm(x['dcr1'], 3)} = \boxed{{{fm(x['dcr'], 3)}}}"), 'AISC 360-22 K1.4', r'El extremo abierto del tubo que recibe está más cerca que la distancia mínima de la cláusula: la norma reduce la resistencia a la mitad.')] if x['libre'] else []
 
 
@@ -283,7 +283,7 @@ def generar(nc, RES):
     if tapas: st = max((2 * r['dcr1'], n) for n, (_, _, _, _, r) in grp.items() if r.get('tapa'))
     sup = [r'S-CR20 & Cateto de los filetes & 4.75~mm sobre tubo de 50×50×4.75; 6.35~mm sobre tubo de 80×80×6.35 & Decisión interna D-146; el CAD no trae la soldadura & a verificar']
     if any(p in car for p in ('G5', 'G6')): sup.append(r'S-CR43 & Rigidez de costado de las cartelas G5 y G6 & Sin flexión fuera de su plano & Interpretación: chapa delgada; así está en el modelo estructural & aceptado')
-    if tapas: sup.append(f"S-CR74 & Tapa en el extremo libre de {' y '.join(tapas)} & Soldada en todo el borde del tubo{'; en M14 y M16, una media tapa a cada lado de la placa EN1' if 'M14' in tapas or 'M16' in tapas else ''} & Definida (D-CR14); el CAD todavía no la muestra. Sin tapa, {esc(st[1][0].lower() + st[1][1:])} llega a {fm(st[0], 2)} & a verificar")
+    if tapas: sup.append(f"S-CR74 & Tapa en el extremo libre de {' y '.join(tapas)} & Soldada en todo el borde del tubo{'; en M14 y M16, una media tapa a cada lado de la placa EN1' if 'M14' in tapas or 'M16' in tapas else ''} & Medida en el CAD, de 6.35 mm (D-CR14); el CAD no muestra la soldadura. Sin tapa soldada, {esc(st[1][0].lower() + st[1][1:])} llega a {fm(st[0], 2)} & a verificar")
     gob = mx[1][0] >= mxf[1]['U']
     d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1][0], gob), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1]['U'], not gob)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V20, carro con cilindros', 'STEP del carro, 30 dic 2026', 'memorias/carro/lib/memoria_nc.py', 'catetos de los filetes' + ('; tapa en el extremo de ' + ' y '.join(tapas) if tapas else ''))
     sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True)                      # vista.pdf: vistas.py
