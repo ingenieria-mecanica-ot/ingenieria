@@ -9,19 +9,19 @@ def planta():
     """Vista en planta: los dos largueros (horizontal = ancho del carro) y el travesaño entre ellos, cortado en el medio."""
     e = Z.E(12.5, -330, 330, 'planta')
     for s in (-1, 1):
-        x = sorted((s * 180, s * 260)); e.rec(x[0], -150, x[1], 104, f='fill=black!6'); e.zig((x[0] - 6, -150), (x[1] + 6, -150))
+        x = sorted((s * 180, s * 260)); e.rec(x[0], -150, x[1], 110, f='fill=black!6'); e.zig((x[0] - 6, -150), (x[1] + 6, -150))
         xp = sorted((s * 170.5, s * 180)); e.rec(xp[0], -37.5, xp[1], 37.5, f='fill=orange!45')
-        xe = s * 220; e.rec(xe - 6.35, 10, xe + 6.35, 120, f='fill=blue!18'); e.eje((xe, -150), (xe, 140)); e.cir(xe, 70, 3, f='fill=black')
+        xe = s * 220; e.rec(xe - 6.35, -119, xe + 6.35, 145, f='fill=blue!18'); e.eje((xe, -150), (xe, 165)); e.cir(xe, 70, 3, f='fill=black')
         e.rec(*((-170.5, -25, -25, 25) if s < 0 else (25, -25, 170.5, 25)), f='fill=orange!25'); e.zig((s * 25, -30), (s * 25, 30))
-    e.eje((-160, 0), (160, 0)); e.cota((-180, 104), (180, 104), '1145 entre caras', 1.1).cota((-170.5, -37.5), (170.5, -37.5), '1126, largo del tubo', -1.5)
-    e.cota((260, 0), (260, 70), '70', -.7).cota((-260, 25), (-260, 104), '79', .7)
-    e.ref((-220, -110), (-300, -120), 'larguero').ref((-220, 118), (-300, 135), 'EN1').ref((100, 0), (90, 62), 'travesaño').ref((-175, -30), (-110, -62), 'placa 9.53').ref((220, 70), (300, 125), 'eje del perno')
+    e.eje((-160, 0), (160, 0)); e.cota((-180, 110), (180, 110), '1145 entre caras', 1.5).cota((-170.5, -37.5), (170.5, -37.5), '1126, largo del tubo', -1.5)
+    e.cota((260, 0), (260, 70), '70', -.7).cota((-260, 25), (-260, 110), '85', .7).cota((-260, -119), (-260, 0), '119', 1.4)
+    e.ref((-250, -135), (-300, -145), 'larguero').ref((-220, 135), (-300, 150), 'EN1').ref((100, 0), (90, 62), 'travesaño').ref((-175, -30), (-110, -62), 'placa 9.53').ref((220, 70), (300, 140), 'eje del perno')
     return e.out()
 
 def cara():
     """Cara interior del larguero: la placa y el tubo, vistos de frente."""
-    e = Z.E(7.6, -150, 135, 'cara'); e.rec(-130, -40, 104, 40, f='fill=black!6').zig((-130, -46), (-130, 46)); e.rec(-37.5, -30, 37.5, 30, f='fill=orange!45').rec(-25, -25, 25, 25, f='fill=orange!20').rec(-20.6, -20.6, 20.6, 20.6, f='fill=white')
-    e.eje((-140, 0), (118, 0)).eje((0, -37), (0, 55)); e.cota((-37.5, -40), (37.5, -40), '75', -.55).cota((37.5, 40), (104, 40), '66.5', .5).cota((104, -40), (104, 40), '80', -.6).cota((-130, -30), (-130, 30), '60', .5)
+    e = Z.E(7.6, -150, 135, 'cara'); e.rec(-130, -40, 110, 40, f='fill=black!6').zig((-130, -46), (-130, 46)); e.rec(-37.5, -30, 37.5, 30, f='fill=orange!45').rec(-25, -25, 25, 25, f='fill=orange!20').rec(-20.6, -20.6, 20.6, 20.6, f='fill=white')
+    e.eje((-140, 0), (124, 0)).eje((0, -37), (0, 55)); e.cota((-37.5, -40), (37.5, -40), '75', -.55).cota((37.5, 40), (110, 40), '72.5', .5).cota((110, -40), (110, 40), '80', -.6).cota((-130, -30), (-130, 30), '60', .5)
     e.ref((-32, 27), (-75, 62), 'placa').ref((-22.5, 8), (-72, 22), 'tubo'); return e.out()
 
 def corte():
@@ -60,6 +60,11 @@ def voladizo():
 def voladizo2():
     e = Z.E(5., -12, 52, 'voladizo2'); e.rec(0, 0, 12.5, 9.53, f='fill=orange!45').zig((0, -4), (0, 14)); e.fle((12.5, -14), (12.5, -1), '').tex(15, -10, rf'$q={A["pico"]["pla"][0] * 9.53 ** 2 / 75:.0f}$ N/mm', 'west', 'red')
     e.cota((0, 9.53), (12.5, 9.53), '12.5', .5, lado='b').ref((0, 8), (-6, 18), r'$\sigma$'); return e.out()
+
+def garganta():
+    """Filete de la placa en la esquina redondeada del larguero."""
+    e = Z.E(5., -14, 34, 'garganta'); e.rec(-6.35, -14, 0, 20, f='fill=black!12').zig((-6.35, -14), (0, -14)); e.rec(0, -14, 9.53, 14, f='fill=orange!45')
+    e.filete(0, 14, 6, 1, 1); e.ref((4.7, 0), (22, -4), 'placa').ref((-3, 2), (-20, 8), 'larguero').ref((2, 16), (20, 24), 'garganta 3.1'); return e.out()
 
 def fluencia():
     """Líneas de fluencia de la cara del larguero alrededor de la placa."""

@@ -304,7 +304,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B01 (precarga real de los M20), S-CR24 (acero del perno), S-CR71 (módulo neto plástico) y S-CR73 (placa de anclaje del redler). \end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B01 (precarga real de los M20), S-CR24 (acero del perno), S-CR71 (módulo neto plástico), S-CR73 (placa de anclaje del redler), S-CR44 (empuje lateral) y número de ciclos (D-CR18, a confirmar). \end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -1083,6 +1083,8 @@ S-B01 & Precarga real de 179~kN en cada M20 & Deslizamiento de las dos uniones\\
 S-CR24 & Perno con $F_y\ge225$ y $F_u\ge360$~MPa & Exigencia de compra: certificado de la barra\\
 S-CR71 & Módulo plástico en la sección neta de la rama & Con módulo elástico neto en el plano de la rama la suma pasa de 0.80 a 1.05; en los dos planos, a 1.14\\
 S-CR73 & Placa de anclaje del redler de 15.87~mm, F-24 & Agujeros de esa placa\\
+D-CR18 & $1.2\times10^6$ ciclos, los del puente (extensión al carro a confirmar) & Rangos admisibles a fatiga\\
+S-CR44 & El empuje lateral del redler, hasta 6~kN, lo toma un solo pivote (I-AR1-02) & EN1: flexión y fatiga\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Pendientes:} control con IDEA StatiCa; disponibilidad de los M20 de 90~mm; peso de los agarres (unos 21~kg en todo el carro) en la próxima corrida del modelo. \textbf{Montaje:} superficies en contacto sin pintura; con la alternativa A de la sección~\ref{sec:prop}, granalladas y sin pintura.\section{Propuestas}\label{sec:prop}\textbf{Deslizamiento.} El control ISO de los cuatro bulones al redler pide 1.10 en caso III y da 0.92. AISC, que decide, verifica a corte. Dos mejoras evitan que deslice.\begin{table}[H]\centering\small
 \caption{Mejoras para el deslizamiento. $\mu=0.50$: AISC J3.9, clase B, e ISO 5049-1 t.~12, superficie granallada.}
