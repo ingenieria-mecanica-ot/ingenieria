@@ -7,7 +7,7 @@ description: Modelar, correr, controlar, leer o informar por elementos finitos (
 
 Leer [reglas.md](reglas.md) completo antes de empezar: trae los pasos, las reglas con su motivo y su fuente, los controles con su límite, qué se lee y las nueve figuras. **Si una regla no se puede cumplir o un control falla, se para y se pregunta. Nunca se afloja un límite.** Lo de «Por definir» está abierto: se declara en el informe.
 
-Rigen además las normas de trabajo del departamento. El entorno de Code_Aster y el procedimiento general salen de la skill `ingenieria:simulacion-fea-cfd`; la ficha de la unión y las verificaciones por norma, de `ingenieria:verificacion-uniones`.
+Rigen además las normas de trabajo del departamento. El entorno de Code_Aster y el procedimiento general salen de la skill `ingenieria:simulacion-fea-cfd`; la ficha de la unión y las verificaciones por norma, de `ingenieria:verificacion-estructural`.
 
 ## Antes de correr
 1. Existe la verificación por norma del nudo y el acuerdo del responsable para simular.

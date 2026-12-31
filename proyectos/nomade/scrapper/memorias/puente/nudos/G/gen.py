@@ -6,6 +6,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / 'lib'))
 import memnudo as MN
+import dibujos_n as DN
 import verif as V
 from doc import Doc, fm, paso, al
 
@@ -13,7 +14,7 @@ from doc import Doc, fm, paso, al
 def p_perim(r, g, cid):
     x = r['res']
     return [paso('Filete perimetral', al(rf"L_w &= 4\cdot 80 = {fm(x['L'],0)}\mm,\quad q_{{\max}} = \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}"),
-                 'Método elástico (Shigley, cap.~9)', 'Axil, cortes, torsión y momentos de la columna en la cara inferior del ala (60~mm bajo el PT).')] + \
+                 'Método elástico (Shigley, cap.~9)', 'Axil, cortes, torsión y momentos de la columna en la cara inferior del ala (60~mm bajo el PT).', DN.perimetral(x['q'], 80))] + \
         [paso(t, al(*e), ref, exp) for t, e, ref, exp in V.pasos_filete(x, '', [], '', r['caso'])[1:]]
 
 
@@ -25,7 +26,7 @@ def p_unico(r, g, cid):
                  'Modelo estructural; Interpretación I-NG1', 'Ejes de G6: $x$ normal a la cara de la columna, $y$ a lo largo de la columna, $z$ normal a la chapa. Axil, cortes, torsión y momentos del extremo del tubo, trasladados al centro del filete.'),
             paso('Fuerza por unidad de largo', al(rf"L_w &= 2\,l_c = 2\cdot{fm(x['l'],0)} = {fm(x['L'],0)}\mm",
                                                  rf"q &= \max(q_{{pico}};\ 1{{,}}25\,q_{{medio}}) = \max({fm(x['qpk'],0)};\ 1{{,}}25\cdot{fm(x['qav'],0)}) = \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}"),
-                 'Método elástico; AISC Design Guide 29 §5.1 (factor de ductilidad)', 'Filete doble, uno por cara de la chapa.')] + \
+                 'Método elástico; AISC Design Guide 29 §5.1 (factor de ductilidad)', 'Filete doble, uno por cara de la chapa. El dibujo muestra la componente normal a la cara.', DN.reparto_filete(x, False))] + \
         [paso(t, al(*e), ref, exp) for t, e, ref, exp in V.pasos_filete(x, '', [], '', r['caso'])[1:]]
 
 
@@ -42,17 +43,17 @@ def p_nervio(r, g, cid):
     return [paso('Fuerza y rigidez que pide el apoyo', al(
                 rf"P_{{br}} &= 0{{,}}01\,P_r = 0{{,}}01\cdot{fm(x['N'],1)} = \boxed{{{fm(x['Pbr'],2)}\kN}}",
                 rf"\beta_{{br}} &= \frac{{1}}{{\phi}}\,\frac{{8P_r}}{{L_{{br}}}} = \frac{{8\cdot{fm(x['N'],1)}}}{{0{{,}}75\cdot{fm(x['Lbr'],1)}}} = \boxed{{{fm(x['breq'],1)}\,\mathrm{{kN/mm}}}}"),
-                 'AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a', '$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.'),
+                 'AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a', '$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.', DN.nervio(x)),
             paso('Resistencia de los nervios', al(
-                rf"I &= \frac{{t_n(2b_n+t)^3}}{{12}} = \frac{{{fm(x['tn'],2)}\cdot{fm(x['hs'],2)}^3}}{{12}} = {fm(x['I'],0)}\,\mathrm{{mm^4}}",
+                rf"I &= \frac{{t_n\,(h_s^3-h_c^3+t^3)}}{{12}} = \frac{{{fm(x['tn'],2)}\,({fm(x['hs'],2)}^3-{fm(x['hc'],2)}^3+{fm(x['t'],2)}^3)}}{{12}} = {fm(x['I'],0)}\,\mathrm{{mm^4}}",
                 rf"M &= P_{{br}}\,l_n = {fm(x['M'],3)}\kNm,\quad \phi M_n = 0{{,}}90\,F_y S = {fm(x['phiM'],3)}\kNm,\quad U = \boxed{{{fm(x['us']['res'],3)}}}"),
-                 'AISC 360-22 F11 (sin pasar de la fluencia elástica)', 'Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa.'),
+                 'AISC 360-22 F11 (sin pasar de la fluencia elástica)', 'Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa. $h_s = 2b_n+t$: alto total; $h_c = t+20$~mm: tramo del chaflán, que no se cuenta.'),
             paso('Rigidez de los nervios', al(
                 rf"\beta &= \frac{{3EI}}{{l_n^3}} = {fm(x['bet'],1)}\,\mathrm{{kN/mm}},\quad U = \frac{{\beta_{{br}}}}{{\beta}} = \boxed{{{fm(x['us']['rig'],3)}}}"),
                  'Ménsula con carga en la punta', 'No se cuenta la flexibilidad de la pared de la columna.'),
             paso('Filete contra la columna', al(
                 rf"q &= {fm(x['q'],0)}\,\mathrm{{N/mm}},\quad \phi r_n = 0{{,}}75\cdot0{{,}}60F_{{EXX}}\cdot0{{,}}707\cdot6 = {fm(x['phiq'],0)}\,\mathrm{{N/mm}},\quad U = \boxed{{{fm(x['us']['fil'],3)}}}"),
-                 'Método elástico; AISC 360-22 J2-4', 'Filete de 6~mm arriba y abajo de cada nervio.')]
+                 'Método elástico; AISC 360-22 J2-4', 'Filete de 6~mm arriba y abajo de cada nervio, en los 15~mm que deja el chaflán.')]
 
 
 _p_cara = MN.p_cara
@@ -63,7 +64,7 @@ def p_cara(r, g, cid):
     if cid == 'col_G6':
         x = r['res']
         pas[0] = paso('Fuerza normal equivalente', al(rf"R &= 2\,q_{{\perp,\max}}\,l_c = 2\cdot{fm(x['qs'],1)}\cdot{fm(x['N'],0)}/1000 = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
-                      'Interpretación I-NG2', 'Pico de la componente normal a la cara del filete G6--columna (método elástico), aplicado en todo el largo: del lado seguro con el momento de la chapa.')
+                      'Interpretación I-NG2', 'Pico de la componente normal a la cara del filete G6--columna (método elástico), aplicado en todo el largo: del lado seguro con el momento de la chapa.', DN.cara(x))
     return pas
 
 

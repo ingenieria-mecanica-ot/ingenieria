@@ -6,8 +6,8 @@ Coordenadas:
   - STEP: x lateral, y vertical, z a lo largo de la luz (geom.json, medido con medir.py).
   - Junta: u = z del STEP (EI del lado u < 0), v = y - y0 (y0 = eje del larguero), w lateral.
   - RISA: x = m·u con m = +1 o -1 (el signo entre STEP y RISA no está definido: se evalúan los dos y gobierna el peor).
-Esfuerzos: extremo J de M639 (z = +750) y de M637 (z = -750), x = 0 (nudo sin otras barras), corridas V23
-en sus dos variantes, tensores y pistón (LC 8-68 y 97-132). En el tramo -63 < x < 63 de RISA no hay cargas:
+Esfuerzos: extremo J de M639 (z = +750) y de M637 (z = -750), x = 0 (nudo sin otras barras), corridas V28
+(LC 8-68 y 97-132). En el tramo -63 < x < 63 de RISA no hay cargas:
 M_y(x) = M_y(0) + V_z·x y M_z(x) = M_z(0) - V_y·x (convención de RISA, comprobada con sus extremos en ±63).
 """
 import json, math, sys

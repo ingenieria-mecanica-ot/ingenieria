@@ -2,7 +2,7 @@
 sección que la verificación a resistencia; rango y ciclos de lib/fatiga.py. UA-2 y UA-3: el modelo no les pasa fuerza (sin rango).
 Chapas de las juntas de deslizamiento crítico: bruta 2.1 B, rige; neta 1.5 C, control (campo «control», no entra en el uso); alma del riel: 1.5 C.
 Bulones pretensados a 179 kN (D-126): 20 % de la tracción cíclica (3.4), categoría G; el corte va por fricción y se controla en las chapas.
-Uso: PUENTE_V23=<carpeta> python3 fatiga_uniones.py [UA1 …]   -> fatiga_uniones.json"""
+Uso: PUENTE_V28=<carpeta> python3 fatiga_uniones.py [UA1 …]   -> fatiga_uniones.json"""
 import importlib.util, json, math, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
@@ -41,6 +41,9 @@ def ua1(m, d, lc, ins):
         o[nom] = (np.concatenate([esq((f := m.fuerzas(v, u))['P'], f['Mz'], f['My'], sec['A'], sec['Sz'], sec['Sy']) for u in us]), k)
     for nom, us, sec, k in (('HI bruta', (m.U_BH, m.U_EI[1]), m.SG_HI, 'B'), ('HI neta', m.COLS, m.SN_HI, 'C')):
         o[nom] = (np.concatenate([esq((f := m.fuerzas(v, u))['P'], f['Mz'], f['My'], 2 * sec['A'], 2 * sec['Sz'], m.S_HIc * sec['A']) for u in us]), k)
+    # 4.1: metal base donde terminan los filetes longitudinales, en la boca de cada larguero
+    f = m.fuerzas(v, m.U_BE); o['Chapa EI en la boca del larguero'] = (esq(f['P'], f['Mz'], f['My'], m.SG_EI['A'], m.SG_EI['Sz'], m.SG_EI['Sy']), 'E')
+    f = m.fuerzas(v, m.U_BH); o['Chapas HI en la boca del larguero'] = (esq(f['P'], f['Mz'], f['My'], 2 * m.SG_HI['A'], 2 * m.SG_HI['Sz'], m.S_HIc * m.SG_HI['A']), 'E')
     for pl in ('EI', 'HI'): o[f'Filetes tubo–{pl}, garganta'] = (q(pl) / (.707 * m.H_W), 'F')
     b = d['S'][m.BARRA[ins]][d['LC'].index(lc), 4]
     o['Larguero en la ranura, neta'] = (F.esquinas(b, '120X120X6.35') * 1.5 * m.CORDON['Ag'] / m.CORDON['An'], 'E')

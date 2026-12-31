@@ -1,4 +1,4 @@
-"""Arma index.html y el reglas.md de las skills verificacion-uniones y verificacion-piezas desde reglas.json, que es la fuente unica. Uso: python3 construir.py"""
+"""Arma index.html y el reglas.md de la skill verificacion-estructural desde reglas.json, que es la fuente unica. Uso: python3 construir.py"""
 import json, re
 from pathlib import Path
 A = Path(__file__).resolve().parent; RAIZ = A.parents[1]; svg = (RAIZ / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_text(); svg = svg[svg.index('<svg'):]
@@ -20,7 +20,5 @@ def md(titulo, casos, temas, extra=()):
 pasos = ['\n## Cálculo, paso a paso'] + [f'{i}. **{p[0]}.** {p[1]} Puerta: {p[2]}.' for i, p in enumerate(j['pasos'], 1)]
 barra = ['\n## Factores en una barra (M272 del puente)'] + [f'- {e[0]}: {e[1]}. {e[2]}.' for e in j['cadena']]
 tension = ['\n## Lectura de tensiones (' + j['tensiones']['fuente'] + ')'] + [f'- {x}' for x in j['tensiones']['r']]
-P = RAIZ / 'plugin/skills'; de = lambda g: [c for c in j['casos'] if c['g'] == g]
-(P / 'verificacion-uniones/reglas.md').write_text('\n'.join(md('Uniones: forma de trabajo', de('Unión'), j['temas'], pasos)) + '\n')
-(P / 'verificacion-piezas/reglas.md').write_text('\n'.join(md('Piezas: forma de trabajo', de('Pieza'), [t for t in j['temas'] if t['id'] not in ('REP', 'SOL', 'BUL')], barra + tension)) + '\n')
+(RAIZ / 'plugin/skills/verificacion-estructural/reglas.md').write_text('\n'.join(md('Estructura: forma de trabajo', j['casos'], j['temas'], pasos + barra + tension)) + '\n')
 print(len(ids), 'reglas,', len(j['casos']), 'casos,', npt, 'por definir,', len(h) // 1024, 'KB')

@@ -66,7 +66,7 @@ def eval_nudo(T, d, lc, n, cs):
         res[c['id'] + '.filete_col'] = fc
         res[c['id'] + '.borde_viga'] = cc.borde('b', fb)
         res[c['id'] + '.borde_col'] = cc.borde('c', fc)
-        res[c['id'] + '.base_tubo'] = cc.metal_base(res[c['id'] + '.filete_tubo']['q'])
+        res[c['id'] + '.base_tubo'] = cc.metal_base(res[c['id'] + '.filete_tubo']['q'], dict(t=cc.tubo['t'], Fu=cc.tubo['Fu']))
         res[c['id'] + '.base_viga'] = cc.metal_base(fb['qpk'], {**RECIBE, **T.get('recibe', {})}[c['viga_n']])
         res[c['id'] + '.base_col'] = cc.metal_base(fc['qpk'], {**RECIBE, **T.get('recibe', {})}[c['col_n']])
         for r in (fb, fc):

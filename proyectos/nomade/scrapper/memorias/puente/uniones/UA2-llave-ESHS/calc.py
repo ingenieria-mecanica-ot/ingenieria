@@ -34,7 +34,7 @@ ES = dict(t=12.70, cont=[(165, -159), (165, 38.3), (177.7, 51), (892.3, 51), (90
 HS = dict(t=6.35, cont=[(905, 159), (165, 159), (165, -58.3), (177.7, -71), (892.3, -71), (905, -58.3)],
           cara=79.0, nombre='HS')                           # cada una de las dos chapas; tubo CUP-H en z_S = +79
 H_CH = 905.0 - 165.0    # alto de las chapas
-TUBO = dict(b=80.0, t=6.35, zE=(-159.0, -79.0), zH=(79.0, 159.0))   # columnas 80×80×6,35 (CUP-E, CUP-H)
+TUBO = dict(b=80.0, t=6.35, zE=(-159.0, -79.0), zH=(79.0, 159.0))   # columnas 80×80×6.35 (CUP-E, CUP-H)
 X_ES = (743.6, 756.4); X_HS = ((736.3, 742.7), (757.3, 763.7)); X_ARAND = (732.3, 767.7)   # x_S medidos
 LG = X_ARAND[1] - X_ARAND[0]     # largo de apriete (chapas + arandelas), 35,4 mm
 
@@ -272,7 +272,7 @@ def chequeos(dm, s, caso):
         R[f'filete_{n}'] = dict(f, Lw=Lw)
         # metal base de la chapa junto al filete (J4.2 b): q por línea contra 0,75·0,6·Fu·t (HS: una línea por chapa;
         # ES: dos líneas sobre la misma chapa)
-        cap = 0.75 * 0.6 * FU * (ES['t'] / 2 if n == 'ES' else HS['t'])
+        cap = B.corte(B.FY_F24, FU) * (ES['t'] / 2 if n == 'ES' else HS['t'])
         R[f'base_{n}'] = dict(dcr=qm / cap, dem=qm, cap=cap)
     return R
 

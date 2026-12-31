@@ -1,0 +1,15 @@
+name: Control de memorias
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  forma:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Forma de las memorias nuevas o cambiadas
+        run: |
+          H=plugin/skills/memoria-calculo
+          python3 $H/esquemas.py && python3 $H/control_memoria.py
+          git diff -z --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'proyectos/**/memoria*.tex' | xargs -0 -r python3 $H/control_memoria.py

@@ -1,5 +1,7 @@
 # Carro del redler: uniones de las diagonales con sus momentos (29 dic 2026)
 
+**Antecedente (30 dic): el resultado vigente está en las memorias NC y UC, Rev. 1, con RISA V20.**
+
 **Estado: cartelas verificadas con RISA V18 y con dos revisiones independientes.** Falta lo que figura en «Abierto». V18 = V16 con el travesaño entre pivotes (D-CR31) y los tubos 50×50 de 4.75 mm (D-CR33). Las memorias emitidas del carro siguen con V15 y sin momentos: sus cartelas no valen como cerradas.
 
 ## Por qué

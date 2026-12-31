@@ -94,12 +94,8 @@ def fop(ext):
 
 def _long(Rk, Mk, N, B_, t, fo):
     R = abs(Rk) * 1e3
-    r = V.placa_long(R, B_, t, B.FY_TUBO, 12.7, N, fo, Fu=B.FU_TUBO)
+    r = V.placa_long(R, B_, t, B.FY_TUBO, 12.7, N, fo, Fu=B.FU_TUBO, Mk=Mk)
     r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=B.FY_TUBO)
-    if Mk:                                 # momento de interfaz en el plano de la chapa: líneas de fluencia, DG 24 t.9-2 (K3-11)
-        be, et = 12.7 / B_, N / B_
-        Mn = B.FY_TUBO * t ** 2 * N * (1 / (2 * et) + 2 / (1 - be) ** .5 + et / (1 - be)) * r['Qf'] / 1e6
-        r.update(Mn=Mn, dcr_R=r['dcr'], dcr=r['dcr'] + abs(Mk) / Mn)
     return r
 
 

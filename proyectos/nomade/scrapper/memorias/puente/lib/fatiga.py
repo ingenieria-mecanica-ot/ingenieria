@@ -10,7 +10,7 @@ from espejo import pares, reflejar
 LCS = list(range(8, 18))
 QUIETO = [0, 1, 2, 3, 4, 5, 8, 9]                                       # LC 8–13 y 16–17: estados de la pasada con el carro quieto
 N1, N2 = 1.05e5, 1.2e6
-VARS = ('V23_Tensores', 'V23_Piston')
+VARS = ('V28_Piston',)
 CAT = {'A': (250, 170), 'B': (120, 110), "B'": (61, 83), 'C': (44, 69), 'D': (22, 48), 'E': (11, 31), "E'": (3.9, 18), 'G': (3.9, 48)}   # tabla A-3.1: Cf y FTH [MPa]
 CAT = {k: (c / 10, f) for k, (c, f) in CAT.items()}
 
@@ -67,7 +67,8 @@ def iso(cat, n, hi, lo, dS):
     1,05e5 (la A no está relevada; B queda del lado seguro) y C para 1,2e6 (W2 y corte, siempre C). Garganta: τ de la t.24. Bulón: sin control."""
     if cat == 'G': return None
     if cat == 'F':
-        k = max((hi - dS) / hi, -1.0) if hi > 0 else 1.0; a = V.tau_D(k); return hi / a, k, a, 'C'
+        m = hi - dS; s, o = (hi, m) if abs(hi) >= abs(m) else (m, hi)            # estado de mayor módulo y su opuesto
+        k = max(o / s, -1.0) if abs(s) > 1e-9 else 1.0; a = V.tau_D(k); return abs(s) / a, k, a, 'C'
     s, o = (hi, lo) if abs(hi) >= abs(lo) else (lo, hi)
     if abs(s) < 1e-9: return 0.0, 1.0, 1.0, 'C'
     g, c = ('W2', 'C') if cat == 'B' else ('K4', 'B' if n < 6e5 else 'C')

@@ -68,13 +68,13 @@ class Corridas:
         self.v2 = self.roz
 
     def estatica(self):
-        # las dos variantes de RISA V23: cada chequeo queda con una sola corrida y combinación (nunca se mezclan)
-        for var in ('V23_Tensores', 'V23_Piston'):
+        # cada chequeo queda con una sola corrida y combinación (nunca se mezclan)
+        for var in (risa.VIG,):
             for p in risa.POS:
                 d = self.roz[p] if var == risa.VIG else risa.corrida(p, var)
                 for lc in d['LC']:
                     if B.caso(lc):
-                        yield p + (' (pistón)' if var.endswith('Piston') else ' (tensores)'), d, lc
+                        yield p, d, lc
 
     def fatiga(self):
         for p, d in self.v2.items():

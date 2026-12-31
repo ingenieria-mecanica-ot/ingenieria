@@ -79,7 +79,7 @@ OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-10 arriba
 DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano, solapes y ángulos medidos sobre el sólido, con origen en el punto de trabajo (cruce de los ejes de las barras en el CAD). Los cuatro nudos son iguales salvo simetría.
 
 \begin{itemize}[nosep]
-\item \textbf{Cruz vertical:} en el CAD es un tubo 50$\times$50 (piezas CVCUP y CVL-UP); en el modelo estructural, 80$\times$80. La chapa y sus filetes se verifican con el tubo del CAD y los esfuerzos del modelo tal cual. \hfill\textit{Interpretación I-J1}
+\item \textbf{Cruz vertical:} tubo 50$\times$50$\times$4.75 en el CAD y en el modelo estructural. \hfill\textit{Decisión interna D-142}
 \item \textbf{Columna:} queda a 79~mm del extremo del riel (unión central), menos que la altura del perfil: la fluencia local del alma bajo la columna se calcula con la ec.~J10-3.
 \end{itemize}
 """
@@ -88,29 +88,27 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 
 \begin{itemize}[nosep]
 \item \textbf{Barras de alma} (diagonal, cruces): axil y corte del extremo; sin momentos ni torsión de extremo. \hfill\textit{Decisión interna D-107}
-\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-106}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-107}
 \item \textbf{Columna y transversal:} todos sus esfuerzos de extremo, trasladados a la cara de apoyo.
-\item \textbf{Barras del modelo:} los roles se asignan por dirección; en $x = +63$ el modelo rotula la transversal (M632) y una cruz vertical (M633) con grupos de otras barras.
+\item \textbf{Barras del modelo:} los roles se asignan por dirección, no por el nombre del grupo.
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con la tensión normal en la fibra inferior en las estaciones del modelo vecinas al nudo.
 \end{itemize}
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
-                     'S-PN2 (una posición corrida con 40~kN), I-J1 (cruz vertical 50 en el CAD y 80 en el modelo), S-J3 (filetes de G9 junto a la llave).')
+                     'S-PN2 (una posición corrida con 40~kN), S-J3 (filetes de G9 junto a la llave).')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
-    r'I-J1 & Cruz vertical del pórtico central & tubo 50$\times$50 (CAD) con esfuerzos del modelo (80$\times$80) & CAD y modelo estructural difieren & a definir',
     r'S-J3 & Filetes de G9 contra la columna & 6~mm en todo el largo & Las chapas HS de la llave quedan a 4,2~mm de cada cara de G9 & a verificar',
 ]
 
 PROPUESTA = r"""
 \section{Pendientes}\label{sec:pend}
 \begin{enumerate}[nosep]
-\item \textbf{Cruz vertical del pórtico central:} el modelo estructural la representa como 80$\times$80 y el CAD como 50$\times$50; se requiere definir cuál es la real y, si es 50$\times$50, una corrida del modelo con esa sección. \hfill\textit{Interpretación I-J1}
 \item \textbf{Filetes de G9 contra la columna:} las chapas HS de la llave llegan a la cara de la columna a 4,2~mm de cada cara de G9, menos que el cateto de 6~mm; se requiere confirmar en el taller la soldadura real. \hfill\textit{Supuesto S-J3}
 \end{enumerate}
 """

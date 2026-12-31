@@ -18,7 +18,7 @@ import risa
 
 P40 = 'RUEDA IZQ - CENTRO DERECHO'          # S-PN2: corrida con contrapeso 40 kN
 
-# ------------------------------------------------------------------ geometría (STEP 7 dic, instancia x<0, z<0)
+# ------------------------------------------------------------------ geometría (STEP 24 dic, instancia x<0, z<0)
 G = dict(
     # placa del puente BLT-G: F-24 ½″, 300 × 325, esquinas R 31,75, agujeros Ø22
     tG=12.7, bG=300.0, hG=325.0, dh=22.0, xG=(-900.0, -600.0), yG=(-1100.0, -775.0), zG=(-10196.25, -10183.55),
@@ -53,6 +53,7 @@ MU = 0.30                                   # AISC J3.9 clase A; ISO t.12 superf
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}   # ISO t.13
 H_W = 8.0                                   # filete base–testera (cateto) adoptado
 H_C = 6.0                                   # filetes de cartelas G1, G2 a G (D-94)
+H_G2 = 8.0                                  # cartela G2 contra la placa G (D-132)
 CARTELAS = False                            # filetes G1–G y G2–G: memoria del nudo H (NS-8), con la UFM
 
 # ISO 5049-1 §6.3.2 y t.15: lg = arandela + placa G (la rosca está en la base)
@@ -65,7 +66,7 @@ def Na(caso):
     return 0.12 * RP_B * G['As'] / (B.NU[caso] * PHI_EL)
 
 
-# ------------------------------------------------------------------ barrido de rosca (perfil básico M20×2,5)
+# ------------------------------------------------------------------ barrido de rosca (perfil básico M20×2.5)
 D2 = G['d'] - 0.649519 * G['P']                         # diámetro de flancos del perfil básico
 ANCHO = G['P'] / 2 + (G['d'] - D2) * math.tan(math.radians(30))   # ancho del filete interior al diámetro d
 LE_UT = G['L_bulon'] - G['t_arand'] - G['tG'] - 2 * G['P']   # engrane: largo dentro de la base menos un paso de entrada y uno de punta
@@ -120,7 +121,7 @@ def fuerzas_pernos(F, M, rN, sx, sz):
     """F [N] y M [N·mm] (suma de las barras sobre el nudo, en rN) -> tracción y corte de cada bulón [N]."""
     C, n, u, v = pernos_risa(sx, sz)
     Mc = M + np.cross(rN - C, F)
-    pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])
+    pu = -sz * np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])   # Z de RISA = −sz·x del STEP (a_risa)
     nb = len(pu)
     N = F @ n
     Vu, Vv = F @ u, F @ v
@@ -166,9 +167,9 @@ def lc_borde(px, py, dirx, diry, otros):
 BT = 120.0                                   # cordón 120×120
 EJE_V = G['eje_cordon'][1] - G['C'][1]       # eje del cordón respecto del centro del grupo (−12,5)
 # Nervio BLT-G3 (D-136): chapa ½″ F-24 de 60 × 120, una bajo el cordón y otra en su cara exterior, en los ejes del cordón. Esquina
-# interior recortada 15 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
-NV = dict(t=12.7, H=60.0, L=120.0, c=15.0, fin=20.0, h=6.0)
-NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'] - (NV['L'] - NV['fin']) / NV['H'] * NV['c'])
+# interior recortada 10 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
+NV = dict(t=12.7, H=60.0, L=120.0, c=10.0, fin=20.0, h=6.0)          # fin: salida a 90° en los dos extremos (CAR-14)
+NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'])   # c < fin: en el inicio del filete la altura es L
 T_CORD = 0.93 * 6.35                        # pared del cordón (AISC B4.2)
 RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]; en la línea exterior los bulones quedan fuera de la franja del nervio y se cuenta la placa sola
 
@@ -203,6 +204,8 @@ def flex_G(T):
         lej = m & np.isclose(b, b[m].max())
         bm = float(b[m].max())
         beff = min(L, 2 * bm * lej.sum(), float(np.ptp(otra[lej])) + 2 * bm)
+        c1 = (EJE_V if nom in ('adentro', 'afuera') else 0.0); f0, f1 = c1 - BT / 2, c1 + BT / 2       # la línea no pasa del largo de la cara del cordón
+        med = float(otra[lej].mean()); ini = max(med - beff / 2, f0); beff = min(beff, max(0.0, min(med + beff / 2, f1) - ini))
         if nom in RIB:
             S = modulo(beff, G['tG'], RIB[nom][1], 12.7)
             cap = 0.9 * FY_G * S; tipo = 'nervio'
@@ -212,7 +215,7 @@ def flex_G(T):
         dcr = Mf / cap
         todas[nom] = Mf / cap * 0.9 * FY_G * (1 if tipo == 'nervio' else 1.5)      # tensión elástica M/S, para fatiga
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
+            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, ini=float(ini), bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
     best['sig'] = todas
     return best
 
@@ -298,18 +301,24 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
         Rn = min(2.4 * G['d'] * G['tG'] * FU_G, 1.2 * lc * G['tG'] * FU_G)
         dcr = Vb[k] / (PHI * Rn)
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
+            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, dir=(float(dx), float(dy)), Rap=2.4 * G['d'] * G['tG'] * FU_G,
                         Rde=1.2 * lc * G['tG'] * FU_G)
     out['aplast_G'] = best
     # flexión de la placa G en las líneas de las caras del cordón (AISC F11; I-UA5-05)
     out['flex_G'] = flex_G(T)
     out['flex_UT'] = flex_UT(T)
     for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
-        r = nervio(T, lin, fo); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        r = nervio(T, lin, fo); sn_, ta = r['M'] / (NV['t'] * NV['Lz'] ** 2 / 6), r['Fz'] / (NV['t'] * NV['Lz'])   # sección del nervio junto al cordón (H3.3)
+        Mnr, Vnr = 0.9 * FY_G * NV['t'] * NV['Lz'] ** 2 / 4, 1.0 * 0.6 * FY_G * NV['t'] * NV['Lz']   # J4.5 con F11-1 (Z = 1.5 S) y J4.2 (J4-3)
+        assert NV['H'] * NV['Lz'] / NV['t'] ** 2 <= 0.08 * 200e3 / FY_G                                  # F11.2(a): sin pandeo lateral
+        usec = max(r['M'] / Mnr, r['Fz'] / Vnr)
+        kp = T_CORD ** 2 * B.FY_TUBO / 4 * r['pared']['Qf']; Lz = NV['Lz']                               # D-153: Manual AISC 15.ª, parte 9, ec. 9-32
+        Mnp = kp * Lz * (2 * BT / Lz + 4 * Lz / (BT - NV['t']) + 8 * (BT / (BT - NV['t'])) ** .5); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = B.corte(B.FY_TUBO, B.FU_TUBO) * T_CORD
         for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
-                     ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
+                     ('nerv_sec', dict(dcr=usec, dem=r['M'], cap=Mnr, Vn=Vnr, sig=sn_, tau=ta)),
+                     ('nerv_metal', dict(dcr=2 * r['qp'] / (B.corte(FY_G, 360.0) * NV['t']), dem=2 * r['qp'], cap=B.corte(FY_G, 360.0) * NV['t'])),
                      ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
-                     ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
+                     ('nerv_pared', dict(dcr=r['M'] / Mnp, dem=r['M'], cap=Mnp, Qf=r['pared']['Qf'], fo=fo))):
             if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])
     # corte de la placa G en su sección bruta (J4.2a), fuerza en el plano completa
     Vtot = math.hypot(*fp['Vt'])
@@ -322,16 +331,17 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     # filetes
     for nom, segs, h, FF, MM, rr in (('fil_UT', filete_UT(), H_W, F, M, rN),
                                     ('fil_G1', filete_G1(), H_C, Fb['cruz'], np.zeros(3), rNb),
-                                    ('fil_G2', filete_G2(), H_C, Fb['pratt'], np.zeros(3), rNb)):
+                                    ('fil_G2', filete_G2(), H_G2, Fb['pratt'], np.zeros(3), rNb)):
         Pp, W = grupo_risa(segs, sx, sz)
         q, c, Mc = campo(Pp, W, FF, MM, rr)
         qm = np.linalg.norm(q, axis=1)
         k = int(qm.argmax())
         r = V.filete(qm[k], h, caso, Fy_base=235.0)
-        r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc)
+        j, u = divmod(k * len(segs) / len(W), 1); a_, b_ = (np.array(x, float) for x in segs[int(j)])
+        r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc, punto=tuple(float(x) for x in a_ + u * (b_ - a_)), fuerza=float(np.linalg.norm(FF)), momento=float(np.linalg.norm(Mc)))
         out[nom] = r
         if nom == 'fil_UT':   # metal base: alma de la testera, el espesor menor (J4.2(b); Manual parte 9, ec. 9-2)
-            cb = 0.75 * 0.60 * FU_G * T_ALMA
+            cb = B.corte(FY_G, FU_G) * T_ALMA
             out['base_UT'] = dict(dcr=qm[k] / cb, dem=qm[k], cap=cb)
     out['_fp'] = fp
     return out
@@ -363,7 +373,7 @@ def evaluar():
                 for k, r in res.items():
                     if k.startswith('_'):
                         continue
-                    rec = dict(r, pos=p, nudo=n, lc=lc, caso=caso, F=F, M=M, Fb=Fb, fp=res['_fp'])
+                    rec = dict(r, pos=p, nudo=n, lc=lc, caso=caso, F=F, M=M, Fb=Fb, fp=res['_fp'], rN=rN)
                     for key in ('todas',) + (('sin40',) if p != P40 else ()):
                         cur = G_.setdefault(k, {}).get(key)
                         if cur is None or r['dcr'] > cur['dcr']:
@@ -375,7 +385,7 @@ def evaluar():
 def fatiga(v2):
     out = {}
     for nom, segs, h, barra in (('fat_UT', filete_UT(), H_W, None), ('fat_G1', filete_G1(), H_C, 'cruz'),
-                                ('fat_G2', filete_G2(), H_C, 'pratt')):
+                                ('fat_G2', filete_G2(), H_G2, 'pratt')):
         best = {}
         for n, (sx, sz) in D.NUDOS.items():
             Pp, W = grupo_risa(segs, sx, sz)

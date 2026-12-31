@@ -10,6 +10,9 @@ sys.path.insert(0, str(AQUI.parents[1] / 'lib'))
 import base as B                                                   # noqa: E402
 import verif as V                                                  # noqa: E402
 from doc import Doc, fm, esc, al, paso, chequeo, estado, tabla     # noqa: E402
+from memnudo import demanda, DN                                      # noqa: E402
+from esquemas import diagramas, mohr, E, R                         # noqa: E402
+from dibujos_u import tension_alto                                # noqa: E402
 
 ARCHIVO = 'memoria-nudo-NS-9'
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
@@ -93,7 +96,7 @@ def figura(G):
 \draw[sg/visible,fill=white] (-33.65,-33.65) rectangle (33.65,33.65);
 \node[rotulo pieza,align=center] at (0,20) {{transversal}};
 \node[rotulo pieza,align=center] at (0,-20) {{80$\times$80}};
-% saliente 50x50x4,75 bajo el ala inferior
+% saliente 50x50x4.75 bajo el ala inferior
 \draw[perfil] ({u0},-60)--({u1},-60)--({u1 + du},{yb})--({u0 + du},{yb})--cycle;
 \draw[sg/visible,fill=white] ({u0 + du - 2},{yb}) -- ({u0 + du + 10},{yb - 4}) -- ({u0 + du + 25},{yb + 3}) -- ({u1 + du + 2},{yb}) -- ({u1 + du + 2},{yb - 8}) -- ({u0 + du - 2},{yb - 8}) -- cycle;
 \node[rotulo pieza,rotate={90 - s}] at ({G['xs'] + tg * -70 - 6},-130) {{saliente 50$\times$50}};
@@ -178,13 +181,32 @@ def figura(G):
 """
 
 
-def franja_fig(r):
-    return (r"\begin{tikzpicture}[x=0.03cm,y=0.03cm]"
-            r"\draw[sg/visible] (0,0)--(94,0); \draw (0,0) pic{apoyofijo}; \draw (94,0) pic{apoyomovil};"
-            r"\draw[fuerza fina] (7,22)--(7,2); \draw[fuerza fina] (87,22)--(87,2);"
-            r"\foreach \x in {17,27,...,77}{\draw[sg/fina,-{Stealth[length=2pt]}] (\x,12)--(\x,1);}"
-            r"\draw[bad,line width=1.2pt] (0,0)--(47,-16)--(94,0); \node[bad,font=\scriptsize] at (47,-24) {$M_u$};"
-            r"\end{tikzpicture}")
+def franja(x, G):
+    """Franja de la R-ALA apoyada en los filetes: reacciones, corte y momento (mm, N). Cargas de p_RALAb."""
+    L, Bt = G['hr'], G['Bt']; a = (L - Bt) / 2; N, M = x['Nn'], x['Mh']
+    P1, P2, w = N / 4 - M / Bt, N / 4 + M / Bt, N / 2 / Bt
+    R1 = (P1 * (L - a) + P2 * a + w * Bt * L / 2) / L
+    Vd = [(0, R1), (a, R1), (a, R1 - P1), (L - a, R1 - P1 - w * Bt), (L - a, R1 - P1 - w * Bt - P2), (L, R1 - P1 - w * Bt - P2)]
+    my = lambda y: R1 * y - (P1 * (y - a) + w * (y - a) ** 2 / 2 if y > a else 0) - (P2 * (y - L + a) if y > L - a else 0)
+    Md = [(y, my(y) / 1e3) for y in sorted({0, L, *[a + Bt * k / 10 for k in range(11)]})]
+    assert abs(max(abs(m) for _, m in Md) * 1e3 / x['Mu'] - 1) < .03, (max(abs(m) for _, m in Md), x['Mu'])
+    return P1, P2, w, R1, Vd, Md
+
+
+def franja_fig(x, G):
+    P1, P2, w, R1, Vd, Md = franja(x, G); L = G['hr']; a = (L - G['Bt']) / 2; s = 1 if R1 >= 0 else -1; kn = lambda v: f'${abs(v) / 1e3:.1f}$'
+    cg = [(0, kn(R1), s), (a, kn(P1), -1 if P1 > 0 else 1), (L - a, kn(P2), -1 if P2 > 0 else 1, 'izq'), (L, kn(P1 + P2 + w * G['Bt'] - R1), s)]
+    return diagramas([('V', 'kN', [(y, v / 1e3) for y, v in Vd]), ('M', 'N\\,m', Md)], 8.5, 'franja R-ALA', viga=dict(apoyo=None, cargas=cg, nombre=rf'$w={w:.0f}$\,N/mm'), todos=False)
+
+
+def fil_fig(q, rect=None, sep=None, L=None):
+    """Grupo de filetes en planta (rojo): contorno rectangular (b, h) o dos líneas de largo L separadas sep."""
+    b, h = rect or (L, sep); e = E(3.6, -b * .9, b * .9, 'grupo de filetes')
+    if rect: e.rec(-b / 2, -h / 2, b / 2, h / 2, e='line width=2pt', c=R)
+    else:
+        e.rec(-b / 2, -h / 2, b / 2, h / 2, f='fill=black!6', e='thin')
+        for s in (1, -1): e.linea((-b / 2, s * h / 2), (b / 2, s * h / 2), e='line width=2pt', c=R)
+    return e.cota((-b / 2, -h / 2), (b / 2, -h / 2), f'${b:.0f}$', -.35).tex(0, h / 2 + .12 / e.k, f'${q:.0f}$ N/mm', 'south', R).out()
 
 
 # ---------------------------------------------------------------- pasos por chequeo
@@ -195,9 +217,9 @@ def limpio(r, phi):
         'Decisión interna D-66', 'Resistencia sin $\\phi$ sobre esfuerzo sin $\\nu$.')
 
 
-def pasos_fil(r, tit, eq, ref, exp=''):
+def pasos_fil(r, tit, eq, ref, exp='', fig=None):
     x = r['res']
-    out = [paso(tit, al(*eq), ref, exp)]
+    out = [paso(tit, al(*eq), ref, exp, fig)]
     for t, e, rf_, ex in V.pasos_filete(x, '', '', '', r['caso'])[1:]:
         e = [l.replace(r'a &= 0{,}707\,h', r'a &= 0{,}707\,h = 0{,}707\cdot' + fm(x['h'], 2)) for l in e]
         out.append(paso(t, al(*e), rf_, ex))
@@ -214,7 +236,7 @@ def p_SA(r, G):
         rf"\mathbf K &= \textstyle\sum (r^2\mathbf I - \vec r\,\vec r^{{\,T}})\,\Delta s \quad(\vec r\text{{: desde el baricentro}})",
         rf"q_{{\max}} &= \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}\quad(\times\nu)"],
         'Manual AISC, método elástico (Decisión interna D-105)',
-        'Acciones del extremo del saliente trasladadas del punto de trabajo al pie del saliente sobre el ala.')
+        'Acciones del extremo del saliente trasladadas del punto de trabajo al pie del saliente sobre el ala.', fil_fig(x['q'], (G['lb'], G['Bs'])))
 
 
 def p_TR(r, G):
@@ -224,7 +246,7 @@ def p_TR(r, G):
         rf"L_w &= 4\,B^{{t}} = 4\cdot{fm(G['Bt'],0)} = {fm(4*G['Bt'],0)}\mm",
         rf"q_{{\max}} &= \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}\quad(\times\nu)"],
         'Manual AISC, método elástico (Decisión interna D-105)',
-        f"Acciones del extremo de la transversal trasladadas {fm(G['eT'],1)}~mm del punto de trabajo a la cara de la R-ALA; mismo campo $\\vec q$ que el saliente.")
+        f"Acciones del extremo de la transversal trasladadas {fm(G['eT'],1)}~mm del punto de trabajo a la cara de la R-ALA; mismo campo $\\vec q$ que el saliente.", DN.perimetral(x['q'], int(G['Bt'])))
 
 
 def p_RALAf(r, G):
@@ -234,7 +256,7 @@ def p_RALAf(r, G):
         rf"L_w &= 2\,L^{{R}} = 2\cdot{fm(G['Lr'],0)} = {fm(2*G['Lr'],0)}\mm,\quad \text{{líneas a }} y = \pm{fm(G['hr']/2,0)}\mm",
         rf"q_{{\max}} &= \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}\quad(\times\nu)"],
         'Manual AISC, método elástico; Interpretación I-NS9c',
-        'Toda la acción de la transversal pasa por los dos filetes de la R-ALA a las puntas de las alas (sin el R-AL).')
+        'Toda la acción de la transversal pasa por los dos filetes de la R-ALA a las puntas de las alas (sin el R-AL).', fil_fig(x['q'], sep=G['hr'], L=G['Lr']))
 
 
 def p_RAL(r, G, ala):
@@ -247,7 +269,7 @@ def p_RAL(r, G, ala):
         eq = [rf"N^{{t}} &= {fm(x['N']/1e3,2)}\kN,\quad F_n = {fm(x['Fn']/1e3,2)}\kN",
               rf"q &= \frac{{\sqrt{{(N^{{t}})^2 + F_n^2}}}}{{2\,l_a^{{A}}}} = \frac{{{fm(math.hypot(x['N'], x['Fn']),0)}}}{{2\cdot{fm(G['la'],0)}}} = \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}"]
         exp = 'El axil de la transversal (normal al alma) y la componente vertical del saliente (a lo largo del filete) pasan juntos por el doble filete contra el alma.'
-    return pasos_fil(r, 'Fuerza por unidad de largo', eq, 'Interpretación I-NS9c', exp)
+    return pasos_fil(r, 'Fuerza por unidad de largo', eq, 'Interpretación I-NS9c', exp, fil_fig(x['q'], sep=G['tr'], L=G['lf'] if ala else G['la']))
 
 
 def p_RALAb(r, G):
@@ -256,25 +278,28 @@ def p_RALAb(r, G):
         paso('Acciones sobre la chapa', al(rf"N^{{t}} &= {fm(x['Nn']/1e3,2)}\kN,\quad M_h = {fm(x['Mh']/1e6,3)}\kNm"),
              'Modelo estructural', 'Axil de la transversal (normal a la chapa) y su momento en el plano vertical, en la cara de la R-ALA.'),
         paso('Momento en la franja', al(
-            rf"P_{{1,2}} &= \frac{{N^{{t}}}}{{4}} \mp \frac{{M_h}}{{B^{{t}}}} \ \text{{a }} {fm((G['hr']-G['Bt'])/2,0)}\mm \text{{ de cada apoyo}},\quad w = \frac{{N^{{t}}/2}}{{B^{{t}}}}",
+            rf"P_1,\,P_2 &= \frac{{N^{{t}}}}{{4}} \mp \frac{{M_h}}{{B^{{t}}}} \ \text{{a }} {fm((G['hr']-G['Bt'])/2,0)}\mm \text{{ de cada apoyo}},\quad w = \frac{{N^{{t}}/2}}{{B^{{t}}}}",
             rf"M_u &= \max|M(y)| = \boxed{{{fm(x['Mu']/1e3,1)}\,\mathrm{{N\,m}}}}"),
              'Interpretación I-NS9b',
              f"Franja de ancho $B^{{t}}$ simplemente apoyada en los filetes de las alas (luz {fm(G['hr'],0)}~mm), cargada por las paredes del tubo; sin el R-AL.",
-             fig=franja_fig(r)),
+             fig=franja_fig(x, G)),
         paso('Resistencia a flexión', al(
             rf"Z &= \frac{{B^{{t}}\,t_R^2}}{{4}} = {fm(x['Z'],0)}\mm^3,\quad 1{{,}}5\,S = 1{{,}}5\,\frac{{B^{{t}}\,t_R^2}}{{6}} = {fm(1.5*x['S'],0)}\mm^3",
             rf"\phi M_n &= 0{{,}}90\,F_y\,\min(Z;\,1{{,}}5S) = 0{{,}}90\cdot{fm(B.FY_F24,0)}\cdot{fm(min(x['Z'],1.5*x['S']),0)} = \boxed{{{fm(0.9*x['Mn']/1e3,1)}\,\mathrm{{N\,m}}}}",
             rf"U &= \frac{{M_u}}{{\phi M_n}} = \boxed{{{fm(x['dcr'],3)}}}\quad(\text{{sin }}\phi:\ {fm(x['dcr']*0.9,3)})"),
              'AISC 360-22 F11-1', 'Barra rectangular flexada alrededor del eje débil: no hay pandeo lateral (F11.2a).'),
         paso('Control ISO', al(rf"\sigma &= \frac{{M_u}}{{S}} = {fm(x['sig'],1)}\MPa,\quad U_{{ISO}} = \frac{{\sigma}}{{F_y}} = \boxed{{{fm(x['Uiso'],3)}}},\quad n = \frac{{\nu}}{{U_{{ISO}}}} = {fm(r['res']['nu']/x['Uiso'],1)}"),
-             'ISO 5049-1 §5.3', 'Tensión elástica $\\times\\nu$ contra $F_y$ sin dividir (Decisión interna D-65).')]
+             'ISO 5049-1 §5.3', 'Tensión elástica $\\times\\nu$ contra $F_y$ sin dividir (Decisión interna D-65).',
+             tension_alto(100, 0, x['sig'], x['Mu'], 3.4)),
+        paso('Estado de tensión en la cara traccionada', al(rf"\sigma_1 &= \sigma = {fm(x['sig'],1)}\MPa,\quad \sigma_2 = 0,\quad \tau_{{\max}} = \frac{{\sigma_1}}{{2}} = {fm(x['sig']/2,1)}\MPa"),
+             'Shigley, 11.ª ed. SI, ec. 3-13 y 3-14', 'Flexión pura en la superficie: el corte ahí es nulo y la tensión es de un solo eje.', mohr(x['sig'], 0, ancho=4))]
 
 
 def p_HEB(r, G, cual):
     x = r['res']; nu = B.NU[r['caso']]
     F = abs(x['signo'])
     ini = paso('Fuerza normal al ala', al(rf"F_n &= {fm(x['signo']/1e3,2)}\kN \quad(>0:\ \text{{el saliente empuja el ala; }}\times\nu)"),
-               'Modelo estructural', 'Componente vertical de la fuerza del saliente sobre el nudo.')
+               'Modelo estructural', 'Componente vertical de la fuerza del saliente sobre el nudo. El dibujo muestra el perfil con el ala cargada hacia arriba.', DN.alma(dict(x, R=F, Rk=-x['signo'], lb=G['lb'])))
     if cual == 'wly':
         eq = [rf"k &= t_f + r = {fm(G['tf'],0)} + {fm(G['r'],0)} = {fm(G['k'],0)}\mm",
               rf"R_n &= F_y\,t_w\,(2{{,}}5\,k + l_b) = {fm(B.FY_F24,0)}\cdot{fm(G['tw'],1)}\cdot(2{{,}}5\cdot{fm(G['k'],0)} + {fm(G['lb'],2)})/1000 = \boxed{{{fm(x['Rn']/1e3,1)}\kN}}",
@@ -319,17 +344,18 @@ def generar(carpeta):
 
     d = Doc('Nudo NS-9: punta del riel en voladizo', 'Puente recuperador Scrapper (Nómade)', 'Nudo NS-9, punta del riel',
             rev='2', fecha='22 de diciembre de 2026')
+    d.contenido = 'union, pieza, fatiga'
     d.pre += '\\usepackage{shigley-tikz}\n'                     # estilos tipo plano de los esquemas (copiado por compilar)
     port = [(f"Resistencia estática (AISC 360-22 rige): {NOMBRE[orden[0][0]]}", Ue, Ue >= Uf)]
     for k, r in forden[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {NFAT[k]}", r['dcr'], k == forden[0][0] and Uf > Ue))
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control)',
-              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
+              'RISA-3D V28, con cilindros, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               'memorias/puente/nudos/I/calc.py', SUP_PORTADA)
 
     # 1 objeto
     d.add(r"""\section{Objeto, alcance y revisiones}
-Se verifica a resistencia estática el nudo NS-9 del puente recuperador: la punta del riel HEB~120 en voladizo, donde llegan la transversal 80$\times$80$\times$6,35 y el saliente 50$\times$50$\times$4,75.
+Se verifica a resistencia estática el nudo NS-9 del puente recuperador: la punta del riel HEB~120 en voladizo, donde llegan la transversal 80$\times$80$\times$6,35 y el saliente 50$\times$50$\times$4.75.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} chapa de cierre R-ALA L100 (6,35$\times$94$\times$100) entre las puntas de las alas, del lado interior; rigidizador R-AL (6,35) entre alma y alas, en el eje de la transversal; filetes de la transversal sobre la R-ALA y del saliente bajo el ala inferior.
@@ -338,14 +364,13 @@ Se verifica a resistencia estática el nudo NS-9 del puente recuperador: la punt
 \item \textbf{Fuera del alcance:} las barras en su tramo libre (riel, transversal y saliente: memoria de barras del puente) y la verificación a fatiga.
 \end{itemize}
 
-\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{vista.png}
-\caption{Nudo NS-9 en el STEP (cubo de 600~mm, origen en el punto de trabajo). LS: riel HEB~120; RC: riel del carro; TS: transversal; S: saliente; L100: R-ALA; R-AL: rigidizador.}\end{figure}
+
 Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N398, N399 ($x = +10\,713$), $y = 2200$, $z = \pm750$.
 
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+1 & 22 dic 2026 & Emisión a resistencia.\\
 2 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
@@ -359,7 +384,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$, o $n = \nu/(U\phi)$ donde la ISO no tiene control propio. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Esfuerzos de extremo de barra del modelo estructural, tal cual; cada chequeo usa una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-46, D-68}
-\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
+\item Corridas V28 del modelo (Decisión interna D-CR46), con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 \item Las tres barras conservan $N$, $V$, $T$ y $M$ de extremo (no son barras de alma). \hfill\textit{Decisión interna D-107}
 \item Grupos de filetes por el método elástico. Electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-105}
 \item Tensión del riel junto al extremo de la R-ALA: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
@@ -458,9 +483,9 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
 \item \textbf{Control de equilibrio:} la suma de las acciones de las tres barras sobre el nudo es nula en todas las combinaciones (residuo máximo """ + fm(D['resid'], 3) + r""" kN o kN·m: el modelo no aplica cargas en estos nudos).
 \end{itemize}
 """ + tabla(r'Barra & Nudo & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$', fil, '@{}p{4.4cm}lrrrrrr@{}',
-            f"Esfuerzos de extremo de la combinación que gobierna la estática ({comb(r0)}); kN y kN·m, ejes locales del modelo.", size='footnotesize'))
+            f"Esfuerzos de extremo de la combinación que gobierna la estática ({comb(r0)}); kN y kN·m, ejes locales del modelo.", size='footnotesize') + demanda(r0))
     # verificaciones
-    d.add(r"\section{Verificaciones de resistencia}" + "\n")
+    d.add(r"\needspace{26\baselineskip}\section{Verificaciones de resistencia}" + "\n")
     for k, r in orden:
         de, ca = dem_cap(k, r)
         d.add(chequeo(esc(NOMBRE[k]), comb(r), de, ca, r['dcr']))
@@ -509,7 +534,6 @@ Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja
 \textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC, \emph{Steel Construction Manual}, parte 8 (grupos de filetes, método elástico). ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 """)
     (carpeta / 'salida').mkdir(exist_ok=True)
-    shutil.copy(carpeta / 'vista.png', carpeta / 'salida' / 'vista.png')
     return d.compilar(carpeta / 'salida', ARCHIVO)
 
 

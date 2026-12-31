@@ -23,14 +23,14 @@ def tri(s):
     return np.array(o)
 
 
-def vista(step, out, vistas=((20, -60), (20, 120))):
-    S = [(geo.clasificar(s), tri(s)) for s in geo.leer(str(step))]
+def vista(solidos, out, vistas=((20, -60), (20, 120))):
+    S = [(k, t) for k, t in ((k, tri(s)) for k, s in solidos) if len(t)]
     A = np.concatenate([t for _, t in S]).reshape(-1, 3); lo, hi = A.min(0), A.max(0); r = (hi - lo).max() / 2 * .62; c = (lo + hi) / 2
     fig = plt.figure(figsize=(9, 4.4))
     for j, (el, az) in enumerate(vistas):
         ax = fig.add_subplot(1, 2, j + 1, projection='3d', computed_zorder=False); TT, CC = [], []
         for cl, T in S:
-            col = np.array(matplotlib.colors.to_rgb({'tubo': GRIS, 'chapa': VERDE}.get(cl['k'], '#c98a2b')))
+            col = np.array(matplotlib.colors.to_rgb({'tubo': GRIS, 'chapa': VERDE}.get(cl, '#c98a2b')))
             n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-9
             TT.append(T); CC.append(np.clip((.5 + .5 * abs(n @ np.array([.35, .5, .79])))[:, None] * col, 0, 1))
         ax.add_collection3d(Poly3DCollection(np.concatenate(TT), facecolors=np.concatenate(CC), linewidths=0))

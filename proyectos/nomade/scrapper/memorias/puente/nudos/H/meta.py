@@ -104,7 +104,7 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 
 \begin{itemize}[nosep]
 \item \textbf{Barras de alma} (diagonal Pratt, cruz de piso, cruz vertical): axil y cortes del extremo; momentos y torsión nulos. \hfill\textit{Decisión interna D-107}
-\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz «viga»: el larguero en BLT-G1 y BLT-G2 (como el cordón en el nudo NS-2), la placa BS-G en BS-G1 y BS-G2. \hfill\textit{Decisión interna D-91, D-106; Interpretación I-H1}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz «viga»: el larguero en BLT-G1 y BLT-G2 (como el cordón en el nudo NS-2), la placa BS-G en BS-G1 y BS-G2. \hfill\textit{Decisión interna D-91, D-107; Interpretación I-H1}
 \item \textbf{Control de equilibrio:} en cada chapa, la suma de las acciones sobre sus dos apoyos iguala la acción de la barra (error menor que $10^{-6}$).
 \item \textbf{Filetes perimetrales a tope:} esfuerzo de extremo del larguero (o de la columna) en el PT más lo que le descargan sus dos chapas por la interfaz, trasladados al baricentro del filete. Los rigidizadores N1 junto a la columna no se cuentan. \hfill\textit{Interpretación I-H3}
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; larguero y columna con la tensión normal en el eje de sus cuatro caras en las estaciones del modelo vecinas al nudo.

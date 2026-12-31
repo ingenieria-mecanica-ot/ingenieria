@@ -11,11 +11,11 @@ from pathlib import Path
 import numpy as np
 
 DR = Path(__file__).resolve().parents[3] / 'datos-risa'
-VIG = os.environ.get('PUENTE_RISA', 'V23_Tensores')      # corrida vigente: V23_Tensores o V23_Piston
+VIG = os.environ.get('PUENTE_RISA', 'V28_Piston')        # corrida vigente (D-CR46): carro con cilindros
 CACHE = Path(os.environ.get('PUENTE_CACHE', '/tmp/puente-cache')); CACHE.mkdir(exist_ok=True)
 POS = ['IZQUIERDA', 'IZQUIERDA-CENTRO', 'RUEDA DER - CENTRO IZQUIERDO', 'CENTRADO',
        'RUEDA IZQ - CENTRO DERECHO', 'DERECHA-CENTRO', 'DERECHA']          # D-33, de izquierda a derecha
-AMBAS = [f'{p} ({v})' for v in ('tensores', 'pistón') for p in POS]      # las 14 corridas V23; corrida() resuelve el sufijo
+AMBAS = POS                                              # las 7 corridas vigentes
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
 
 
@@ -75,9 +75,9 @@ def _parse(f):
 def corrida(pos, datos=VIG):
     if pos.endswith(')'):
         pos, var = pos[:-1].split(' (')
-        datos = os.environ.get('PUENTE_VERSION', 'V23') + {'tensores': '_Tensores', 'pistón': '_Piston'}[var]
-    v = datos[:3]                                        # V22 y V23: .txt.xz fuera del repo por tamaño (carpeta: PUENTE_V22, PUENTE_V23)
-    f = (Path(os.environ.get(f'PUENTE_{v}', f'/mnt/project-files/scrapper/datos-risa-{v}')) / f"{pos} - {datos.replace('_', ' ')}.txt.xz" if v in ('V22', 'V23')
+        datos = os.environ.get('PUENTE_VERSION', 'V28') + {'tensores': '_Tensores', 'pistón': '_Piston'}[var]
+    v = datos[:3]                                        # V22, V23 y V28: .txt.xz fuera del repo por tamaño (carpeta: PUENTE_V22, PUENTE_V23, PUENTE_V28)
+    f = (Path(os.environ.get(f'PUENTE_{v}', f'/mnt/project-files/scrapper/datos-risa-{v}')) / f"{pos} - {datos.replace('_', ' ')}.txt.xz" if v in ('V22', 'V23', 'V28')
          else DR / datos / f'Scrapper_V19_Integrado_{pos}_35.txt.xz')
     c = CACHE / f'{datos}_{pos}.pkl'
     if not c.exists():

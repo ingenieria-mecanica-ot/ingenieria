@@ -278,7 +278,7 @@ def chequeos(F, M, cs):
     # P4 tubo: pared a corte en la ranura (J4.2(b)) y sección neta a tracción (D2, t.D3.1 caso 5)
     q1 = campo(GRUPOS['W1'], F, M); q1m = np.linalg.norm(q1, axis=1).max()
     tdis = B.K_T * T_TUBO
-    cap = PHI['r'] * 0.6 * B.FU_TUBO * tdis
+    cap = B.corte(B.FY_TUBO, B.FU_TUBO) * tdis
     R['P4'] = dict(dcr=q1m / cap, dem=q1m, cap=cap)
     Nt = max(-Nax, 0.0)
     cap = PHI['r'] * B.FU_TUBO * AE_TUBO
@@ -289,7 +289,7 @@ def chequeos(F, M, cs):
         r = V.filete(qm, g['h'], cs, Fy_base=g['Fy'])
         R[wid] = dict(dcr=r['dcr'], dem=qm, cap=r['phiRn'], Uiso=r['Uiso'], tw=r['tw'], iso=r['iso'])
     # metal base de G1 junto a los filetes: dos filetes enfrentados, cada uno con media chapa (J4.2(b); Manual parte 9, ec. 9-3)
-    cap = PHI['r'] * 0.6 * B.FU_F24 * T_G1 / 2
+    cap = B.corte(B.FY_F24, B.FU_F24) * T_G1 / 2
     for wid in ('W1', 'W2'):
         R[wid + 'b'] = dict(dcr=R[wid]['dem'] / cap, dem=R[wid]['dem'], cap=cap)
     # ISO §6.3: deslizamiento y tracción adicional (control)

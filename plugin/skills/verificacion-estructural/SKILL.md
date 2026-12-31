@@ -1,13 +1,18 @@
 ---
-name: verificacion-uniones
-description: Dimensionar y verificar por norma, con cálculo analítico, uniones de estructura de acero, es decir abulonada, soldada, empalme, cartela, nudo, brida, rosca, pasador, placa base. Usar SIEMPRE antes de definir un bulón, un cordón o la chapa de una unión, antes de pasar una unión de RISA a SolidWorks, y antes de calcular, revisar u opinar sobre cómo trabaja una unión. Para barras, chapas y nervios sueltos, verificacion-piezas; para ejes, ruedas, rodamientos y motores, calculo-mecanismos.
+name: verificacion-estructural
+description: Dimensionar y verificar por norma, con cálculo analítico, todo lo que forma parte de una estructura de acero. Uniones (abulonada, soldada, empalme, cartela, nudo, brida, rosca, pasador, placa base), perfiles y barras, chapas, nervios, asientos y cargas puntuales sobre un ala, un alma o una pared. Incluye cómo leer la tensión en cada punto de una sección y el círculo de Mohr. Usar SIEMPRE antes de definir un bulón, un cordón, un espesor o un nervio de la estructura, antes de pasar una unión de RISA a SolidWorks, y antes de calcular, revisar u opinar sobre cómo trabaja. Para soportes, tapas, guardas y agregados, verificacion-piezas; para lo que gira o transmite par, calculo-mecanismos.
 ---
 
-# Verificación analítica de uniones
+# Verificación estructural
 
 Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`.
 
-**Tres skills de cálculo, una por tema:** `verificacion-uniones` (esta), `verificacion-piezas` (barra, chapa, nervio, carga puntual, lectura de tensiones) y `calculo-mecanismos` (rueda y riel, ejes, chavetas, ajustes, rodamientos, retenes, motorreductores). Un trabajo puede usar más de una: cada pieza va con la suya.
+**Tres skills de cálculo, una por tema:**
+- `verificacion-estructural` (esta): lo que está en el camino de carga de la estructura. Decide la norma de acero.
+- `verificacion-piezas`: soportes, tapas, guardas y agregados, sin función estructural clara.
+- `calculo-mecanismos`: lo que gira o transmite par.
+
+Un trabajo puede usar más de una: cada pieza va con la suya. **Si se calcula una unión**, se sigue esta página desde acá. **Si se calcula un perfil o una chapa suelta**, se lee «Piezas de la estructura», más abajo.
 
 Una unión se verifica mal por dos motivos: se identifican mal las piezas y el camino de la carga, o se aplica una fórmula que no corresponde al caso. Las cuentas casi nunca son el problema. Por eso **no se calcula nada hasta tener escrita la ficha de la unión** (pasos 1 a 4).
 
@@ -29,11 +34,22 @@ Qué hay que cumplir para pasar de etapa y cuándo se vuelve atrás: `reglas.md`
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
 
 ## Archivos de esta skill
-- `reglas.md`: flujo, factores, reglas vigentes, los casos de unión con lo que se dimensiona y se verifica, y lo que falta definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-verificacion/reglas.json`: no se edita a mano.
+- `reglas.md`: flujo, factores, reglas vigentes, los casos de unión y de pieza con lo que se dimensiona y se verifica, y la lectura de tensiones. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-verificacion/reglas.json`: no se edita a mano.
 - `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
 - `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
 - `ejemplo-empalme-bulones.md`: un empalme abulonado con cubrejuntas resuelto: una vía por fuerza, grupo de bulones con excentricidad, agujero en la pieza más delgada, mínimos de un empalme a tope y comparación con IDEA StatiCa. **Se lee antes de la primera unión abulonada de una tarea.**
 - `fatiga.md`: procedimiento de fatiga (qué es un ciclo y cuántos hay, tensión nominal, clasificación del detalle por figura). Se lee solo cuando la resistencia de la unión está terminada.
+
+## Piezas de la estructura: perfiles, chapas, nervios y asientos
+1. **Cuerpo libre.** Se separa la pieza y se dibujan todas las fuerzas de afuera, con su origen. La suma de fuerzas y de momentos da cero. Si la fuerza llega por una unión, es la de su reparto, igual y opuesta.
+2. **Secciones críticas.** Se corta donde el esfuerzo es máximo y donde la sección cambia. En la cara cortada se ponen N, V, M y T.
+3. **Modos de falla.** Todos los de la norma para esa pieza: fluencia, rotura, pandeo, corte, flexión fuera del plano, aplastamiento. El que no aplica se escribe con su motivo.
+4. **Forma.** Nervios y cartelas siguen las reglas CAR de `solidworks-estructural/skills/relevar-estructura/reglas.md`, antes de calcular: cara recta sobre cada apoyo, salida a 90° en los dos extremos (nunca en punta), cara en ángulo que une las salidas y chaflán de 10×10 en el rincón.
+5. **Medida.** Se despeja y se elige la comercial. Diseño nuevo, hasta uso 0.80; pieza que ya existe, hasta 1.00.
+6. **Fatiga**, después de cerrar la resistencia, con `fatiga.md`.
+
+- **Los perfiles los cierra RISA-3D**, hasta uso 0.80 y con el 0.93 del espesor de los tubos. Acá se verifican la punta de la barra y la fatiga.
+- **A resistencia no se suman tensiones elásticas** en las esquinas de una chapa: se usa la interacción plástica. La suma es para fatiga y para entender la sección.
 
 ## Forma de pensar
 1. **La unión se elige, no se adivina.** Todo reparto en equilibrio cuyas piezas verifican es seguro (teorema del límite inferior). Entre los repartos admisibles, el que da más capacidad es el más cercano al real. Por eso un reparto que «no da» obliga a revisar el reparto antes de concluir que la unión falla.

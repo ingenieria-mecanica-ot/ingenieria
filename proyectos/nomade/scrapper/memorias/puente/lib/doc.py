@@ -4,16 +4,18 @@ Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'
       d.portada(filas, normas, origen_cargas, origen_geom, script, supuestos)
       d.add(texto); d.compilar(carpeta, nombre)
 """
-import os, re, shutil, subprocess
+import os, re, shutil, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[6]
 PLANTILLA = REPO / 'plantillas' / 'plantilla_memoria.tex'
+sys.path.insert(0, str(REPO / 'plugin/skills/memoria-calculo'))
+import control_memoria, esquemas
 
 
 def fm(x, d=1):
-    """Número con coma decimal y espacio fino de miles (para LaTeX)."""
-    s = f"{x:,.{d}f}".replace(',', '\u2009').replace('.', '{,}')
+    """Número con punto decimal y espacio fino de miles (para LaTeX)."""
+    s = f"{x:,.{d}f}".replace(',', '\u2009')
     return s.replace('\u2009', '\\,')
 
 
@@ -33,7 +35,7 @@ def al(*lineas):
 
 def paso(tit, eq, ref='', exp='', fig=None):
     if fig:
-        return f"\\pasofig{{{tit}}}{{{exp}}}{{{eq}}}{{{ref}}}{{{fig}}}\n"
+        return f"\\pasoesq{{{tit}}}{{{exp}}}{{{eq}}}{{{ref}}}{{{fig}}}\n"
     return f"\\paso{{{tit}}}{{{exp}}}{{{eq}}}{{{ref}}}\n"
 
 
@@ -48,6 +50,7 @@ def estado(u):
 
 def tabla(cab, filas, spec, caption=None, label=None, size='small'):
     """Tabla booktabs; las filas ya vienen con & y sin \\\\ final. Más de 26 filas: longtable, que se parte entre páginas."""
+    if 'raggedright' not in spec: spec = spec.replace('p{', r'>{\raggedright\arraybackslash}p{')
     if len(filas) > 26:
         cab = cab + r'\\\midrule'
         t = [rf"{{\{size}\begin{{longtable}}{{{spec}}}"]
@@ -73,16 +76,23 @@ def _genero(s):
     return s
 
 
+def punto(t):
+    """Coma decimal a punto en el texto y en los rótulos; las coordenadas de los dibujos no se tocan."""
+    t = t.replace('{,}', '.'); n = lambda s: re.sub(r'(?<![\d.,])(\d+),(\d+)(?![\d.,])', r'\1.\2', s)
+    P = re.split(r'(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})', t, flags=re.S)
+    return ''.join(re.sub(r'(node(?:\[[^]]*\])?(?: at \([^)]*\))? *\{)([^{}]*)\}', lambda m: m[1] + n(m[2]) + '}', p) if i % 2 else n(p) for i, p in enumerate(P))
+
+
 class Doc:
     def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
         txt = PLANTILLA.read_text(encoding='utf-8')
         pre, resto = txt.split(r'\begin{document}', 1)
-        self.mac = resto.split(r'\begin{titlepage}', 1)[0]     # macros del formato C (después de begin{document})
+        self.mac = resto.split(r'\begin{titlepage}', 1)[0] + esquemas.MACRO     # macros del formato C (después de begin{document})
         for k, v in dict(titulo=titulo, subtitulo=subtitulo, titulo_corto=corto, rev=rev, fecha=fecha).items():
             pre = pre.replace(rf'\VAR{{{k}}}', v)
         self.pre = pre
         self.tx = []
-        self.port = ''
+        self.port, self.contenido = '', 'union, fatiga'
 
     def portada(self, filas, normas, cargas, geom, script, supuestos):
         """filas: [(verificación, dcr, gobierna?)]; supuestos: texto (vacío si no hay)."""
@@ -123,7 +133,7 @@ Revisión & \Rev{} --- \FechaRev\\
 
     def compilar(self, carpeta, nombre):
         import memfatiga
-        return compilar_tex(_genero(memfatiga.insertar(self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n', nombre)), carpeta, nombre)
+        return compilar_tex(f'%% contenido: {self.contenido}\n' + punto(_genero(memfatiga.insertar(self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n', nombre))), carpeta, nombre)
 
 
 def compilar_tex(doc, carpeta, nombre):
@@ -140,6 +150,12 @@ def compilar_tex(doc, carpeta, nombre):
         rc = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{nombre}.tex'],
                             cwd=carpeta, env=env, stdout=subprocess.PIPE, text=True, errors='ignore')
     err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
+    if not err:
+        mal, avi = control_memoria.control_archivo(carpeta / f'{nombre}.tex'); print(f'{nombre}: ' + (f'NO CUMPLE la forma ({len(mal)})' if mal else 'cumple la forma'), *mal[:12], *avi[:3], sep='\n   ')
+    pisa = [x for x in esquemas.AVISOS if x[2] == 'pisa']; sobre, lam = esquemas.control_imagen() if esquemas.FIGS else ([], None)
+    print(f'   esquemas: {len(esquemas.FIGS)} dibujos; rótulos sobre líneas: {sobre or "ninguno"}; rótulos encimados: {pisa or "ninguno"}; lámina: {lam}/ctl_b.pdf')
+    if pisa or sobre: err = err + [f'esquemas con rótulos superpuestos: {len(pisa) + len(sobre)}']
+    esquemas.FIGS.clear(); esquemas.AVISOS.clear()
     for ext in ('aux', 'log', 'out', 'toc'):
         (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
     return rc.returncode, err

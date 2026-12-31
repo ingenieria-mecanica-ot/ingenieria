@@ -17,11 +17,11 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V27** (29 dic, D-156): V26 con el carro igual a la V18 (travesaño, 50×50 de 4.75 mm, G5 y G6 articuladas de costado). El puente no cambia: usos dentro de ±0.02. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v27/RESULTADOS.md` |
+| Puente completo | **V28 Pistón** (29 dic, D-CR46): V27 con la testera propia del carro. Las 20 memorias del puente están emitidas con esta corrida | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v28/RESULTADOS.md` |
 | Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V26** (D-TR70). Con V27 la reacción máxima en rueda pasa de 149.2 a 149.3 kN | V26 en `RISA\_Archivo\V26` |
-| Carro del redler solo | **V18 Articulada**, variante pistones (29 dic, D-156); la rígida es control. La variante con tensores quedó descartada por ahora (D-CR35); su última corrida propia es la V16. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
+| Carro del redler solo | **V20 Articulada**, variante pistones (29 dic, D-CR46). La variante con tensores quedó descartada (D-CR35). Las memorias ya salen con V20 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
-   Pendiente: reemitir las memorias del puente con V27 y las del carro con V18. Largueros del carro (M490): 0.85 con pistones.
+   Pendiente: reemitir las memorias del carro con V20. Largueros del carro (M490): 0.85 con pistones.
    Uniones de las diagonales del carro con momentos, RISA V18: `memorias/carro/DIAGONALES-CON-MOMENTO.md`. G6 de 9.53 mm da 0.84 articulada de costado (S-CR43, aceptado) y con tapa en la punta delantera de los dos largueros. G15 da 0.94, o 0.47 con tapa. Pivote, travesaño y placas nuevas: hilo del carro, PR 72.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
@@ -31,11 +31,11 @@
 
 ## 1. Puente: barras, nudos y uniones
 
-- **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V23, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
+- **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V28, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
 - **Gobierna:** fatiga de la chapa G1 del nudo NS-10 (junto a la unión central), 0,97. Le siguen la G5 de NS-7, 0,88, y la G5 de NS-1, 0,82.
-- **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12,7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`.
+- **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12.7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`. Forma corregida el 29 dic (D-158); controlada contra el cálculo y CAR-14 en el STEP de la copia local (`cad-chaflan-10x10/`, rama yvcnnf) y pasada a G: el 29 dic. Abierto: llave de los M20 de la BLT (S-UA5-06).
 - **Falta:**
-  1. Chapa G1 (D-134): con la cruz de obra (50×50) la memoria da 0.17 a fatiga con RISA V26 (D-154); el 0.97 anterior venía de V23. FEA hechos con V26, criterio de lectura aprobado: `simulacion/ns2-inferior/RESULTADOS.md` y `simulacion/ns10-superior/RESULTADOS.md`. Los dos nudos verifican a resistencia (mayor uso 0.62 y 0.54). **Abierto a fatiga:** en NS-10 superior la chapa de la cruz horizontal da 0.74 en la memoria y 1.03 en el control ISO; la flexión de las paredes no está verificada. La memoria de NS-2 no verifica el corte en la base de la columna (uso 0.57 en la pared: verifica); revisar lo mismo en los demás nudos con diagonales a los dos lados. Qué uniones van a FEA: D-152 y `simulacion/UNIONES-FEA.md`.
+  1. Chapa G1 (D-134): con la cruz de obra (50×50) la memoria da 0.17 a fatiga con RISA V28. FEA hechos con V26, criterio de lectura aprobado: `simulacion/ns2-inferior/RESULTADOS.md` y `simulacion/ns10-superior/RESULTADOS.md`. Los dos nudos verifican a resistencia (mayor uso 0.62 y 0.54). **Abierto a fatiga:** en NS-10 superior la chapa de la cruz horizontal da 0.74 en la memoria y 1.03 en el control ISO; la flexión de las paredes no está verificada. La memoria de NS-2 no verifica el corte en la base de la columna (uso 0.57 en la pared: verifica); revisar lo mismo en los demás nudos con diagonales a los dos lados. Qué uniones van a FEA: D-152 y `simulacion/UNIONES-FEA.md`.
   2. Pasar los nervios BLT-G3 al CAD. Si cambian sus medidas, se recalcula UA-5.
   3. Confirmar los 44 kN de diseño de las llaves de la unión central (I-UA-LLAVES).
 - **Control con IDEA StatiCa (28 dic):** los modelos del 25 dic tenían el cateto cargado como garganta y no valen en soldadura. Rehechos con cordones según D-146: 14 del puente con V24, todos verifican; 22 del carro con V15, 21 verifican (falta el pivote del redler, D-CR19 sin pasar al CAD). **En curso:** el puente con V26; el carro con V16 está pendiente. Tablas: `idea/RESULTADOS-modelos.md`; cordones para los planos: `idea/CORDONES-PUENTE.md`. Faltan los 20 apoyos deslizantes de la cinta, sin detalle definido (D-UC2).
@@ -78,17 +78,18 @@
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
 - **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos se rehicieron el 28 dic. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
-- **Cálculo** (RISA V15, solo Pistones): 21 memorias en `memorias/carro/salida/` (nudos NC, bridas UC y barras).
-- **No apto para fabricar. Con las piezas del CAD no verifican:**
+- **Cálculo (RISA V20 Articulada, 30 dic):** 21 memorias Rev. 1 en `memorias/carro/salida/` (17 nudos NC, 3 bridas UC a la testera y barras), revisadas y copiadas a G:. Todo verifica por AISC 360-22; máximos: 0.83 a resistencia (cartela G3, NC-17) y 0.96 a fatiga (cartela G16, UC-03). El pivote, el travesaño y el agarre del cilindro van en las memorias AR-1, AR-3 y AR-2 (`memorias/carro/agarres/`).
+- **Condición:** la cara del tubo de NC-14 verifica (0.69) solo con las tapas soldadas en los extremos de M14 y M16; sin ellas da 1.38 (S-CR74). Las tapas están en el STEP del 30 dic (TA4, TA6 y TA7); falta indicar su soldadura en el plano.
+- **Propuestas al final de las memorias, a decidir (control ISO 5049-1 mayor que 1):**
 
-| Pieza | Uso hoy | Propuesta recomendada | Uso |
-|---|---|---|---|
-| Pivote del redler: placas EN2 y EN1 (NC-14) | 5,43 y 2,79 | EN1 y EN2 de 25,4 mm F-36 y pasador Ø50 soldado a EN2 (D-CR19) | 0,96 |
-| Cartela G6, fatiga (NC-12) | 1,01 | Espesor 9,53 mm (D-CR20) | 0,46 |
+| Pieza | AISC, resistencia y fatiga | Control ISO | Propuesta | Memoria |
+|---|---|---|---|---|
+| Cartelas G7, G3 y G9 | Hasta 0.83 y 0.42 | 1.34, 1.20 y 1.10 | 9.53 mm | NC-01, NC-13, NC-17 |
+| Cartela G16, pie de la diagonal | 0.78 y 0.96 | 1.24 | 12.7 mm | UC-03 |
 
 - **Falta:**
   1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
-  2. Definir el material del pasador Ø50 (S-CR24) y el diámetro del pasador del pistón (S-CR25).
+  2. Indicar en el plano la soldadura en todo el borde de las tapas de M14, M16, M125 y M127 (S-CR74), y definir el pasador del pistón (S-CR25).
   3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora.
   4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
   5. Planos del canasto del contrapeso y memoria de la testera del carro.

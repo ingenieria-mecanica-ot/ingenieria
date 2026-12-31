@@ -78,7 +78,7 @@ OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-10 abajo 
 DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano, solapes y ángulos medidos sobre el sólido, con origen en el punto de trabajo (cruce de los ejes de las barras en el CAD). Los cuatro nudos son iguales salvo simetría.
 
 \begin{itemize}[nosep]
-\item \textbf{Cruz vertical:} en el CAD es un tubo 50$\times$50 (piezas CVCUP y CVL-UP); en el modelo estructural, 80$\times$80. La chapa y sus filetes se verifican con el tubo del CAD y los esfuerzos del modelo tal cual. \hfill\textit{Interpretación I-J1}
+\item \textbf{Cruz vertical:} tubo 50$\times$50$\times$4.75 en el CAD y en el modelo estructural. \hfill\textit{Decisión interna D-142}
 \item \textbf{Extremo del cordón:} cada mitad del cordón termina en la unión central, en el borde de la columna; por dentro lo cruzan las chapas HI de la junta, que no son tapa. La columna y la transversal quedan en el extremo ($l_{end} = 0$) y G9 y G5 a 80~mm. Por debajo de la distancia mínima de la ec.~K1-7 la resistencia de la pared se reduce al 50\,\%. \hfill\textit{AISC 360-22 K1.4; Interpretación I-J2}
 \end{itemize}
 """
@@ -87,22 +87,21 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 
 \begin{itemize}[nosep]
 \item \textbf{Barras de alma} (diagonal, cruces): axil y corte del extremo; sin momentos ni torsión de extremo. \hfill\textit{Decisión interna D-107}
-\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-106}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-107}
 \item \textbf{Columna y transversal:} todos sus esfuerzos de extremo, trasladados a la cara del cordón.
-\item \textbf{Barras del modelo:} los roles se asignan por dirección; en $x = +63$ el modelo rotula la transversal y una cruz vertical con grupos de otras barras.
+\item \textbf{Barras del modelo:} los roles se asignan por dirección, no por el nombre del grupo.
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el cordón con la tensión normal en el eje de cada cara en las estaciones del modelo vecinas al nudo, a los dos lados (hacia la unión central y hacia el tramo).
 \end{itemize}
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
-                     'S-PN2 (una posición corrida con 40~kN), I-J1 (cruz vertical 50 en el CAD y 80 en el modelo), I-J2 (extremo del cordón no reforzado), S-J3 (filetes de G9 junto a la junta).')
+                     'S-PN2 (una posición corrida con 40~kN), I-J2 (extremo del cordón no reforzado), S-J3 (filetes de G9 junto a la junta).')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
-    r'I-J1 & Cruz vertical del pórtico central & tubo 50$\times$50 (CAD) con esfuerzos del modelo (80$\times$80) & CAD y modelo estructural difieren & a definir',
     r'I-J2 & Extremo del cordón en la unión central & no reforzado: 50\,\% (K1.4) & Las chapas HI no son tapa & a definir',
     r'S-J3 & Filetes de G9 contra la columna y el cordón & 6~mm en todo el largo & Las chapas HI de la junta quedan a 4,2~mm de cada cara de G9 & a verificar',
 ]
@@ -111,7 +110,6 @@ PROPUESTA = r"""
 \section{Pendientes}\label{sec:pend}
 \begin{enumerate}[nosep]
 \item \textbf{Fatiga del cordón junto a la unión central: no verifica.} El metal base del cordón en el pie de la columna y de la transversal (t.18 n.º 442, K4) supera la tensión admisible de la clase C en el tramo del modelo entre el nudo y la unión central, con y sin la posición corrida con 40~kN (tabla de fatiga). Se requiere una decisión sobre el detalle de esa soldadura antes de emitir el nudo. \hfill\textit{Decisión pendiente}
-\item \textbf{Cruz vertical del pórtico central:} el modelo estructural la representa como 80$\times$80 y el CAD como 50$\times$50; se requiere definir cuál es la real y, si es 50$\times$50, una corrida del modelo con esa sección. \hfill\textit{Interpretación I-J1}
 \item \textbf{Filetes de G9:} las chapas HI de la junta quedan a 4,2~mm de cada cara de G9, menos que el cateto de 6~mm; se requiere confirmar en el taller la soldadura real de G9 contra el cordón y la columna. \hfill\textit{Supuesto S-J3}
 \end{enumerate}
 """

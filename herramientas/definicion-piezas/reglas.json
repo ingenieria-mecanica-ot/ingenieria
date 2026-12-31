@@ -1,0 +1,481 @@
+{
+ "titulo": "Piezas generales: forma de trabajo",
+ "skill": "verificacion-piezas",
+ "fecha": "29 dic 2026",
+ "que": "Soportes, tapas, guardas, separadores y agregados: qué cuenta lleva cada uno, con qué carga, y cuándo alcanza con dejar escrito que no hace falta.",
+ "idea": "Primero se decide si la pieza entra acá. Después se busca su carga real. La cuenta es corta.",
+ "celdas": [
+  [
+   "Se calcula con",
+   "Shigley el cuerpo de la pieza. La fijación, con la skill verificacion-estructural.",
+   "ok"
+  ],
+  [
+   "Falta definir",
+   "%%NPT%% puntos, con propuesta. Se contestan abajo.",
+   "warn"
+  ],
+  [
+   "Dónde viven",
+   "En la skill verificacion-piezas del plugin ingenieria. La estructura y los mecanismos tienen las suyas.",
+   "ok"
+  ]
+ ],
+ "definir": [
+  [
+   "P01",
+   "Qué entra acá",
+   "¿Dónde está el límite con la estructura?",
+   "Un soporte también lleva carga, y casi todo lo que cuelga en altura puede lastimar al caer. Hace falta una pregunta simple.",
+   "Decide el camino de carga. Si al sacar la pieza la estructura y la máquina siguen trabajando, va acá. Si al caer puede lastimar a alguien, queda acá pero siempre lleva cuenta.",
+   [
+    "Todo lo que lleve carga va a estructural; acá, solo lo que no lleva"
+   ]
+  ],
+  [
+   "P02",
+   "La cuenta",
+   "¿Con qué se calcula el cuerpo y qué reserva se pide?",
+   "Shigley compara la tensión de von Mises con la fluencia. No fija un factor único: lo elige quien diseña.",
+   "Shigley en el cuerpo, con la carga real: reserva 1.5 a fluencia y 2.0 a fatiga, sin sumarle el tope de 0.80. En la fijación, la carga por 1.50 y uso hasta 0.80, igual que la estructura.",
+   [
+    "2.0 a fluencia y a fatiga en el cuerpo",
+    "AISC 360-22 en todo, como la estructura"
+   ]
+  ],
+  [
+   "P03",
+   "La cuenta",
+   "¿Cuándo no hace falta una cuenta?",
+   "Calcular la chapita de un cartel no aporta. Dejarlo a criterio de cada uno tampoco.",
+   "Sin cuenta si cumple las cuatro: solo lleva su propio peso, pesa 5 kg o menos, no le pegan viento ni vibración, y al caer no puede lastimar a nadie. La barra donde se fija se controla igual. Los 5 kg son criterio propio.",
+   [
+    "Todas llevan cuenta",
+    "El límite es 10 kg"
+   ]
+  ],
+  [
+   "P04",
+   "La carga",
+   "¿Qué carga mínima lleva una pieza sin carga definida?",
+   "La ISO 5049-1, 3.1.8, da 3 kN concentrados para escaleras, plataformas y pasarelas, y 0.3 kN horizontales para sus barandas y protecciones. De soportes y guardas de máquina no dice nada.",
+   "3 kN donde alguien puede pisar. 0.3 kN horizontales donde puede apoyarse. 1 kN hacia abajo donde puede colgarse, unos 100 kg. Llevarlo a soportes y guardas, y el 1 kN, son criterio propio.",
+   [
+    "3 kN también donde puede colgarse",
+    "Sin mínimo: solo la carga real"
+   ]
+  ],
+  [
+   "P05",
+   "La carga",
+   "¿Cómo se cubre el movimiento?",
+   "Una pieza montada en el carro o en el puente recibe arranques, frenadas y vibración.",
+   "Si va montada en algo que se mueve: el peso por 2 hacia abajo y, aparte, una carga horizontal igual al peso en la dirección más débil. Es criterio propio y no reemplaza la cuenta de fatiga si vibra. Si pasa el uso 0.50, se busca la aceleración real.",
+   [
+    "Peso por 1.5 y horizontal de la mitad del peso",
+    "Siempre con la aceleración real"
+   ]
+  ],
+  [
+   "P06",
+   "La medida",
+   "¿Qué espesor mínimo se usa?",
+   "La cuenta suele dar chapas muy finas, que se deforman al soldar y se perforan con el óxido y la arena.",
+   "4.75 mm (3/16″) en soportes y 3.2 mm (1/8″) en tapas y guardas. Es criterio propio.",
+   [
+    "6.35 mm (1/4″) en soportes y 3.2 mm en tapas",
+    "Sin mínimo: lo que dé la cuenta"
+   ]
+  ],
+  [
+   "P07",
+   "La medida",
+   "¿Qué flecha se acepta?",
+   "Un soporte puede resistir y doblarse tanto que el sensor mida mal o la guarda roce.",
+   "La que pide su función: luz libre con lo que se mueve, o tolerancia del aparato. Sin función que la limite, L/100 en voladizos y L/200 entre apoyos, como criterio propio.",
+   [
+    "L/200 en todos",
+    "Solo se informa"
+   ]
+  ],
+  [
+   "P08",
+   "La memoria",
+   "¿Cómo se documentan?",
+   "La regla es una memoria por pieza. Con decenas de soportes chicos salen decenas de PDF.",
+   "Una memoria «Accesorios» por conjunto (puente, carro), con una hoja por pieza y una tabla con todas, también las que no llevan cuenta.",
+   [
+    "Una memoria por pieza"
+   ]
+  ]
+ ],
+ "pasos": [
+  [
+   "¿Entra acá?",
+   "Se mira qué pasa si la pieza se rompe. Si está en el camino de carga, va con verificacion-estructural. Si gira o transmite par, con calculo-mecanismos.",
+   "Está escrito qué hace la pieza y qué pasa si falla"
+  ],
+  [
+   "Carga real",
+   "Peso propio y de lo que sostiene, del CAD o del catálogo. Se suman viento, material apoyado o una persona, si pueden aparecer.",
+   "Cada carga tiene su origen"
+  ],
+  [
+   "Cuerpo libre",
+   "Se dibuja la pieza sola, con la carga donde actúa y las reacciones en su fijación.",
+   "La suma de fuerzas y de momentos da cero"
+  ],
+  [
+   "Sección crítica",
+   "Casi siempre está en la fijación o en un pliegue. Se corta ahí y se buscan N, V, M y T.",
+   "El corte y sus esfuerzos están dibujados"
+  ],
+  [
+   "Medida",
+   "Se despeja el espesor y se elige una chapa o un perfil que ya se use en el proyecto.",
+   "Cumple a tensión y a flecha"
+  ],
+  [
+   "Fijación",
+   "Bulones o cordones, y la chapa o el tubo que los recibe. Se controla también qué le hace a la estructura.",
+   "La cadena termina en la pieza que recibe la fuerza"
+  ],
+  [
+   "Registro",
+   "Una fila en la tabla de accesorios. Si no hizo falta una cuenta, va el motivo.",
+   "Ninguna pieza del CAD queda sin fila"
+  ]
+ ],
+ "quien": [
+  [
+   "Cuerpo de la pieza",
+   "Shigley, 5-5: von Mises contra la fluencia",
+   "—",
+   "Es una pieza chica, no una barra de la estructura"
+  ],
+  [
+   "Momento y flecha",
+   "Shigley, tabla A-9",
+   "—",
+   "Un voladizo o una viga simple cubren casi todos los casos"
+  ],
+  [
+   "Carga que se repite",
+   "Shigley, cap. 6",
+   "—",
+   "Solo si la carga cambia muchas veces: vibración, golpes, abrir y cerrar"
+  ],
+  [
+   "Bulones y cordones",
+   "Skill verificacion-estructural",
+   "—",
+   "La fijación es la misma aunque la pieza sea chica"
+  ],
+  [
+   "Barra que la recibe",
+   "Skill verificacion-estructural, a resistencia y a fatiga",
+   "—",
+   "Soldar o agujerear una barra le cambia la fatiga"
+  ],
+  [
+   "Persona que pisa o se apoya",
+   "ISO 5049-1, 3.1.8",
+   "—",
+   "Es la única carga de personas que da la norma del equipo"
+  ]
+ ],
+ "casos": [
+  {
+   "id": "mensula",
+   "g": "Pieza",
+   "t": "Soporte en voladizo",
+   "e": "ok",
+   "rec": "Una chapa o un perfil sale de la estructura y sostiene algo en la punta: un sensor, un motorcito, un caño, una bandeja de cables.",
+   "rep": "El peso baja en la punta. En la fijación aparecen la misma fuerza hacia arriba y un momento igual a la fuerza por el largo. El peso propio de la chapa se suma, repartido.",
+   "dim": "El espesor sale del momento en la raíz. Si queda grande, conviene un nervio o un pliegue antes que más espesor.",
+   "c": [
+    [
+     1,
+     "Raíz",
+     "Flexión y corte",
+     "Donde sale de la fijación",
+     "Shigley, tabla A-9, caso 1, y ec. 5-19"
+    ],
+    [
+     2,
+     "Punta",
+     "Flecha",
+     "Donde está lo que sostiene",
+     "Shigley, tabla A-9, caso 1"
+    ],
+    [
+     3,
+     "Fijación",
+     "Bulones con tracción por el momento",
+     "Los de arriba son los más cargados",
+     "Skill verificacion-estructural"
+    ],
+    [
+     4,
+     "Barra que recibe",
+     "Flexión local de la pared o del ala",
+     "Detrás de los bulones o cordones",
+     "Skill verificacion-estructural"
+    ]
+   ],
+   "fat": "Solo si vibra o recibe golpes. Lo que siempre se mira es la fatiga de la barra donde se suelda.",
+   "ej": "Soporte de un sensor o de una caja de conexión sobre el puente.",
+   "ojo": "El peso no está sobre la chapa, está en el centro de lo que sostiene: ese largo entra en el momento. Si además queda corrido hacia un costado, tuerce la chapa, que a torsión es muy floja."
+  },
+  {
+   "id": "tapa",
+   "g": "Pieza",
+   "t": "Tapa o guarda",
+   "e": "ok",
+   "rec": "Chapa fina apoyada o abulonada en su contorno. Cierra un hueco o evita que alguien toque algo que se mueve.",
+   "rep": "La carga entra perpendicular a la chapa y va a los dos bordes más cercanos.",
+   "dim": "Se toma una franja entre los dos bordes más cercanos y se la calcula como viga simple. Si no da, se agrega un pliegue o un apoyo en el medio.",
+   "c": [
+    [
+     1,
+     "Centro de la franja",
+     "Flexión",
+     "A mitad de la luz corta",
+     "Shigley, tabla A-9, casos 5 y 7, y ec. 5-19"
+    ],
+    [
+     2,
+     "Centro de la franja",
+     "Flecha",
+     "Contra lo que se mueve detrás",
+     "Shigley, tabla A-9, casos 5 y 7"
+    ],
+    [
+     3,
+     "Bulones del borde",
+     "Tracción o corte",
+     "Según hacia dónde empuje la carga",
+     "Skill verificacion-estructural"
+    ]
+   ],
+   "fat": "No, salvo que vibre con el equipo.",
+   "ej": "Guarda de la transmisión del carro o tapa de inspección.",
+   "ojo": "La franja deja afuera la ayuda de los otros dos bordes, así que queda del lado seguro. Con una carga puntual, el ancho de la franja es solo el de la zona donde apoya."
+  },
+  {
+   "id": "separador",
+   "g": "Pieza",
+   "t": "Separador, buje o taco",
+   "e": "ok",
+   "rec": "Pieza corta entre otras dos, que mantiene una distancia. Trabaja apretada.",
+   "rep": "La fuerza la cruza de una cara a la otra. Si la atraviesa un bulón apretado, recibe todo su apriete, y la carga de compresión se suma.",
+   "dim": "El área sale de la compresión. El diámetro de afuera, de no marcar la pieza más blanda.",
+   "c": [
+    [
+     1,
+     "Cuerpo",
+     "Compresión, y pandeo si es largo o de pared fina",
+     "En la sección más chica",
+     "Shigley, ec. 5-19 y 4-12, ec. 4-43"
+    ],
+    [
+     2,
+     "Caras de apoyo",
+     "Aplastamiento",
+     "Contra la pieza más blanda",
+     "Skill verificacion-estructural"
+    ],
+    [
+     3,
+     "Bulón",
+     "Flexión, si el separador es largo y queda flojo",
+     "En las caras de las piezas unidas",
+     "Skill verificacion-estructural"
+    ]
+   ],
+   "fat": "No, si el bulón queda apretado.",
+   "ej": "Buje entre dos chapas o taco de nivelación.",
+   "ojo": "Con bulón pretensado, la carga es el pretensado más lo que comprime desde afuera. No es solo el peso de lo que sostiene."
+  },
+  {
+   "id": "agregado",
+   "g": "Pieza",
+   "t": "Agregado sin carga",
+   "e": "ok",
+   "rec": "Cartel, clip, tope de cable, chapita de identificación. Solo lleva su peso.",
+   "rep": "Su peso va a la fijación. No recibe nada más.",
+   "dim": "Se usa la chapa mínima y la fijación más chica del proyecto. No se inventa una cuenta.",
+   "c": [
+    [
+     1,
+     "Pieza",
+     "Nada que calcular",
+     "Se escribe el motivo",
+     "Punto P03, por definir"
+    ],
+    [
+     2,
+     "Barra que la recibe",
+     "Fatiga por el cordón o el agujero",
+     "Donde se fija",
+     "AISC 360-22, tabla A-3.1, secciones 7 y 1.5"
+    ]
+   ],
+   "fat": "De la pieza, no. De la barra, sí: un cordón chico alcanza para que nazca una grieta.",
+   "ej": "Clip de cable sobre un larguero.",
+   "ojo": "Es la pieza que menos se mira y puede ser la que arruine una barra. Primero abrazadera, después bulón, y soldada solo donde la barra tenga reserva a fatiga."
+  }
+ ],
+ "temas": [
+  {
+   "id": "GEN",
+   "t": "Qué entra y con qué carga",
+   "r": [
+    [
+     "fede",
+     "Acá van los soportes, tapas, guardas y agregados que no tienen una función estructural clara.",
+     "Lo estructural va todo junto en otra skill, con los perfiles y las uniones.",
+     "Fede, 29 dic"
+    ],
+    [
+     "norma",
+     "El peso sale del CAD o del catálogo de lo que se sostiene. Lo que falta se pide.",
+     "Son piezas chicas y el error más común es olvidarse de algo que cuelga.",
+     "Normas de trabajo, 4.2 y 4.5"
+    ],
+    [
+     "norma",
+     "Escaleras, plataformas y pasarelas: 3 kN concentrados en la peor posición. Sus barandas y protecciones: 0.3 kN horizontales.",
+     "Es la carga de personas de la norma del equipo. No habla de guardas de máquina.",
+     "ISO 5049-1:1994, 3.1.8"
+    ]
+   ]
+  },
+  {
+   "id": "CAL",
+   "t": "La cuenta",
+   "r": [
+    [
+     "norma",
+     "En acero dúctil se compara la tensión de von Mises con la fluencia.",
+     "Reúne tensión normal y corte en un solo número, y es el criterio preferido para materiales dúctiles.",
+     "Shigley, 5-5, 5-11 y ec. 5-15 y 5-19"
+    ],
+    [
+     "norma",
+     "Con carga quieta y acero dúctil no se aplica el factor por agujeros o radios.",
+     "El pico fluye en un punto y la carga se reparte. Con carga repetida o material frágil sí se aplica.",
+     "Shigley, 5-2"
+    ],
+    [
+     "norma",
+     "Un material frágil no va con von Mises. Se calcula con la teoría de Mohr modificada y con el factor por agujeros, salvo la fundición gris.",
+     "No fluye: se rompe de golpe. La fundición gris ya trae grietas de grafito adentro, y su resistencia medida las incluye.",
+     "Shigley, 5-2 y 5-9 a 5-11"
+    ],
+    [
+     "norma",
+     "Si la carga se repite muchas veces, se verifica a fatiga.",
+     "Una vibración chica rompe con el tiempo lo que aguanta quieto.",
+     "Shigley, cap. 6"
+    ]
+   ]
+  },
+  {
+   "id": "FIJ",
+   "t": "La fijación y lo que le hace a la estructura",
+   "r": [
+    [
+     "norma",
+     "Todo lo que se suelda a una barra de la estructura le crea un detalle de fatiga, aunque no lleve carga.",
+     "La categoría depende del largo a del agregado, medido en la dirección de la tensión, y de su espesor b. Menos de 50 mm es C. De 50 a 100, D si a no pasa de 12b y E si pasa. Más de 100, E o E′. Conviene quedarse por debajo de 50 mm.",
+     "AISC 360-22, apéndice 3, tabla A-3.1, caso 7.1"
+    ],
+    [
+     "norma",
+     "Un agujero en una barra también es un detalle de fatiga, en la sección neta: C con bulón pretensado, D si queda abierto.",
+     "No es gratis cambiar un cordón por un bulón. El bulón sin pretensar no figura en ese caso: se toma D y se declara como interpretación.",
+     "AISC 360-22, apéndice 3, tabla A-3.1, caso 1.5"
+    ],
+    [
+     "norma",
+     "Bulones y cordones se verifican en todos sus modos, hasta la pieza que recibe la fuerza.",
+     "La fijación suele ser más débil que el soporte.",
+     "Normas de trabajo, 6.6"
+    ],
+    [
+     "norma",
+     "La carga de un accesorio no pasó por RISA. El factor de carga se aplica en la cuenta de la fijación, una sola vez.",
+     "Sin eso, la carga real se compararía con una resistencia pensada para carga mayorada.",
+     "Normas de trabajo, 6.9"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  [
+   "Tensión de von Mises con flexión y corte",
+   "\\sigma'=\\sqrt{\\sigma^2+3\\tau^2}\\le\\dfrac{S_y}{n}",
+   "Shigley, ec. 5-15 con una sola tensión normal, y ec. 5-19. \\(S_y\\): fluencia. \\(n\\): reserva."
+  ],
+  [
+   "Voladizo con carga en la punta",
+   "M=F\\,l\\qquad \\delta=\\dfrac{F\\,l^3}{3\\,E\\,I}",
+   "Shigley, tabla A-9, caso 1. \\(l\\): de la fijación al centro de la carga."
+  ],
+  [
+   "Franja apoyada, carga en el centro",
+   "M=\\dfrac{F\\,l}{4}\\qquad \\delta=\\dfrac{F\\,l^3}{48\\,E\\,I}",
+   "Shigley, tabla A-9, caso 5. \\(l\\): luz corta de la tapa."
+  ],
+  [
+   "Franja apoyada, carga repartida",
+   "M=\\dfrac{w\\,l^2}{8}\\qquad \\delta=\\dfrac{5\\,w\\,l^4}{384\\,E\\,I}",
+   "Shigley, tabla A-9, caso 7. \\(w\\): carga por metro de franja."
+  ],
+  [
+   "Espesor de una chapa a flexión",
+   "t\\ge\\sqrt{\\dfrac{6\\,M\\,n}{b\\,S_y}}",
+   "Se despeja de \\(\\sigma=6M/(b\\,t^2)\\). \\(b\\): ancho que trabaja. El corte se controla aparte."
+  ],
+  [
+   "Separador apretado",
+   "\\sigma=\\dfrac{F_i+P}{A}\\qquad A=\\dfrac{\\pi}{4}(D^2-d^2)",
+   "\\(F_i\\): pretensado del bulón. \\(P\\): compresión de afuera, sumada entera; es una cota segura (Shigley, 8-7, ec. 8-25). \\(D\\) y \\(d\\): diámetros de afuera y de adentro."
+  ],
+  [
+   "Pandeo de un separador largo",
+   "P_{cr}=\\dfrac{C\\,\\pi^2 E\\,I}{l^2}",
+   "Shigley, 4-12, ec. 4-43. Vale para columnas largas; las intermedias van con 4-13. \\(C\\): según cómo apoyan las puntas."
+  ],
+  [
+   "Torsión de una chapa",
+   "\\tau=\\dfrac{3\\,T}{b\\,t^2}",
+   "Shigley, 3-12, sección abierta de pared fina. \\(T\\): fuerza por la distancia al eje de la chapa. Se suma a la flexión con von Mises."
+  ]
+ ],
+ "parar": [
+  "No se sabe cuánto pesa lo que sostiene ni quién lo provee.",
+  "La pieza parece un agregado, pero si se saca la estructura queda floja.",
+  "Hay que soldar en una barra que ya está cerca de su límite a fatiga.",
+  "Alguien va a pisarla o colgarse, y no estaba previsto."
+ ],
+ "entrega": [
+  [
+   "Tabla de accesorios",
+   "Todas las piezas del conjunto: qué hace, carga, uso y qué lo gobierna, o el motivo de no llevar cuenta"
+  ],
+  [
+   "Hoja por pieza",
+   "Cuerpo libre, corte crítico, cuenta y fijación"
+  ],
+  [
+   "Lista de medidas",
+   "Espesor, pliegues, agujeros y bulones para el CAD"
+  ],
+  [
+   "Aviso a la estructura",
+   "Dónde se soldó o agujereó una barra, y su categoría de fatiga"
+  ]
+ ]
+}

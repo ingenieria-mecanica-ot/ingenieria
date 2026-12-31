@@ -6,7 +6,7 @@ Unidades internas: N, mm, MPa (se informan kN y kN·m donde corresponde).
 
 Fuentes:
   - Geometría: geometria.json (step_bpj.py sobre el STEP del 24 dic 2026).
-  - Esfuerzos: RISA V23, variantes Tensores y Pistón, 7 posiciones cada una, extremo J de las
+  - Esfuerzos: RISA V28 (D-CR46), 7 posiciones del carro, extremo J de las
     barras del riel que llegan a la junta (M641 en z = −750, M643 en z = +750), tal cual (D-46).
   - Normas: AISC 360-22 (rige resistencias, D-97/D-98), ISO 5049-1:1994 (control), IRAM-IAS U 500-503:2012 t.1.
 """
@@ -55,7 +55,6 @@ shank = [c for b in _bul for c in b['cilindros'] if c['r'] == 10.0][0]
 x_punta = shank['caja'][0]                                         # 708,15
 x_R_int = _R['caja'][0]                                            # 715
 L_BUL = 50.0                                                       # M20×50 ISO 7412 (D-114); el STEP tiene M20×60
-L_fuera = round(x_R_int - x_punta - (60.0 - L_BUL), 2)             # negativo: la punta queda dentro de R
 lim_web = (hH / 2 - tf)                                            # del eje del alma a la cara interior del ala (49)
 assert s_b == [35, 95, 155] and abs(Lp - 400) < 0.5 and abs(hp - 70) < 0.5
 
@@ -86,7 +85,8 @@ mu, ns, hf, Du = 0.30, 2, 1.0, 1.13
 P_rosca = 2.5
 phi_v = phi_t = 0.75
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}                           # ISO 5049-1 t.13
-lg = tP + tw + t_ar                                                 # largo de apriete (I-UA4-10)
+lg = tP + tw + t_ar                                                 # largo de apriete (I-UA4-9)
+L_fuera = round(L_BUL - lg - tR, 2)                                 # negativo: la punta del M20×50 queda dentro de R
 PHI_EL = [(0.5, 0.43), (1.0, 0.42), (1.5, 0.40), (2.0, 0.38)]       # ISO 5049-1 t.15
 phi_el = float(np.interp(lg / d_b, *zip(*PHI_EL)))
 
@@ -334,7 +334,7 @@ def ch_chapa_flex(r, neta=False):
     u, pz, Mip, Mop, Zip, Zop, Mn_ip, Mn_op, F, ph = best
     c = CH[pz]; t = c['t']
     lt = 70.0 * hp / tP ** 2; lim = 0.08 * E / FyP
-    p = [(f'Momentos en la chapa {pz}', 'Corte de la junta por la excentricidad $e$ hasta el baricentro del grupo; en el plano se reparte por espesor y fuera del plano por $t^3$ (I-UA4-5).',
+    p = [(f'Momentos en la chapa {pz}', 'Corte de la junta por la excentricidad $e$ hasta el baricentro del grupo (lado seguro: el máximo del diagrama está en el primer bulón, a 35~mm, y es menor); en el plano se reparte por espesor y fuera del plano por $t^3$ (I-UA4-5).',
           [f"M_{{ip}}^{{{pz}}} = |V_y|\\,e\\,\\frac{{t^{{{pz}}}}}{{\\Sigma t}} = {fm(Mip / 1e6, 3)}\\kNm,\\quad M_{{op}}^{{{pz}}} = |V_z|\\,e\\,\\frac{{(t^{{{pz}}})^3}}{{\\Sigma t^3}} = {fm(Mop / 1e6, 3)}\\kNm"],
           'Interpretación I-UA4-5, I-UA4-6')]
     if not neta:
@@ -379,7 +379,7 @@ def iso_Na(r):
     p = p_bulon(r) + [('Tracción adicional admisible', f'Largo de apriete $l_g = t^P + t^w + t_{{ar}} = {fm(lg, 1)}$~mm, $l_g/d = {fm(lg / d_b, 2)}$, $\\phi_{{el}} = {fm(phi_el, 3)}$ (t.15).',
                        [f"N_a = \\frac{{0{{,}}12R_{{p0,2}}A_s}}{{\\nu_a\\phi_{{el}}}} = \\frac{{0{{,}}12\\cdot{fm(Rp02, 0)}\\cdot{fm(As, 0)}}}{{{fm(r['nu'], 2)}\\cdot{fm(phi_el, 3)}}} = \\boxed{{{fm(Na / 1e3, 1)}\\kN}}",
                         f"U = \\frac{{N_s}}{{N_a}} = \\frac{{{fm(Ns / 1e3, 2)}}}{{{fm(Na / 1e3, 1)}}} = \\boxed{{{fm(u, 3)}}}"],
-                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8')]
+                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-9')]
     return dict(dcr=u, dem=f"{fm(Ns / 1e3, 1)} kN", cap=f"{fm(Na / 1e3, 1)} kN", pasos=p, n=r['nu'] / u if u else 99)
 
 
@@ -399,7 +399,7 @@ def iso_chapa(r):
           [f"\\sigma = {fm(s, 1)}\\MPa,\\quad \\tau = {fm(tau, 1)}\\MPa,\\quad \\sigma_{{cp}} = \\sqrt{{\\sigma^2 + 3\\tau^2}} = \\boxed{{{fm(scp, 1)}\\MPa}}",
            f"U = \\frac{{\\sigma_{{cp}}}}{{R_{{p0,2}}}} = \\frac{{{fm(scp, 1)}}}{{{fm(CH[pz]['Fy'], 0)}}} = \\boxed{{{fm(u, 3)}}}"],
           'ISO 5049-1 §5.3; Decisión interna D-66')]
-    return dict(dcr=u, dem=f"{fm(scp, 1)} MPa", cap=f"{fm(CH[pz]['Fy'], 0)} MPa", pasos=p, n=r['nu'] / u if u else 99)
+    return dict(s=s, tau=tau, dcr=u, dem=f"{fm(scp, 1)} MPa", cap=f"{fm(CH[pz]['Fy'], 0)} MPa", pasos=p, n=r['nu'] / u if u else 99)
 
 
 ESTATICOS = [
@@ -577,9 +577,9 @@ def main():
     DI = distancias()
     SC = sin_contacto(recs)
     # equilibrio del grupo (control)
-    fv = [1 / n_b + sc * r_ / Sr2 for r_ in ri]
+    fv = [1 / n_b - sc * r_ / Sr2 for r_ in ri]          # el bulón más cercano a la junta es el más cargado
     eq_F = sum(fv); eq_M = sum(f_ * r_ for f_, r_ in zip(fv, ri))
-    assert abs(eq_F - 1) < 1e-9 and abs(eq_M - sc) < 1e-9
+    assert abs(eq_F - 1) < 1e-9 and abs(eq_M + sc) < 1e-9
     datos = dict(geom=dict(tR=tR, tP=tP, hp=hp, Lp=Lp, dhP=dhP, dhR=dhR, dhw=dhw, tw=tw, bf=bf, hH=hH, tf=tf, r=r_f,
                            s_b=s_b, L_fuera=L_fuera, rcP=rcP),
                  estatica={k: dict(dcr=v['o']['dcr'], pos=v['r']['pos'], lc=v['r']['lc'], m=v['r']['m'])

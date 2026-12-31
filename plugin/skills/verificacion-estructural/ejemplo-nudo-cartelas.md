@@ -1,6 +1,6 @@
 # Ejemplo resuelto: nudo de reticulado con cartelas
 
-Rev. 0 · 16 dic 2026. Complemento de la skill `verificacion-uniones`. Muestra el razonamiento completo sobre una unión real, con el orden de un reporte de CalcBook (módulo de riostra con cartela soldada) y la comparación con IDEA StatiCa.
+Rev. 0 · 16 dic 2026. Complemento de la skill `verificacion-estructural`. Muestra el razonamiento completo sobre una unión real, con el orden de un reporte de CalcBook (módulo de riostra con cartela soldada) y la comparación con IDEA StatiCa.
 
 **Unión:** «Nudo 1» del puente recuperador del proyecto Nómade: nudo inferior intermedio del reticulado, sobre el larguero 120×120. **Norma:** AISC 360-22, LRFD. **Demanda:** combinación LE8 del reporte de IDEA StatiCa «NUDO 1» (20 nov 2026), para poder comparar. **Script:** `herramientas/calcbook/metodologia/ejemplo-nudo1/ejemplo.py` (repo `ingenieria`); todos los números de este ejemplo salen de ahí.
 

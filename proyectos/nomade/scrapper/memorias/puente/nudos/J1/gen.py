@@ -41,7 +41,7 @@ def _con_fin(orig):
 
 def dem_cap(cid, x):
     de, ca = _dc(cid, x)
-    if x.get('kfin', 1.0) < 1.0 and 'Rn' in x:
+    if x.get('kfin', 1.0) < 1.0 and 'Rn' in x and 'Mn' not in x:
         ca = f"{fm(x['Rn'] * x['kfin'] / 1e3, 1)} kN"
     return de, ca
 

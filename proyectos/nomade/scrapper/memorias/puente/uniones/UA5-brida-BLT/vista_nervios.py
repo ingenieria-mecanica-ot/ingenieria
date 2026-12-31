@@ -25,8 +25,8 @@ from OCP.TDataStd import TDataStd_Name
 from OCP.Quantity import Quantity_Color, Quantity_TypeOfColor
 
 OUT = sys.argv[1]; XE, YE, ZG = -750.0, -975.0, -10183.55          # eje del larguero y cara de la placa G
-H, L, T, CO, FIN = 60.0, 120.0, 12.7, 15.0, 20.0                   # nervio G3
-PF = [(CO, 0), (H, 0), (H, FIN), (0, L), (0, CO)]                  # (separación del larguero, distancia a la placa)
+H, L, T, CO, FIN = 60.0, 120.0, 12.7, 10.0, 20.0                   # nervio G3
+PF = [(CO, 0), (H, 0), (H, FIN), (FIN, L), (0, L), (0, CO)]                  # (separación del larguero, distancia a la placa)
 
 c = TopoDS_Shape(); BRepTools.Read_s(c, '/tmp/nodo.brep', BRep_Builder())
 nom = [n.split('_')[-1] for n in pickle.load(open('/tmp/nodo_n.pkl', 'rb'))]
@@ -87,7 +87,7 @@ def tres(pos, con):
 
 
 tres([.0, .47, .5, .48], False); tres([.5, .47, .5, .48], True)
-fig.text(.25, .955, 'HOY', ha='center', size=20, weight='bold'); fig.text(.75, .955, 'PROPUESTA: dos nervios BLT-G3 (rojo)', ha='center', size=20, weight='bold', color='#b01515')
+fig.text(.25, .955, 'HOY', ha='center', size=20, weight='bold'); fig.text(.75, .955, 'NUEVO: dos nervios BLT-G3 (rojo)', ha='center', size=20, weight='bold', color='#b01515')
 
 
 def cota(ax, a, b, t, dx=0, dy=0, rot=0):
@@ -103,18 +103,18 @@ R(143.65, 185, 12.7, 130, fc='#8cb894'); R(210, 118.65, 80, 12.7, fc='#8cb894');
 for u in (-95, 95, -46.27, 46.27):
     for v in ((-72.5, 72.5) if abs(u) == 95 else (-107.5, 107.5)): ax.add_patch(plt.Circle((150 + u, 137.5 + v), 18.5, fc='#cfd3d8', ec='k'))
 ax.text(150, 325 + 8, 'G2', ha='center'); ax.text(305, 125, 'G1', va='center'); ax.text(150, 125, 'Larguero\n120×120', ha='center', va='center', size=11)
-cota(ax, (0, -14), (143.65, -14), '143,65', dy=-9); cota(ax, (156.35, -14), (300, -14), '143,65', dy=-9); cota(ax, (-14, 0), (-14, 118.65), '118,65', dx=-9, rot=90); cota(ax, (0, 103), (30, 103), '30', dy=-9)
+cota(ax, (0, -14), (143.65, -14), '143.65', dy=-9); cota(ax, (156.35, -14), (300, -14), '143.65', dy=-9); cota(ax, (-14, 0), (-14, 118.65), '118.65', dx=-9, rot=90); cota(ax, (0, 103), (30, 103), '30', dy=-9)
 ax.annotate('G3 inferior', (152, 12), (330, 12), color='#b01515', size=13, va='center', arrowprops=dict(arrowstyle='->', color='#b01515')); ax.annotate('G3 costado', (60, 128), (-95, 215), color='#b01515', size=13, va='center', ha='center', arrowprops=dict(arrowstyle='->', color='#b01515'))
 ax.set_xlim(-130, 400); ax.set_ylim(-35, 345)
 
 # pieza
 ax = fig.add_axes([.53, .02, .45, .42]); ax.set_aspect('equal'); ax.axis('off')
-fig.text(.755, .445, 'Nervio BLT-G3: chapa ½″ (12,7 mm) F-24, 8 iguales', ha='center', size=15, weight='bold')
+fig.text(.755, .445, 'Nervio BLT-G3: chapa ½″ (12.7 mm) F-24, 8 iguales', ha='center', size=15, weight='bold')
 ax.add_patch(plt.Rectangle((-T, -25), T, 100, fc='#f4dcae', ec='k')); ax.add_patch(plt.Rectangle((0, 60), 155, 6.35, fc='#9fb3cc', ec='k'))
 ax.fill([z for a, z in PF], [60 - a for a, z in PF], fc='#e8a3a3', ec='#b01515', lw=2)
 ax.text(-T / 2, 79, 'Placa BLT-G', ha='right', size=12); ax.text(110, 73, 'Pared del larguero', ha='center', size=12)
-cota(ax, (0, -12), (20, -12), '20', dy=-6); cota(ax, (0, 48), (15, 48), '15', dx=14, dy=-4); cota(ax, (6, 45), (6, 60), '')
+cota(ax, (0, -12), (20, -12), '20', dy=-6); cota(ax, (0, 48), (10, 48), '10', dx=14, dy=-4); cota(ax, (5, 50), (5, 60), ''); cota(ax, (127, 40), (127, 60), '20', dx=6, rot=90)
 cota(ax, (-22, 0), (-22, 60), '60', dx=-5, rot=90); cota(ax, (0, 86), (120, 86), '120', dy=5)
-ax.text(76, 8, 'Filete 6 mm a ambos lados,\ncontra la placa y contra el larguero.\nRecorte 15×15: libra el filete existente.', size=12, va='center')
+ax.text(76, 8, 'Filete 6 mm a ambos lados,\ncontra la placa y contra el larguero.\nChaflán 10×10 en el rincón.', size=12, va='center')
 ax.set_xlim(-40, 160); ax.set_ylim(-30, 95)
 fig.savefig(f'{OUT}/UA5-nervios-HOY-PROPUESTA.png')

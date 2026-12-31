@@ -1,6 +1,6 @@
 # Definición: verificación analítica de uniones y piezas
 
-Página donde se cierran las reglas de las skills `verificacion-uniones` y `verificacion-piezas` (antes juntas en `verificacion-analitica`). Ejes y mecanismos: `../definicion-mecanismos`. Mismo método que `definicion-fea-idea` (FEA e IDEA StatiCa).
+Página donde se cierran las reglas de la skill `verificacion-estructural` (antes `verificacion-analitica`): uniones, perfiles, chapas y nervios. Soportes y agregados: `../definicion-piezas`. Ejes y mecanismos: `../definicion-mecanismos`. Mismo método que `definicion-fea-idea` (FEA e IDEA StatiCa).
 
 - `reglas.json`: fuente única. Se edita solo este archivo.
 - `esquemas.js`: un esquema de línea por caso, con el estilo del artefacto de reglas de SolidWorks.

@@ -133,7 +133,7 @@ Primero el cuerpo libre y el origen de cada fuerza. Después la cuenta.
 - Reductor. Factor de servicio: El del catálogo, fz, no menor que el pedido, Fs (Lentax 723, selección del motorreductor, p. 9 a 11)
 - Además. Arranque: Hasta 2.5 veces la nominal (Lentax 723, selección)
 - Eje hueco. Carga radial y axial: Reacción del soporte más peso (Lentax 723, paso 9 y tabla de eje hueco)
-- Soporte. Reacción del par: Bulones y chapa (Skill verificacion-uniones)
+- Soporte. Reacción del par: Bulones y chapa (Skill verificacion-estructural)
 - Rueda. Que no patine: Al arrancar (CMAA, tabla 5.2.9.1.2.1-B: rozamiento 0.2 seco y 0.12 mojado)
 - Fatiga y desgaste: La del eje en la punta y la del soporte, con el par que va y viene.
 - Ejemplo: Lentax KL2 de eje hueco Ø50 H7, testera del carro.
@@ -190,7 +190,7 @@ Primero el cuerpo libre y el origen de cada fuerza. Después la cuenta.
 - **MEM-8** IDEA StatiCa y FEA van como anexos. Una sola tabla compara los tres, pieza por pieza. Motivo: La comparación se lee en un solo lugar. Fuente: 28 dic, tus respuestas.
 - **MEM-9** Cada equipo tiene una hoja con todas sus memorias, su revisión, su uso máximo y qué lo gobierna. Motivo: Hoy no hay dónde ver todo junto. Fuente: 28 dic, tus respuestas.
 - **MEM-10** La portada lleva tres casillas: elaboró, revisó y aprobó, con nombre y fecha. Motivo: Es el único lugar con nombres. Fuente: 28 dic, tus respuestas.
-- **MEM-11** Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V26 y V16, y cateto nuevo. Motivo: Reemitirlas por partes daría tres revisiones. Fuente: 28 dic, tus respuestas.
+- **MEM-11** Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V28 y V20, y cateto nuevo. Motivo: Reemitirlas por partes daría tres revisiones. Fuente: 28 dic, tus respuestas.
 
 ## Esquemas (común a las tres skills)
 - **ESQ-1** Dibujos 2D tipo plano, con la geometría real del CAD y cotas desde bordes de pieza. Motivo: No se usan coordenadas del modelo. Fuente: D-74, normas §8.

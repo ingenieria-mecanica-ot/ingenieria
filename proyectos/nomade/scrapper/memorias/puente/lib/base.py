@@ -20,6 +20,7 @@ R9 = MEM / 'fatiga-barras' / 'rev-9-desde-cero'
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
 FY_TUBO, FU_TUBO = 220.0, 310.0   # TE-20, cuadrados y rectangulares
 FY_F24, FU_F24 = 235.0, 360.0
+def corte(Fy, Fu): return min(0.6 * Fy, 0.45 * Fu)      # AISC 360-22 J4-3 (φ = 1,00) y J4-4 (φ = 0,75), por unidad de área
 FY_F36, FU_F36 = 355.0, 490.0
 FEXX = 480.0
 K_T = 0.93                      # espesor de diseño de tubos (D-94)
