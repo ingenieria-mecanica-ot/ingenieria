@@ -272,12 +272,12 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Larguero junto al travesaño: fuerza normal y flexión (pieza existente, límite 1.00) & 0.89 & \cumple\\
+Larguero junto al travesaño: fuerza normal y flexión (pieza existente, límite 1.00) & 0.90 & \cumple\\
 Pared del larguero junto a la ranura, con el pivote & 0.70 & \cumple\\
 Filete del tubo a la placa & 0.68 & \cumple\\
 Filetes de EN1 con el corte del larguero & 0.66 & \cumple\\
 Placa de apoyo, flexión & 0.66 & \cumple\\
-Corte del larguero en la ranura & 0.61 & \cumple\\
+Corte del larguero en la ranura & 0.63 & \cumple\\
 Travesaño: pandeo y flexión & 0.60 & \cumple\\
 Cara del larguero bajo la placa & 0.57 & \cumple\\
 Filete de la placa al larguero & 0.38 & \cumple\\
@@ -299,7 +299,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR44 (empuje lateral del redler en un solo pivote) y número de ciclos (D-CR18, extensión a confirmar). \end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR44 (empuje lateral del redler en un solo pivote) y número de ciclos (S-CR74). \end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -333,7 +333,7 @@ ID & Interpretación\\\midrule
 D-CR36 & La placa se trata como una barra de 60$\times$75~mm sobre la cara del larguero, con $\beta=60/80$ (anchos exteriores).\\
 I-AR3-01 & El largo efectivo del filete del tubo se toma como si el tubo apoyara directo sobre la pared del larguero. La placa es más rígida: queda del lado seguro.\\
 I-AR3-02 & El corte de la punta del tubo agrega a la placa un momento igual al corte por su espesor.\\
-I-AR3-03 & EN1 y sus cuatro filetes mantienen unidas las dos mitades del larguero en la ranura. Los filetes se verifican con ese corte; EN1 no se cuenta en la sección, del lado seguro.\\
+I-AR3-03 & EN1 y sus cuatro filetes mantienen unidas las dos mitades del larguero en la ranura. Los filetes se verifican con ese corte; EN1 no se cuenta en la sección, del lado seguro. En los últimos 46~mm de la cara inferior no hay EN1: ahí el corte no pasa de 3.5~kN.\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}\begin{figure}[H]\centering \begin{tikzpicture}[x=0.01894cm,y=0.01894cm,font=\scriptsize]
 \draw[thick,black,fill=black!6] (-260.00,-150.00) -- (-180.00,-150.00) -- (-180.00,110.00) -- (-260.00,110.00) -- cycle;
@@ -378,7 +378,7 @@ I-AR3-03 & EN1 y sus cuatro filetes mantienen unidas las dos mitades del larguer
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (-107.89,-62.00) {placa 9.53};
 \draw[very thin,black] (220.00,70.00) -- (300.00,140.00); \fill[black] (220.00,70.00) circle (1.32);
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (302.11,140.00) {eje del perno};
-\end{tikzpicture}\caption{Travesaño visto desde arriba, cortado en el medio. EN1 es la placa del larguero que lleva el perno del pivote. Cotas en mm (CAD).}\label{fig:planta}\end{figure}\begin{figure}[H]\centering \begin{tikzpicture}[x=0.02667cm,y=0.02667cm,font=\scriptsize]
+\end{tikzpicture}\caption{Travesaño visto desde arriba, cortado en el medio. EN1 es la placa del larguero que lleva el perno del pivote; la cota de 119 es a media altura. Cotas en mm (CAD).}\label{fig:planta}\end{figure}\begin{figure}[H]\centering \begin{tikzpicture}[x=0.02667cm,y=0.02667cm,font=\scriptsize]
 \draw[thick,black,fill=black!6] (-130.00,-40.00) -- (110.00,-40.00) -- (110.00,40.00) -- (-130.00,40.00) -- cycle;
 \draw[thin] (-130.00,-46.00) -- (-130.00,-7.36) -- (-133.38,-2.76) -- (-126.62,2.76) -- (-130.00,7.36) -- (-130.00,46.00);
 \draw[thick,black,fill=orange!45] (-37.50,-30.00) -- (37.50,-30.00) -- (37.50,30.00) -- (-37.50,30.00) -- cycle;
@@ -463,7 +463,7 @@ Dato & Valor & Fuente\\\midrule
 Filete del tubo a la placa & 5~mm & CAD\\
 Filete de la placa al larguero & 6~mm, garganta 3.1~mm sobre la curva del tubo & CAD; Norma: AISC J2.2\\
 Pivote a travesaño & 70~mm & CAD\\
-Ciclos & $1.2\times10^{6}$ & Decisión interna D-CR18\\
+Ciclos & $1.2\times10^{6}$ & Supuesto S-CR74\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}\begin{table}[H]\centering\small
 \caption{Símbolos.}
@@ -492,8 +492,8 @@ Placa, flexión & 3\,152~N & 4\,802~N & 0.66 & 2.54\\
 Filete de la placa & $252$ N/mm & $672$ N/mm & 0.38 & 5.33\\
 Cara del larguero & interacción & 1.00 & 0.57 & 2.12\\
 Travesaño, pandeo y flexión & interacción & 1.00 & 0.60 & 2.79\\
-Larguero, fuerza normal y flexión & interacción & 1.00 & 0.89 & 1.49\\
-Larguero, corte en la ranura & $50.1$ kN & $81.7$ kN & 0.61 & 3.26\\
+Larguero, fuerza normal y flexión & interacción & 1.00 & 0.90 & 1.48\\
+Larguero, corte en la ranura & $50.1$ kN & $80.0$ kN & 0.63 & 3.20\\
 Pared junto a la ranura & $544$ N/mm & $780$ N/mm & 0.70 & 1.71\\
 Filetes de EN1 & suma de usos & 1.00 & 0.66 & 2.42\\
 \textbf{Placa, tensión máxima a fatiga} & $139$ MPa & $155$ MPa & \textbf{0.90} & --\\
@@ -533,7 +533,7 @@ El modelo estructural da los esfuerzos en las dos puntas del travesaño. En toda
 \node[anchor=south,black,inner sep=1.2pt,rotulo] at (276.00,52.00) {3. pared};
 \end{tikzpicture}% esq:dcl
 \caption{Cuerpos libres de la punta: la compresión pasa del tubo a la placa y de la placa a la pared del larguero.}\label{fig:libre}\end{figure}\paso{Control de equilibrio en el larguero}{El corte del larguero salta en el travesaño lo mismo que la compresión del tubo. La diferencia de 0.1~kN es la inclinación del larguero deformado y el redondeo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta V=50.1+1.7=51.8\text{ kN}\approx P=51.7\text{ kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28}
-\clearpage\section{Verificaciones de resistencia}\subsection{Unión del travesaño con la placa}\chequeo{Filete del tubo a la placa}{I-1d (caso I), posición izquierda, punta izquierda}{interacción}{1.00}{0.68}{\okbox}
+\section{Verificaciones de resistencia}\subsection{Unión del travesaño con la placa}\chequeo{Filete del tubo a la placa}{I-1d (caso I), posición izquierda, punta izquierda}{interacción}{1.00}{0.68}{\okbox}
 \paso{Momentos en la cara del larguero}{El modelo da el momento en el eje del larguero. Se lleva a su cara, a 40~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_{ip}=|M_y+V_z\cdot40|=0.368\text{ kN·m}\\[2pt]
 M_{op}=|M_z-V_y\cdot40|=0.012\text{ kN·m}\end{aligned}$\par\vspace{2pt}}{Equilibrio; Modelo estructural: RISA V28}
 \pasoesq{Filete efectivo}{La pared del larguero es flexible: de los dos lados atravesados solo cuenta la mitad, cerca de las esquinas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t_w=0.707\cdot5=3.54\text{ mm}\qquad l_e=2\cdot50+2\cdot25=150\text{ mm}\\[2pt]
@@ -596,7 +596,7 @@ U=\boxed{0.66}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1}{\begin{tikzpict
 \node[anchor=west,black,inner sep=1.2pt,rotulo] at (20.38,24.00) {garganta 3.1};
 \end{tikzpicture}}
 \subsection{Larguero}\chequeo{Cara del larguero bajo la placa}{III-5a (caso III), posición centrado, punta izquierda}{interacción}{1.00}{0.57}{\okbox}
-\pasoesq{Reducción por la compresión del larguero}{La tensión $f$ es la compresión máxima del larguero en esa combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\frac{60}{80}=0.75\qquad\eta=\frac{75}{80}=0.938\qquad\frac{f}{F_y}=\frac{203.0}{220}=0.923\\[2pt]
+\pasoesq{Reducción por la compresión del larguero}{La tensión $f$ es la compresión máxima del larguero en esa combinación, con la sección bruta, como la define K1. Con la sección ranurada y $f/F_y=1.0$ como máximo, el uso sería 0.61.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta=\frac{60}{80}=0.75\qquad\eta=\frac{75}{80}=0.938\qquad\frac{f}{F_y}=\frac{203.0}{220}=0.923\\[2pt]
 Q_f=1.3-0.4\,\frac{f/F_y}{\beta}=\boxed{0.808}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~K1-4; Decisión interna D-CR36}{\begin{tikzpicture}[x=0.03818cm,y=0.03818cm,font=\scriptsize]
 \draw[thick,black,fill=black!5] (-100.00,-40.00) -- (100.00,-40.00) -- (100.00,40.00) -- (-100.00,40.00) -- cycle;
 \draw[thick,black,fill=orange!45] (-37.50,-30.00) -- (37.50,-30.00) -- (37.50,30.00) -- (-37.50,30.00) -- cycle;
@@ -622,7 +622,7 @@ M_{nip}=F_y t^2 H_b\left(\frac{1}{2\eta}+\frac{2}{\sqrt{1-\beta}}+\frac{\eta}{1-
 M_{nop}=F_y t^2\left(\frac{H_b(1+\beta)}{2(1-\beta)}+\sqrt{\frac{2BB_b(1+\beta)}{1-\beta}}\right)Q_f=3.23\text{ kN·m}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 24 t.~8-2 y 9-2; AISC 360-22 J10.10, $\phi=1.0$}
 \paso{Distancia a la punta del larguero}{Con esa distancia no se reduce la resistencia. La placa pasa 2.7~mm sobre cada esquina redondeada; contando solo la cara plana (54.6~mm), el uso sería 0.72.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_{min}=B\sqrt{1-\beta}=80\cdot\sqrt{1-0.75}=\boxed{40\text{ mm}}<72.5\text{ mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.4; CAD}
 \paso{Interacción}{Los momentos incluyen el corte de la punta por el espesor de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{48.1}{96.1}+\frac{0.21}{3.85}+\frac{0.04}{3.23}=0.500+0.054+0.013=\boxed{0.57}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~K4-9}
-\chequeo{Larguero junto al travesaño: fuerza normal y flexión}{III-5a (caso III), posición centrado, larguero derecho}{interacción}{1.00}{0.89}{\okbox}
+\chequeo{Larguero junto al travesaño: fuerza normal y flexión}{III-5a (caso III), posición centrado, larguero derecho}{interacción}{1.00}{0.90}{\okbox}
 \begin{figure}[H]\centering % esq:diagramas
 \begin{tikzpicture}[x=0.09158cm,y=0.09158cm,font=\scriptsize]
 \fill[blue!75!black,opacity=0.14] (0.00,-14.20) -- (0.00,-5.46) -- (70.00,-5.46) -- (70.00,-14.20) -- cycle;
@@ -663,14 +663,14 @@ M_{nop}=F_y t^2\left(\frac{H_b(1+\beta)}{2(1-\beta)}+\sqrt{\frac{2BB_b(1+\beta)}
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (0.00,-74.53) {pivote};
 \draw[very thin,densely dotted] (70.00,2.18) -- (70.00,-74.20);
 \node[anchor=north,black,inner sep=1.2pt,rotulo] at (70.00,-74.53) {travesaño};
-\end{tikzpicture}\caption{Esfuerzos del larguero entre el eje del pivote y el del travesaño (III-5a (caso III), posición centrado, larguero derecho). $M_h$: plano horizontal; $M_v$: plano vertical. Compresión negativa.}\label{fig:larguero}\end{figure}\paso{Sección con la ranura}{EN1 atraviesa el larguero de arriba abajo y pasa 119~mm del eje del travesaño. Se descuentan las dos tiras cortadas, de 12.7~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=1658-2\cdot12.7\cdot5.91=1\,508\text{ mm}^2\\[2pt]
-Z_h=44\,379\text{ mm}^3\qquad Z_v=44\,855-2\cdot75\cdot37.05=39\,298\text{ mm}^3\end{aligned}$\par\vspace{2pt}}{CAD: la ranura llega a la punta del larguero; Interpretación I-AR3-03}
+\end{tikzpicture}\caption{Esfuerzos del larguero entre el eje del pivote y el del travesaño (III-5a (caso III), posición centrado, larguero derecho). $M_h$: plano horizontal; $M_v$: plano vertical. Compresión negativa.}\label{fig:larguero}\end{figure}\paso{Sección con la ranura}{La ranura mide 13.7~mm de ancho, es abierta en la punta y termina 144~mm más allá del eje del travesaño. Se descuentan las dos tiras cortadas. El borde de EN1 es inclinado: termina a 142~mm en la cara de arriba y a 97~mm en la de abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=1658-2\cdot13.7\cdot5.91=1\,496\text{ mm}^2\\[2pt]
+Z_h=44\,301\text{ mm}^3\qquad Z_v=44\,855-2\cdot80.9\cdot37.05=38\,861\text{ mm}^3\end{aligned}$\par\vspace{2pt}}{CAD: la ranura llega a la punta del larguero; Interpretación I-AR3-03}
 \paso{Momentos junto al travesaño}{El modelo da los esfuerzos en el eje del pivote. Se trasladan con el corte del tramo, que es constante.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_h=-1.06+(45.66)\cdot0.07=2.14\text{ kN·m}\\[2pt]
 M_v=4.36-(4.98)\cdot0.07=4.01\text{ kN·m}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28; equilibrio del tramo de 70~mm}
-\paso{Interacción}{Sección compacta ($h/t=10.5$, límite 33.8): módulo plástico. El tramo de 70~mm no pandea; el pandeo de la barra completa va en la memoria de barras. En el eje del pivote, con la misma ranura, el uso es 0.83. Con la sección sin ranura daría 0.80.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_c=0.90\cdot220\cdot1\,508=298.5\text{ kN}\qquad\frac{P_r}{\phi P_c}=0.218\\[2pt]
-\phi M_{ch}=0.90\cdot220\cdot Z_h=8.79\text{ kN·m}\qquad\phi M_{cv}=0.90\cdot220\cdot Z_v=7.78\text{ kN·m}\\[2pt]
-U=\frac{P_r}{\phi P_c}+\frac{8}{9}\left(\frac{M_h}{\phi M_{ch}}+\frac{M_v}{\phi M_{cv}}\right)=\boxed{0.89}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 y F7.1}
-\pasoesq{Estado de tensiones en la cara superior}{Al lado de la ranura, donde el corte horizontal es máximo. Tensión normal con la sección ranurada, $S_{vn}=31\,708$~mm³.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=-\frac{N}{A_n}-\frac{M_v}{S_{vn}}=-26.1-56.2=-82.3\text{ MPa}\\[2pt]
+\paso{Interacción}{Sección compacta ($h/t=10.5$, límite 33.8): módulo plástico. El tramo de 70~mm no pandea; el pandeo de la barra completa va en la memoria de barras. En el eje del pivote, con la misma ranura, el uso es 0.84. Con la sección sin ranura daría 0.80.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_c=0.90\cdot220\cdot1\,496=296.2\text{ kN}\qquad\frac{P_r}{\phi P_c}=0.220\\[2pt]
+\phi M_{ch}=0.90\cdot220\cdot Z_h=8.77\text{ kN·m}\qquad\phi M_{cv}=0.90\cdot220\cdot Z_v=7.69\text{ kN·m}\\[2pt]
+U=\frac{P_r}{\phi P_c}+\frac{8}{9}\left(\frac{M_h}{\phi M_{ch}}+\frac{M_v}{\phi M_{cv}}\right)=\boxed{0.90}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 y F7.1}
+\pasoesq{Estado de tensiones en la cara superior}{Al lado de la ranura, donde el corte horizontal es máximo. Tensión normal con la sección ranurada, $S_{vn}=31\,302$~mm³.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=-\frac{N}{A_n}-\frac{M_v}{S_{vn}}=-26.3-56.9=-83.2\text{ MPa}\\[2pt]
 \tau=\frac{V\,Q}{2\,I\,t}=\frac{50.1\cdot10^3\cdot22\,428}{2\cdot1\,474\,182\cdot5.91}=64.5\text{ MPa}\end{aligned}$\par\vspace{2pt}}{Shigley cap.~3; I-1d (caso I), posición izquierda, larguero izquierdo}{% esq:tensiones
 \begin{tikzpicture}[x=0.61538cm,y=0.61538cm,font=\scriptsize]
 \draw[thick,black] (-1.00,-1.00) -- (1.00,-1.00) -- (1.00,1.00) -- (-1.00,1.00) -- cycle;
@@ -680,28 +680,28 @@ U=\frac{P_r}{\phi P_c}+\frac{8}{9}\left(\frac{M_h}{\phi M_{ch}}+\frac{M_v}{\phi 
 \draw[thick,bad,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-1.90) -- (0.00,-1.10);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (-1.12,0.80) -- (-1.12,-0.80);
 \draw[thick,blue!75!black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.80,-1.12) -- (-0.80,-1.12);
-\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.12,1.95) {82};
+\node[anchor=west,bad,inner sep=1.2pt,rotulo] at (0.12,1.95) {83};
 \node[anchor=south east,blue!75!black,inner sep=1.2pt,rotulo] at (-1.20,1.20) {$\tau=65$};
 \end{tikzpicture}}
 \begin{figure}[H]\centering % esq:mohr
-\begin{tikzpicture}[x=0.01719cm,y=0.01719cm,font=\scriptsize]
-\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-182.75,0.00) -- (108.11,0.00);
-\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (108.11,-3.83) {$\sigma$};
-\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-88.02) -- (0.00,99.50);
-\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (3.06,99.50) {$\tau$};
-\draw[thick,black] (-41.14,0.00) circle (76.54);
-\draw[thin,black] (0.00,64.54) -- (-82.29,-64.54);
-\fill[bad] (0.00,64.54) circle (2.62) (-82.29,-64.54) circle (2.62);
-\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (55.11,48.41) {(0, 65)};
-\fill (35.40,0.00) circle (2.62) (-117.69,0.00) circle (2.62);
-\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (38.46,2.30) {$\sigma_1=35$};
-\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-120.75,2.30) {$\sigma_2=-118$};
-\draw[very thin,black] (-41.14,0.00) -- (-41.14,-76.54);
-\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (-41.14,-79.60) {$\tau_{max}=77$};
-\end{tikzpicture}\caption{Círculo de Mohr del punto de la cara superior del larguero, al lado de la ranura.}\end{figure}\chequeo{Larguero: corte en la ranura de EN1}{I-1d (caso I), posición izquierda, larguero izquierdo}{$50.1$ kN}{$81.7$ kN}{0.61}{\okbox}
-\pasoesq{Resistencia al corte}{El corte es horizontal: lo llevan las caras de arriba y de abajo, que EN1 atraviesa por ranuras de 12.7~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}h=80-3\cdot5.91=62.3\text{ mm}\\[2pt]
+\begin{tikzpicture}[x=0.01713cm,y=0.01713cm,font=\scriptsize]
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (-183.68,0.00) -- (108.14,0.00);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (108.14,-3.84) {$\sigma$};
+\draw[thin,black,-{Stealth[length=4.5pt,width=3.5pt]}] (0.00,-88.31) -- (0.00,99.83);
+\node[anchor=north west,black,inner sep=1.2pt,rotulo] at (3.07,99.83) {$\tau$};
+\draw[thick,black] (-41.61,0.00) circle (76.79);
+\draw[thin,black] (0.00,64.54) -- (-83.22,-64.54);
+\fill[bad] (0.00,64.54) circle (2.63) (-83.22,-64.54) circle (2.63);
+\node[anchor=south west,bad,inner sep=1.2pt,rotulo] at (55.29,48.41) {(0, 65)};
+\fill (35.18,0.00) circle (2.63) (-118.40,0.00) circle (2.63);
+\node[anchor=south west,black,inner sep=1.2pt,rotulo] at (38.25,2.30) {$\sigma_1=35$};
+\node[anchor=south east,black,inner sep=1.2pt,rotulo] at (-121.48,2.30) {$\sigma_2=-118$};
+\draw[very thin,black] (-41.61,0.00) -- (-41.61,-76.79);
+\node[anchor=north east,black,inner sep=1.2pt,rotulo] at (-41.61,-79.87) {$\tau_{max}=77$};
+\end{tikzpicture}\caption{Círculo de Mohr del punto de la cara superior del larguero, al lado de la ranura.}\end{figure}\chequeo{Larguero: corte en la ranura de EN1}{I-1d (caso I), posición izquierda, larguero izquierdo}{$50.1$ kN}{$80.0$ kN}{0.63}{\okbox}
+\pasoesq{Resistencia al corte}{El corte es horizontal: lo llevan las caras de arriba y de abajo, que EN1 atraviesa por ranuras de 13.7~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}h=80-3\cdot5.91=62.3\text{ mm}\\[2pt]
 \phi V_n=0.90\cdot0.60\cdot220\cdot2\cdot62.3\cdot5.91=87.4\text{ kN}\quad U=0.57\\[2pt]
-\phi V_{nn}=0.75\cdot0.60\cdot310\cdot2\,(62.3-12.7)\cdot5.91=\boxed{81.7\text{ kN}}\quad U=0.61\end{aligned}$\par\vspace{2pt}}{AISC 360-22 G4 y ec.~J4-4}{\begin{tikzpicture}[x=0.03613cm,y=0.03613cm,font=\scriptsize]
+\phi V_{nn}=0.75\cdot0.60\cdot310\cdot2\,(62.3-13.7)\cdot5.91=\boxed{80.0\text{ kN}}\quad U=0.63\end{aligned}$\par\vspace{2pt}}{AISC 360-22 G4 y ec.~J4-4}{\begin{tikzpicture}[x=0.03613cm,y=0.03613cm,font=\scriptsize]
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (-40.00,-40.00) -- (-6.35,-40.00) -- (-6.35,-33.65) -- (-40.00,-33.65) -- cycle;
 \draw[thick,black] (-40.00,-40.00) -- (-6.35,-40.00) -- (-6.35,-33.65) -- (-40.00,-33.65) -- cycle;
 \path[pattern={Lines[angle=45,distance=3.2pt,line width=0.3pt]},pattern color=black!60] (6.35,-40.00) -- (40.00,-40.00) -- (40.00,-33.65) -- (6.35,-33.65) -- cycle;
@@ -770,10 +770,10 @@ q=\sqrt{(k+q_x)^2+q_y^2+q_z^2}=\boxed{544\text{ N/mm}}\end{aligned}$\par\vspace{
 F_n=0.658^{F_y/F_e}F_y=178\text{ MPa}\qquad\phi P_n=0.90\,F_nA=\boxed{121.2\text{ kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3, ec.~E3-2 y E3-4}
 \paso{Interacción}{Con el módulo elástico, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_c=0.90\cdot220\cdot10\,090=2.00\text{ kN·m}\\[2pt]
 U=\frac{P}{\phi P_n}+\frac{8}{9}\,\frac{M_y+M_z}{\phi M_c}=0.426+\frac{8}{9}\cdot0.194=\boxed{0.60}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~H1-1a}
-\section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Decisión interna D-CR18). El rango admisible de las categorías C y E, y el de la garganta de un filete (categoría F), son:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\qquad F_{SR}=690\left(\frac{1.5}{n}\right)^{1/6}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: larguero junto a la placa}{caso I, posición centrado, larguero derecho}{$31$ MPa}{$67$ MPa}{0.47}{\okbox}
+\section{Fatiga}Se usa el caso I sin $\nu$, dentro de una misma posición del carro, con $1.2\times10^6$ ciclos (Supuesto S-CR74). El rango admisible de las categorías C y E, y el de la garganta de un filete (categoría F), son:\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n}\right)^{1/3}\qquad F_{SR}=690\left(\frac{1.5}{n}\right)^{1/6}\end{aligned}$\par\vspace{2pt}\chequeo{Fatiga: larguero junto a la placa}{caso I, posición centrado, larguero derecho}{$32$ MPa}{$67$ MPa}{0.47}{\okbox}
 \paso{Tensión en los dos extremos del ciclo}{La misma esquina de la sección ranurada, en las dos combinaciones extremas de una posición.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=-\frac{N}{A_n}\pm\frac{M_h}{S_{hn}}\pm\frac{M_v}{S_{vn}}\\[2pt]
-\sigma_{max}=1.5\text{ MPa (I-1d)}\qquad\sigma_{min}=-29.8\text{ MPa (I-3b)}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28, caso I dividido por 1.5}
-\pasoesq{Rango y admisible}{Placas soldadas a una barra que trabaja a lo largo: la grieta nace en la punta del cordón. EN1 mide más de 100~mm y menos de 20~mm de espesor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=1.5-(-29.8)=\boxed{31.2\text{ MPa}}\\[2pt]
+\sigma_{max}=1.0\text{ MPa (I-1d)}\qquad\sigma_{min}=-30.5\text{ MPa (I-3b)}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: RISA V28, caso I dividido por 1.5}
+\pasoesq{Rango y admisible}{Placas soldadas a una barra que trabaja a lo largo: la grieta nace en la punta del cordón. EN1 mide más de 100~mm y menos de 20~mm de espesor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_r=1.0-(-30.5)=\boxed{31.5\text{ MPa}}\\[2pt]
 F_{SR}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=67.0\text{ MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~A-3-1M y t.~A-3.1, caso 7.1, categoría E}{% esq:fatiga
 \begin{tikzpicture}[x=1.36986cm,y=1.36986cm,font=\scriptsize]
 \draw[thin,black] (0.00,1.82) -- (0.00,0.00) -- (2.75,0.00);
@@ -788,15 +788,15 @@ F_{SR}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=67.0\text{ MPa}\end{align
 \node[anchor=north west,black,inner sep=1.2pt,rotulo] at (0.06,1.82) {$S$ (MPa)};
 \node[anchor=north east,black,inner sep=1.2pt,rotulo] at (2.75,1.82) {categoría E};
 \draw[very thin,dashed] (1.38,0.00) -- (1.38,0.86) -- (0.00,0.86);
-\draw[very thin,dashed,bad] (0.00,0.35) -- (1.38,0.35); \fill[bad] (1.38,0.35) circle (.045);
+\draw[very thin,dashed,bad] (0.00,0.36) -- (1.38,0.36); \fill[bad] (1.38,0.36) circle (.045);
 \node[anchor=east,black,inner sep=1.2pt,rotulo] at (-0.05,0.86) {67};
-\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.35) {31};
+\node[anchor=east,bad,inner sep=1.2pt,rotulo] at (-0.05,0.36) {32};
 \end{tikzpicture}}
 \begin{table}[H]\centering\small
 \caption{Todos los detalles a fatiga. Tensiones en MPa. El tubo se toma en categoría E, del lado seguro. En los filetes de EN1 se suman el corte del larguero y la fuerza del pivote: $S_r$ es la diferencia entre las dos fuerzas extremas, con su dirección.}
 \begin{tabular}{@{}lcccccc@{}}\toprule
 Detalle & Categoría & $\sigma_{max}$ & $\sigma_{min}$ & $S_r$ & $F_{SR}$ & Uso\\\midrule
-Larguero, junto a la placa & E & 1.5 & -29.8 & 31.2 & 67.0 & 0.47\\
+Larguero, junto a la placa & E & 1.0 & -30.5 & 31.5 & 67.0 & 0.47\\
 Placa, pie del filete del tubo & C & -99.6 & -137.5 & 37.9 & 106.4 & 0.36\\
 Tubo, pie del filete & E & -25.4 & -47.7 & 22.3 & 67.0 & 0.33\\
 Garganta del filete del tubo & F & -49.0 & -69.8 & 20.8 & 71.6 & 0.29\\
@@ -804,7 +804,7 @@ Garganta del filete de la placa & F & -38.9 & -53.7 & 14.8 & 71.6 & 0.21\\
 Garganta de los filetes de EN1 & F & 80.4 & -- & 14.4 & 71.6 & 0.20\\
 \bottomrule\end{tabular}\end{table}
 \chequeo{Fatiga: tensión máxima en la placa}{I-1d (caso I), posición izquierda, punta izquierda}{$139$ MPa}{$155$ MPa}{0.90}{\okbox}
-\pasoesq{Flexión elástica en el borde del tubo}{Límite de la norma para la tensión más alta del ciclo, con la fuerza del caso I sin $\nu$. En el larguero el mismo límite da 0.73 y en el tubo, 0.49.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,q\cdot12.5}{t^2}=\frac{6\cdot168.1\cdot12.5}{9.53^2}=\boxed{138.8\text{ MPa}}\\[2pt]
+\pasoesq{Flexión elástica en el borde del tubo}{Límite de la norma para la tensión más alta del ciclo, con la fuerza del caso I sin $\nu$. En el larguero el mismo límite da 0.74 y en el tubo, 0.49.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,q\cdot12.5}{t^2}=\frac{6\cdot168.1\cdot12.5}{9.53^2}=\boxed{138.8\text{ MPa}}\\[2pt]
 0.66\,F_y=0.66\cdot235=155.1\text{ MPa}\qquad U=\boxed{0.90}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 apéndice 3, sección 3.1}{\begin{tikzpicture}[x=0.07812cm,y=0.07812cm,font=\scriptsize]
 \draw[thick,black,fill=orange!45] (0.00,0.00) -- (12.50,0.00) -- (12.50,9.53) -- (0.00,9.53) -- cycle;
 \draw[thin] (0.00,-4.00) -- (0.00,3.56) -- (-1.15,4.46) -- (1.15,5.54) -- (0.00,6.44) -- (0.00,14.00);
@@ -821,7 +821,7 @@ Garganta de los filetes de EN1 & F & 80.4 & -- & 14.4 & 71.6 & 0.20\\
 \begin{tabular}{@{}p{1.6cm}p{7.4cm}p{6cm}@{}}\toprule
 ID & Supuesto & Efecto\\\midrule
 S-CR44 & El empuje lateral del redler, hasta 6~kN, lo toma un solo pivote & Filetes de EN1 y pared junto a la ranura\\
-D-CR18 & $1.2\times10^6$ ciclos, los del puente (extensión al carro a confirmar) & Rangos admisibles a fatiga\\
+S-CR74 & $1.2\times10^6$ ciclos, los del puente, extendidos al carro (D-CR18, a confirmar) & Rangos admisibles a fatiga\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Pendientes:} control con IDEA StatiCa; el modelo todavía no incluye unos 21~kg de los agarres nuevos (0.2~\% del peso del carro).\section{Propuestas}\label{sec:prop}\begin{table}[H]\centering\small
 \caption{Alternativas para las dos placas de apoyo.}

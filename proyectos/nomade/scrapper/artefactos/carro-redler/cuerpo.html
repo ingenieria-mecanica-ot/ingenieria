@@ -8,7 +8,7 @@
 
 <h2 id="estado">Estado</h2>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>Cómo está</th><th>Qué falta</th></tr></thead><tbody>
-<tr><td>Barras de la estructura</td><td>Verifican con el travesaño y los 50×50 comprados. Uso máximo 0.80, en el larguero 80×80 (M16)</td><td>Nada en resistencia</td></tr>
+<tr><td>Barras de la estructura</td><td>Verifican con el travesaño y los 50×50 comprados. Uso máximo 0.90, en el larguero 80×80 (M16) junto al travesaño, donde lo cruza la ranura de EN1</td><td>Nada en resistencia</td></tr>
 <tr><td>Pivote inferior</td><td>No verifica como está en el CAD. El rediseño verifica a resistencia (0.81) y a fatiga (0.81)</td><td>Memoria y control con IDEA StatiCa</td></tr>
 <tr><td>Uniones</td><td>Las cartelas verifican con los momentos de las diagonales: máximo 0.94, en la G9. Quedan en 6.35 mm, salvo la G6. Pasaron la revisión independiente</td><td>Memoria y control con IDEA StatiCa</td></tr>
 <tr><td>Regulación</td><td>Un cilindro por lado, que sostiene la carga con una válvula de bloqueo</td><td>Elegir el cilindro</td></tr>
@@ -52,7 +52,7 @@
 <p class="small">El uso es la relación entre la carga y la resistencia: más de 1 no verifica. El del cilindro es la fuerza de la V28 sin factor de carga sobre el límite del catálogo. El de las bases es el de la rosca.</p>
 
 <h2 id="pivote">Pivote inferior: por qué cambia</h2>
-<p>Las dos diagonales 80×80 que bajan de los pivotes a las ruedas empujan los pivotes hacia adentro. No hay ninguna barra entre ellos, así que el redler aguanta ese empuje: hasta 51 kN de costado sobre cada placa EN2. Con el travesaño, las corridas V20 y V28 lo confirman: el tubo toma hasta 52 kN de compresión y a las placas les quedan 6 kN como máximo. A cambio, los largueros pasan de 0.66 a 0.80 dentro del puente.</p>
+<p>Las dos diagonales 80×80 que bajan de los pivotes a las ruedas empujan los pivotes hacia adentro. No hay ninguna barra entre ellos, así que el redler aguanta ese empuje: hasta 51 kN de costado sobre cada placa EN2. Con el travesaño, las corridas V20 y V28 lo confirman: el tubo toma hasta 52 kN de compresión y a las placas les quedan 6 kN como máximo. A cambio, los largueros pasan a 0.90 junto al travesaño, contando la ranura de EN1.</p>
 <figure><img src="img/travesano.png" alt="HOY y PROPUESTA: el carro de frente con las diagonales y el travesaño, y el pivote cortado por el eje del perno"><figcaption>Lo naranja es nuevo. Cotas en mm.</figcaption></figure>
 <ul>
 <li>El travesaño va soldado entre las caras interiores de los largueros, con una placa en cada punta que reparte la carga en la pared, con su eje 70 mm detrás del eje del perno, hacia la torre. Ahí quedan 37 mm libres contra el redler en toda la regulación.</li>

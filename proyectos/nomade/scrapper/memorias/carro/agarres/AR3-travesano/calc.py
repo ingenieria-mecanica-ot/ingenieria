@@ -43,10 +43,10 @@ def barra(q, c, e, v):
     pr = v[0] * 1e3 / Pc; mr = (abs(v[4]) + abs(v[5])) * 1e6 / Mc; return dict(u=pr + 8 / 9 * mr if pr >= .2 else pr / 2 + mr, pr=pr, mr=mr, N=v[0], My=abs(v[4]), Mz=abs(v[5]))
 r, S = gmax(TP, barra); A['bar'] = sig(S, r) | dict(r=rg, L=Lc, esb=Lc / rg, Fe=Fe, Fcr=Fcr, Pc=Pc / 1e3, Mc=Mc / 1e6, A=Ag, S=Sm, I=I, ext={x[2]: x[3].tolist() for x in TP if x[:2] == S[:2]})
 # 5 larguero entre el pivote y el travesaño
-# La ranura de EN1 (12.7) cruza esta sección: se descuentan las dos tiras, sin contar a EN1 (I-AR3-03)
-Zp, Qm = K.Zp, K.Qm; At = 12.7 * t8; rt = 40 - t8 / 2
-An, Zv, Zh = L8['A'] - 2 * At, Zp - 2 * At * rt, Zp - 2 * t8 * 12.7 ** 2 / 4
-Sv = (L8['I'] - 2 * At * rt ** 2) / 40; Sh = (L8['I'] - 2 * t8 * 12.7 ** 3 / 12) / 40
+# La ranura de EN1 (13.7) cruza esta sección: se descuentan las dos tiras, sin contar a EN1 (I-AR3-03)
+Zp, Qm = K.Zp, K.Qm; At = 13.7 * t8; rt = 40 - t8 / 2
+An, Zv, Zh = L8['A'] - 2 * At, Zp - 2 * At * rt, Zp - 2 * t8 * 13.7 ** 2 / 4
+Sv = (L8['I'] - 2 * At * rt ** 2) / 40; Sh = (L8['I'] - 2 * t8 * 13.7 ** 3 / 12) / 40
 NC, MV, MH = .9 * Fy * An, .9 * Fy * Zv, .9 * Fy * Zh
 def h1(n):
     pr = abs(n[0]) * 1e3 / NC; mr = abs(n[4]) * 1e6 / MH + abs(n[5]) * 1e6 / MV; return pr + 8 / 9 * mr if pr >= .2 else pr / 2 + mr
@@ -57,9 +57,9 @@ top_ = K.correr()[0]
 r, S = gmax(LA, seccion); A['lar'] = sig(S, r) | dict(Zv=Zv, Zh=Zh, A=An, Sv=Sv, Sh=Sh, I=L8['I'], Q=Qm, Nc=NC / 1e3, Mv=MV / 1e6, Mh=MH / 1e6, fel=float(fnet(T.junto(S[3][0]))), upiv=float(max(h1(L[0]) for *_, L in LA)), ubr=float(top_['larguero en el travesaño, N+M (H1-1)'][0]))
 h = 80 - 3 * t8
 def corte(q, c, m, L):
-    V = abs(L[0][2]); return dict(u=V * 1e3 / (.75 * .6 * Fu * 2 * (h - 12.7) * t8), V=V, s0=L[0], s1=L[1], ub=V * 1e3 / (.9 * .6 * Fy * 2 * h * t8))
+    V = abs(L[0][2]); return dict(u=V * 1e3 / (.75 * .6 * Fu * 2 * (h - 13.7) * t8), V=V, s0=L[0], s1=L[1], ub=V * 1e3 / (.9 * .6 * Fy * 2 * h * t8))
 r, S = gmax(LA, corte); fv = r['V'] * 1e3 * Qm / L8['I'] / 2
-A['cor'] = sig(S, r) | dict(h=h, Rg=.9 * .6 * Fy * 2 * h * t8 / 1e3, Rn=.75 * .6 * Fu * 2 * (h - 12.7) * t8 / 1e3, fv=fv, tau=fv / t8, sn=r['s0'][0] * 1e3 / An, sm=abs(T.junto(r['s0'])[5]) * 1e6 / Sv)
+A['cor'] = sig(S, r) | dict(h=h, Rg=.9 * .6 * Fy * 2 * h * t8 / 1e3, Rn=.75 * .6 * Fu * 2 * (h - 13.7) * t8 / 1e3, fv=fv, tau=fv / t8, sn=r['s0'][0] * 1e3 / An, sm=abs(T.junto(r['s0'])[5]) * 1e6 / Sv)
 top, fat = K.correr(); A['ran'] = {k: list(map(lambda x: x if isinstance(x, str) else float(x), v)) for k, v in top.items() if 'EN1' in k or 'ranura' in k and 'pivote' in k}
 # detalle del filete de EN1 y de la pared con el pivote, en su combinación
 import pivote as PV
@@ -93,12 +93,14 @@ A['fat'].append(dict(n='Garganta de los filetes de EN1', cat='F', Sr=b_[0], pos=
 # tensión máxima del caso I sin ν contra 0.66 Fy (ap. 3, 3.1)
 I1 = [x for x in TP if caso(x[1]) == 'I' and not x[1].startswith('VU')]; pm = max(I1, key=lambda x: flujo(*x)['q']); lm = max((x for x in LA if caso(x[1]) == 'I' and not x[1].startswith('VU')), key=lambda x: fnet(T.junto(x[3][0]))); tm = max(I1, key=lambda x: C.fcomp(x[3], L5))
 A['pico'] = {'pla': [flujo(*pm)['q'] / 1.5 * 12.5 * 6 / TR ** 2, 235], 'lar': [float(max(fnet(T.junto(lm[3][0])), max(fnet(x[3][0]) for x in LA if caso(x[1]) == 'I' and not x[1].startswith('VU')))) / 1.5, 220], 'tub': [float(C.fcomp(tm[3], L5)) / 1.5, 220], 'cp': f'{pm[1]} {pm[0]}', 'ep': pm[2]}
+_l0 = larg; _g = {(q, c): max(fnet(T.junto(LL[k_][0])) for k_ in LL) for q in QS for c, LL in J[q + '_larguero'].items()}
+larg = lambda q, c, e: min(Fy, _g[(q, c)]); A['parn'] = float(max(pared(*x)['u'] for x in TP)); larg = _l0
 A['par546'] = float(max(pared(*x, b=54.6 / 80)['u'] for x in TP))
 A['rN'] = [min(v[0] for *_, v in TP), max(v[0] for *_, v in TP)]
 if __name__ == '__main__':
     tt, ff = T.correr(5.); ok = lambda a, b, tol=.008: (print('  ', round(a, 3), b) if abs(a - b) > tol else None, abs(a - b) <= tol)[1]
     for n, a, b_ in (('filete', A['fil']['u'], tt['filete perimetral'][0]), ('pared', A['par']['u'], tt['pared del larguero con placa'][0]), ('placa', A['pla']['uf'], tt['placa de refuerzo'][0]), ('filete placa', A['pla']['uw'], tt['filete placa-larguero'][0]),
-                     ('H1 bruta', max(p + 8 / 9 * k if p >= .2 else p / 2 + k for p, k in ((j[0] * 1e3 / (.9 * Fy * L8['A']), (j[4] + j[5]) * 1e6 / (.9 * Fy * Zp)) for j in (np.abs(T.junto(L[0])) for *_, L in LA))), top['larguero en el travesaño, N+M (H1-1)'][0]), ('corte neto', A['cor']['u'], top['corte del tubo, rotura neta en la ranura (J4-4)'][0]), ('G4', A['cor']['ub'], top['corte del tubo (G4)'][0])): print(n, round(a, 3), b_, 'ok' if ok(a, b_) else 'DIFIERE')
+                     ('H1 bruta', max(p + 8 / 9 * k if p >= .2 else p / 2 + k for p, k in ((j[0] * 1e3 / (.9 * Fy * L8['A']), (j[4] + j[5]) * 1e6 / (.9 * Fy * Zp)) for j in (np.abs(T.junto(L[0])) for *_, L in LA))), top['larguero en el travesaño, N+M (H1-1)'][0]), ('corte neto con 12.7', A['cor']['u'] * (h - 13.7) / (h - 12.7), top['corte del tubo, rotura neta en la ranura (J4-4)'][0]), ('G4', A['cor']['ub'], top['corte del tubo (G4)'][0])): print(n, round(a, 3), b_, 'ok' if ok(a, b_) else 'DIFIERE')
     for x in A['fat']: print(x['n'], x['cat'], round(x['Sr'], 1), round(x['F'], 1), round(x['u'], 2), x['pos'], x['cmx'], x['cmn'])
     print(A['pico'], ff, fat); (AQUI / 'resultados.json').write_text(json.dumps(A, indent=1, ensure_ascii=False, default=float))
     print({k: (round(A[k]['u'], 3), A[k].get('comb')) for k in ('fil', 'par', 'bar', 'lar', 'cor', 'fen', 'pfl')}, A['fil']['base'], A['pla']['ub'], A['rN'], A['cor']['tau'], A['lar']['fel'])

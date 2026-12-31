@@ -94,3 +94,8 @@ Fede: «Me gustaría aplicar algo similar al agarre superior pero al inferior, e
 - Luces mínimas: pivote al anclaje 4.85 mm; superior al anclaje 4.23; ojo del cilindro 1.4 y 1.8 por lado; suplemento de arriba al ojo 3.9; EN2 y rama a la diagonal 50×50, 13.0 a 539 mm.
 - Estructura: los tubos no se movieron respecto del CAD controlado el 29 dic; solo se les sumó el grabado del código. La testera cambió por su propio hilo y no entra en este control.
 - Peso informado: 9549 kg, unos 21 kg más por los agarres. RISA V20 y V28 no lo incluyen.
+
+**Memorias (31 dic).** AR-1 (pivote) y AR-3 (travesaño), Rev. 0, en `memorias/carro/agarres/`. Revisión independiente en dos pasadas cada una; las observaciones de la segunda se corrigieron después y no tuvieron una tercera pasada.
+- Límite nuevo aplicado: AISC 360-22, apéndice 3, 3.1 (tensión máxima del ciclo hasta 0.66Fy). EN1 0.99 y placa EN17 0.90 con F-24.
+- La ranura de EN1 (13.7 mm, abierta en la punta, hasta 144 mm del eje del travesaño, medida en el STEP) cruza la sección del larguero junto al travesaño: uso 0.90, no 0.80.
+- Falta: decisión de Fede sobre las propuestas y sobre los ciclos (S-CR74), IDEA StatiCa, copiar los PDF a G: y AR-2 cuando se elija el cilindro (aplicar también 0.66Fy).
