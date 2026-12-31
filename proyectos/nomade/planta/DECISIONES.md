@@ -13,3 +13,5 @@
 | D-PL09 | 31 dic 2026 | Elevador corrido hasta donde se puede (340 mm). La tolva no se modifica: se anota para la tercerizada. |
 | D-PL10 | 31 dic 2026 | Seguro de las estaciones de la CT Colectora: M5 con largo según las chapas (M5×10). |
 | D-PL11 | 31 dic 2026 | Pase de la planta a G:, más las 5 piezas de la antecámara con material. |
+| D-PL12 | 31 dic 2026 | Lo propio (arcos 10.01, torre 10.02, antecámara 10.05) solo se ubica: nada interno se cambia. Light Weight e internos, solo en lo tercerizado, el puente y el carro. Los 3 ensambles de la antecámara volvieron al original en G:; queda el material de las 5 piezas. |
+| D-PL13 | 31 dic 2026 | Rehacer los STEP de 10.03 con el clip VA 105 completo y sin la CT Colectora, con respaldo. |
