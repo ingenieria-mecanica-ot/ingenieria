@@ -15,3 +15,4 @@
 | D-PL11 | 31 dic 2026 | Pase de la planta a G:, más las 5 piezas de la antecámara con material. |
 | D-PL12 | 31 dic 2026 | Lo propio (arcos 10.01, torre 10.02, antecámara 10.05) solo se ubica: nada interno se cambia. Light Weight e internos, solo en lo tercerizado, el puente y el carro. Los 3 ensambles de la antecámara volvieron al original en G:; queda el material de las 5 piezas. |
 | D-PL13 | 31 dic 2026 | Rehacer los STEP de 10.03 con el clip VA 105 completo y sin la CT Colectora, con respaldo. |
+| D-PL14 | 31 dic 2026 | El croquis de la planta pasa a G: como plano con rectángulos: se agrega `10.00.03 - Plano de planta.SLDPRT` y se reemplaza `10.00 - Planta de Acopio.SLDASM`. |

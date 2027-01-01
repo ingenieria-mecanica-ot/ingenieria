@@ -23,5 +23,5 @@ Al 31 dic 2026. **La planta ordenada está en G:**, en `10.00-Planta de Acopio\1
 3. El STEP de posiciones pone el corralito de la CT Puente y la capota del elevador unos 2 m más abajo que el maestro. No se movieron.
 4. Antecámara: el error de ecuaciones venía de la Light Weight agregada en el pase. Corregido el 31 dic: los 3 ensambles y el maestro volvieron al original, 0 errores. Container de ventilación: aviso heredado en la caja de tomas y una pieza virtual sin nombre (`Part1`).
 5. STEP de 10.03: 8 reemplazados en G: el 31 dic, con el clip VA 105 completo y sin la CT Colectora. El noveno, «Puente + CT Movil + CT Colectora + Sin Vias», quedó de la versión vieja. Respaldo en `C:\ingenieria\respaldo-G-20261231-step-10.03`.
-6. Plano de planta (`10.00.03 - Plano de planta.SLDPRT`): listo en la PC, planta completa con 0 errores. Espera el OK de Fede para pasar a G:.
+6. Plano de planta: en G: desde el 31 dic 2026, 23:35 (`10.00.03 - Plano de planta.SLDPRT`). Se ve con los estados de visualización «Plano de planta» y «Plano de planta + sistemas». La planta abre mostrando los sistemas, como antes. En `Display State-1` el plano también se ve.
 7. Clip VA 105: los 7 archivos de G: abren con 0 errores y con material. Goma de 40 mm de ancho, SUPUESTO (S-PL03).
