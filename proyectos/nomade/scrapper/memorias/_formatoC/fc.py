@@ -32,7 +32,7 @@ CAB = r"""
 \newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
 \newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
 % \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
-\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+\newcommand{\chequeo}[6]{\par\Needspace{16\baselineskip}\bigskip\noindent
   {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
   \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
   {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]

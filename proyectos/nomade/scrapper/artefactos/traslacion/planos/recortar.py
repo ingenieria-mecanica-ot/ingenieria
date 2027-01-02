@@ -1,10 +1,10 @@
-"""Recorta las vistas del plano A3 de la tope-grapa (memorias/sujecion-barra-carro/rev-0/plano.py) en PNG para el artefacto.
+"""Recorta las vistas del plano A3 de la tope-grapa (memorias/sujecion-barra-carro/rev-1/plano.py) en PNG para el artefacto.
 Cajas en mm en coordenadas del tikz del plano (origen abajo a la izquierda)."""
 import subprocess, shutil
 from pathlib import Path
 from PIL import Image
 H = Path(__file__).resolve().parent
-SRC = H.parents[2] / 'memorias/sujecion-barra-carro/rev-0/plano-sujecion-barra-carro.pdf'
+SRC = H.parents[2] / 'memorias/sujecion-barra-carro/rev-1/plano-sujecion-barra-carro.pdf'
 shutil.copy(SRC, H / SRC.name)
 DPI = 200
 subprocess.run(['pdftoppm', '-r', str(DPI), '-png', '-singlefile', str(SRC), str(H / '_hoja')], check=True)

@@ -1,0 +1,184 @@
+\documentclass[10pt]{article}
+\usepackage[a3paper,landscape,margin=8mm]{geometry}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}\usepackage{amsmath,amssymb}\usepackage[spanish]{babel}\usepackage{graphicx}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+\usepackage{tikz}\usepackage{shigley-tikz}\usepackage{array,tabularx,booktabs}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\simfil}[3]{% filete ISO 2553 sistema A: punta (#1), texto #2 arriba, #3 abajo
+\draw[ext] (#1) -- ++(-14,14) -- ++(-30,0); \draw[line width=0.5pt] ($(#1)+(-24,14)$) -- ++(0,5) -- ++(5,-5) -- cycle;
+\node[font=\footnotesize, anchor=south east] at ($(#1)+(-25,14)$) {#2}; \node[font=\scriptsize, anchor=north east] at ($(#1)+(-25,13.4)$) {#3};}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+\useasboundingbox (0,0) rectangle (400,277);
+\draw[line width=0.8pt] (0,0) rectangle (400,277);
+% ---------------- VISTA LATERAL, 1:2 (x desde la cara de la chapa hacia la punta; y desde la cara inferior del HEB) ----------------
+\begin{scope}[shift={(150,110)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-250,300) {VISTA LATERAL \quad (1:2)};
+\draw[perfil] (-250,0) rectangle (87,120);
+\draw[sg/fina] (-250,11) -- (87,11) (-250,109) -- (87,109);
+\draw[chapa vista] (-250,120) rectangle (-13,177.15);
+\draw[sg/visible] (-250,-6) .. controls (-256,40) and (-244,120) .. (-250,183.15);
+\draw[chapa vista] (19.05,120) -- (77.05,120) -- (49.05,240) -- (19.05,240) -- cycle;
+\draw[chapa] (0,120) rectangle (19.05,240);
+\draw[chapa vista] (77.475,11) rectangle (87,109);
+\draw[ext] (82.237,40) -- (97,25) node[rotulo pieza, right] {5};
+\sgcota{77.475,120}{87,120}{1.4}{⅜″}
+\sgfilete{0,120}{90}{180}{9}
+\sgfilete{77.05,120}{0}{117}{9}
+\draw[fill=orange!30,line width=0.5pt] (-25,182.15) rectangle (0,240);
+\draw[eje gris] (-25,211.075) ++(-8,0) -- ++(72.05,0);
+\draw[ext] (-15,232) -- (-90,282) node[rotulo pieza, left] {7};
+\draw[ext] (32.05,211.075) -- (90,285) node[rotulo pieza, above] {8};
+\draw[line width=0.5pt,fill=gray!30] (19.05,202.575) rectangle (32.05,219.575);
+\sgcota{-25,240}{0,240}{0.6}{25}
+\sgcota{-25,182.15}{-25,240}{0.9}{58}
+\simfil{-2,124}{z9}{z9}
+\sgcota{0,240}{19.05,240}{1.4}{19.05 (¾″)}
+\sgcota{19.05,240}{49.05,240}{0.6}{30}
+\sgcota{77.05,120}{19.05,120}{0.5}{58}
+\sgcota{77.05,240}{77.05,120}{-1.2}{120}
+\sgcota{-13,0}{0,0}{-0.6}{13}
+\sgcota{0,0}{87,0}{-0.6}{87}
+\sgcota{-13,0}{87,0}{-1.4}{100}
+\draw[ext] (-170,150) -- (-200,205) node[rotulo pieza, above] {barra □2¼″};
+\draw[ext] (-170,40) -- (-215,-12) node[rotulo pieza, left] {HEB 120};
+\draw[ext] (10,200) -- (34,290) node[rotulo pieza, above] {1};
+\draw[ext] (40,180) -- (70,262) node[rotulo pieza, above] {3};
+\node[rotulo, anchor=north west, align=left] at (-250,-40) {Filete z9 al pie de la chapa y de la cartela sobre el ala superior:\\cara de la chapa, dorso a cada lado de la cartela, los dos lados y la punta de la cartela.};
+\end{scope}
+% ---------------- PLANTA, 1:2 ----------------
+\begin{scope}[shift={(262,175)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-110,92) {PLANTA \quad (1:2)};
+\draw[perfil] (-110,-60) rectangle (87,60);
+\draw[chapa vista] (-110,-28.575) rectangle (-13,28.575);
+\fill[soldadura] (-9,-60) rectangle (0,60);
+\fill[soldadura] (19.05,9.525) rectangle (28.05,60) (19.05,-60) rectangle (28.05,-9.525);
+\fill[soldadura] (19.05,9.525) rectangle (86.05,18.525) (19.05,-9.525) rectangle (86.05,-18.525);
+\fill[soldadura] (77.05,-9.525) rectangle (86.05,9.525);
+\draw[chapa] (0,-60) rectangle (19.05,60);
+\draw[chapa vista] (19.05,-9.525) rectangle (77.05,9.525);
+\draw[sg/oculta] (77.475,3.25) rectangle (87,58.25) (77.475,-3.25) rectangle (87,-58.25);
+\draw[eje gris] (-115,0) -- (97,0);
+\sgcota{-13,-60}{0,-60}{0.6}{13}
+\sgcota{0,-60}{87,-60}{0.6}{87}
+\sgcota{87,-60}{87,60}{0.6}{120}
+\node[rotulo, anchor=north west, align=left] at (-110,-80) {Relleno oscuro: filete z9 (ítem 2)};
+\end{scope}
+% ---------------- CORTE B-B, 1:2 ----------------
+\begin{scope}[shift={(350,205)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-60,120) {CORTE B--B \quad (1:2)};
+\node[font=\scriptsize, anchor=west] at (-60,111) {(sobre el ala superior, mirando hacia abajo)};
+\draw[chapa corte] (-60,0) rectangle (60,19.05);
+\draw[chapa corte] (-9.525,19.05) rectangle (9.525,77.05);
+\sgfilete{-9.525,19.05}{90}{180}{8}
+\sgfilete{9.525,19.05}{90}{0}{8}
+\simfil{-11.525,21.05}{z8}{z8}
+\sgcota{60,0}{-60,0}{0.6}{120}
+\sgcota{-60,0}{-9.525,0}{-1.4}{50.48}
+\sgcota{-9.525,77.05}{9.525,77.05}{0.6}{19.05}
+\sgcota{60,19.05}{60,0}{0.6}{19.05}
+\sgcota{9.525,77.05}{9.525,19.05}{1.2}{58}
+\node[rotulo, anchor=west] at (-15,8) {1}; \node[rotulo, anchor=west] at (12.525,50) {3};
+\node[rotulo, anchor=east, align=right] at (-64,8) {lado de\\la barra};
+\end{scope}
+% ---------------- PIEZAS 1 Y 3, 1:2 ----------------
+\begin{scope}[shift={(338,98)},x=0.25mm,y=0.25mm]
+\node[font=\bfseries, anchor=west] at (-60,160) {PIEZAS 1 Y 3 \quad (1:4)};
+\draw[chapa vista] (-60,0) rectangle (60,120);
+\draw (-30,91.075) circle (5.5) (30,91.075) circle (5.5);
+\sgcota{-30,91.075}{30,91.075}{-0.9}{60}
+\sgcota{60,120}{60,91.075}{0.5}{29}
+\sgcota{-60,120}{60,120}{0.5}{120}
+\sgcota{-60,0}{-60,120}{0.6}{120}
+\node[rotulo, anchor=north, align=center] at (0,-30) {1: chapa ¾″\\120 × 120\\2 × Ø11};
+\draw[chapa vista] (110,0) -- (168,0) -- (140,120) -- (110,120) -- cycle;
+\sgcota{110,120}{140,120}{0.5}{30}
+\sgcota{168,0}{110,0}{0.5}{58}
+\sgcota{168,120}{168,0}{0.6}{120}
+\node[rotulo, anchor=north, align=center] at (145,-30) {3: cartela ¾″\\(1 por tope)};
+\end{scope}
+% ---------------- PIEZA 7, 1:4 ----------------
+\begin{scope}[shift={(222,100)},x=0.25mm,y=0.25mm]
+\node[font=\bfseries, anchor=west] at (-60,100) {PIEZA 7: TACO \quad (1:4)};
+\draw[fill=orange!30] (-60,0) rectangle (60,57.85);
+\draw (-30,28.925) circle (15) (30,28.925) circle (15) (-30,28.925) circle (5.5) (30,28.925) circle (5.5);
+\sgcota{-60,57.85}{60,57.85}{0.5}{120}
+\sgcota{-60,0}{-60,57.85}{0.5}{58}
+\sgcota{-30,0}{30,0}{-0.6}{60}
+\begin{scope}[shift={(110,0)}]
+\draw[fill=orange!30] (0,0) rectangle (25,57.85);
+\draw[sg/oculta] (0,28.925) ++(0,-15) -- ++(16,0) -- ++(0,30) -- ++(-16,0);
+\draw[sg/oculta] (16,28.925) ++(0,-5.5) -- (25,23.425) (16,34.425) -- (25,34.425);
+\sgcota{0,57.85}{25,57.85}{0.5}{25}
+\sgcota{16,0}{0,0}{0.6}{16}
+\node[rotulo, anchor=west, align=left] at (34,28.925) {2 alojamientos Ø30 × 16\\2 pasantes Ø11};
+\end{scope}
+\end{scope}
+% ---------------- LISTA, NOTAS Y RÓTULO ----------------
+\node[anchor=north west, font=\footnotesize] at (10,84) {\begin{tabular}{@{}c l c l@{}}\toprule
+Ítem & Pieza & x tope & Material\\\midrule
+1 & Chapa ¾″ × 120 × 120 (corte recto), 2 agujeros Ø11 & 1 & F-24 (U 500-503)\\
+2 & Filete z9 al pie de la chapa y de la cartela, sobre el ala & 1 & Alambre clase 70\\
+3 & Cartela ¾″ × 58 × 120, punta recortada a 30 (corte recto) & 1 & F-24 (U 500-503)\\
+4 & Filete z8 a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\
+5 & Rigidizador ⅜″ × 55 × 98, esquinas internas recortadas 15 & 2 & F-24 (U 500-503)\\
+6 & Filete z6 del rigidizador al alma y a las dos alas, de los dos lados & 2 & Alambre clase 70\\
+7 & Taco 120 × 58 × 25, 2 alojamientos Ø30 × 16 con agujero pasante Ø11 & 1 & Poliuretano 90 Shore A\\
+8 & Bulón M10 × 50 con 2 arandelas y tuerca autofrenante & 2 & Clase 8.8\\\bottomrule
+\end{tabular}};
+\node[anchor=north west, font=\footnotesize] at (10,34) {\begin{tabular}{@{}l c@{}}\toprule
+Ubicación & Cantidad\\\midrule
+Punta de cada riel HEB 120 del carro & 4\\\bottomrule
+\end{tabular}};
+\node[anchor=north west, font=\footnotesize, text width=138mm, align=left] at (160,84) {\textbf{Notas}\\[1mm]
+1. La chapa se suelda sobre el ala superior del HEB 120 de cada riel del carro, en el tramo sin barra: 13 mm después del final de la barra y 87 mm antes de la punta del HEB. La cartela va hacia la punta, centrada sobre el alma del HEB.\\
+2. Filete z9 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
+3. La barra □2¼″ termina 100 mm antes de la punta del HEB (D-TR48). La tapa de cabecera de la testera del carro toca el taco; el eje de la rueda queda 221 mm antes del final de la barra.\\
+4. Cartela centrada en la chapa (50.48 mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 2 (gobierna ala del HEB: flexión local (AISC J10.1), DCR 0.79 AISC). Cotas en mm.\\
+5. Taco de poliuretano (ítem 7) en la cara de la chapa del lado de la barra, a ras de sus bordes superior y laterales. Bulones (ítem 8) a 30 mm del eje de la cartela, con la cabeza hundida en el taco y la tuerca del lado de la cartela, apretada a tope sin aplastar el taco. Solo ablanda el contacto: el tope verifica sin él. Pieza de desgaste (D-TR69).\\
+6. Par de rigidizadores (ítem 5) a ras de la punta del HEB, uno a cada lado del alma, de ala a ala (AISC 360-22 J10.7).};
+\draw (245,0) rectangle (400,22);
+\node[anchor=west] at (247,11) {\includegraphics[height=14mm]{/home/user/ingenieria/plantillas/marca/laurus-logo-color.png}};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 2\\Rev. 2 · 30 dic 2026 · Escalas indicadas · A3};
+\end{tikzpicture}
+\end{document}
