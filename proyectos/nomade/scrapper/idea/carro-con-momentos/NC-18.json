@@ -1,0 +1,102 @@
+{
+"nc": "NC-18",
+"nudo": "N99",
+"titulo": "Cruce central de la base del canasto",
+"miembros": [
+{
+"barra": "M156",
+"m": "M156",
+"B": 80,
+"origen": [
+0.0,
+0.0,
+0.0
+],
+"x": [
+0.0,
+1.0,
+0.0
+],
+"y": [
+1.0,
+0.0,
+0.0
+],
+"continua": true,
+"ends": [
+[
+"Begin",
+"M156",
+"eq"
+],
+[
+"End",
+"M156",
+"pasa"
+]
+]
+},
+{
+"barra": "M157",
+"m": "M157",
+"B": 80,
+"origen": [
+0.0,
+0.0,
+0.0
+],
+"x": [
+1.0,
+0.0,
+0.0
+],
+"y": [
+0.0,
+1.0,
+0.0
+],
+"continua": false,
+"contra": "M156",
+"ends": [
+[
+"End",
+"M157",
+"J"
+]
+],
+"filete": 5
+},
+{
+"barra": "M158",
+"m": "M158",
+"B": 80,
+"origen": [
+-0.0,
+0.0,
+0.0
+],
+"x": [
+-1.0,
+0.0,
+0.0
+],
+"y": [
+0.0,
+1.0,
+0.0
+],
+"continua": false,
+"contra": "M156",
+"ends": [
+[
+"End",
+"M158",
+"I"
+]
+],
+"filete": 5
+}
+],
+"chapas": [],
+"corrida": "V16 con momentos en diagonales"
+}

@@ -1,7 +1,7 @@
-"""Datos de los nudos soldados del carro para armar sus modelos de IDEA StatiCa: geometria de los STEP V8 (memorias/carro/datos/uniones.json) y esfuerzos de RISA V15 Pistones.
+"""Datos de los nudos soldados del carro para armar sus modelos de IDEA StatiCa: geometria de los STEP V8 (memorias/carro/datos/uniones.json) y esfuerzos de RISA Pistones: V15, o la corrida de CARRO_PKL (mismos nudos y barras).
 Uso: python spec_carro.py <carpeta de salida> [NC-xx ...]     Escribe NC-xx.json (geometria, m) y cargas/NC-xx.json (N, N·m; mismo formato que el puente).
-Las diagonales van sin T, My ni Mz, como en las memorias del carro. Se elige el caso maximo y minimo de cada componente de cada barra; cada caso es una sola combinacion."""
-import itertools, json, pickle, re, sys
+Las diagonales van sin T, My ni Mz, como en las memorias del carro; con CARRO_M=1 conservan los momentos de RISA (memorias/_cargas-v26/RESULTADOS.md, Lectura 2). Se elige el caso maximo y minimo de cada componente de cada barra; cada caso es una sola combinacion."""
+import itertools, json, os, pickle, re, sys
 from pathlib import Path
 import numpy as np
 R = Path(__file__).resolve().parents[1]; CA = R / 'memorias/carro'; sys.path[:0] = [str(CA / 'lib'), str(R / 'memorias/puente/lib'), str(R / 'memorias/puente')]
@@ -9,7 +9,7 @@ from nodos import NC
 import calc_nudos as CN                                                  # ejes locales de RISA del carro y caso de cada combinacion
 
 NC['NC-01b'] = (['N89', 'N90'], 'Esquinas inferiores de atras del canasto (una diagonal menos)', ''); NC['NC-01'] = (['N91', 'N92'], *NC['NC-01'][1:])
-D = pickle.load(open(CA / 'datos/P.pkl', 'rb')); U = json.load(open(CA / 'datos/uniones.json')); G = json.load(open(CA / 'geometria.json')); DG = set(U['diagonales'])
+D = pickle.load(open(os.environ.get('CARRO_PKL', CA / 'datos/P.pkl'), 'rb')); U = json.load(open(CA / 'datos/uniones.json')); G = json.load(open(CA / 'geometria.json')); DG = set(U['diagonales'])
 N = {k: np.array(v, float) for k, v in D['N'].items()}; lado = lambda s: 80 if '80x80' in s else 50; W = {50: 3, 80: 5}
 ESP = [np.diag(s).astype(float) for s in itertools.product((1, -1), (1, -1), (1,))]
 
@@ -30,7 +30,7 @@ def accion(lc, b):
     if b['e'] == 'pasa':                                                 # lado J: estacion siguiente, llevada al nudo (el corte es constante salvo peso propio)
         k = int(np.floor(b['t'] / L * 4 + 1e-6)) + 1; v = np.array(D['S'][b['m']][il, k], float); sg = -1; r = (k * L / 4 - b['t']) / 1e3 * x
     else: v = np.array(D['E'][(lc, b['m'], b['e'])], float); sg = -1 if b['e'] == 'I' else 1; r = 0 * x
-    if b['m'] in DG: v[3:] = 0
+    if b['m'] in DG and not os.environ.get('CARRO_M'): v[3:] = 0
     F = sg * (v[0] * x + v[1] * y + v[2] * z); M = sg * (v[3] * x + v[4] * y + v[5] * z) + np.cross(r, F)
     return np.r_[F, M] * 1e3
 

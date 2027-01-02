@@ -268,3 +268,9 @@ Modelo «Union central superior» V26, los mismos 73 casos sin momentos en diago
 
 ## 7. Cómo se repite
 `run.sh` en la PC y `lectura.py` por malla. Después `comparar.py`, `contra_idea.py` y `corte_a_reparto.py`, con `PUENTE_CACHE` en la carpeta de los `V26_*.pkl` y `PUENTE_VERSION=V26`. Las tablas salen de `informe.py`.
+
+## Imágenes
+
+En `imagenes/`: 1 deformada, 2 tensión en el nudo completo, 3 y 4 chapas de la cruz horizontal y de la diagonal, 5 riel con su chapa lateral, 6 las tres mallas, 7 convergencia, 8 comparación con la memoria. Se generan con `estados_post.py`, `../ns2-inferior/post_campos.py` y `post_imagenes.py`.
+
+Las zonas del riel que pasan 220 MPa junto a los agujeros del empalme no se leen: los bulones no están en el modelo y el esfuerzo entra repartido en la sección. Esa unión se verifica aparte.

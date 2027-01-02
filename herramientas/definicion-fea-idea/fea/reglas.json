@@ -231,6 +231,12 @@
      "Con contacto o pretensado no se suman cargas unitarias. Se corre completa cada combinación que gobierna, con el pretensado aplicado antes.",
      "El contacto abre y cierra según la carga: el resultado deja de ser proporcional.",
      "Linealidad: solo vale sin contacto; Responsable, 28 dic 2026"
+    ],
+    [
+     "propuesta",
+     "La fricción se resuelve con multiplicadores de Lagrange (ALGO_FROT='STANDARD'), nunca penalizada.",
+     "En un bloque con 3 000 N teóricos, la penalizada dio 848 N con pasos chicos y no avisó.",
+     "Control de un bulón, 29 dic 2026: proyectos/nomade/scrapper/simulacion/control-bulon"
     ]
    ]
   },
@@ -843,11 +849,6 @@
    "Límite de sesgo",
    "El 0,7 de Gokhale no se cumple en 13,5 % de los tetraedros de los cordones de NS-2 ni en 7,2 % del resto.",
    "Mantener 0,7. Donde no se cumpla se prueba otra malla: si las lecturas cambian más de 5 %, no se acepta."
-  ],
-  [
-   "Control de contacto y pretensado",
-   "Todavía no se probaron en este entorno.",
-   "Un caso abulonado simple con respuesta conocida, antes de la primera unión abulonada."
   ],
   [
    "Pared del tubo junto a una chapa, a fatiga",
