@@ -8,7 +8,7 @@ import calc_nudos as C, fatiga as F
 B, TU = C.B, C.TU; X, Y, Z = np.eye(3)
 B.PERFIL['50X50X4.75'] = (50, 4.75); B.SEC['50X50X4.75'] = B.tubo(50, B.K_T * 4.75); B.SHAPE['TP1'] = '50X50X4.75'
 LARG = dict(set='2_Refuerzo 80x80 Redler', dir=X)                        # los largueros corren según X de RISA
-SEC = B.SEC[B.SHAPE[LARG['set']]]; J = json.loads((A / ('esfuerzos_v27.json' if 'V27' in sys.argv else 'esfuerzos_v18.json')).read_text()); QS = ''.join(k for k in J if len(k) == 1)
+SEC = B.SEC[B.SHAPE[LARG['set']]]; J = json.loads((A / (f'esfuerzos_{sys.argv[1].lower()}.json' if {'V27', 'V28'} & set(sys.argv) else 'esfuerzos_v18.json')).read_text()); QS = ''.join(k for k in J if len(k) == 1)
 BR, LR, TR = 60., 75., 9.53                                               # placa de refuerzo, F-24 (Fy 235): 60 en vertical, 75 a lo largo [mm]
 RE, HP = 12.7, 6.                                                         # radio exterior de esquina del 80×80 en el STEP; cateto placa–larguero: D-146, espesor de la pieza más delgada (la tabla J2.4 pide 3) [mm]
 GARG = 3.1                                                                # garganta del filete largo: distancia más corta de la raíz a la cara (J2.2), con la curva del tubo; catetos de 6 medidos sobre la placa y sobre la curva [mm]

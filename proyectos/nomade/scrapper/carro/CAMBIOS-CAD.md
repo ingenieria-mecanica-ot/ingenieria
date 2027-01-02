@@ -1,132 +1,98 @@
-# Cambios para el CAD del carro (sobre la V4 del 21 dic)
+# Cambios del carro para la versión nueva del CAD
 
-Base: ensambles `10.04 - Carro Redler - Tensores 2` y `Pistones 2` (STEP del 21 dic, 16:20). Este archivo dice **qué** cambia; el **cómo** lo decide el chat de SolidWorks con sus reglas.
+**CONTIENE SUPUESTOS A VERIFICAR:** modelo de cilindro sin definir para la compra y acero del perno Ø28, que entrega el fabricante del cilindro (S-CR63).
 
-**Regla de posición (normas §8.6):** toda cota de este archivo se mide desde una cara o un borde de una pieza vecina, o desde el eje de un agujero o un perno. Ninguna cota está en coordenadas del ensamble. Cada pieza se relaciona (mates) con esas caras, no con el origen.
+- **Base:** STEP V8 de pistones (28 dic 2026). Se trabaja sobre `V_Actual` según normas §11.6: la actual pasa a llamarse `V8`.
+- **Alcance:** solo la configuración de **pistones**. La de tensores no se desarrolla (D-CR35).
+- **Códigos:** los del CAD V8. Las piezas nuevas toman el siguiente número libre de su familia; los códigos «nuevo» de abajo son provisorios.
+- **Cotas:** desde bordes, caras o ejes de agujeros vecinos. No hay coordenadas del ensamble.
+- **Estado:** se puede dibujar todo. No se corta nada todavía: faltan la memoria y el control con IDEA StatiCa. Verificado con RISA V20 (carro) y V28 (dentro del puente).
+- **Testera, garras, motores y bases roscadas:** los manda el hilo de la testera. Acá no se repiten.
 
-**Códigos:** los de la V4 (los grabados quedan como están). Las piezas nuevas llevan el siguiente número libre de su familia.
+## 1. Tubos
+| Pieza | Hoy (V8) | Versión nueva |
+|---|---|---|
+| Todos los tubos 50×50 | 3.2 mm | **4.75 mm** (ya comprados, D-CR33). Los agujeros, largos y ejes no cambian |
+| Todos los tubos 80×80 | 6.35 mm | No cambian (D-CR32) |
 
-**Estado:** dimensionamiento con RISA V14 (20 dic). Falta la memoria de cálculo y la revisión independiente antes de fabricar.
+## 2. Travesaño nuevo entre los dos pivotes inferiores
+Esquema: `esquema-travesano-pivote.png`.
+1. Tubo 50×50×4.75 entre las caras interiores de los dos largueros 80×80 que llevan los pivotes (T80-02). Largo del tubo: 1126 mm, entre las dos placas de punta (1145 mm entre caras de largueros).
+2. En cada punta, una placa de 75 (a lo largo del larguero) × 60 (alto) × 9.53 mm (⅜″), F-24, apoyada en la cara interior del larguero. El tubo termina contra las placas.
+3. Eje del tubo a 70 mm del eje del perno del pivote, hacia la torre, y centrado en la altura del larguero.
+4. Soldadura: filete de 6 mm en todo el borde de la placa contra el larguero, y de 5 mm en todo el borde del tubo contra la placa.
 
----
+## 3. Pivote inferior (uno por lado)
+Esquema: `../agarres-redler/inferior-horquilla-abulonada.png` (D-CR61). Contornos 1:1 con agujeros, en `../agarres-redler/dxf/`: origen en el eje del perno Ø40, eje Y a lo largo de la rama interior. Travesaño: `esquema-travesano-pivote.png`.
+| Pieza | Hoy (V8) | Versión nueva |
+|---|---|---|
+| EN2, placa del redler | 15.88 mm F-24, con oreja y topes | 15.88 mm (⅝″) **F-36**, contorno nuevo `inferior-placa-del-redler-EN2.dxf`: sin oreja, con 4 agujeros Ø22 más. Los 4 agujeros al anclaje no se mueven y siguen con M20×70 (paquete de 31.76 mm) |
+| EN1, placa que atraviesa el larguero | 15.88 mm | **12.7 mm (½″)** F-24, mismo contorno. La cara exterior queda donde está; se afina por adentro. La ranura del larguero acompaña |
+| EN3, taco EN4 y nervios EN14 | Colocados | **Salen** |
+| Perno Ø40 | Suelto | Ø40 × **68 mm**, suelto, sin soldadura, centrado en el paquete de 53.99 mm. Acero con Fy 225 MPa o más (S-CR24). Un anillo Seeger 40 × 1.75 (DIN 471) en cada punta, con 55 mm entre las caras interiores de las ranuras |
+| Arandela nueva | – | Ø60 × 3.2 mm, agujero Ø40.5. **Una sola por pivote, entre EN1 y EN2.** Del lado de la rama interior no va: ahí quedan 4.6 mm libres |
+| Rama interior, nueva | – | 15.88 mm F-36, `inferior-rama-interior.dxf`, con agujero Ø41 para el perno. Su cara queda a 22.23 mm de EN2, del otro lado de EN1 |
+| Suplemento, nuevo | – | Una pieza de 22.23 mm (⅞″) F-24, 140 × 200 mm con esquinas R15, `inferior-suplemento.dxf`, entre EN2 y la rama interior. No se suelda |
+| 4 bulones nuevos | – | M20×**90** 10.9 ISO 7412, tuerca ISO 7414 y 2 arandelas ISO 7416, agujeros Ø22, apriete 179 kN. Paquete de 53.99 mm, la punta asoma 10 mm. Tuerca del lado de afuera |
+| EN5, EN6 y EN16 (topes y disco) | Colocados | **Salen** |
 
-## 1. Nudo inferior (pivote del redler y diagonal 50×50), las dos opciones
+Luces para controlar en el armado, con el redler en todo el giro: 5.3 mm de la rama interior a la placa de anclaje del redler, 5.7 mm del suplemento a esa misma placa, 10 mm del suplemento a EN1 y 12.7 mm de la rama a la diagonal 50×50.
 
-Cálculo: `placa_nudo_inferior.py` con RISA V14. La PL 1″ **no hace falta**: con PL ⅝″ el ojo y el anillo verifican. La placa pasante tiene más largo de soldadura que la oreja sobre el larguero (uso 0,72 en la base): su verificación propia queda pendiente.
+Superficies abulonadas (EN2, suplemento por las dos caras, rama interior y anclaje) sin pintura. En el montaje, en cada pivote, la luz entre EN1 y la rama interior tiene que superar en 1 mm o más la luz de la arandela del otro pivote.
 
-### 1.1 Sale
-- **EN1** (PL 22,2 pasante). La reemplaza la placa ⅝″ de 1.2, con el mismo concepto que en el puente.
-- **EP1** (barra 40 × 40 × 110 en el eje del perno pivote): el perno pivote es redondo, Ø40 (ver 1.5).
+Soldadura de EN1 en la ranura del larguero: filete de 6 mm en los dos lados de la placa, arriba y abajo del tubo, en todo el largo.
 
-### 1.2 Entra: placa pasante del pivote, PL ⅝″ (15,9) F-24 (plano `nudo_inferior_horquilla`, vista B)
-- Mismo plano medio que EN1 (plano de la estructura). Pasa por dentro del larguero transversal 80×80 y de la columna 80×80.
-- **Referencia de las cotas:** arista entre la cara superior del larguero y la cara exterior de la columna (la del extremo del larguero). h hacia arriba, e hacia afuera del carro (negativo = hacia adentro).
-- **Contorno** (vértices en orden, h ; e en mm):
-  1. (−280 ; −80): abajo, a ras de la cara interior de la columna.
-  2. (+80 ; −297): borde recto, sigue la diagonal 50×50 por debajo.
-  3. (+132 ; −258): toma de la diagonal.
-  4. (+110 ; −47): arranque del lóbulo.
-  5. Lóbulo R50 concéntrico al ojo, y recta tangente hasta (+4 ; +34).
-  6. Borde exterior recto, 34 por fuera de la cara exterior de la columna, hasta (−265 ; +34).
-  7. Radio R15 hasta (−280 ; +15), y base recta hasta el vértice 1.
-- **Ojo:** agujero Ø40,5 con centro en (h +60 ; e −40): 60 sobre la cara superior del larguero, en el eje de la columna.
-- **Ranuras de 17,9 (15,9 + 1 mm por lado):**
-  - Larguero, cara superior: desde su extremo hasta 249 hacia adentro.
-  - Larguero, cara inferior: desde su extremo hasta 201 hacia adentro.
-  - Columna, caras interior y exterior: desde la cara inferior del larguero hasta 200 hacia abajo.
-  - Cada ranura termina 1 mm después del borde de la placa, nunca más allá.
-- **Soldadura:** filete z6 de la placa a cada cara ranurada, a los dos lados de la placa (plano, vista A).
+## 4. Cilindros Rexroth (uno por lado)
+Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1, en `../agarres-redler/dxf/`.
 
-### 1.3 Rigidizadores del ojo: no van
-- La placa pasante toma la flexión fuera de su plano a través de las cuatro caras ranuradas. Los rigidizadores ⅜″ de la versión anterior salen.
+**STEP que valen, los dos del CDT3 MP1 80/36, carrera 100, vástago prolongado 105:**
+- `CDT3-MP1-80-36-100-LY105-cerrado-539.stp`: 539 mm entre pernos.
+- `CDT3-MP1-80-36-100-LY105-abierto-639.stp`: 639 mm entre pernos.
 
-### 1.4 Diagonal 50×50 a la placa pasante
-- Ranura en el extremo del tubo: ancho 15,9 + 2 = **17,9** (1 mm por lado), largo **100**, centrada en el tubo y en el plano de la placa.
-- El extremo del tubo queda en su posición actual (sin cambio), a ≥ 20 de la cara superior del larguero.
-- Filete z5 en los 4 bordes de la ranura (2 por cara de la placa), 100 de largo.
-- **Fondo de la ranura:** termina en la placa (el fondo apoya en el borde de la placa con 1 mm de luz). La ranura nunca sigue más allá de la chapa.
+Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cilindro Moro 70008. Horquilla del cilindro del lado de la torre; ojo con rótula del lado del redler. El recorrido del mecanismo se limita entre 539 y 639 mm con topes; no se hacen configuraciones de posición. Bocas de aceite hacia arriba en los dos cilindros. No hay traba mecánica (D-CR49).
 
-### 1.5 Horquilla del lado del redler y perno a doble corte (plano `nudo_inferior_horquilla`)
-- **Rama exterior:** la placa de enganche EN2 (PL 1″, 4 M20 10.9 al anclaje del redler), con lóbulo R50 concéntrico al ojo.
-- **Rama interior:** PL 1″ nueva, paralela a EN2, del lado del redler; lóbulo R50 concéntrico al ojo, 100 de ancho, hasta el separador.
-- **Separador PL ¾″ × 150** entre las dos ramas, centrado en el ojo, 1 mm (laina) debajo del canto inferior de la placa ⅝″ del redler: hace de tope inferior. Filete z8 a las dos ramas. Queda 10 mm sobre el lóbulo de la lengua.
-- **Tope superior PL ¾″** sobre EN2, 1 mm (laina) sobre el canto superior de la placa ⅝″.
-- La placa pasante ⅝″ de la estructura (1.2) entra entre las ramas con 1,6 mm por lado. Queda 3,4 mm corrida del plano de la estructura: se declara.
-- Perno Ø40 a doble corte: cabeza del lado de la rama interior; arandela y tuerca con contratuerca del lado de EN2.
-- Los topes EN3 de 1.7 quedan reemplazados por el separador y el tope superior.
+**El modelo todavía se está cotizando: estas placas se dibujan, no se cortan hasta que se elija.**
 
-### 1.6 Unión larguero–columna
-- Como en la V4: el larguero apoya sobre la columna, filete z6 todo alrededor. La placa pasante cruza los dos tubos.
+### Agarre superior, en el redler
+Esquema: `../agarres-redler/superior-horquilla-abulonada.png` (D-CR61). Contornos 1:1 en `../agarres-redler/dxf/`.
 
-### 1.7 Topes del agarre inferior (EN3): salen
-- Los reemplazan el separador y el tope superior de 1.5.
+| Pieza | Hoy (V8) | Versión nueva |
+|---|---|---|
+| EN7 | 22.23 mm F-24 | 15.88 mm (⅝″) **F-36**, contorno `superior-placa-del-redler-EN7.dxf`: punta con redondeo R47, agujero Ø41 y 2 agujeros Ø22 nuevos, a 84 y 144 mm del eje del perno. Los 4 agujeros al anclaje quedan donde están. Bulones: 4 por placa, iguales a los de EN2, 16 en todo el carro: **M20×70 10.9 ISO 7412**, tuerca ISO 7414 y 2 arandelas ISO 7416, tuerca del lado de afuera, apriete 179 kN. Paquete de 31.76 mm, la punta asoma 12.2 mm (D-CR53) |
+| Rama interior, nueva | – | 15.88 mm F-36, 80 mm de ancho, punta redonda R40 y agujero Ø41, `superior-rama-interior.dxf`. Termina a 174 mm del eje del perno, igual que el suplemento |
+| EN6 (topes soldados a EN7) | Colocados | **Salen todos**, en los dos lados. Los 4 M20 al anclaje toman la fuerza solos: deslizamiento 0.60, corte 0.32 |
+| Suplemento, nuevo | – | **Una sola pieza** de 31.75 mm (1¼″) F-24, 80 × 120 mm con esquinas R15, `superior-suplemento.dxf`, entre EN7 y la rama interior. Va de 54 a 174 mm del eje del perno: 4 mm libres al ojo del cilindro y 4 mm al nervio del anclaje. No se suelda |
+| 2 bulones nuevos | – | M20×**95** 10.9 ISO 7412, tuerca ISO 7414 y 2 arandelas ISO 7416, agujeros Ø22, apriete 179 kN. Paquete de 63.51 mm, la punta asoma 5.5 mm. Tuerca del lado de afuera |
+| Discos EN13 de arriba | Colocados | **Salen** |
+| Perno | El de hoy | Ø40 × **78 mm**, suelto, a doble corte entre EN7 y la rama interior, centrado en el paquete de 63.51 mm. Un anillo Seeger 40 × 1.75 (DIN 471) en cada punta (D-CR52), con 64.5 mm entre las caras interiores de las ranuras |
 
----
+- Las caras abulonadas de EN7, el suplemento (las dos) y la rama interior van sin pintura.
+- El ojo del cilindro (28 mm de ancho) va centrado entre EN7 y la rama interior, con 1.9 mm libres por lado. Queda 3 mm más adentro que EN11; la rótula lo absorbe (0.32°).
 
-## 2. Cartelas de esquina larguero–columna (solo opción tensores)
+### Agarre inferior, en la torre
+| Pieza | Hoy (V8) | Versión nueva |
+|---|---|---|
+| EN11 | 15.88 mm, agujero Ø26 | Mismo espesor y contorno, agujero **Ø29** |
+| Discos EN13 | Uno por lado del carro | Ø64 × 9.53 mm, **uno en cada cara de EN11**, agujero Ø29, soldados en todo el borde |
+| Perno | El de hoy | Ø28. **No se dibuja aparte:** viene con el cilindro (Rexroth RE 17051, 2022-10, pág. 27, montaje MP1, nota 3) y ya está en su STEP, de 89 mm de largo, con su placa de retención atornillada a la horquilla y el engrasador en una punta. EN11 con sus dos discos entra en la separación de 40 mm con 2.5 mm libres por lado |
 
-- **Sale G4** en las esquinas de la columna: está afuera de la columna y no toma el nudo.
-- **Entra** una cartela PL 5/16″ (7,9), triángulo de catetos 130 × 200, en cada esquina interior larguero–columna de los dos pórticos de la torre:
-  - Cateto de 130 contra la cara inferior del larguero, desde la cara interior de la columna hacia el centro del carro.
-  - Cateto de 200 contra la cara interior de la columna, desde la cara inferior del larguero hacia abajo.
-  - Centrada en el ancho de los tubos (plano medio de los dos tubos). Chaflán 15 × 15 en el vértice del rincón, para que pase el cordón larguero–columna.
-  - Filete z5 a los dos lados en los dos catetos. Sin ranuras en los tubos.
-- En la opción pistón no van (el larguero llega a 0,58).
+## 5. Placas y tapas
+| Pieza | Hoy (V8) | Versión nueva |
+|---|---|---|
+| Cartela G6, diagonal con larguero (4) | 6.35 mm | **9.53 mm (⅜″)**, con el mismo plano medio. Los nervios N2 que apoyan en ella (6) se corren 1.59 mm hacia afuera, sin cambiar de tamaño |
+| Demás cartelas G | 6.35 mm | No cambian |
+| Bridas BR1-G (10) | 15.88 mm | **12.7 mm (½″)** F-24. Queda fija la cara contra la base roscada; las columnas 80×80 y los nervios N5, N6 y N7 se alargan 3.18 mm, y los 2 largueros con sus nervios, 4.73 mm. En el pie de la diagonal se alarga la cartela G16, no el tubo |
+| Fondo del canasto CP2 | 6.35 mm | **4.76 mm (3⁄16″)** F-24 |
+| Punta delantera de los dos largueros de los pivotes (T80-02) | Abierta | **Tapa colocada**, soldada en todo el borde |
+| Puntas abiertas de los dos tubos 80×80 traseros, en la cartela G15 | Abiertas | **Tapa colocada**, soldada en todo el borde |
 
-## 3. Ranuras de las diagonales en las cartelas (G1 y demás), las dos opciones
+## 6. Redler
+En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg). Aprobado por Fede (D-CR47); no cambia nada más del redler, que es de terceros.
 
-- Ancho de ranura = espesor de la cartela + 2 (1 mm por lado).
-- Largo de ranura = largo de solape con la cartela. El fondo de la ranura queda a 1 mm del borde de la cartela: la ranura termina donde termina la chapa.
-- El eje de la diagonal pasa por el cruce de ejes de las barras del nudo. La cartela se ubica desde las caras de los tubos que toca, no desde el origen.
+## 7. Falta colocar en el CAD
+Las soldaduras.
 
-## 4. Soporte del motor (TT12 base, TT8 asiento): nervios nuevos
-
-- **2 nervios PL ⅜″ (9,5) por soporte, debajo del asiento TT8** (el Lentax ocupa el espacio de arriba; abajo está libre).
-- Cara exterior de cada nervio a ras de cada canto lateral de TT8 (los dos cantos de 320).
-- Triángulo: cateto horizontal 280 contra la cara inferior de TT8, desde la cara exterior de TT12 hacia afuera (deja 40 libres al borde del asiento). Cateto vertical 200 contra la cara exterior de TT12, desde la cara inferior de TT8 hacia abajo.
-- Chaflán 20 × 20 en el rincón TT8–TT12 para el cordón de esas dos chapas.
-- Filete z5 a los dos lados en los dos catetos.
-- Controlar interferencia con la garra (TT5, TT6) y con el bloque DRS al armar.
-
-## 5. Eje estriado Lentax ↔ DRS
-
-- Insertar el eje de Demag `DRS_200_Shaft_F.SLDPRT` (Fabricante, archivo de Fede del 21 dic) en cada bloque DRS motriz:
-  - Coaxial con el eje de la rueda del bloque.
-  - Extremo estriado dentro del cubo del DRS, con el resalto del eje contra la cara del cubo.
-- El Lentax F2T3 de eje hueco va montado sobre el otro extremo del eje, coaxial, con su brida contra la cara de TT8 según su catálogo.
-- Pendiente de proveedor: designación del estriado, ajuste y material (pedir a Schoss).
-
-## 6. Testera (sin cambios de diseño respecto de la V4)
-
-Tabla de referencia con los códigos de la V4:
-
-| V4 | Pieza | t (mm) | Estado |
-|---|---|---|---|
-| TT11 | Ala superior ¼″, tramo central | 6,35 | verifica V14 (0,87) |
-| TT2 | Inserto ½″ de punta, a tope con TT11 | 12,7 | verifica V14 (0,93) |
-| TT13, TT14 | Almas | 4,8 | — |
-| TT1 | Ala inferior entre bloques | 4,8 | — |
-| TT3 | Diafragmas y nervios internos | 4,8 | — |
-| TT4 | Chapa de extremo | 9,5 | verifica V14 (0,39) |
-| TT9, TT10 | Laterales del bloque | 15,9 / 12,7 | — |
-| BC-UT | Taco de columna | 28,6 | verifica V14 |
-| BD-UT | Taco de diagonal | 22,2 | verifica V14 |
-| TT5, TT6, TT7 | Garra: placa, labio, suplemento | 15,9 / 15,9 / 6,0 | verifica V14 (0,05) |
-| TT12 | Soporte motor, base | 12,8 | verifica (0,98) |
-| TT8 | Soporte motor, asiento | 15,9 | + nervios (punto 4) |
-
-## 7. Tolva (10.04.01.07): sin cambios respecto de la V4
-
-## 8. Regulación de la punta
-
-### 8.1 Nudo superior: horquilla del lado del redler (plano `nudo_superior_horquilla`, vista C)
-Reemplaza la lengua EN13 colgada entre EN8 y EN15 (D-CR9): era débil, dos filetes en 40 mm. Mismo concepto que el nudo inferior (1.5).
-- **Rama exterior:** EN8 (PL 1″, 4 M20 10.9 al anclaje superior del redler), con lóbulo R50 concéntrico al ojo.
-- **Rama interior:** PL 1″ nueva, paralela a EN8, del lado del redler, con lóbulo R50 concéntrico. Luz entre ramas 25,4.
-- **Separador PL 1″ × 100** entre las dos ramas, 1 mm (laina) debajo del canto inferior de la placa ⅝″ del anclaje superior: hace de tope. Filete z8 a las dos ramas.
-- **Tope PL ¾″** sobre EN8, 1 mm sobre el canto superior de la placa ⅝″.
-- Entre las ramas entra el ojo del tensor o la rótula ER05 del cilindro (ancho 22; arandelas de 1,7 por lado). Perno a doble corte.
-- Salen EN13 (lengua) y EN15.
-- **Lado torre:** la oreja de la torre pasa a PL 1″ pasante por el tubo 50×50, ranura 27,4 (25,4 + 1 por lado), filete z6 a las caras ranuradas. Toma la horquilla del tensor o el montaje H del cilindro.
-- Las posiciones del ojo no cambian respecto de D-CR9 (`CAMBIO-AGARRE-SUPERIOR.md`).
-- Opción pistón: el cilindro se está cotizando (ALECAR CD 6020). **No se cambian todavía** los pernos ni las horquillas del cilindro hasta cerrar el modelo.
+## Control al terminar
+1. Exportar el STEP de pistones con el cilindro en 539 y en 639 mm.
+2. Sin choques en las dos posiciones, y el travesaño a 30 mm o más del redler (medido en la V8: 37 mm).
+3. Avisar en el hilo del carro para comparar pesos y ejes contra RISA.

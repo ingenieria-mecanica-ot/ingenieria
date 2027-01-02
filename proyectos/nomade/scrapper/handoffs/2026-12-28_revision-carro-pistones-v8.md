@@ -73,10 +73,34 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 ## Opción cilindros elegida (Fede, 29 dic 10:10; D-CR35) y CAD del Rexroth
 - CAD del configurador, CDT3MP1/80/36/220, cerrado y abierto: `/mnt/project-files/scrapper/carro/cilindro-rexroth/`. Medido: 554 y 774 entre pernos; cuerpo 115 × 115; 34.5 kg; horquilla con luz de 40 y perno Ø28; ojo de 28 de ancho con perno Ø40. El modelo no está definido.
 - Entra en el CAD V8 en todo el recorrido (606.4 a 660.7), con el eje en x del EN11: luz mínima 18 mm contra la diagonal T50-07 (`carro/cilindro_rexroth_en_cad.py`, cajas envolventes; sin mangueras ni bocas).
+- Variante con ojo y rótula también en la base (CDT3MP5, CAD de Fede de las 10:16): 563 a 783 entre pernos, dos ojos iguales de 28 de ancho con perno Ø40, 34 kg. El largo sirve, pero queda a 2 mm de la diagonal T50-07 junto al perno de la torre, y ahí tendrían que ir las dos orejas, a los costados del ojo. La horquilla MP1 toma una sola placa (EN11) y deja 18 mm. Se propone MP1.
+- Fede pasó los mismos cuatro CAD en SolidWorks (.SLDPRT, 10:18) y los dio como los correctos. Los pernos coinciden con los STEP en posición y diámetro (leído de la geometría Parasolid de cada archivo); están en la misma carpeta.
 - El pistón va con carrera 220 y el catálogo da 210 como máximo por pandeo a 160 bar empujando: no empujar a esa presión (la bomba va limitada a 150 bar y el vínculo trabaja a tracción).
 - **La traba al costado no sirve con un cilindro de Ø80:** el cuerpo de 115 aleja las planchuelas y el perno Ø28 da 1.49 a flexión. La memoria `regulacion-punta-cilindros` no lo verificaba.
 - **Propuesta:** traba 95 mm por encima, con un M20 10.9 por punta en ovalado 22×50 (AISC tabla J3.3M; dos ovalados dan 56 mm y hacen falta 54.3). Deslizamiento 0.71 (J3-4). Cuentas y esquema: `carro/traba_separada.py`.
 - **Falta de la traba:** RISA con la línea de fuerza corrida 95 mm (cambia el brazo al pivote); EN7, EN11 y sus bulones; sección neta, bloque y fatiga; EN7 toma más momento que hoy.
+
+## Sin traba: el cilindro sostiene la carga (Fede, 29 dic 10:25; D-CR49)
+- `carro/cilindro_sin_traba.py`, RISA V27, 1750 fuerzas de vínculo, cada posición por separado. Siempre tira (mínimo 24.8 kN ×ν). Sin ν: caso I 31.2 kN y 78 bar; caso III (III-5a) 50.5 kN y 126 bar. Límites del catálogo RE 17051: 160 bar nominal (0.79) y 57.6 kN en la rótula con carga alternada (0.88). Rango en el caso I: 4.8 kN (12 bar).
+- Se bloquea solo la cámara anular; el otro lado queda abierto al depósito. Con los dos lados bloqueados, la dilatación del aceite sube la presión. Circuito: `carro/circuito_sin_traba.py`.
+- Propuesta: carrera 100 y vástago prolongado 105 (LY): 539 a 639 entre pernos, `CDT3MP1/80/36/100Z3X/B11CFUMWYWWW LY = 105 mm`, aceptado por el configurador de Rexroth. El cilindro abierto es el tope de la punta. Reemplaza a LY 135 y LY 150, que se habían elegido sin mirar el piso: abiertos, la punta tocaba la tosca.
+- Altura de la punta (`carro/altura_punta.py`): riel del carro a tosca 2609.1 mm (STEP «10.03 - Scrapper - Completo»), cangilón R 425.3 (esquema), flecha de RISA V27 Pistón en 3 de las 7 posiciones (gobierna centrado) y 3.0 mm de vía (S-009). Abierto 639: 86 mm sin cargas, 47 con peso y arena, 43 en servicio, 17 en choque (III-5a) y 10 en VU-III5a con sus factores. Tolerancias sumadas en contra: 15.5 mm; el choque queda en 2 mm y el vuelco no las cubre (−5).
+- Los ±65 mm pedidos no entran hacia abajo: no hay piso. Hacia arriba quedan 220 mm.
+- STEP de Rexroth del LY 105 (Fede, 29 dic 11:54), en `/mnt/project-files/scrapper/carro/cilindro-rexroth/`: 539.0 y 639.0 mm entre pernos, pernos Ø28 y Ø40, 27 kg. Puesto en el CAD V8 (`carro/cilindro_rexroth_en_cad.py <carpeta> LY105`) queda a 18 mm o más de toda pieza entre 539 y 639, sin contar válvula ni mangueras.
+- **Medir antes de comprar:** altura real de riel a piso con la membrana, y el cangilón real. 1 mm de LY son 2.2 mm de punta.
+- El catálogo recomienda 30 mm/s como velocidad mínima con el sello M y 1 mm/s con T o S. Con bomba de mano se está por debajo: consultar qué sello conviene para sostener carga.
+- La fuerza no cambia de línea: no hace falta correr RISA otra vez.
+- **Falta:** pérdida interna (S-CR46), modelo de la válvula, respaldo de los pernos y EN7, EN11, EN13, y la memoria `regulacion-punta-cilindros`, que todavía describe la traba.
+
+## RISA con la testera propia: V19 del carro corrida (29 dic)
+- La testera cerró con la garra y el soporte separados (D-CR41). STEP nuevos: conducida 306.8 kg, motriz 361.1 sin reductores; con 2 Lentax KL2 y motor (108.5 cada uno), 578.
+- `carro/v19_desde_v18.py` cambia 8 líneas de la V18 Articulada: M2 y M4 pasan de 160×160×4.8 (1197 cm⁴) al cajón propio (3781 cm⁴ vertical, 2094 horizontal), y los pesos de rueda para dar 307 y 578 kg (el modelo tenía 323 y 457).
+- No se modela: pared de 19.05 de las puntas, 8 mm del eje del cajón, excentricidad del reductor. El uso que RISA dé en M2 y M4 no vale.
+- Corrida con permiso de Fede (12:21): sin errores, 74 combinaciones, eje fuerte de M2 y M4 vertical. Drive: `10.04-Carro Redler\RISA\V_Actual\V19_Piston`; la V18 pasó a `_Archivo`. Copia: `/mnt/project-files/scrapper/risa-v19-carro/`.
+- V18 a V19, uso máximo: larguero M16 0.819 a 0.769, M14 0.796 a 0.753, travesaño TP1 0.626 a 0.525. Lo que más sube es la columna M21, de 0.153 a 0.164.
+- Reacción por rueda (con ν): lado motor 68.07 a 68.88 kN (I-1e); lado libre 19.19 a 18.95. Mayor cambio en una combinación: 1.39 kN.
+- Uniones con los scripts de la V18 y esfuerzos de la V19: pivote sube 0.01 como máximo (EN1, 0.66 a 0.67 en el barrido); travesaño, corte del larguero, punta de M129 y bridas iguales o más bajos; cilindro 58.5 kN en las dos. Es un control, no la memoria.
+- Puente: la V27 no incluye la testera propia. Falta decidir si se corre otra vez.
 
 ## Sin verificar
 - La memoria del pivote, el travesaño, las bridas y las cartelas con la V18, y su control con IDEA StatiCa. El tramo de 70 mm entre el travesaño y el pivote es más corto que el alto del tubo: es el primero a controlar.
