@@ -1,0 +1,17 @@
+﻿n,tipo,sistemas,pieza_a,pieza_b,medida_mm,volumen_cm3,referencia_de_la_medida,origen_del_dato,captura
+1,choque en movimiento,CT Móvil / arco 1,Motor WEG 20HP M1 del cabezal motriz,Pata interior del arco 1,5739,,avance del puente en X desde su posición de hoy hasta tocar,"medido (malla, grilla 20 mm)",01-ct-movil-arco-1.png
+1,choque en movimiento,CT Móvil / arco 2,Motor WEG 20HP M1 del cabezal motriz,Pata interior del arco 2,16737,,avance del puente en X desde su posición de hoy hasta tocar,"medido (malla, grilla 20 mm)",01-ct-movil-arco-1.png
+2,choque quieto,CT Colectora / arcos 1 y 2,"25 pares de piezas: patas, bastidor, rodillos de carga y de retorno",Patas de los arcos,502,158,de la cara interior de la pata (Z 11467) a la cara exterior de la base de la pata de la cinta (Z 11969),medido (sólidos y malla),02-ct-colectora-arcos.png
+3,choque quieto,CT Colectora / carpa,"Bastidor, soportes y patas del tramo final",Cabecera cerrada de la carpa,5858,,de la cara interior de la cabecera al extremo de la cinta,medido (malla),03-ct-colectora-carpa.png
+4,choque quieto,Elevador / carpa,Capota cabezal motriz,Cara interior del techo,424,,exceso vertical; 333 mm a la tela más cercana,medido (malla),04-elevador-carpa.png
+4,choque quieto,Elevador / carpa,Motorreductor WEG 30 HP,Cara interior del techo,182,,exceso vertical; 144 mm a la tela más cercana,medido (malla),04-elevador-carpa.png
+5,choque quieto,CT Puente / carpa,Reductor del mando del tripper,Cara interior del techo,386,,exceso vertical; 250 mm a la tela más cercana,medido (malla),05-ct-puente-carpa.png
+5,choque quieto,CT Puente / carpa,Estructura de deflectores del tripper,Cara interior del techo,344,,exceso vertical; 261 mm a la tela más cercana,medido (malla),05-ct-puente-carpa.png
+6,choque quieto,Container de control / carpa,Container 40 ft,Jamba de la abertura,557,,"de la jamba al frente del container, en X",medido (malla),06-abertura-containers.png
+6,choque quieto,Container de ventilación / carpa,Container 40 ft,Jamba de la abertura,645,,"de la jamba al frente del container, en X",medido (malla),06-abertura-containers.png
+6,choque quieto,Containers / carpa,Techo del container de control,Borde inferior de la tela,190,,"del techo hacia abajo, máximo",medido (malla),06-abertura-containers.png
+6,choque quieto,Antecámara / carpa,Techo de la antecámara,Borde inferior de la tela,527,,"del techo hacia abajo, máximo en el vano",medido (malla),06-abertura-containers.png
+7,choque quieto,CT Colectora / vía del puente,Plegado empalme cabezal,Primer durmiente,70.2,291.6,entra en el durmiente desde su cara exterior,medido (sólidos),07-ct-colectora-via-rampa.png
+7,choque quieto,CT Colectora / vía del puente,Pata tramo 7 - 1 (5 pares),Durmientes,20,,entra en el durmiente desde su cara exterior,medido (sólidos),07-ct-colectora-via-rampa.png
+7,choque quieto,CT Colectora / rampa del container de control,Pata tramo 7 - 1,Rampa,109.5,233.8,ancho pisado en X; 381 en Z y 30.7 de alto,medido (sólidos),07-ct-colectora-via-rampa.png
+8,choque en movimiento,Carro del redler / arcos,"Carro, a 4550 mm de altura",Cordón interior del arco,1146,,solape horizontal con el centro del carro a 9247 mm del eje,medido con carrera R-13; centro del carro SUPUESTO en la mitad de su caja,08-carro-arcos.png

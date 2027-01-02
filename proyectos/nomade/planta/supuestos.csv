@@ -1,0 +1,9 @@
+id,dato,valor_adoptado,justificacion_fuente,impacto,estado,fecha_alta
+S-PL01,Tornillo del seguro lateral de las estaciones de la CT Colectora,"M5×10 (DIN EN 24018), arandela DIN 125 A 5.3 y elástica DIN 6905","Agujero de Ø4.2 = broca para roscar M5; largo según las chapas; aceptado por Fede el 31 dic 2026",198 tornillos,a verificar con Sur Técnica,2026-12-31
+S-PL02,Separación de la Chilindrina a la pared interna de la antecámara,100 mm,"Fede pidió «casi pegado»; el valor lo puso quien armó el modelo",Posición de la Chilindrina y descarga,a verificar,2026-12-31
+S-PL03,Clip VA 105/36/13: medidas que la hoja del fabricante no da,"goma 40 mm de ancho; punta de la tapa 60 mm; cabeza del bulón y radios de forja","Hoja VA 105",Solo el modelo CAD,a verificar con el fabricante,2026-12-30
+S-PL04,Placas B1 a B4 y costilla de la antecámara,Acero,"Chapas de unión de 12.7 mm con densidad 7850 kg/m³ ya cargada; ningún archivo traía el material",Peso y visual,a verificar,2026-12-31
+S-PL05,Fin de recorrido del puente,"250 mm antes del extremo del riel","Igual que la posición de hoy; vía del modelo 12 m y R-15 pide 24 m",Choques del puente con los arcos,a definir,2026-12-31
+S-PL06,Centro del carro para la carrera R-13 (18.04 m),"Mitad de la caja del carro","El simulador no fija la referencia",Choque del carro con los arcos,a verificar,2026-12-31
+S-PL07,Forma de la carpa,"Malla del modelo, sin deformación por viento ni presión","Pieza 10.00.02",Todas las luces contra la carpa,a verificar con el proveedor,2026-12-31
+S-PL08,Posición del elevador a cangilones,"Corrido 340 mm, contra la CT Puente (41 mm de luz)","Fede pidió correrlo hasta donde se pueda (D-PL09); el valor sale de la geometría del modelo",Descarga de la Chilindrina y choque del cabezal con la carpa,a verificar con la tercerizada,2026-12-31
